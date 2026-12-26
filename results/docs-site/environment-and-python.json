@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-12-26T11:38:23.149179+00:00",
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "v20.20.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "npm",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "11.8.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "npm",
+        "ls",
+        "vitepress",
+        "vite",
+        "esbuild",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"version\": \"0.1.0\",\n  \"name\": \"Project AEGIS-poc-docs\",\n  \"dependencies\": {\n    \"vitepress\": {\n      \"version\": \"1.6.4\",\n      \"resolved\": \"https://registry.npmjs.org/vitepress/-/vitepress-1.6.4.tgz\",\n      \"overridden\": false,\n      \"dependencies\": {\n        \"@vitejs/plugin-vue\": {\n          \"version\": \"5.2.4\",\n          \"resolved\": \"https://registry.npmjs.org/@vitejs/plugin-vue/-/plugin-vue-5.2.4.tgz\",\n          \"overridden\": false,\n          \"dependencies\": {\n            \"vite\": {\n              \"version\": \"6.4.6\"\n            }\n          }\n        },\n        \"vite\": {\n          \"version\": \"6.4.6\",\n          \"resolved\": \"https://registry.npmjs.org/vite/-/vite-6.4.6.tgz\",\n          \"overridden\": true,\n          \"dependencies\": {\n            \"esbuild\": {\n              \"version\": \"0.25.12\",\n              \"resolved\": \"https://registry.npmjs.org/esbuild/-/esbuild-0.25.12.tgz\",\n              \"overridden\": false\n            }\n          }\n        }\n      }\n    }\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Python 3.12.3\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_dangling_dependency_is_rejected (test_sprint1.VerificationTests.test_dangling_dependency_is_rejected) ... ok\ntest_empty_scan_does_not_meet_detection_goal (test_sprint1.VerificationTests.test_empty_scan_does_not_meet_detection_goal) ... ok\ntest_findings_and_severity_are_counted (test_sprint1.VerificationTests.test_findings_and_severity_are_counted) ... ok\ntest_generation_alone_is_allowed (test_sprint1.VerificationTests.test_generation_alone_is_allowed) ... ok\ntest_missing_input_component_is_rejected (test_sprint1.VerificationTests.test_missing_input_component_is_rejected) ... ok\ntest_unrelated_findings_do_not_meet_detection_goal (test_sprint1.VerificationTests.test_unrelated_findings_do_not_meet_detection_goal) ... ok\ntest_wrong_format_is_rejected (test_sprint1.VerificationTests.test_wrong_format_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.001s\n\nOK\n"
+    }
+  ],
+  "existing_sprint1_checksums_unchanged": true,
+  "python_sample_unchanged": true
+}

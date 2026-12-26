@@ -1,0 +1,37 @@
+{
+  "modified_existing_files": [
+    ".gitignore",
+    "README.md",
+    "AGENTS.md"
+  ],
+  "new_files": [
+    ".npmrc",
+    "docs/.vitepress/config.mjs",
+    "docs/.vitepress/repository-assets.mjs",
+    "docs/architecture/index.md",
+    "docs/comparison/index.md",
+    "docs/guide/documentation.md",
+    "docs/research/index.md",
+    "docs/sprints/index.md",
+    "docs/sprints/sprint-01.md",
+    "docs/verification/index.md",
+    "docs/verification/vitepress-setup.md",
+    "index.md",
+    "package-lock.json",
+    "package.json",
+    "results/docs-site/browser-check.json",
+    "results/docs-site/environment-and-python.json",
+    "results/docs-site/file-changes.json",
+    "results/docs-site/http-smoke.json",
+    "results/docs-site/npm-audit-final.json",
+    "results/docs-site/npm-audit-initial.json",
+    "scripts/check-docs-browser.py",
+    "scripts/check-docs.mjs"
+  ],
+  "unchanged_existing_python_files": [
+    "scripts/run_sprint1.py",
+    "tests/test_sprint1.py",
+    "samples/python/requirements.txt"
+  ],
+  "note": "Sprint 1の既存結果・チェックサム・初期ファイル一覧は履歴として保持。生成キャッシュ・node_modulesは含まない。"
+}

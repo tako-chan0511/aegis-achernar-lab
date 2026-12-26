@@ -1,0 +1,37 @@
+# 権利の状態と第三者通知
+
+自作コードはMIT、独自技術資料・検証データはCC BY 4.0です。権利者表示はtako-chan0511。対象範囲は[権利とライセンス](../RIGHTS.md)を参照してください。第三者資材は以下の既存条件を保持します。
+著作権者名や公開連絡先は通知の一部として保持しており、作業者の個人情報ではありません。
+フォントは同梱せずシステムフォントを使用します。所有者が独自成果物と確認した研究本文・コード・結果を原則収録します。
+
+| 配信するパッケージ | 固定版 | 既存ライセンスと通知 |
+| --- | --- | --- |
+| @docsearch/css | 3.8.2 | [MIT](../licenses/docsearch-css-3.8.2.txt) |
+| @vue/reactivity | 3.5.48 | [MIT](../licenses/vue-reactivity-3.5.48.txt) |
+| @vue/runtime-core | 3.5.48 | [MIT](../licenses/vue-runtime-core-3.5.48.txt) |
+| @vue/runtime-dom | 3.5.48 | [MIT](../licenses/vue-runtime-dom-3.5.48.txt) |
+| @vue/shared | 3.5.48 | [MIT](../licenses/vue-shared-3.5.48.txt) |
+| @vueuse/core | 12.8.2 | [MIT](../licenses/vueuse-core-12.8.2.txt) |
+| @vueuse/integrations | 12.8.2 | [MIT](../licenses/vueuse-integrations-12.8.2.txt) |
+| @vueuse/shared | 12.8.2 | [MIT](../licenses/vueuse-shared-12.8.2.txt) |
+| focus-trap | 7.8.0 | [MIT](../licenses/focus-trap-7.8.0.txt) |
+| mark.js | 8.11.1 | [MIT](../licenses/mark.js-8.11.1.txt) |
+| minisearch | 7.3.0 | [MIT](../licenses/minisearch-7.3.0.txt) |
+| tabbable | 6.5.3 | [MIT](../licenses/tabbable-6.5.3.txt) |
+| vitepress | 1.6.4 | [MIT](../licenses/vitepress-1.6.4.txt) |
+| vue | 3.5.48 | [MIT](../licenses/vue-3.5.48.txt) |
+
+この一覧はクライアントbundleのモジュールを照合して作成しています。
+ビルドツールの依存関係一覧全体と、配信するコードの一覧は別です。
+依存関係やテーマを変更する場合は再照合し、不明な資材が増えた場合は公開候補から除外します。
+
+## 組込アイコン
+
+VitePressの組込UIアイコンはLucide由来です。Feather由来部分のMITも含む[ISC・MIT通知](../licenses/lucide-feather.txt)をそのまま同梱します。
+使用版VitePress 1.6.4のアイコンCSSに記載された由来と、[Lucide公式ライセンス](https://lucide.dev/license)を確認しています（確認日: 2026-12-26）。
+
+## ツールの出力と脆弱性データ
+
+Trivy 0.77.0のヘルプ等は[既存Apache-2.0通知](../licenses/trivy-0.77.0.txt)とともに収録します。
+脆弱性の照合データの出典は各JSONのDataSource・Referencesに保持しています。GitHub Advisory Database等に由来する第三者の長文説明は省略し、CVE・対象版・判定・修正版・CVSS・参照URLを保持しています。
+[GitHub Advisory Databaseと既存CC BY 4.0条件](https://github.com/github/advisory-database/blob/main/LICENSE.md)を参照してください。

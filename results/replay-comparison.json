@@ -1,0 +1,14 @@
+{
+  "online_run": "20261226T080728.845966Z",
+  "offline_run": "20261226T080916.554433Z",
+  "compared_fields": [
+    "PkgName",
+    "InstalledVersion",
+    "VulnerabilityID",
+    "Severity",
+    "FixedVersion"
+  ],
+  "findings_equal": true,
+  "database_sha256_equal": true,
+  "finding_count": 23
+}

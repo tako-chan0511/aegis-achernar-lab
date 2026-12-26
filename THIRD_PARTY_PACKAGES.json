@@ -1,0 +1,113 @@
+{
+  "scope": "client-bundle",
+  "packages": [
+    {
+      "name": "@docsearch/css",
+      "version": "3.8.2",
+      "license": "MIT",
+      "notice": "licenses/docsearch-css-3.8.2.txt",
+      "notice_sha256": "1e605499213e06118cc81abc00b32bbb33ead185d9b0e190f2662588e8806f02"
+    },
+    {
+      "name": "@vue/reactivity",
+      "version": "3.5.48",
+      "license": "MIT",
+      "notice": "licenses/vue-reactivity-3.5.48.txt",
+      "notice_sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+    },
+    {
+      "name": "@vue/runtime-core",
+      "version": "3.5.48",
+      "license": "MIT",
+      "notice": "licenses/vue-runtime-core-3.5.48.txt",
+      "notice_sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+    },
+    {
+      "name": "@vue/runtime-dom",
+      "version": "3.5.48",
+      "license": "MIT",
+      "notice": "licenses/vue-runtime-dom-3.5.48.txt",
+      "notice_sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+    },
+    {
+      "name": "@vue/shared",
+      "version": "3.5.48",
+      "license": "MIT",
+      "notice": "licenses/vue-shared-3.5.48.txt",
+      "notice_sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+    },
+    {
+      "name": "@vueuse/core",
+      "version": "12.8.2",
+      "license": "MIT",
+      "notice": "licenses/vueuse-core-12.8.2.txt",
+      "notice_sha256": "0f844b1160603552a01662ac2999c14e5fb4df487e65619b9ed4406e43eb3c0b"
+    },
+    {
+      "name": "@vueuse/integrations",
+      "version": "12.8.2",
+      "license": "MIT",
+      "notice": "licenses/vueuse-integrations-12.8.2.txt",
+      "notice_sha256": "0f844b1160603552a01662ac2999c14e5fb4df487e65619b9ed4406e43eb3c0b"
+    },
+    {
+      "name": "@vueuse/shared",
+      "version": "12.8.2",
+      "license": "MIT",
+      "notice": "licenses/vueuse-shared-12.8.2.txt",
+      "notice_sha256": "0f844b1160603552a01662ac2999c14e5fb4df487e65619b9ed4406e43eb3c0b"
+    },
+    {
+      "name": "focus-trap",
+      "version": "7.8.0",
+      "license": "MIT",
+      "notice": "licenses/focus-trap-7.8.0.txt",
+      "notice_sha256": "b8d0347312c547c22802b39e495bc8f75d1a27bd69a51950fe5dcf8529b05070"
+    },
+    {
+      "name": "mark.js",
+      "version": "8.11.1",
+      "license": "MIT",
+      "notice": "licenses/mark.js-8.11.1.txt",
+      "notice_sha256": "402936bcc8f1b6947750eb9193183d7d0c4dbca3c0ba06398571d94ee85c24be"
+    },
+    {
+      "name": "minisearch",
+      "version": "7.3.0",
+      "license": "MIT",
+      "notice": "licenses/minisearch-7.3.0.txt",
+      "notice_sha256": "70d37354d6395629fb99edb28cb37a5d356ffa24a48cd02a5def5b83a300a899"
+    },
+    {
+      "name": "tabbable",
+      "version": "6.5.3",
+      "license": "MIT",
+      "notice": "licenses/tabbable-6.5.3.txt",
+      "notice_sha256": "8e714750725e75c8b31172ef84c0805f94873f86e3b5cfca8a948553f0778fa1"
+    },
+    {
+      "name": "vitepress",
+      "version": "1.6.4",
+      "license": "MIT",
+      "notice": "licenses/vitepress-1.6.4.txt",
+      "notice_sha256": "6db2f08c2112251083b26df3117dde40c5589d337195953531e7e677d1a600e5"
+    },
+    {
+      "name": "vue",
+      "version": "3.5.48",
+      "license": "MIT",
+      "notice": "licenses/vue-3.5.48.txt",
+      "notice_sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+    }
+  ],
+  "embedded_assets": [
+    {
+      "name": "Lucide and Feather-derived internal icons",
+      "provided_by": "vitepress@1.6.4",
+      "license": "ISC AND MIT",
+      "notice": "licenses/lucide-feather.txt",
+      "notice_sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+      "license_source": "https://raw.githubusercontent.com/lucide-icons/lucide/main/LICENSE"
+    }
+  ]
+}

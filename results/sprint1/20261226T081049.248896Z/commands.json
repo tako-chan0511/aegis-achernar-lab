@@ -1,0 +1,14 @@
+[
+  {
+    "command": "trivy --config '' --cache-dir ${HOME}/projects/Project AEGIS-poc/.cache/trivy --timeout 5m --version",
+    "cwd": "${HOME}/projects/Project AEGIS-poc",
+    "started_at": "2026-12-26T08:10:49.249303+00:00",
+    "exit_code": 0
+  },
+  {
+    "command": "trivy --config '' --cache-dir ${HOME}/projects/Project AEGIS-poc/.cache/trivy --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --format cyclonedx --output ${HOME}/projects/Project AEGIS-poc/results/sprint1/20261226T081049.248896Z/sbom.cdx.json samples/python",
+    "cwd": "${HOME}/projects/Project AEGIS-poc",
+    "started_at": "2026-12-26T08:10:49.448074+00:00",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,9 @@
+JSON parse: 17 files OK
+SHA-256: 37 artifacts OK
+Markdown local targets: 31 links OK
+Python syntax and Markdown/Python trailing whitespace: OK
+Online/offline finding tuples and DB hash: identical
+Unit tests: 7 passed (results/unit-tests.txt)
+git diff --check: exit 0 (untracked files checked separately above)
+DB cache ignored by Git: yes
+Project file inventory: 73 files (.cache/.git/__pycache__ excluded)

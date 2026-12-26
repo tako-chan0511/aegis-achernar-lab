@@ -1,0 +1,55 @@
+{
+  "bom_format": "CycloneDX",
+  "spec_version": "1.7",
+  "component_count": 4,
+  "components": [
+    {
+      "name": "requirements.txt",
+      "version": null,
+      "purl": null
+    },
+    {
+      "name": "Jinja2",
+      "version": "2.10.1",
+      "purl": "pkg:pypi/jinja2@2.10.1"
+    },
+    {
+      "name": "requests",
+      "version": "2.19.1",
+      "purl": "pkg:pypi/requests@2.19.1"
+    },
+    {
+      "name": "urllib3",
+      "version": "1.24.1",
+      "purl": "pkg:pypi/urllib3@1.24.1"
+    }
+  ],
+  "sbom_vulnerability_count": 0,
+  "finding_count": 23,
+  "unique_vulnerability_ids": 23,
+  "severity_counts": {
+    "HIGH": 8,
+    "MEDIUM": 15
+  },
+  "package_counts": {
+    "Jinja2": 5,
+    "requests": 5,
+    "urllib3": 13
+  },
+  "run_id": "20261226T080916.554433Z",
+  "mode": "offline",
+  "trivy_version_output": "Version: 0.77.0\nVulnerability DB:\n  Version: 2\n  UpdatedAt: 2026-12-26 01:21:17.553551056 +0000 UTC\n  NextUpdate: 2026-12-27 01:21:17.553550786 +0000 UTC\n  DownloadedAt: 2026-12-26 08:08:10.091715294 +0000 UTC",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "completed_at": "2026-12-26T08:09:16.409145+00:00",
+  "validation": "構造・入力・参照確認のみ。正式なJSON Schema検証は未実施",
+  "database": {
+    "metadata": {
+      "Version": 2,
+      "NextUpdate": "2026-12-27T01:21:17.553550786Z",
+      "UpdatedAt": "2026-12-26T01:21:17.553551056Z",
+      "DownloadedAt": "2026-12-26T08:08:10.091715294Z"
+    },
+    "sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5"
+  }
+}

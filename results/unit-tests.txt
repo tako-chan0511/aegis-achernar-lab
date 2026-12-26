@@ -1,0 +1,14 @@
+command: python3 -m unittest discover -s tests -v
+exit_code: 0
+test_dangling_dependency_is_rejected (test_sprint1.VerificationTests.test_dangling_dependency_is_rejected) ... ok
+test_empty_scan_does_not_meet_detection_goal (test_sprint1.VerificationTests.test_empty_scan_does_not_meet_detection_goal) ... ok
+test_findings_and_severity_are_counted (test_sprint1.VerificationTests.test_findings_and_severity_are_counted) ... ok
+test_generation_alone_is_allowed (test_sprint1.VerificationTests.test_generation_alone_is_allowed) ... ok
+test_missing_input_component_is_rejected (test_sprint1.VerificationTests.test_missing_input_component_is_rejected) ... ok
+test_unrelated_findings_do_not_meet_detection_goal (test_sprint1.VerificationTests.test_unrelated_findings_do_not_meet_detection_goal) ... ok
+test_wrong_format_is_rejected (test_sprint1.VerificationTests.test_wrong_format_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

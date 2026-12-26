@@ -1,0 +1,24 @@
+# ローカル設定・認証情報
+.agents/
+.codex/
+.aws/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# キャッシュ・依存環境
+.cache/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/.vitepress/.temp/
+.DS_Store
+# 検証証跡は意図的に管理対象とする（DB本体は.cache内）
+
+site/

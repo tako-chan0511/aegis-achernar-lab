@@ -1,0 +1,214 @@
+[
+  {
+    "mode": "dev",
+    "path": "/",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  {
+    "mode": "dev",
+    "path": "/README.html",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  {
+    "mode": "dev",
+    "path": "/AGENTS.html",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  {
+    "mode": "dev",
+    "path": "/docs/research/",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  {
+    "mode": "dev",
+    "path": "/docs/research/01-sbom-basics.html",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  {
+    "mode": "dev",
+    "path": "/docs/verification/",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  {
+    "mode": "dev",
+    "path": "/docs/verification/sprint1-trivy.html",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  {
+    "mode": "dev",
+    "path": "/docs/architecture/",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  {
+    "mode": "dev",
+    "path": "/docs/architecture/research-roadmap.html",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  {
+    "mode": "dev",
+    "path": "/docs/comparison/",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  {
+    "mode": "dev",
+    "path": "/docs/sprints/",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  {
+    "mode": "dev",
+    "path": "/docs/sprints/sprint-01.html",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  {
+    "mode": "dev",
+    "path": "/docs/guide/documentation.html",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  {
+    "mode": "dev",
+    "path": "/results/sprint1/20261226T080728.845966Z/scan.json",
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "source_bytes_equal": true
+  },
+  {
+    "mode": "dev",
+    "path": "/results/sprint1/20261226T080703.289610Z/download-db.stderr.log",
+    "status": 200,
+    "content_type": "text/plain; charset=utf-8",
+    "source_bytes_equal": true
+  },
+  {
+    "mode": "dev",
+    "path": "/tests/test_sprint1.py",
+    "status": 200,
+    "content_type": "text/plain; charset=utf-8",
+    "source_bytes_equal": true
+  },
+  {
+    "mode": "dev",
+    "path": "/samples/python/requirements.txt",
+    "status": 200,
+    "content_type": "text/plain; charset=utf-8",
+    "source_bytes_equal": true
+  },
+  {
+    "mode": "preview",
+    "path": "/",
+    "status": 200,
+    "content_type": "text/html;charset=utf-8"
+  },
+  {
+    "mode": "preview",
+    "path": "/README.html",
+    "status": 200,
+    "content_type": "text/html;charset=utf-8"
+  },
+  {
+    "mode": "preview",
+    "path": "/AGENTS.html",
+    "status": 200,
+    "content_type": "text/html;charset=utf-8"
+  },
+  {
+    "mode": "preview",
+    "path": "/docs/research/",
+    "status": 200,
+    "content_type": "text/html;charset=utf-8"
+  },
+  {
+    "mode": "preview",
+    "path": "/docs/research/01-sbom-basics.html",
+    "status": 200,
+    "content_type": "text/html;charset=utf-8"
+  },
+  {
+    "mode": "preview",
+    "path": "/docs/verification/",
+    "status": 200,
+    "content_type": "text/html;charset=utf-8"
+  },
+  {
+    "mode": "preview",
+    "path": "/docs/verification/sprint1-trivy.html",
+    "status": 200,
+    "content_type": "text/html;charset=utf-8"
+  },
+  {
+    "mode": "preview",
+    "path": "/docs/architecture/",
+    "status": 200,
+    "content_type": "text/html;charset=utf-8"
+  },
+  {
+    "mode": "preview",
+    "path": "/docs/architecture/research-roadmap.html",
+    "status": 200,
+    "content_type": "text/html;charset=utf-8"
+  },
+  {
+    "mode": "preview",
+    "path": "/docs/comparison/",
+    "status": 200,
+    "content_type": "text/html;charset=utf-8"
+  },
+  {
+    "mode": "preview",
+    "path": "/docs/sprints/",
+    "status": 200,
+    "content_type": "text/html;charset=utf-8"
+  },
+  {
+    "mode": "preview",
+    "path": "/docs/sprints/sprint-01.html",
+    "status": 200,
+    "content_type": "text/html;charset=utf-8"
+  },
+  {
+    "mode": "preview",
+    "path": "/docs/guide/documentation.html",
+    "status": 200,
+    "content_type": "text/html;charset=utf-8"
+  },
+  {
+    "mode": "preview",
+    "path": "/results/sprint1/20261226T080728.845966Z/scan.json",
+    "status": 200,
+    "content_type": "application/json",
+    "source_bytes_equal": true
+  },
+  {
+    "mode": "preview",
+    "path": "/results/sprint1/20261226T080703.289610Z/download-db.stderr.log",
+    "status": 200,
+    "content_type": "text/plain",
+    "source_bytes_equal": true
+  },
+  {
+    "mode": "preview",
+    "path": "/tests/test_sprint1.py",
+    "status": 200,
+    "content_type": "",
+    "source_bytes_equal": true
+  },
+  {
+    "mode": "preview",
+    "path": "/samples/python/requirements.txt",
+    "status": 200,
+    "content_type": "text/plain",
+    "source_bytes_equal": true
+  }
+]

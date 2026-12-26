@@ -1,0 +1,181 @@
+# Project AEGIS
+
+**Evidence-Driven AI Engineering — 自律・信頼・可視化**
+
+Project AEGISは、公式文書の調査と実機検証を継続する、独立した汎用技術研究プロジェクト。
+ローカルLLM、SBOM、AIBOM、AIエージェント、AIガバナンスの実現性、利点、欠点、制約を評価し、再利用できる知識・設計・PoCを蓄積する。
+特定企業の製品開発を目的とせず、既存製品や自作方式は同じ評価条件で比較する研究対象として扱う。
+
+| 項目 | 決定した名称・方針 |
+| --- | --- |
+| プロジェクト名 | Project AEGIS |
+| 初期PoCコードネーム | Achernar（v0.1） |
+| 研究理念 | Evidence-Driven AI Engineering |
+| キャッチコピー | 自律・信頼・可視化 |
+| 公開用リポジトリ名 | `aegis-achernar-lab` |
+
+構想・提案は、実装済み機能や検証済み仕様と区別する。[研究方針・名称の管理](docs/architecture/project-identity.md)を参照。
+公開前レビューとローカル表示確認を経て、公開用Wikiの初回公開を承認した。研究用ローカルディレクトリは引き続き`Project AEGIS-poc`を使用し、この研究用環境やGit履歴は外部公開しない。
+
+名称決定前の技術調査・実機検証本文と証跡は履歴として保持する。過去資料にある旧名称や製品構想は当時の文脈であり、現在の研究目的を示すものではない。
+
+## 背景・開発方針
+
+AI×アジャイルで小さな検証を反復する。公式文書・公式GitHubを優先し、URL・確認日・版を残す。
+公式資料で確認した事実、実機結果、推測、提案を区別し、検証の目的・仮説・手順・結果・考察・残課題を日本語Markdownで管理する。
+ドキュメント・実装・テストを整合させ、将来のVitePress公開と完全閉域網での再現を考慮する。
+公開情報・自作データ・ダミーデータだけを使用する。役割と品質・セキュリティの共通ルールは[AGENTS.md](AGENTS.md)を参照。
+
+## 開発環境
+
+2026-12-26の確認結果。詳細は[環境記録](results/environment.json)。
+
+| 項目 | 内容 |
+| --- | --- |
+| 作業場所 | `${HOME}/projects/Project AEGIS-poc` |
+| OS | WSL2、Ubuntu 24.04.3 LTS（実機確認） |
+| Python / Git / Trivy | 3.12.3 / 2.43.0 / 0.77.0（実機確認） |
+| Git | 研究用はmain、開始時点でコミットなし。研究環境はコミット・pushしない |
+| WSLメモリ | 約7.7GiB、Swap 2.0GiB（初期確認） |
+| GPU | なし（依頼時の前提。GPU検証は対象外） |
+| Docker | 依頼時はWSLから利用不可。Windows側CLIのパスは存在したが、利用可否の検証・利用はしていない |
+| Ollama | PATH上にコマンドなし。未導入（依頼時の前提） |
+| 開発環境 | VSCode＋Codex＋ChatGPT（依頼時の前提） |
+
+追加ツール導入・システム設定変更は事前相談。Sprint 1ではDocker、Dify、Ollama、vLLM、ONNX Runtime、OPA、OpenShift AI、GPU環境を導入しない。
+
+## ディレクトリ構成
+
+```text
+Project AEGIS-poc/
+├── README.md
+├── AGENTS.md
+├── .gitignore
+├── docs/
+│   ├── architecture/    # ロードマップ・方式検討
+│   ├── research/        # 公式資料の調査
+│   └── verification/    # 実機検証手順・結果・考察
+├── samples/
+│   ├── python/          # インストール禁止の解析用依存関係
+│   ├── typescript/
+│   └── container/
+├── sbom/                # SBOM管理方針（Sprint 1生成物はresultsへ集約）
+├── aibom/
+├── policies/
+├── scripts/             # 標準ライブラリでの再実行ツール
+├── src/
+├── tests/
+├── results/             # 入力・JSON・ログ・要約・チェックサム
+└── .cache/trivy/        # ローカルDB。Git管理対象外
+```
+
+## 技術調査ロードマップ
+
+| STEP | 調査テーマ |
+| --- | --- |
+| 01 | SBOM・Trivyの基礎理解と実機検証 |
+| 02 | CycloneDX・SPDX・依存関係管理 |
+| 03 | CVE・CVSS・VEX・脆弱性管理 |
+| 04 | Python＋FastAPIによるAPI化 |
+| 05 | ローカルLLM・SLM・MoE・ONNX |
+| 06 | AIエージェント・MCP・ワークフロー |
+| 07 | AIBOM・AIサプライチェーン管理 |
+| 08 | OPA・AIガバナンス・実行制御 |
+| 09 | 完全閉域網を想定した運用検証 |
+| 10 | 既存AIワークフロー製品・汎用エージェント基盤・自作方式の比較 |
+
+固定計画ではなく、検証結果に応じて見直す。[評価候補・着手状況](docs/architecture/research-roadmap.md)。
+開発世代には恒星名を使う。現在はv0.1 **Achernar**とし、後続世代の名称と管理方針は[ロードマップ](docs/architecture/research-roadmap.md#stellar-generations)に定める。
+
+## 現在の進捗
+
+Sprint 1: 基本構成と共同作業ルールを整備し、8用語を[公式資料に基づき整理](docs/research/01-sbom-basics.md)。
+Trivy 0.77.0でCycloneDX 1.7の生成と、SBOMからの脆弱性23件（HIGH 8、MEDIUM 15）の検出に成功した。
+詳細、完了条件、再実行結果は[実機検証記録](docs/verification/sprint1-trivy.md)、[完了報告](docs/verification/sprint1-report.md)を参照。
+
+## 実機検証の実施方法
+
+前提: 既存のPython 3.12・Trivy 0.77.0を使う。以下はプロジェクトルートで実行する。依存ライブラリのインストールは不要であり禁止。
+
+```bash
+# 初回・DB更新時（外部の公式DB配布先への通信が必要）
+python3 scripts/run_sprint1.py --mode online
+
+# 取得済みDBで再実行（DB更新・依存解決の外部通信を抑止）
+python3 scripts/run_sprint1.py --mode offline
+
+# DBなしでも実行できるSBOM生成だけの検証
+python3 scripts/run_sprint1.py --mode generate
+
+# 検出ゼロ等を誤って完了扱いしないための単体テスト
+python3 -m unittest discover -s tests -v
+```
+
+各実行は`results/sprint1/<UTC実行ID>/`に別々に保存する。コマンド・終了コードは`commands.json`、検出は`scan.json`、集計は`summary.json`に記録する。
+スキャン時のDB情報・SHA-256と生成物のチェックサムも保存する。初回DB取得に失敗した場合はログを確認し、通信可能な環境で`online`を再実行する。
+`offline`はDBが未取得なら失敗する。実行スクリプトはこのPoCの3つの固定依存関係を検証対象とする。
+
+`--offline-scan`単独ではDB更新を止められないため、スクリプトでは更新抑止フラグも併用する。
+完全なネットワーク遮断の検証は別途必要。詳しくは[再実行・閉域網手順](docs/verification/sprint1-trivy.md)を参照。
+
+## 技術調査・PoC Wiki（VitePress）
+
+Node.js 20.20.0、npm 11.8.0で、VitePress 1.6.4を用いたローカル閲覧環境を追加した。
+Viteは既知脆弱性に対応した6.4.6へ固定している（組合せと検証範囲は構築記録に記載）。
+Python環境や検証用ライブラリは変更・インストールしない。
+
+```bash
+# 初回・再構築時。依存関係をlockファイルから復元する。
+npm ci
+
+# http://127.0.0.1:5173/aegis-achernar-lab/ で閲覧。停止はCtrl+C。
+npm run docs:dev
+
+# 静的ビルドとリンク・アンカー・証跡ファイルの整合確認。
+npm run docs:build
+
+# ビルド結果を http://127.0.0.1:4173/aegis-achernar-lab/ で閲覧。
+npm run docs:preview
+```
+
+[Wikiトップ](index.md)から技術調査・実機検証・アーキテクチャ・ロードマップ・方式比較・Sprint別の記録へ移動できる。
+日本語対応のローカル検索を備え、外部検索サービスを使わない。
+本文は既存の`docs/`を直接使い、README・AGENTSやJSON・ログも元ファイルから参照する。
+
+資料を追加するときは、カテゴリの`index.md`、該当Sprintページ、`docs/.vitepress/config.mjs`のサイドバーを更新し、`npm run docs:build`を実行する。
+各Sprint完了時には調査・検証資料、実行証跡へのリンク、Sprintの成果・残課題・次回提案、一覧・ロードマップ・現在の進捗を更新する。ビルド・リンクチェック・既存テストを実行し、その結果を記録してから完了を報告する。
+`package.json`と`package-lock.json`を同時に管理し、`node_modules/`、`.cache/npm/`、`docs/.vitepress/cache/`、`docs/.vitepress/dist/`はGit管理しない。
+
+詳しい[起動・資料管理・Sprint追加手順](docs/guide/documentation.md)と[Wiki構築・検証記録](docs/verification/vitepress-setup.md)を参照。
+公開用Wikiは、研究環境から許可したファイルだけを別ディレクトリへ生成し、GitHub Pagesへ配信する。研究環境の公開は行わない。
+
+## 公開WikiとSprint完了時の更新
+
+- 公開Wiki：https://tako-chan0511.github.io/aegis-achernar-lab/
+- 公開用リポジトリ：https://github.com/tako-chan0511/aegis-achernar-lab
+- 公開用ソースの範囲とハッシュは`PUBLIC_FILES.json`、権利条件は公開用環境の`RIGHTS.md`で管理する。
+
+1. 研究環境で調査・検証本文、Sprintページ、証跡リンク、進捗とロードマップを更新する。原本は保持する。
+2. 公開用コピーを生成し、名称・識別情報の加工と第三者通知を確認する。秘密情報、DB、キャッシュ、内部レビュー、研究環境のGit履歴は含めない。
+3. 公開用環境で次の検査を行い、実際のローカルURLで表示・検索・サイドバー・CSS/JavaScriptを確認する。
+
+```bash
+npm test
+npm run docs:build
+npm run docs:check
+npm run public:check
+npm run docs:preview
+```
+
+4. 所有者が更新内容を確認した後、公開用リポジトリでのみ、`PUBLIC_FILES.json`が列挙するソースと同一覧をステージする。`site/`、依存・キャッシュや研究原本はコミットしない。差分を確認してコミットし、`main`へpushする。
+5. GitHub ActionsのPagesワークフローがテスト・ビルド・資産検査を通過してから`site/`だけを配信する。失敗時は成功扱いせず修正する。
+6. Actionsの成功後、実際の公開URLでPC・モバイル表示、リンク、CSS/JavaScript、サイドバーと検索を確認し、公開コミット・URL・検査結果を記録してSprintを完了する。
+
+公開用環境のbaseは`/aegis-achernar-lab/`。公開用ローカルプレビューは`http://127.0.0.1:4173/aegis-achernar-lab/`、開発サーバーは`http://127.0.0.1:5173/aegis-achernar-lab/`を使う。
+
+自作コードはMIT、独自技術資料・検証データはCC BY 4.0、権利者表示はtako-chan0511。第三者資材は既存条件を維持し、適用範囲と条文は公開用環境のRIGHTS.mdとLICENSE.mdに記載する。
+
+## 公開用Wikiについて
+
+研究用Wikiの資料・コード・結果を原則収録した公開用コピーです。名称と実機識別情報を加工しています。第三者アドバイザリーの長文説明は省略し、CVE・判定・版・CVSS・参照URLは維持しています。
+[公開方針](docs/publication.md)と[権利の状態](RIGHTS.md)を参照してください。公開用環境のライセンスと公開更新手順は上記の案内を参照してください。

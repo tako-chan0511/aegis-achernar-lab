@@ -1,0 +1,91 @@
+{
+  "recorded_at": "2026-12-26T08:10:48.778587+00:00",
+  "note": "構築後の再確認。初期状態は追跡ファイルなし、main、コミットなし。trivy --versionは既定キャッシュを見るため、専用DB情報は各実行のdb-metadata.jsonを参照。",
+  "checks": [
+    {
+      "command": [
+        "uname",
+        "-a"
+      ],
+      "exit_code": 0,
+      "stdout": "Linux REDACTED_HOST 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cat",
+        "/etc/os-release"
+      ],
+      "exit_code": 0,
+      "stdout": "PRETTY_NAME=\"Ubuntu 24.04.3 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.3 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Python 3.12.3\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "git version 2.43.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "trivy",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Version: 0.77.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "free",
+        "-h"
+      ],
+      "exit_code": 0,
+      "stdout": "               total        used        free      shared  buff/cache   available\nMem:           7.7Gi       1.8Gi       386Mi       4.5Mi       5.7Gi       5.9Gi\nSwap:          2.0Gi          0B       2.0Gi\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "exit_code": 0,
+      "stdout": "## No commits yet on main\n?? .gitignore\n?? AGENTS.md\n?? README.md\n?? aibom/\n?? docs/\n?? policies/\n?? results/\n?? samples/\n?? sbom/\n?? scripts/\n?? src/\n?? tests/\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "-lc",
+        "command -v docker"
+      ],
+      "exit_code": 0,
+      "stdout": "DOCKER_EXECUTABLE\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "-lc",
+        "command -v ollama"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
