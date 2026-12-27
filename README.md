@@ -93,6 +93,9 @@ Sprint 1: 基本構成と共同作業ルールを整備し、8用語を[公式�
 Trivy 0.77.0でCycloneDX 1.7の生成と、SBOMからの脆弱性23件（HIGH 8、MEDIUM 15）の検出に成功した。
 詳細、完了条件、再実行結果は[実機検証記録](docs/verification/sprint1-trivy.md)、[完了報告](docs/verification/sprint1-report.md)を参照。
 
+次回は[Sprint 2：CycloneDX・SPDX・依存関係管理の実機検証](docs/sprints/sprint-02.md)を予定（未着手）。実機検証は次回の依頼で開始する。
+Achernar全体の[完了条件](docs/architecture/research-roadmap.md#achernar-completion)、今後のPoC・方式比較の[共通評価軸と研究活動の役割分担](docs/architecture/project-identity.md#共通評価軸)を追記した。
+
 ## 実機検証の実施方法
 
 前提: 既存のPython 3.12・Trivy 0.77.0を使う。以下はプロジェクトルートで実行する。依存ライブラリのインストールは不要であり禁止。

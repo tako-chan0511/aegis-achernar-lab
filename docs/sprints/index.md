@@ -7,5 +7,6 @@
 | Sprint | テーマ | 状態 |
 | --- | --- | --- |
 | [Sprint 1](./sprint-01.md) | プロジェクト初期構築、SBOM・Trivy | 完了 |
+| [Sprint 2](./sprint-02.md) | CycloneDX・SPDX・依存関係管理の実機検証 | 予定・未着手 |
 
-次Sprintでは`docs/sprints/sprint-02.md`のようにページを追加し、[資料の追加手順](../guide/documentation.md)に沿って一覧とサイドバーを更新します。
+Sprint 2の実機検証は次回の依頼で開始します。以降のSprint追加時も、[資料の追加手順](../guide/documentation.md)に沿って一覧とサイドバーを更新します。

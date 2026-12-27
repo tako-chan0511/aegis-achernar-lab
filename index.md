@@ -44,3 +44,18 @@ features:
 
 現時点ではSprint 1のSBOM・Trivy検証が完了しています。未着手のテーマは、調査済み・実装済みとは扱いません。
 過去資料の旧名称・当時の構想は履歴として保持し、現在の研究方針とは区別します。
+
+## Achernar（v0.1）の完了条件
+
+- SBOMの自動生成
+- CycloneDXとSPDXの実機比較
+- 脆弱性の検出と対応優先度の整理
+- 脆弱性DBの搬入・更新・復元方式の検証
+- 完全閉域環境を想定した再現性の確認
+- AIエージェント連携に向けたAPI化方式の整理
+
+上記は完了までの条件であり、全項目の達成を示すものではありません。[ロードマップの達成状況](./docs/architecture/research-roadmap.md#achernar-completion)と[共通評価軸・役割分担](./docs/architecture/project-identity.md#共通評価軸)を参照してください。
+
+## 次回Sprint
+
+[Sprint 2：CycloneDX・SPDX・依存関係管理の実機検証](./docs/sprints/sprint-02.md)を予定しています。現在は未着手で、実機検証は次回の依頼で開始します。

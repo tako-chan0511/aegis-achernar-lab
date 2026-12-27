@@ -74,7 +74,8 @@ export default {
       ] },
       { text: 'Sprint別の記録', items: [
         { text: 'Sprint一覧', link: '/docs/sprints/' },
-        { text: 'Sprint 1：SBOM・Trivy', link: '/docs/sprints/sprint-01' }
+        { text: 'Sprint 1：SBOM・Trivy', link: '/docs/sprints/sprint-01' },
+        { text: 'Sprint 2：予定・未着手', link: '/docs/sprints/sprint-02' }
       ] }
     ],
     search: {
