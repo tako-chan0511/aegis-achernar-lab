@@ -140,7 +140,7 @@ def check_workbook_presentation(path):
                 for field,cell in zip(header,row):
                     text_value=value(cell);expected=None
                     if field=='最終判定':expected=colors.get(text_value)
-                    elif field=='状態':expected=colors.get(text_value) or ({'達成':colors['合格'],'未達':colors['不合格'],'評価中':colors['未検証']}.get(text_value)) or (colors['不合格'] if text_value.startswith(('未達','不合格')) else colors['合格'] if text_value.startswith(('解決','確認済み')) else colors['未検証'] if text_value.startswith(('未','候補','一部','承認','実機一部','計画承認')) else None)
+                    elif field=='状態':expected=colors.get(text_value) or ({'達成':colors['合格'],'未達':colors['不合格'],'評価中':colors['未検証'],'条件付き利用可':colors['合格'],'利用判断保留':colors['未検証'],'確認範囲で条件付き利用可':colors['未検証']}.get(text_value)) or (colors['不合格'] if text_value.startswith(('未達','不合格')) else colors['合格'] if text_value.startswith(('解決','確認済み')) else colors['未検証'] if text_value.startswith(('未','候補','一部','承認','実機一部','計画承認')) else None)
                     elif field in {'優先度','計画優先度'}:expected={'高':'FFF8CBAD','中':'FFFFF2CC','低':'FFE7E6E6','P0':'FFF8CBAD','P1':'FFFFF2CC','P2':'FFE7E6E6'}.get(text_value)
                     if expected and color(cell)!=expected:raise ValueError('Excel status color mismatch: '+field)
 
@@ -218,6 +218,16 @@ def check(built=False):
         expected_plans[('個別計画',p['id'])]=values
         summaries.append([p['id'],p['title'],len(cs),*[n[s] for s in ['合格','不合格','未検証','対象外']],p['review_status']])
         if f'plan-id="{p["id"]}"' not in (ROOT/f'docs/testing/plan-{p["id"][-1].lower()}.md').read_text():raise ValueError('Missing plan view')
+    for plan in d['plans']:
+        e=plan.get('executive')
+        if not e:continue
+        expected_plans[('判断概要',plan['id'])]={'区分':'判断概要','計画ID':plan['id'],'名称':'業務への適用見通し','状態':e['decision'],'評価要約':e['headline']+'\n確認済み：'+e['confirmed'],'業務上の活用価値':e['business_value'],'利用できる範囲':e['conditions'],'残課題・制約':e['limitations']}
+        for f in e['features']:
+            key=plan['id']+'/'+f['id']
+            expected_plans[('機能別評価',key)]={'区分':'機能別評価','計画ID':key,'名称':f['title'],'状態':f['availability'],'評価要約':f['result'],'業務上の活用価値':f['business_value'],'利用できる範囲':f['conditions'],'関連項目ID':f['case_ids'],'関連課題ID':f['issue_ids']}
+        for n in e['next_checks']:
+            key=plan['id']+'/'+n['id']
+            expected_plans[('推奨検証',key)]={'区分':'推奨検証','計画ID':key,'名称':n['title'],'状態':n['status'],'評価要約':n['reason'],'関連課題ID':n['issue_ids']}
     for prep in d.get('sprint_preparations',[]):
         expected_plans[('Sprint準備',prep['sprint'])]={'区分':'Sprint準備','計画ID':prep['sprint'],'名称':prep['theme'],'検証目的':prep['goal'],'対象技術':prep['versions'],'検証範囲':prep['scope']+'\n'+text([i['id']+'：'+i['design']+'\n独立正解：'+i['oracle']+'\n準備状況：'+i['readiness'] for i in prep['inputs']]),'評価基準':prep['expectation_policy'],'完了条件':prep['completion_criteria'],'状態':prep['status'],'評価要約':prep['preparation_checks'],'項目数':len(prep['case_ids']),'9評価軸':prep['evaluation_axes'],'利用できる範囲':prep['environment']['decision'],'残課題・制約':prep['environment'],'関連項目ID':prep['case_ids'],'補助証拠ID':prep['supporting_case_ids'],'対応範囲':prep['drive_application'],'準備手順':prep['command_templates'],'開始条件':prep['start_gates']}
         if prep.get('goal_assessment'):
@@ -272,6 +282,10 @@ def check(built=False):
             parser=VisibleEvaluations();parser.feed(html)
             check_marked(html,'data-category','data-category-value',{r['id']:{k:r[k] for k in ['title','evaluation_target','verification_method','total','合格','不合格','未検証','対象外']} for r in classifications[p['id']]})
             body=normalize(' '.join(parser.all_parts))
+            if p.get('executive'):
+                check_marked(html,'data-feature','data-feature-value',{f['id']:{k:f[k] for k in ['title','availability','result','business_value','conditions']} for f in p['executive']['features']})
+                for field in ['decision','headline','confirmed','business_value','limitations','conditions']:
+                    if normalize(p['executive'][field]) not in normalize(' '.join(parser.all_parts)):raise ValueError('Built executive summary differs: '+field)
             for field in ['title','research_question','purpose','scope','evaluation_criteria','completion','phase','boundary','result_summary','can_use','limitations']:
                 if normalize(p[field]) not in body:raise ValueError('Built plan metadata differs: '+p['id']+' / '+field)
             for value in [*p['technologies'],*p['evaluation_axes'].values()]:

@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, nextTick, onMounted } from 'vue'
+import PlanExecutive from './PlanExecutive.vue'
 import { withBase } from 'vitepress'
 import data from './evaluation-data.json'
 const props=defineProps({planId:{type:String,required:true}})
@@ -19,18 +20,34 @@ const url=href=>{
   const u=new URL(href,'https://local/docs/testing/plan-a.html')
   return withBase(u.pathname.replace(/\.md$/, '.html')+u.search+u.hash)
 }
+const caseSection=ref(null)
+const openCase=async id=>{
+  query.value='';verdict.value='';major.value='';category.value='';expanded.value[id]=true
+  if(caseSection.value)caseSection.value.open=true
+  await nextTick()
+  const target=document.getElementById(id.toLowerCase())
+  target?.scrollIntoView({block:'start'});target?.setAttribute('tabindex','-1');target?.focus({preventScroll:true})
+  history.replaceState(history.state,'','#'+id.toLowerCase())
+}
+onMounted(()=>{
+  const id=decodeURIComponent(location.hash.slice(1)).toUpperCase()
+  if(rows.value.some(r=>r.id===id))openCase(id)
+  else if(location.hash==='#plan-results'&&caseSection.value)caseSection.value.open=true
+})
 const plain=s=>s.replace(/`/g,'')
 </script>
 <template>
 <section class="evaluation" v-if="plan" :data-plan-id="planId">
-  <div class="evaluation-lead"><strong>{{ plan.result_summary }}</strong><p><b>利用できる範囲：</b>{{ plan.can_use }}</p><p><b>残課題・制約：</b>{{ plan.limitations }}</p></div>
-  <aside v-for="p in preparations" :key="p.sprint" class="evaluation-tip" :data-preparation="p.sprint"><b>{{ p.sprint }}：{{ p.status }}</b><p>{{ p.goal }}</p><a :href="withBase('/docs/testing/plans.html#sprint-2-preparation')">対象3項目・5観点の検証計画と実行条件</a><p>{{ p.expectation_policy }}</p><p v-if="p.goal_assessment" data-sprint-goal><b>Sprint Goal：{{ p.goal_assessment.status }}</b>。{{ p.goal_assessment.reason }} 所有者判断：{{ p.goal_assessment.owner_decision }}</p><p v-if="p.report_link"><a :href="withBase('/docs/verification/sprint2-report.html')">実機結果・利用条件・DRIVE分析</a></p></aside>
-  <p class="evaluation-actions"><a :href="withBase('/downloads/achernar-tests.xlsx')" download>最新版Excelをダウンロード</a><a href="#plan-tips">この計画の課題・Tips</a><a :href="withBase('/docs/testing/index.html')">全体評価へ</a></p>
-  <p class="evaluation-counts">{{ rows.length }}項目：合格 {{ rows.filter(r=>r.final_status==='合格').length }}／不合格 {{ rows.filter(r=>r.final_status==='不合格').length }}／未検証 {{ rows.filter(r=>r.final_status==='未検証').length }}／対象外 {{ rows.filter(r=>r.final_status==='対象外').length }}</p>
+  <PlanExecutive v-if="plan.executive" :plan="plan" :rows="rows" :categories="data.category_by_plan[planId]" :all-issues="data.issues" @inspect-case="openCase" @open-results="caseSection && (caseSection.open=true)" />
+  <div v-if="!plan.executive" class="evaluation-lead"><strong>{{ plan.result_summary }}</strong><p><b>利用できる範囲：</b>{{ plan.can_use }}</p><p><b>残課題・制約：</b>{{ plan.limitations }}</p></div>
+
+  <p v-if="!plan.executive" class="evaluation-actions"><a :href="withBase('/downloads/achernar-tests.xlsx')" download>最新版Excelをダウンロード</a><a href="#plan-tips">この計画の課題・Tips</a><a :href="withBase('/docs/testing/index.html')">全体評価へ</a></p>
+  <p v-if="!plan.executive" class="evaluation-counts">{{ rows.length }}項目：合格 {{ rows.filter(r=>r.final_status==='合格').length }}／不合格 {{ rows.filter(r=>r.final_status==='不合格').length }}／未検証 {{ rows.filter(r=>r.final_status==='未検証').length }}／対象外 {{ rows.filter(r=>r.final_status==='対象外').length }}</p>
   <p class="evaluation-meta">期待値は事後整理・自作仕様・研究提案を含みます。版固定の公式本文が未確認の場合は、仕様への適合を未判定として詳細に記録しています。</p>
-  <details><summary>評価対象・検証方法別の内訳</summary><p>分類は計画上の方法です。実施済みかどうかは実機結果・判定・履歴で確認します。</p><div class="evaluation-scroll" tabindex="0" role="region" aria-label="計画内の評価区分別集計"><table><thead><tr><th>評価区分</th><th>評価対象</th><th>検証方法（計画）</th><th>項目数</th><th v-for="s in ['合格','不合格','未検証','対象外']" :key="s">{{ s }}</th></tr></thead><tbody><tr v-for="r in data.category_by_plan[planId]" :key="r.id" :data-category="r.id"><td data-category-value="title">{{ r.title }}</td><td data-category-value="evaluation_target">{{ r.evaluation_target }}</td><td data-category-value="verification_method">{{ r.verification_method }}</td><td data-category-value="total">{{ r.total }}</td><td v-for="s in ['合格','不合格','未検証','対象外']" :key="s" :data-category-value="s">{{ r[s] }}</td></tr></tbody></table></div></details>
-  <details><summary>計画の研究課題・検証範囲・評価基準・完了条件</summary><dl><dt>研究課題</dt><dd>{{ plan.research_question }}</dd><dt>検証目的</dt><dd>{{ plan.purpose }}</dd><dt>対象技術・範囲</dt><dd>{{ plan.technologies.join('・') }}：{{ plan.scope }}</dd><dt>評価基準</dt><dd>{{ plan.evaluation_criteria }}</dd><dt>完了条件</dt><dd>{{ plan.completion }}</dd></dl><p>{{ plan.boundary }}</p><p>{{ plan.phase }}／{{ plan.review_status }}</p><ul><li v-for="(value,axis) in plan.evaluation_axes" :key="axis">{{ axis }}：{{ value }}</li></ul></details>
-  <h2 id="plan-results">テスト項目・現在の実機評価</h2>
+  <details v-if="!plan.executive"><summary>評価対象・検証方法別の内訳</summary><p>分類は計画上の方法です。実施済みかどうかは実機結果・判定・履歴で確認します。</p><div class="evaluation-scroll" tabindex="0" role="region" aria-label="計画内の評価区分別集計"><table><thead><tr><th>評価区分</th><th>評価対象</th><th>検証方法（計画）</th><th>項目数</th><th v-for="s in ['合格','不合格','未検証','対象外']" :key="s">{{ s }}</th></tr></thead><tbody><tr v-for="r in data.category_by_plan[planId]" :key="r.id" :data-category="r.id"><td data-category-value="title">{{ r.title }}</td><td data-category-value="evaluation_target">{{ r.evaluation_target }}</td><td data-category-value="verification_method">{{ r.verification_method }}</td><td data-category-value="total">{{ r.total }}</td><td v-for="s in ['合格','不合格','未検証','対象外']" :key="s" :data-category-value="s">{{ r[s] }}</td></tr></tbody></table></div></details>
+  <details><summary>計画の研究課題・検証範囲・評価基準・完了条件</summary><dl><dt>研究課題</dt><dd>{{ plan.research_question }}</dd><dt>検証目的</dt><dd>{{ plan.purpose }}</dd><dt>対象技術・範囲</dt><dd>{{ plan.technologies.join('・') }}：{{ plan.scope }}</dd><dt>評価基準</dt><dd>{{ plan.evaluation_criteria }}</dd><dt>完了条件</dt><dd>{{ plan.completion }}</dd></dl><p>{{ plan.result_summary }}</p><p>{{ plan.can_use }}</p><p>{{ plan.limitations }}</p><p>{{ plan.boundary }}</p><p>{{ plan.phase }}／{{ plan.review_status }}</p><ul><li v-for="(value,axis) in plan.evaluation_axes" :key="axis">{{ axis }}：{{ value }}</li></ul></details>
+  <details ref="caseSection" class="case-section" :open="!plan.executive"><summary id="plan-results">詳細テスト結果・期待値と実機結果（{{ rows.length }}項目）</summary>
+  <h2>テスト項目・現在の実機評価</h2>
   <div class="evaluation-filters"><label>項目・旧ID・結果を検索<input type="search" v-model="query" placeholder="例：DB取得 / S1-04-01-001" /></label><label>最終判定<select v-model="verdict"><option value="">すべて</option><option v-for="s in ['合格','不合格','未検証','対象外']" :key="s">{{ s }}</option></select></label><label>大項目<select v-model="major"><option value="">すべて</option><option v-for="g in groups" :key="g">{{ g }}</option></select></label><label>評価区分<select v-model="category" data-category-filter><option value="">すべて</option><option v-for="c in data.categories" :key="c.id" :value="c.id">{{ c.title }}</option></select></label><button type="button" @click="query='';verdict='';major='';category=''">絞り込み解除</button></div>
   <p aria-live="polite">{{ filtered.length }} / {{ rows.length }}項目を表示。狭い画面では比較表を横にスクロールできます。詳細は各行の折りたたみを開いてください。</p>
   <div class="evaluation-scroll" tabindex="0" role="region" aria-label="期待結果と実機結果の比較表">
@@ -40,11 +57,15 @@ const plain=s=>s.replace(/`/g,'')
         <td data-value="expected">{{ plain(r.expected) }}<details><summary>期待値の根拠</summary><p>{{ r.expectation_basis }}</p><p v-for="old in (r.expectation_revisions || [])" :key="old.revision">過去の期待値（改訂{{ old.revision }}）：{{ old.expected }}／{{ old.reason }}</p></details></td>
         <td data-value="actual_result">{{ plain(r.actual_result) }}</td>
         <td><strong data-value="final_status" :class="['verdict',r.final_status==='合格'?'pass':r.final_status==='不合格'?'fail':'pending']">{{ r.final_status }}</strong><p>{{ r.availability }}</p></td>
-        <td><button type="button" class="evaluation-detail-button" :data-details="r.id" :aria-expanded="!!expanded[r.id]" :aria-controls="r.id+'-details'" @click="expanded[r.id]=!expanded[r.id]">{{ expanded[r.id] ? '詳細を閉じる' : '資料・手順・履歴を開く' }}</button></td></tr><tr v-if="expanded[r.id]" class="evaluation-detail-row"><td colspan="5"><div :id="r.id+'-details'"><h3>公式資料・手順・実行証跡</h3><h3>参照資料と対象版</h3><p>{{ r.reference_locator }}</p><ul><li v-for="s in selectedRefs(r)" :key="s.id"><a v-if="s.url" :href="s.url">{{ s.id }}</a><span v-else>{{ s.id }}（公式URL未選定／自作資料）</span>：{{ s.section }}／{{ s.version }}／{{ s.checked_at }}<a v-if="s.local" :href="url(s.local)">保存参照</a></li></ul><h3>前提・手順・仕様差異</h3><p>{{ r.preconditions }}</p><p>{{ r.procedure }}</p><p>{{ r.spec_difference }}</p><h3>判定根拠・備考</h3><p>{{ r.final_reason }}</p><p>{{ r.notes }}</p><p><a v-for="l in links(r.notes)" :href="url(l.href)" :key="l.href" class="evidence-link">{{ l.label }}</a></p><h3>実行履歴（過去判定）</h3><p v-if="!r.history.length">実機履歴なし。</p><article v-for="h in r.history" :key="h.id"><b>{{ h.id }} / {{ h.legacy_id || '新規実行' }}：{{ h.status }}（過去判定）</b><p>{{ h.result }}</p><p>{{ h.cause_type }}：{{ h.cause }} {{ h.change }} {{ h.success_conditions }}</p><p>{{ h.observed_at }}／{{ h.sprint }}</p><p v-if="h.expected_snapshot">実行時の期待値（改訂{{ h.expectation_revision }}）：{{ h.expected_snapshot }}</p><a v-for="e in (h.evidence_files || [])" :key="e.path" :href="url('/'+e.path)" class="evidence-link">{{ e.path }}（SHA-256: {{ e.sha256 }}）</a><a v-for="l in links(h.evidence)" :href="url(l.href)" :key="l.href" class="evidence-link">{{ l.label }}</a></article><p>実施Sprint：{{ r.executed_sprints.join('、')||'未実施' }}</p></div></td>
+        <td><button type="button" class="evaluation-detail-button" :data-details="r.id" :aria-expanded="!!expanded[r.id]" :aria-controls="r.id+'-details'" @click="expanded[r.id]=!expanded[r.id]">{{ expanded[r.id] ? '詳細を閉じる' : '資料・手順・履歴を開く' }}</button></td></tr><tr v-if="expanded[r.id]" class="evaluation-detail-row"><td colspan="5"><div :id="r.id+'-details'"><h3>公式資料・手順・実行証跡</h3><h3>参照資料と対象版</h3><p>{{ r.reference_locator }}</p><ul><li v-for="s in selectedRefs(r)" :key="s.id"><a v-if="s.url" :href="s.url">{{ s.id }}</a><span v-else>{{ s.id }}（公式URL未選定／自作資料）</span>：{{ s.section }}／{{ s.version }}／{{ s.checked_at }}<a v-if="s.local" :href="url(s.local)">保存参照</a></li></ul><h3>前提・手順・仕様差異</h3><p>{{ r.preconditions }}</p><p>{{ r.procedure }}</p><p>{{ r.spec_difference }}</p><h3>関連課題</h3><p><a v-for="i in data.issues.filter(i=>i.case_ids.includes(r.id))" :key="i.id" :href="plan.executive?.issue_impacts.some(x=>x.issue_id===i.id) ? '#issue-'+i.id : '#plan-tips'">{{ i.id }} {{ i.title }}（{{ i.priority }}・{{ i.status }}）　</a></p><h3>判定根拠・備考</h3><p>{{ r.final_reason }}</p><p>{{ r.notes }}</p><p><a v-for="l in links(r.notes)" :href="url(l.href)" :key="l.href" class="evidence-link">{{ l.label }}</a></p><h3>実行履歴（過去判定）</h3><p v-if="!r.history.length">実機履歴なし。</p><article v-for="h in r.history" :key="h.id"><b>{{ h.id }} / {{ h.legacy_id || '新規実行' }}：{{ h.status }}（過去判定）</b><p>{{ h.result }}</p><p>{{ h.cause_type }}：{{ h.cause }} {{ h.change }} {{ h.success_conditions }}</p><p>{{ h.observed_at }}／{{ h.sprint }}</p><p v-if="h.expected_snapshot">実行時の期待値（改訂{{ h.expectation_revision }}）：{{ h.expected_snapshot }}</p><a v-for="e in (h.evidence_files || [])" :key="e.path" :href="url('/'+e.path)" class="evidence-link">{{ e.path }}（SHA-256: {{ e.sha256 }}）</a><a v-for="l in links(h.evidence)" :href="url(l.href)" :key="l.href" class="evidence-link">{{ l.label }}</a></article><p>実施Sprint：{{ r.executed_sprints.join('、')||'未実施' }}</p></div></td>
       </tr></template>
     </tbody></table>
     <p v-if="!filtered.length">一致する項目はありません。絞り込みを解除してください。</p>
   </div>
+  </details>
+  <details id="plan-sprint-evidence"><summary>Sprint活動記録・検証の詳細報告</summary>
+  <aside v-for="p in preparations" :key="p.sprint" class="evaluation-tip" :data-preparation="p.sprint"><b>{{ p.sprint }}：{{ p.status }}</b><p>{{ p.goal }}</p><a :href="withBase('/docs/testing/plans.html#sprint-2-preparation')">対象3項目・5観点の検証計画と実行条件</a><p>{{ p.expectation_policy }}</p><p v-if="p.goal_assessment" data-sprint-goal><b>Sprint Goal：{{ p.goal_assessment.status }}</b>。{{ p.goal_assessment.reason }} 所有者判断：{{ p.goal_assessment.owner_decision }}</p><p v-if="p.report_link"><a :href="withBase('/docs/verification/sprint2-report.html')">実機結果・利用条件・DRIVE分析</a></p></aside>
+  </details>
   <h2 id="plan-tips">技術課題・制約・Tips</h2>
   <p v-if="!tips.length">確認済みの成功Tipsはありません。未実施の計画を成功事例として扱いません。</p>
   <div v-for="t in tips" :key="t.id" class="evaluation-tip"><b>{{ t.id }}：{{ t.kind }}</b><p>{{ t.cause_type }}：{{ t.cause }}</p><p>対処：{{ t.change }}</p><p>成功条件：{{ t.success_condition }}</p><p>制約：{{ t.limitation }} <a :href="url(t.evidence)">証跡</a></p></div>

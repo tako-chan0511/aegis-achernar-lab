@@ -1,5 +1,5 @@
 {
-  "source_sha256": "d11c67d6921e9a9a012cafd0a02d1204373f27352124effd83c19a645d8a2d30",
+  "source_sha256": "a030e2831d2923959c6d3dbc0e965325d780e2a9bc5dce4ff954e2b9c5b94bb1",
   "plans": [
     {
       "id": "TP-A",
@@ -32,7 +32,347 @@
       },
       "result_summary": "Sprint 2対象3 IDは限定合格。CDX1.7正式Schema、SPDX2.3生成・比較、自作グラフ3部品2辺と既知3licenseを確認。",
       "can_use": "既存3部品の列挙・当時DB照合。Trivy 0.77.0で固定Poetryグラフ3部品2辺、requirements＋隔離metadataで既知3license取得、ネイティブ形式比較。",
-      "limitations": "任意入力の完全性・一般的な精度、性能、DB搬入復元・更新、物理遮断は未検証。"
+      "limitations": "任意入力の完全性・一般的な精度、性能、DB搬入復元・更新、物理遮断は未検証。",
+      "executive": {
+        "decision": "確認範囲で条件付き利用可",
+        "headline": "構成台帳の作成・SBOM連携と、脆弱性対応の調査資料づくりに活用できる見通しを得ました。",
+        "confirmed": "SBOM生成・形式チェック、依存関係・ライセンス取得、保存DBによる脆弱性照合を確認。",
+        "business_value": "構成棚卸しとSBOM受け渡し、脆弱性の調査・レビューを支援する用途です。工数削減効果は未測定です。",
+        "limitations": "任意入力の完全性・検出精度・DB運用・物理遮断は未検証。本番適用の一括承認を示すものではありません。",
+        "conditions": "Trivy 0.77.0・検証済み入力・保存DB・版固定Schema／検証器に限定。形式適合と内容の網羅性は別評価。",
+        "features": [
+          {
+            "id": "sbom",
+            "title": "構成台帳の作成・形式連携",
+            "availability": "条件付き利用可",
+            "result": "固定入力からCycloneDX 1.7／SPDX 2.3を生成し、部品名・版・purlと保持情報を確認。",
+            "business_value": "構成の棚卸し・SBOM受け渡しの調査資料に活用する見通し。",
+            "conditions": "確認した入力・Trivy版に限定。任意入力の完全性・相互変換ツールは未検証。",
+            "case_ids": [
+              "TP-A-02-01-001",
+              "TP-A-02-01-002",
+              "TP-A-02-02-001",
+              "TP-A-06-03-001"
+            ],
+            "issue_ids": [
+              "ISS-11"
+            ],
+            "evidence_basis": {
+              "TP-A-02-01-001": {
+                "revision": "1",
+                "selected_observation": "OBS-0003",
+                "final_status": "合格"
+              },
+              "TP-A-02-01-002": {
+                "revision": "1",
+                "selected_observation": "OBS-0004",
+                "final_status": "合格"
+              },
+              "TP-A-02-02-001": {
+                "revision": "1",
+                "selected_observation": "OBS-0005",
+                "final_status": "合格"
+              },
+              "TP-A-06-03-001": {
+                "revision": "2",
+                "selected_observation": "OBS-0044",
+                "final_status": "合格"
+              }
+            }
+          },
+          {
+            "id": "schema",
+            "title": "受け渡すSBOMの形式チェック",
+            "availability": "条件付き利用可",
+            "result": "固定Schemaとformat検査で保存CDX3件・SPDX2件のエラー0。正常／異常対照も確認。",
+            "business_value": "SBOMの形式不備を受け渡し前に検査する用途。",
+            "conditions": "CycloneDX 1.7／SPDX 2.3、版固定のSchema閉包・専用検証器。内容の完全性は別評価。",
+            "case_ids": [
+              "TP-A-02-03-001",
+              "TP-A-06-03-001"
+            ],
+            "issue_ids": [
+              "ISS-11"
+            ],
+            "evidence_basis": {
+              "TP-A-02-03-001": {
+                "revision": "2",
+                "selected_observation": "OBS-0045",
+                "final_status": "合格"
+              },
+              "TP-A-06-03-001": {
+                "revision": "2",
+                "selected_observation": "OBS-0044",
+                "final_status": "合格"
+              }
+            }
+          },
+          {
+            "id": "dependencies",
+            "title": "依存関係・ライセンスの可視化",
+            "availability": "条件付き利用可",
+            "result": "自作グラフ3部品・2辺と既知license3件が両形式で一致。欠落1件を区別。",
+            "business_value": "依存関係とライセンス確認のレビュー資料づくりを支援。",
+            "conditions": "固定Poetryグラフと、requirementsに一致する隔離metadataに限定。利用権の法的判断は未検証。",
+            "case_ids": [
+              "TP-A-02-02-002"
+            ],
+            "issue_ids": [
+              "ISS-11"
+            ],
+            "evidence_basis": {
+              "TP-A-02-02-002": {
+                "revision": "2",
+                "selected_observation": "OBS-0043",
+                "final_status": "合格"
+              }
+            }
+          },
+          {
+            "id": "vulnerabilities",
+            "title": "脆弱性対応の調査資料づくり",
+            "availability": "条件付き利用可",
+            "result": "当時の入力・DBで23件を検出し、採点元・CVSS版・修正版情報を保存。",
+            "business_value": "影響調査や対応方針を人が検討するための材料。",
+            "conditions": "当時の入力・DBの静的照合。検出精度・到達可能性・対応優先度・修正版互換性は未検証。",
+            "case_ids": [
+              "TP-A-03-01-001",
+              "TP-A-03-01-002",
+              "TP-A-03-02-001"
+            ],
+            "issue_ids": [
+              "ISS-05"
+            ],
+            "evidence_basis": {
+              "TP-A-03-01-001": {
+                "revision": "1",
+                "selected_observation": "OBS-0008",
+                "final_status": "合格"
+              },
+              "TP-A-03-01-002": {
+                "revision": "1",
+                "selected_observation": "OBS-0009",
+                "final_status": "合格"
+              },
+              "TP-A-03-02-001": {
+                "revision": "1",
+                "selected_observation": "OBS-0010",
+                "final_status": "合格"
+              }
+            }
+          },
+          {
+            "id": "repeatability",
+            "title": "同じ条件での再評価",
+            "availability": "条件付き利用可",
+            "result": "同一DB・入力で定義した検出情報の組とDBハッシュが一致。",
+            "business_value": "比較条件をそろえた再評価とレビューの追跡を支援。",
+            "conditions": "保存DBの同一条件に限定。DB世代更新・全JSONのバイト一致・通信ゼロは未検証。",
+            "case_ids": [
+              "TP-A-04-01-001",
+              "TP-A-04-02-001"
+            ],
+            "issue_ids": [
+              "ISS-03",
+              "ISS-04",
+              "ISS-09"
+            ],
+            "evidence_basis": {
+              "TP-A-04-01-001": {
+                "revision": "1",
+                "selected_observation": "OBS-0014",
+                "final_status": "合格"
+              },
+              "TP-A-04-02-001": {
+                "revision": "1",
+                "selected_observation": "OBS-0015",
+                "final_status": "合格"
+              }
+            }
+          },
+          {
+            "id": "precision",
+            "title": "検出精度・修正判断の自動化",
+            "availability": "利用判断保留",
+            "result": "独立正解による偽陽性・偽陰性、修正版の解消・互換性は未検証。",
+            "business_value": "自動判断の採用可否は追加検証後に判断。",
+            "conditions": "検出件数・深刻度だけで安全性や修正方針を確定しない。",
+            "case_ids": [
+              "TP-A-03-02-002",
+              "TP-A-03-02-003"
+            ],
+            "issue_ids": [
+              "ISS-05"
+            ],
+            "evidence_basis": {
+              "TP-A-03-02-002": {
+                "revision": "1",
+                "selected_observation": "OBS-0011",
+                "final_status": "未検証"
+              },
+              "TP-A-03-02-003": {
+                "revision": "1",
+                "selected_observation": "OBS-0012",
+                "final_status": "未検証"
+              }
+            }
+          },
+          {
+            "id": "offline",
+            "title": "閉域網での継続運用",
+            "availability": "利用判断保留",
+            "result": "DBの別環境搬入・更新・旧版復帰は未検証。物理遮断も未検証。",
+            "business_value": "閉域運用の採用可否は追加検証後に判断。",
+            "conditions": "offline指定での成功と物理遮断を区別。物理遮断は関連計画Dの検証範囲。",
+            "case_ids": [
+              "TP-A-04-03-001",
+              "TP-A-04-03-002",
+              "TP-A-04-03-003"
+            ],
+            "issue_ids": [
+              "ISS-03",
+              "ISS-04",
+              "ISS-09"
+            ],
+            "evidence_basis": {
+              "TP-A-04-03-001": {
+                "revision": "1",
+                "selected_observation": "OBS-0016",
+                "final_status": "未検証"
+              },
+              "TP-A-04-03-002": {
+                "revision": "1",
+                "selected_observation": "OBS-0017",
+                "final_status": "未検証"
+              },
+              "TP-A-04-03-003": {
+                "revision": "1",
+                "selected_observation": "OBS-0018",
+                "final_status": "未検証"
+              }
+            }
+          },
+          {
+            "id": "capacity",
+            "title": "処理規模・必要資源の見積り",
+            "availability": "利用判断保留",
+            "result": "処理時間・スループット、CPU・メモリ使用量は未検証。",
+            "business_value": "業務規模と必要資源の見積りは追加検証後に判断。",
+            "conditions": "実行日時の保存を性能測定と扱わない。",
+            "case_ids": [
+              "TP-A-06-02-001",
+              "TP-A-06-02-002"
+            ],
+            "issue_ids": [
+              "ISS-06"
+            ],
+            "evidence_basis": {
+              "TP-A-06-02-001": {
+                "revision": "1",
+                "selected_observation": "OBS-0035",
+                "final_status": "未検証"
+              },
+              "TP-A-06-02-002": {
+                "revision": "1",
+                "selected_observation": "OBS-0036",
+                "final_status": "未検証"
+              }
+            }
+          },
+          {
+            "id": "exploration",
+            "title": "VEX・モデル由来台帳への拡張",
+            "availability": "利用判断保留",
+            "result": "VEXの適用・根拠とAIBOMは未検証。",
+            "business_value": "追加の管理対象・方式として探索段階。",
+            "conditions": "探索項目として扱い、v0.1必須条件へ無条件に追加しない。",
+            "case_ids": [
+              "TP-A-10-01-001",
+              "TP-A-10-01-002"
+            ],
+            "issue_ids": [],
+            "evidence_basis": {
+              "TP-A-10-01-001": {
+                "revision": "1",
+                "selected_observation": null,
+                "final_status": "未検証"
+              },
+              "TP-A-10-01-002": {
+                "revision": "1",
+                "selected_observation": null,
+                "final_status": "未検証"
+              }
+            }
+          }
+        ],
+        "issue_impacts": [
+          {
+            "issue_id": "ISS-11",
+            "impact": "任意入力を完全な構成台帳として扱えるか判断できない。"
+          },
+          {
+            "issue_id": "ISS-03",
+            "impact": "閉域でDBを継続運用・復帰できるか未確認。"
+          },
+          {
+            "issue_id": "ISS-09",
+            "impact": "搬入資材の配布元の真正性は未確認。"
+          },
+          {
+            "issue_id": "ISS-04",
+            "impact": "完全閉域での動作を判断できない。関連計画Dの項目でありAの件数へ加算しない。"
+          },
+          {
+            "issue_id": "ISS-02",
+            "impact": "自作ツールの異常時動作に未確認部分があり、無人運用には追加検証が必要。"
+          },
+          {
+            "issue_id": "ISS-05",
+            "impact": "検出結果だけで対応優先度や修正判断を自動化できない。"
+          },
+          {
+            "issue_id": "ISS-06",
+            "impact": "処理規模と必要資源を判断できない。"
+          }
+        ],
+        "next_checks": [
+          {
+            "id": "coverage",
+            "title": "台帳の適用範囲を広げる",
+            "reason": "代表入力・独立正解・採点規則を先にレビューする。既存の次Sprint案の候補。",
+            "issue_ids": [
+              "ISS-11"
+            ],
+            "status": "計画レビュー・明示実行指示待ち"
+          },
+          {
+            "id": "precision",
+            "title": "脆弱性対応の判断に使う",
+            "reason": "偽陽性・偽陰性、優先度、修正版の解消・互換性を計画する。",
+            "issue_ids": [
+              "ISS-05"
+            ],
+            "status": "計画レビュー・明示実行指示待ち"
+          },
+          {
+            "id": "offline",
+            "title": "閉域運用に使う",
+            "reason": "DB搬入・更新・復帰、真正性、物理遮断・観測を別途計画する。",
+            "issue_ids": [
+              "ISS-03",
+              "ISS-09",
+              "ISS-04"
+            ],
+            "status": "計画レビュー・明示実行指示待ち"
+          }
+        ],
+        "screen_review": {
+          "decision": "方向性承認・指定改善後の公開承認",
+          "recorded_at": "2026-12-28T08:15:04.332816+00:00",
+          "scope": "確認済み／残課題の比較、対象技術20項目の独立表示、9機能一覧と詳細展開、Excel・導線・PC/モバイル確認。",
+          "sprint3_execution_authorized": false
+        }
+      }
     },
     {
       "id": "TP-B",

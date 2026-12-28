@@ -150,6 +150,33 @@ def validate(d):
         if any(not prep.get(k) for k in ['expectation_policy','environment','versions','command_templates','start_gates','completion_criteria','drive_application']):raise ValueError('Incomplete preparation boundaries')
     for s in d['sprint_links']:
         if s['plan_id'] not in plans: raise ValueError('Unknown sprint plan')
+    issue_ids={i['id'] for i in d['issues']}
+    for p in plans.values():
+        e=p.get('executive')
+        if not e:continue
+        if any(not e.get(k) for k in ['decision','headline','confirmed','business_value','limitations','conditions','features','issue_impacts','next_checks']):raise ValueError('Incomplete executive summary')
+        if e['decision'] not in ['確認範囲で条件付き利用可','利用判断保留']:raise ValueError('Unsupported executive decision')
+        if e['decision']=='確認範囲で条件付き利用可' and not any(f['availability']=='条件付き利用可' for f in e['features']):raise ValueError('Unsubstantiated executive decision')
+        impact_ids=[i['issue_id'] for i in e['issue_impacts']]
+        if len(impact_ids)!=len(set(impact_ids)):raise ValueError('Duplicate executive issue')
+        covered=set();seen=set()
+        for f in e['features']:
+            if f['id'] in seen or not re.fullmatch('[a-z][a-z0-9-]*',f['id']):raise ValueError('Invalid executive feature ID')
+            seen.add(f['id'])
+            if any(not f.get(k) for k in ['title','availability','result','business_value','conditions','case_ids']):raise ValueError('Incomplete executive feature')
+            if set(f['case_ids'])-cases.keys() or set(f['issue_ids'])-issue_ids:raise ValueError('Unknown executive evidence')
+            if len(f['case_ids'])!=len(set(f['case_ids'])) or set(f['issue_ids'])-set(impact_ids):raise ValueError('Invalid executive evidence links')
+            if any(cases[id]['plan_id']!=p['id'] or cases[id]['evaluation_target']!='対象技術' for id in f['case_ids']):raise ValueError('Executive feature requires owned technology evidence')
+            if f['availability'] not in ['条件付き利用可','利用判断保留']:raise ValueError('Unsupported executive availability')
+            if f['availability']=='条件付き利用可' and any(cases[id]['final_status']!='合格' for id in f['case_ids']):raise ValueError('Unsubstantiated executive availability')
+            if f.get('evidence_basis')!={id:{k:cases[id][k] for k in ['revision','selected_observation','final_status']} for id in f['case_ids']}:raise ValueError('Stale executive evidence basis')
+            covered.update(f['case_ids'])
+        if covered!={id for id,c in cases.items() if c['plan_id']==p['id'] and c['evaluation_target']=='対象技術'}:raise ValueError('Incomplete executive technology coverage')
+        for item in e['issue_impacts']:
+            if item['issue_id'] not in issue_ids or not item.get('impact'):raise ValueError('Invalid executive issue')
+        for item in e['next_checks']:
+            if not item.get('status') or not item.get('reason') or not item.get('title') or not item.get('issue_ids') or set(item['issue_ids'])-issue_ids:raise ValueError('Invalid executive next check')
+            if set(item['issue_ids'])-set(impact_ids):raise ValueError('Unknown executive next-check link')
 
 
 def flat(v):
@@ -259,7 +286,7 @@ CASE_COLUMNS=[('項目ID','id'),('計画ID','plan_id'),('項目名','title'),('�
 # Excel表示専用。管理JSONやWiki本文の値は変更しない。
 EXCEL_LABELS={'id':'参照ID','url':'公式URL','section':'該当箇所','version':'対象バージョン','checked_at':'確認日','local':'保存資料','title':'資料名','sha256':'SHA-256','path':'証跡パス','finding':'確認範囲','os':'環境','available':'既存ツール','limitation':'制約','decision':'実施可否','approval':'必要な承認'}
 EXCEL_PRIORITY=(
- ['区分','計画ID','名称','計画優先度','評価対象','検証方法（計画）','検証目的','評価要約','状態','項目数','合格','不合格','未検証','対象外','利用できる範囲','残課題・制約','関連項目ID','補助証拠ID','対応範囲'],
+ ['区分','計画ID','名称','計画優先度','評価対象','検証方法（計画）','検証目的','評価要約','状態','項目数','合格','不合格','未検証','対象外','利用できる範囲','残課題・制約','業務上の活用価値','関連課題ID','関連項目ID','補助証拠ID','対応範囲'],
  ['項目ID','評価対象','検証方法（計画）','準備計画','計画優先度','大項目','中項目','小項目','項目名','期待結果','実機結果','最終判定','利用可否・制約','公式文書・対象版','期待値根拠','公式参照URL・版・該当箇所','備考・Tips'],
  ['区分','ID','名称','優先度','状態','理由・原因','変更・対処','成功条件','残課題・制約','開始条件','必要な承認'])
 
@@ -269,14 +296,26 @@ def excel_text(value):
     return '' if value is None else str(value)
 
 
+def executive_records(plan):
+    e=plan.get('executive')
+    if not e:return []
+    rows=[('判断概要',{'計画ID':plan['id'],'名称':'業務への適用見通し','状態':e['decision'],'評価要約':e['headline']+'\n確認済み：'+e['confirmed'],'業務上の活用価値':e['business_value'],'利用できる範囲':e['conditions'],'残課題・制約':e['limitations']})]
+    for f in e['features']:
+        rows.append(('機能別評価',{'計画ID':plan['id']+'/'+f['id'],'名称':f['title'],'状態':f['availability'],'評価要約':f['result'],'業務上の活用価値':f['business_value'],'利用できる範囲':f['conditions'],'関連項目ID':f['case_ids'],'関連課題ID':f['issue_ids']}))
+    for n in e['next_checks']:
+        rows.append(('推奨検証',{'計画ID':plan['id']+'/'+n['id'],'名称':n['title'],'状態':n['status'],'評価要約':n['reason'],'関連課題ID':n['issue_ids']}))
+    return rows
+
+
 def excel_tables(d,digest):
     counts=Counter(c['final_status'] for c in d['cases']);sums={r[0]:r for r in summary(d)}
-    headers=['区分']+[h for h,k in PLAN_COLUMNS]+['評価対象','検証方法（計画）','項目数','合格','不合格','未検証','対象外','関連項目ID','補助証拠ID','対応範囲','資料・版・出典','計画優先度','準備手順','開始条件']
+    headers=['区分']+[h for h,k in PLAN_COLUMNS]+['評価対象','検証方法（計画）','項目数','合格','不合格','未検証','対象外','関連項目ID','補助証拠ID','対応範囲','資料・版・出典','計画優先度','準備手順','開始条件','業務上の活用価値','関連課題ID']
     def plan_record(kind,values):return [kind]+[excel_text(values.get(h,'')) for h in headers[1:]]
     plans=[headers,plan_record('総合',{'計画ID':'Achernar','名称':d['title'],'検証目的':d['principles'],'状態':d['review_status'],'項目数':len(d['cases']),**{s:counts[s] for s in ['合格','不合格','未検証','対象外']},'資料・版・出典':'management/poc/achernar.json SHA-256: '+digest})]
     for p in d['plans']:
         row={h:p[k] for h,k in PLAN_COLUMNS};row.update(dict(zip(['項目数','合格','不合格','未検証','対象外'],sums[p['id']][2:7])))
         plans.append(plan_record('個別計画',row))
+        for kind,values in executive_records(p):plans.append(plan_record(kind,values))
     refs={r['id']:r for r in d['references']}
     for prep in d.get('sprint_preparations',[]):
         plans.append(plan_record('Sprint準備',{'計画ID':prep['sprint'],'名称':prep['theme'],'検証目的':prep['goal'],'対象技術':prep['versions'],'検証範囲':prep['scope']+'\n'+excel_text([i['id']+'：'+i['design']+'\n独立正解：'+i['oracle']+'\n準備状況：'+i['readiness'] for i in prep['inputs']]),'評価基準':prep['expectation_policy'],'完了条件':prep['completion_criteria'],'状態':prep['status'],'評価要約':prep['preparation_checks'],'項目数':len(prep['case_ids']),'9評価軸':prep['evaluation_axes'],'利用できる範囲':prep['environment']['decision'],'残課題・制約':prep['environment'],'関連項目ID':prep['case_ids'],'補助証拠ID':prep['supporting_case_ids'],'対応範囲':prep['drive_application'],'準備手順':prep['command_templates'],'開始条件':prep['start_gates']}))
@@ -328,7 +367,7 @@ def workbook(sheets):
                 style=0;header=rows[0][c-1]
                 if r==1:style=1
                 elif header in {'最終判定','状態'}:
-                    style={'合格':2,'不合格':3,'未検証':4,'対象外':5,'達成':2,'未達':3,'評価中':4}.get(t,3 if t.startswith(('未達','不合格')) else 2 if t.startswith(('解決','確認済み')) else 4 if t.startswith(('未','候補','一部','承認','実機一部','計画承認')) else 0)
+                    style={'合格':2,'不合格':3,'未検証':4,'対象外':5,'達成':2,'未達':3,'評価中':4,'条件付き利用可':2,'利用判断保留':4,'確認範囲で条件付き利用可':4}.get(t,3 if t.startswith(('未達','不合格')) else 2 if t.startswith(('解決','確認済み')) else 4 if t.startswith(('未','候補','一部','承認','実機一部','計画承認')) else 0)
                 elif header in {'優先度','計画優先度'}:style={'高':6,'中':4,'低':5,'P0':6,'P1':4,'P2':5}.get(t,0)
                 elif header in {'合格','不合格','未検証','対象外'} and t.isdigit() and int(t)>0:style={'合格':2,'不合格':3,'未検証':4,'対象外':5}[header]
                 cells.append(f'<c r="{col(c)}{r}" s="{style}" t="inlineStr"><is><t xml:space="preserve">{escape(t)}</t></is></c>')

@@ -115,6 +115,23 @@ class ManagementTests(unittest.TestCase):
         self.data['sprint_preparations'][0]['execution_authorized']=True
         with self.assertRaisesRegex(ValueError,'not execution approval'):validate(self.data)
 
+    def test_executive_availability_requires_passed_technology_evidence(self):
+        for kind in ['unverified','unit','unknown','coverage']:
+            with self.subTest(kind=kind):
+                data=copy.deepcopy(self.data)
+                e=next(p['executive'] for p in data['plans'] if p['id']=='TP-A')
+                if kind=='unverified':e['features'][0]['case_ids']=['TP-A-03-02-002']
+                elif kind=='unit':e['features'][0]['case_ids']=['TP-A-05-02-001']
+                elif kind=='unknown':e['features'][0]['issue_ids']=['ISS-UNKNOWN']
+                else:e['features']=[f for f in e['features'] if f['id']!='exploration']
+                with self.assertRaises(ValueError):validate(data)
+
+    def test_stale_executive_basis_requires_review(self):
+        e=next(p['executive'] for p in self.data['plans'] if p['id']=='TP-A')
+        first=e['features'][0]
+        first['evidence_basis'][first['case_ids'][0]]['selected_observation']='OBS-OUTDATED'
+        with self.assertRaisesRegex(ValueError,'Stale executive evidence basis'):validate(self.data)
+
     def test_preparation_topics_share_existing_case_ids_without_extra_cases(self):
         from scripts.manage_poc import excel_tables
         prep=self.data['sprint_preparations'][0];self.assertEqual(len(prep['targets']),5);self.assertEqual(len({t['case_id'] for t in prep['targets']}),3)
@@ -155,6 +172,18 @@ class CrossViewConsistencyTests(unittest.TestCase):
 
     def test_source_excel_and_wiki_values_agree(self):
         self.assertEqual(self.checker.check()['cases'],50)
+
+    def test_executive_excel_value_drift_is_rejected(self):
+        path=self.root/'public/downloads/achernar-tests.xlsx'
+        with zipfile.ZipFile(path) as z:contents={n:z.read(n) for n in z.namelist()}
+        ns={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+        name='xl/worksheets/sheet1.xml';sheet=ET.fromstring(contents[name]);rows=sheet.findall('s:sheetData/s:row',ns);headers=[''.join(c.itertext()) for c in rows[0]]
+        row=next(r for r in rows[1:] if ''.join(r[headers.index('区分')].itertext())=='機能別評価')
+        row[headers.index('業務上の活用価値')].find('s:is/s:t',ns).text='根拠のない業務効果'
+        contents[name]=ET.tostring(sheet)
+        with zipfile.ZipFile(path,'w') as z:
+            for filename,content in contents.items():z.writestr(filename,content)
+        with self.assertRaisesRegex(ValueError,'Excel plan mismatch'):self.checker.check()
 
     def test_wiki_result_drift_is_rejected(self):
         import json
@@ -276,6 +305,11 @@ class ExecutionLifecycleTests(unittest.TestCase):
         c,o=self.append_trial(self.data,'TP-A-04-01-001')
         o.update(status='不合格',cause='自作試験での環境要因',success_conditions='')
         c['final_status']='不合格'
+        for plan in self.data['plans']:
+            for feature in plan.get('executive',{}).get('features',[]):
+                if c['id'] in feature['case_ids']:
+                    feature['availability']='利用判断保留'
+                    feature['evidence_basis'][c['id']]={k:c[k] for k in ['revision','selected_observation','final_status']}
         validate(self.data)
         generated=outputs(self.data,'test-digest')
         payload=json.loads(generated['docs/.vitepress/components/evaluation-data.json'])
