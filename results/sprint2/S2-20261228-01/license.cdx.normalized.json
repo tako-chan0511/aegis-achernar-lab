@@ -1,0 +1,98 @@
+{
+  "libraries": {
+    "aegis-apache": {
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-apache@1.0.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "raw_license": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    "aegis-bsd": {
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-bsd@1.0.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "raw_license": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    "aegis-mit": {
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-mit@1.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "raw_license": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    "aegis-unknown": {
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-unknown@1.0.0",
+      "licenses": [],
+      "raw_license": []
+    }
+  },
+  "edges": [],
+  "excluded_nodes": [
+    {
+      "id": "10d5445a-a556-4532-9ff5-8c67412da462",
+      "type": "application",
+      "name": "requirements.txt"
+    },
+    {
+      "id": "c03f3d99-db5c-4fa7-a706-91f6d7da8c8c",
+      "type": "application",
+      "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/license"
+    }
+  ],
+  "other_relationships": [
+    {
+      "from": "10d5445a-a556-4532-9ff5-8c67412da462",
+      "to": "pkg:pypi/aegis-apache@1.0.0",
+      "kind": "DEPENDS_ON",
+      "reason": "wrapper edge or non-dependency relationship"
+    },
+    {
+      "from": "10d5445a-a556-4532-9ff5-8c67412da462",
+      "to": "pkg:pypi/aegis-bsd@1.0.0",
+      "kind": "DEPENDS_ON",
+      "reason": "wrapper edge or non-dependency relationship"
+    },
+    {
+      "from": "10d5445a-a556-4532-9ff5-8c67412da462",
+      "to": "pkg:pypi/aegis-mit@1.0.0",
+      "kind": "DEPENDS_ON",
+      "reason": "wrapper edge or non-dependency relationship"
+    },
+    {
+      "from": "10d5445a-a556-4532-9ff5-8c67412da462",
+      "to": "pkg:pypi/aegis-unknown@1.0.0",
+      "kind": "DEPENDS_ON",
+      "reason": "wrapper edge or non-dependency relationship"
+    },
+    {
+      "from": "c03f3d99-db5c-4fa7-a706-91f6d7da8c8c",
+      "to": "10d5445a-a556-4532-9ff5-8c67412da462",
+      "kind": "DEPENDS_ON",
+      "reason": "wrapper edge or non-dependency relationship"
+    }
+  ],
+  "errors": []
+}

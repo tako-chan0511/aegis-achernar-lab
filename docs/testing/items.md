@@ -2,7 +2,7 @@
 
 > 過去判定は履歴です。現在の機能評価は[総合評価](./index.md)・各計画ページを参照してください。DB初回取得の現在の判定は合格です。再試験を含め同一目的の1項目として集計します。
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `7f73fd4a156c940935baf44ba9e47c6a88c850f5392749d4071b5af01d10f844`。設計レビュー待ち・実行許可なし。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `d11c67d6921e9a9a012cafd0a02d1204373f27352124effd83c19a645d8a2d30`。Sprint 2は所有者承認によりDone。限定合格の条件を維持。次Sprintは計画案のレビュー待ち・実行未承認。。生成処理はPoCを実行しません。
 
 | 計画 | 大項目 | 中項目 | 小項目ID・名称 | 最終判定 |
 | --- | --- | --- | --- | --- |
@@ -11,8 +11,8 @@
 | TP-A | 02 SBOM生成・構造 | 01 出力・部品 | [TP-A-02-01-001：CycloneDX生成とJSON読取](#tp-a-02-01-001) | 合格 |
 | TP-A | 02 SBOM生成・構造 | 01 出力・部品 | [TP-A-02-01-002：ライブラリ名・版・purlの保持](#tp-a-02-01-002) | 合格 |
 | TP-A | 02 SBOM生成・構造 | 02 依存・網羅性 | [TP-A-02-02-001：依存参照の基本整合](#tp-a-02-02-001) | 合格 |
-| TP-A | 02 SBOM生成・構造 | 02 依存・網羅性 | [TP-A-02-02-002：推移的依存・ライセンスの網羅性](#tp-a-02-02-002) | 未検証 |
-| TP-A | 02 SBOM生成・構造 | 03 正式Schema | [TP-A-02-03-001：正式JSON Schema適合](#tp-a-02-03-001) | 未検証 |
+| TP-A | 02 SBOM生成・構造 | 02 依存・網羅性 | [TP-A-02-02-002：推移的依存・ライセンスの網羅性](#tp-a-02-02-002) | 合格 |
+| TP-A | 02 SBOM生成・構造 | 03 正式Schema | [TP-A-02-03-001：正式JSON Schema適合](#tp-a-02-03-001) | 合格 |
 | TP-A | 03 脆弱性照合・判断 | 01 検出機能 | [TP-A-03-01-001：SBOMからの脆弱性検出](#tp-a-03-01-001) | 合格 |
 | TP-A | 03 脆弱性照合・判断 | 01 検出機能 | [TP-A-03-01-002：SBOM内の脆弱性項目と別スキャンの区別](#tp-a-03-01-002) | 合格 |
 | TP-A | 03 脆弱性照合・判断 | 02 精度・影響判断 | [TP-A-03-02-001：採点元・CVSS版・修正版情報の記録](#tp-a-03-02-001) | 合格 |
@@ -41,7 +41,7 @@
 | TP-A | 06 証跡・非機能・連携 | 01 証跡 | [TP-A-06-01-001：成功runの証跡・チェックサム](#tp-a-06-01-001) | 合格 |
 | TP-A | 06 証跡・非機能・連携 | 02 性能・資源 | [TP-A-06-02-001：処理時間・スループット](#tp-a-06-02-001) | 未検証 |
 | TP-A | 06 証跡・非機能・連携 | 02 性能・資源 | [TP-A-06-02-002：CPU・メモリ使用量](#tp-a-06-02-002) | 未検証 |
-| TP-A | 06 証跡・非機能・連携 | 03 将来の評価領域 | [TP-A-06-03-001：SPDX比較](#tp-a-06-03-001) | 未検証 |
+| TP-A | 06 証跡・非機能・連携 | 03 将来の評価領域 | [TP-A-06-03-001：SPDX比較](#tp-a-06-03-001) | 合格 |
 | TP-C | 06 証跡・非機能・連携 | 03 将来の評価領域 | [TP-C-06-03-002：API・MCP・エージェント連携](#tp-c-06-03-002) | 未検証 |
 | TP-B | 06 証跡・非機能・連携 | 03 将来の評価領域 | [TP-B-06-03-003：GPU負荷の評価](#tp-b-06-03-003) | 未検証 |
 | TP-D | 06 証跡・非機能・連携 | 03 将来の評価領域 | [TP-D-06-03-004：認証認可・情報保護](#tp-d-06-03-004) | 未検証 |
@@ -62,6 +62,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 01 環境・入力 / 01 正常・記録 / 001 |
+| 評価対象 | 検証基盤 |
+| 検証方法（計画） | 保存証跡照合 |
 | 期待値改訂 | 1 |
 | 検証目的 | 結果を対象版に結び付ける。再現性。 |
 | 公式文書・該当箇所・対象版 | T-CLI（Trivy 0.77.0、2026-12-26の保存済みヘルプ）；E-ENV |
@@ -89,6 +91,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 01 環境・入力 / 02 品質・比較 / 001 |
+| 評価対象 | 検証基盤 |
+| 検証方法（計画） | 保存証跡照合 |
 | 期待値改訂 | 1 |
 | 検証目的 | 解析入力と実行結果の対応を保つ。再現性。 |
 | 公式文書・該当箇所・対象版 | L-CODE；T-PY（当時latest、2026-12-26、実機0.77.0） |
@@ -116,6 +120,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 02 SBOM生成・構造 / 01 出力・部品 / 001 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 依存テキストからSBOMを得る。機能性。 |
 | 公式文書・該当箇所・対象版 | T-SBOM・T-PY（当時のlatest参照、2026-12-26）；実機Trivy 0.77.0／CycloneDX 1.7；T-CLI |
@@ -145,6 +151,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 02 SBOM生成・構造 / 01 出力・部品 / 002 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 入力部品の識別情報を確認する。機能性・再現性。 |
 | 公式文書・該当箇所・対象版 | T-SBOM・T-PY（当時のlatest参照、2026-12-26）；実機Trivy 0.77.0／CycloneDX 1.7；L-CODE |
@@ -174,6 +182,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 02 SBOM生成・構造 / 02 依存・網羅性 / 001 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 未定義参照がないことと出力された辺を確認する。機能性。 |
 | 公式文書・該当箇所・対象版 | T-SBOM・T-PY（当時のlatest参照、2026-12-26）；実機Trivy 0.77.0／CycloneDX 1.7；L-CODE |
@@ -203,64 +213,84 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 02 SBOM生成・構造 / 02 依存・網羅性 / 002 |
-| 期待値改訂 | 1 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 2 |
 | 検証目的 | 台帳の完全性を判断できるか確認する。精度。 |
-| 公式文書・該当箇所・対象版 | T-SBOM・T-PY（当時のlatest参照、2026-12-26）；実機Trivy 0.77.0／CycloneDX 1.7 |
-| 期待値の根拠 | 事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。 |
-| 前提条件・入力 | 現入力には推移的依存の正解一覧・導入済みsite-packagesがない。 |
-| 実行手順 | 提案（未実行）: 公開・自作の完全性を定義したロックデータを準備し、依存辺・ライセンス期待値と出力を比較する。 |
-| 期待結果 | 正解データに対する欠落と理由を特定できる。現入力だけでは完全性を合格判定しない。 |
-| 公式仕様との差異 | T-PYで記録された入力制約と整合する観察。ライセンス欠落をTrivyの仕様違反と判定する根拠はない。 |
-| 利用可否・制約 | 完全な台帳としての利用は未判断。記載済み部品の列挙に用途を限定する。 |
-| 備考・技術Tips | [既存SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[生成警告](../../results/sprint1/20261226T081049.248896Z/generate.stderr.log)。追加候補F-01。 |
+| 公式文書・該当箇所・対象版 | REF-TRIVY；REF-CLI；REF-CDX；REF-PY；REF-T077-PY；REF-CDX17-FIXED；REF-SPDX23-REL；REF-T077-LIC；REF-SPDX23-PKG；REF-CDX17-LICENSES（版固定資料・確認日・本文SHA-256は参照データ） |
+| 期待値の根拠 | 所有者承認のSprint 2計画。初回実行前に対象3 IDの受入条件を改訂2として固定。 |
+| 前提条件・入力 | Trivy 0.77.0、Python 3.12.3。固定自作入力・独立正解・Schema閉包はsamples/sprint2/freeze-v2.json。厳密format補助依存は所有者承認後に専用venvへ指定版で導入済み、pip check成功。 |
+| 実行手順 | 推移的依存関係の検出：requirements単独は記載された依存の列挙に限られるという基準を確認する。 I-LOCKの同一入力から2形式を生成し、直接alphaと推移beta/gamma、2本のlibrary間依存辺を正解と比較する。 部品の列挙と依存グラフの保持を別々に判定し、未対応・入力不足・検出欠落の原因を記録する。 ライセンス情報の取得：VIRTUAL_ENVを自作入力の隔離metadataへ子プロセス内だけ指定し、--scanners licenseで2形式を生成する。 既知3部品のLicense-Expressionと出力licenseを照合し、4番目の欠落対照が未知・未記載として区別されることを確認する。 抽出元・生値・正規化値・未知理由・警告と利用条件を保存し、依存ファイル形式ごとの対応差を説明する。 |
+| 期待結果 | 推移的依存関係の検出：I-LOCKの既知3libraryと2辺が両形式で保持され、余分なlibrary間依存がない。 requirementsの件数一致を推移的依存の網羅性と呼ばない。自作固定グラフの読取り範囲に結論を限定する。 ライセンス情報の取得：既知3部品のMIT・Apache-2.0・BSD-3-Clauseが識別可能で、入力にないライセンスを別環境から混入させない。 欠落対照の空／NOASSERTION等を取得成功と数えず、欠落と理由を報告する。Poetry lock単独のライセンス取得は公式非対応条件として区別する。 |
+| 公式仕様との差異 | 版固定公式資料と自作入力範囲で照合。自作固定データで差分0。Poetry単独のlicense取得非対応、requirements単独から未記載の推移依存を補完しない条件を維持。 |
+| 利用可否・制約 | 条件付き利用可。自作Poetry固定グラフの列挙・依存辺、pip requirements＋一致するmetadataによるlicense取得に限定。一般の依存解決精度・全ライセンス・利用権の認定は未検証。 |
+| 備考・技術Tips | [既存SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[生成警告](../../results/sprint1/20261226T081049.248896Z/generate.stderr.log)。追加候補F-01。 [Sprint 2実機報告](../verification/sprint2-report.md)。 |
 | 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
 | 参照 REF-CDX | [公式文書](http://cyclonedx.org/schema/bom-1.7.schema.json) $schema宣言。本文・参照一式・正式検証は未確認；CycloneDX 1.7；確認日 2026-12-26（出力観察のみ）；[保存参照](../verification/sprint1-test-plan.md#reference-sources) |
 | 参照 REF-PY | [公式文書](https://trivy.dev/docs/latest/coverage/language/python/) requirements固定版と推移的依存（R9）；当時latest、実機0.77.0；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
-| 実施Sprint | 未実施 |
-| 候補Sprint | 未割当 |
-| 最終判定 | 未検証 |
-| 判定根拠・選択履歴 | 保存証跡に基づく限定判定。公式仕様への全面適合ではない。 OBS-0006 |
+| 参照 REF-T077-PY | [公式文書](https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/coverage/language/python.md) Python：入力別の推移的依存・依存グラフ・ライセンス対応とMETADATA条件；Trivy 0.77.0 / commit 4443afacf0ed5869ea54462418ba06d9aaecdc0d；確認日 2026-12-28（公式GitHub版固定本文を確認） |
+| 参照 REF-CDX17-FIXED | [公式文書](https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/bom-1.7.schema.json) 正式JSON Schema、JSON Schema Draft-07。参照閉包・format検査は別途明示；CycloneDX 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e；確認日 2026-12-28（公式Schema本文を確認。SBOM検証は未実施） |
+| 参照 REF-SPDX23-REL | [公式文書](https://raw.githubusercontent.com/spdx/spdx-spec/aadf3b0b8dbbabdb4d880b0fc714255fea436ff7/chapters/relationships-between-SPDX-elements.md) SPDX 2.3：関係の型・方向；SPDX v2.3 / commit aadf3b0b8dbbabdb4d880b0fc714255fea436ff7；確認日 2026-12-28（公式版固定本文を確認） |
+| 参照 REF-T077-LIC | [公式文書](https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/scanner/license.md) 標準のライセンス検出とfull検出の違い。今回はmetadata抽出を対象とする；Trivy 0.77.0 / commit 4443afacf0ed5869ea54462418ba06d9aaecdc0d；確認日 2026-12-28（公式GitHub版固定本文を確認） |
+| 参照 REF-SPDX23-PKG | [公式文書](https://raw.githubusercontent.com/spdx/spdx-spec/aadf3b0b8dbbabdb4d880b0fc714255fea436ff7/chapters/package-information.md) SPDX 2.3：パッケージ識別・purl・宣言ライセンスと結論ライセンス；SPDX v2.3 / commit aadf3b0b8dbbabdb4d880b0fc714255fea436ff7；確認日 2026-12-28（公式版固定本文を確認） |
+| 参照 REF-CDX17-LICENSES | [公式文書](https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/spdx.schema.json) CycloneDX 1.7の参照Schema：spdx.schema.json；CycloneDX specification 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e；確認日 2026-12-28（公式本文・参照閉包を確認） |
+| 実施Sprint | Sprint 2 |
+| 候補Sprint | Sprint 2 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 改訂2・OBS-0043：両形式のI-LOCKは3library・2辺が独立正解と一致、余分なlibrary間依存なし。I-LICENSEは4library、既知3件MIT/Apache-2.0/BSD-3-Clause一致。欠落対照はCDX空欄、SPDX licenseDeclared/Concluded=NOASSERTIONで取得成功に数えていない。 OBS-0043 |
 | 関連計画 | TP-D |
 
 | 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
 | --- | --- | --- | --- | --- |
 | OBS-0006 / S1-02-02-002 | 既存SBOMにライセンス情報なし、library間の辺は空。Dのstderrにsite-packages未発見とlicense検出skip。網羅性の比較試験は未実行・終了コードなし。 | 未検証 |  /  /  | [既存SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[生成警告](../../results/sprint1/20261226T081049.248896Z/generate.stderr.log)。追加候補F-01。 |
+| OBS-0043 / 新規実行 | 両形式のI-LOCKは3library・2辺が独立正解と一致、余分なlibrary間依存なし。I-LICENSEは4library、既知3件MIT/Apache-2.0/BSD-3-Clause一致。欠落対照はCDX空欄、SPDX licenseDeclared/Concluded=NOASSERTIONで取得成功に数えていない。 | 合格 | 旧入力には正解グラフとmetadataがなく、網羅性を判定できなかった。 / 承認済みの自作poetry.lock/pyproject.toml、requirementsと隔離METADATAを追加し、子プロセスのVIRTUAL_ENVだけ指定。 / 固定oracleの3部品2辺と、別入力の既知3license・欠落1件を両形式で確認。 | [実行・全工程終了コード](../../results/sprint2/S2-20261228-01/execution.json)；[Schema・対照](../../results/sprint2/S2-20261228-01/schema-validation.json)；[独立正解との差分](../../results/sprint2/S2-20261228-01/comparison.json)；[入力freeze](../../results/sprint2/S2-20261228-01/input-freeze.json) |
 
 ## TP-A-02-03-001：正式JSON Schema適合 {#tp-a-02-03-001}
 
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 02 SBOM生成・構造 / 03 正式Schema / 001 |
-| 期待値改訂 | 1 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 2 |
 | 検証目的 | 宣言された形式への適合を独立に検証する。機能性・精度。 |
-| 公式文書・該当箇所・対象版 | C-SCHEMA（CycloneDX 1.7、宣言URLのみ保存）；L-CODE |
-| 期待値の根拠 | 事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。 |
-| 前提条件・入力 | 既存SBOMの`$schema`は1.7を指す。Schema本体・参照先一式・検証器・検証器版は未固定。 |
-| 実行手順 | 提案（未実行）: 対象Schema・参照を固定し、選定済み検証器で有効／無効な自作データと保存SBOMを検証する。追加導入は事前相談。 |
-| 期待結果 | 対象版の正式Schemaに対する成功／失敗とエラー位置を記録できる。 |
-| 公式仕様との差異 | 正式Schemaとの差異は未判定。`$schema`宣言と`inspect()`の成功は適合証明ではない。 |
-| 利用可否・制約 | 正式適合を前提とする相互運用は未判断。 |
-| 備考・技術Tips | [Schema宣言](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[検査範囲](../../results/sprint1/20261226T080728.845966Z/summary.json)。追加候補F-01。 |
+| 公式文書・該当箇所・対象版 | REF-TRIVY；REF-CLI；REF-CDX；REF-PY；REF-CDX17-FIXED；REF-CDX17-DEFS；REF-CDX17-JSF；REF-CDX17-LICENSES；REF-JSONSCHEMA410（版固定資料・確認日・本文SHA-256は参照データ） |
+| 期待値の根拠 | 所有者承認のSprint 2計画。初回実行前に対象3 IDの受入条件を改訂2として固定。 |
+| 前提条件・入力 | Trivy 0.77.0、Python 3.12.3。固定自作入力・独立正解・Schema閉包はsamples/sprint2/freeze-v2.json。厳密format補助依存は所有者承認後に専用venvへ指定版で導入済み、pip check成功。 |
+| 実行手順 | CycloneDXの正式Schema適合：公式Schemaと参照先の取得元・コミット・SHA-256を照合する。 レビュー済みプロファイルでローカル参照だけを許可し、Schema自体の検査と正負対照を先に実行する。 コピーした保存SBOMと、後続の同版生成SBOMへ適用し、コマンド・終了コード・JSONパス・エラー内容を保存する。 |
+| 期待結果 | CycloneDXの正式Schema適合：正常対照が成功し、必須項目欠落・型違反・不正timestamp等の負例が予定どおり失敗する。 CycloneDX 1.7の生成物が版固定Schemaに適合することを独立検証する。失敗時は差異・位置・利用制約を記録して未達とする。 必須formatを実際に検査できることを確認する。未登録format・未解決参照・JSON読取だけでは合格としない。 |
+| 公式仕様との差異 | 保存CDX3件の正式1.7 Schemaエラー0。初回の検証器不足は解消。検証器が実装するformat検査範囲に限定。 |
+| 利用可否・制約 | 条件付き利用可。固定CycloneDX 1.7 Schema閉包とDraft7Validator/FormatChecker、承認済み専用venvの範囲で正式適合を確認。Schema適合は部品・依存・licenseの一般的な完全性を保証しない。 |
+| 備考・技術Tips | [Schema宣言](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[検査範囲](../../results/sprint1/20261226T080728.845966Z/summary.json)。追加候補F-01。 [Sprint 2実機報告](../verification/sprint2-report.md)。 |
 | 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
 | 参照 REF-CDX | [公式文書](http://cyclonedx.org/schema/bom-1.7.schema.json) $schema宣言。本文・参照一式・正式検証は未確認；CycloneDX 1.7；確認日 2026-12-26（出力観察のみ）；[保存参照](../verification/sprint1-test-plan.md#reference-sources) |
 | 参照 REF-PY | [公式文書](https://trivy.dev/docs/latest/coverage/language/python/) requirements固定版と推移的依存（R9）；当時latest、実機0.77.0；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
-| 実施Sprint | 未実施 |
-| 候補Sprint | 未割当 |
-| 最終判定 | 未検証 |
-| 判定根拠・選択履歴 | 保存証跡に基づく限定判定。公式仕様への全面適合ではない。 OBS-0007 |
+| 参照 REF-CDX17-FIXED | [公式文書](https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/bom-1.7.schema.json) 正式JSON Schema、JSON Schema Draft-07。参照閉包・format検査は別途明示；CycloneDX 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e；確認日 2026-12-28（公式Schema本文を確認。SBOM検証は未実施） |
+| 参照 REF-CDX17-DEFS | [公式文書](https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/cryptography-defs.schema.json) CycloneDX 1.7の参照Schema：cryptography-defs.schema.json；CycloneDX specification 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e；確認日 2026-12-28（公式本文・参照閉包を確認） |
+| 参照 REF-CDX17-JSF | [公式文書](https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/jsf-0.82.schema.json) CycloneDX 1.7の参照Schema：jsf-0.82.schema.json；CycloneDX specification 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e；確認日 2026-12-28（公式本文・参照閉包を確認） |
+| 参照 REF-CDX17-LICENSES | [公式文書](https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/spdx.schema.json) CycloneDX 1.7の参照Schema：spdx.schema.json；CycloneDX specification 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e；確認日 2026-12-28（公式本文・参照閉包を確認） |
+| 参照 REF-JSONSCHEMA410 | [公式文書](https://python-jsonschema.readthedocs.io/en/v4.10.3/validate/) Draft7Validator、RefResolver、FormatChecker。未登録formatは厳密検査の成功根拠にしない；jsonschema 4.10.3（現在の導入版）；確認日 2026-12-28（版固定公式文書を確認） |
+| 実施Sprint | Sprint 2 |
+| 候補Sprint | Sprint 2 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 改訂2・OBS-0045：専用venvの承認済み固定6依存とpip check成功。5種類のformat登録、正常1・異常5のSchema対照、各formatの正常／異常対照が全成功。保存CDX3件・SPDX2件の正式Schemaエラー0。初回と同一freeze・期待値改訂2、Trivy生成の再実行なし。 OBS-0045 |
 | 関連計画 | TP-D |
 
 | 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
 | --- | --- | --- | --- | --- |
 | OBS-0007 / S1-02-03-001 | JSON読取・独自の基本検査のみ実施。正式Schema検証のログ・終了コードはない。 | 未検証 |  /  /  | [Schema宣言](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[検査範囲](../../results/sprint1/20261226T080728.845966Z/summary.json)。追加候補F-01。 |
+| OBS-0042 / 新規実行 | 固定Schema閉包の構造検査では保存SBOMと新規4生成物にエラー0。ただしdate-time・uri・iri-referenceが未登録で、不正timestamp/IRI対照を拒否できず、厳密profile_ready=false。正式Schemaの受入条件は未達。 | 不合格 | 既存jsonschema環境の追加format補助依存不足。Trivy出力のSchema違反が確認されたわけではない。 / 追加6依存の固定版・導入理由を提示済み。事前承認がないため未導入。 / 厳密format不足の解消・正負対照成功・全対象Schema検証エラー0 | [実行・全工程終了コード](../../results/sprint2/S2-20261228-01/execution.json)；[Schema・対照](../../results/sprint2/S2-20261228-01/schema-validation.json)；[独立正解との差分](../../results/sprint2/S2-20261228-01/comparison.json)；[入力freeze](../../results/sprint2/S2-20261228-01/input-freeze.json) |
+| OBS-0045 / 新規実行 | 専用venvの承認済み固定6依存とpip check成功。5種類のformat登録、正常1・異常5のSchema対照、各formatの正常／異常対照が全成功。保存CDX3件・SPDX2件の正式Schemaエラー0。初回と同一freeze・期待値改訂2、Trivy生成の再実行なし。 | 合格 | 初回は日時・URI/IRIの検証器依存が不足。 / 所有者の明示承認後、固定6依存を専用venvだけへ導入し同じ入力と期待値で再検証。 / pip check終了0、format未登録0、全正負対照成功、保存出力の正式Schemaエラー0。 | [再検証](../../results/sprint2/S2-20261228-02-schema/schema-validation.json)；[コマンド・版](../../results/sprint2/S2-20261228-02-schema/execution.json)；[pip check](../../results/sprint2/S2-20261228-02-schema/pip-check.stdout.log)；[異常formatのエラー内容](../../results/sprint2/S2-20261228-02-schema/format-error-details.json) |
 
 ## TP-A-03-01-001：SBOMからの脆弱性検出 {#tp-a-03-01-001}
 
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 03 脆弱性照合・判断 / 01 検出機能 / 001 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 構成情報とDBを照合できるか確認する。機能性・セキュリティ。 |
 | 公式文書・該当箇所・対象版 | T-SBOM・T-PY（当時のlatest参照、2026-12-26）；実機Trivy 0.77.0／CycloneDX 1.7；T-CLI |
@@ -288,6 +318,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 03 脆弱性照合・判断 / 01 検出機能 / 002 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 空の脆弱性配列を安全性へ読み替えない。機能性・セキュリティ。 |
 | 公式文書・該当箇所・対象版 | T-SBOM・T-PY（当時のlatest参照、2026-12-26）；実機Trivy 0.77.0／CycloneDX 1.7 |
@@ -315,6 +347,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 03 脆弱性照合・判断 / 02 精度・影響判断 / 001 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 優先度判断の材料の出所を追跡する。セキュリティ・運用性。 |
 | 公式文書・該当箇所・対象版 | T-SBOM；R5（CVSS v4.0、当時確認2026-12-26）；実機Trivy 0.77.0のDB照合 |
@@ -343,6 +377,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 03 脆弱性照合・判断 / 02 精度・影響判断 / 002 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 検出件数から精度を推定しない。精度。 |
 | 公式文書・該当箇所・対象版 | T-SBOM・T-PY（当時latest、2026-12-26）；Trivy 0.77.0、正解データ版は未定 |
@@ -370,6 +406,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 03 脆弱性照合・判断 / 02 精度・影響判断 / 003 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 検出結果を対処方針へ結び付ける。セキュリティ・運用性。 |
 | 公式文書・該当箇所・対象版 | R5・T-SBOM（当時参照）；対象ライブラリは入力3種、更新候補版は未選定 |
@@ -397,6 +435,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 04 DB・閉域網 / 01 DB取得 / 001 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 初回DB取得の可否と、取得したDBの版・更新時刻・ハッシュを確認する。失敗・改善・再試行を同じ目的として追跡する。 |
 | 公式文書・該当箇所・対象版 | T-CLI（Trivy 0.77.0、2026-12-26の保存済みヘルプ）；T-AIR（当時latest、2026-12-26） |
@@ -426,6 +466,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 04 DB・閉域網 / 02 更新抑止再現 / 001 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 限定した比較条件での再現性を確認する。再現性・閉域網適合性。 |
 | 公式文書・該当箇所・対象版 | T-CLI（Trivy 0.77.0、2026-12-26の保存済みヘルプ）；T-AIR；L-CODE |
@@ -454,6 +496,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 04 DB・閉域網 / 03 搬入・更新・復帰 / 001 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 搬入資材だけで同一照合が可能か確認する。閉域網適合性・再現性。 |
 | 公式文書・該当箇所・対象版 | T-AIR（当時latest、2026-12-26）；実機候補Trivy 0.77.0／DB Schema2 |
@@ -482,6 +526,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 04 DB・閉域網 / 03 搬入・更新・復帰 / 002 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 旧DBから新DBへの更新影響を確認する。運用性。 |
 | 公式文書・該当箇所・対象版 | T-AIR・T-CLI；実機旧DB Schema2、新DB版・更新日時は未選定 |
@@ -510,6 +556,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 04 DB・閉域網 / 03 搬入・更新・復帰 / 003 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 更新前の結果を復元できるか確認する。運用性・再現性。 |
 | 公式文書・該当箇所・対象版 | T-AIR；Trivy 0.77.0／旧DB Schema2、切替手順未確定 |
@@ -538,9 +586,11 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-D / 04 DB・閉域網 / 04 物理遮断 / 001 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 完全閉域想定を更新抑止オプションと区別する。閉域網適合性。 |
-| 公式文書・該当箇所・対象版 | T-AIR・T-CLI（当時参照）；実機Trivy 0.77.0、遮断条件未定 |
+| 公式文書・該当箇所・対象版 | REF-AIR（旧T-AIR：2026-12-26当時latest）・REF-CLI（旧T-CLI：保存済みTrivy 0.77.0ヘルプ）。0.77.0版固定本文・遮断条件は未確定。 |
 | 期待値の根拠 | 事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。 |
 | 前提条件・入力 | DB等の事前搬入と、許可された隔離環境・遮断確認手段が必要。既存環境の設定変更を行わない。 |
 | 実行手順 | 提案（未実行）: 独立した試験計画で遮断を確認し、準備済み資材で生成・scanを実行、通信観測と終了コードを保存する。 |
@@ -548,11 +598,12 @@
 | 公式仕様との差異 | `--offline-scan`単体やskip系オプションを完全閉域保証と解釈しない。 |
 | 利用可否・制約 | 完全閉域環境での利用可否は未判断。 |
 | 備考・技術Tips | [更新抑止引数](../../results/sprint1/20261226T080916.554433Z/commands.json)；[既存の制約](../verification/sprint1-trivy.md#db取得・更新と閉域網)。F-04。 |
-| 参照 REF-PENDING | 公式URL未選定／自作資料 公式URL・該当箇所・対象版の選定が実行前条件；未選定；確認日 未確認 |
+| 参照 REF-AIR | [公式文書](https://trivy.dev/docs/latest/advanced/air-gap/) DB・資材と通信要件（R10）；当時latest、DB Schema2；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
+| 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
 | 実施Sprint | 未実施 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 未検証 |
-| 判定根拠・選択履歴 | 保存証跡に基づく限定判定。公式仕様への全面適合ではない。 OBS-0019 |
+| 判定根拠・選択履歴 | 通信遮断・通信観測の実行証跡がなく未検証を維持。既存runの更新抑止引数や初回DNS失敗を完全遮断の成功証跡としない。 OBS-0019 |
 | 関連計画 |  |
 
 | 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
@@ -564,6 +615,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 05 自作判定処理 / 01 実機モード / 001 |
+| 評価対象 | 自作ツール |
+| 検証方法（計画） | CLI・結合試験 |
 | 期待値改訂 | 1 |
 | 検証目的 | 生成だけの経路を確認し、0件をスキャン成功と扱わない。機能性。 |
 | 公式文書・該当箇所・対象版 | L-CODE；T-CLI（Trivy 0.77.0、2026-12-26の保存済みヘルプ） |
@@ -574,7 +627,7 @@
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | 生成のみの用途で利用可。scan未実施なので脆弱性なしとは判定しない。 |
 | 備考・技術Tips | [D commands](../../results/sprint1/20261226T081049.248896Z/commands.json)；[D summary](../../results/sprint1/20261226T081049.248896Z/summary.json)；[D checksums](../../results/sprint1/20261226T081049.248896Z/sha256sums.txt)。単体のgenerate検査とはS1-05-02-002で区別。 |
-| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作inspect・7単体テスト。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | Sprint 1 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 合格 |
@@ -590,6 +643,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 05 自作判定処理 / 02 正常系単体 / 001 |
+| 評価対象 | 自作ツール |
+| 検証方法（計画） | 単体テスト |
 | 期待値改訂 | 1 |
 | 検証目的 | 自作の判定処理の動作を限定確認する。機能性・再現性。 |
 | 公式文書・該当箇所・対象版 | L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3） |
@@ -600,7 +655,7 @@
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | 集計処理に限定して条件付き利用可。すべての深刻度・重複パターンを網羅しない。 |
 | 備考・技術Tips | [テスト関数](../../tests/test_sprint1.py)の`test_findings_and_severity_are_counted`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。 |
-| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作inspect・7単体テスト。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | Sprint 1 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 合格 |
@@ -616,6 +671,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 05 自作判定処理 / 02 正常系単体 / 002 |
+| 評価対象 | 自作ツール |
+| 検証方法（計画） | 単体テスト |
 | 期待値改訂 | 1 |
 | 検証目的 | 自作の判定処理の動作を限定確認する。機能性・再現性。 |
 | 公式文書・該当箇所・対象版 | L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3） |
@@ -626,7 +683,7 @@
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | scan省略を許容する単体処理に利用可。CLIモード実行とは別。 |
 | 備考・技術Tips | [テスト関数](../../tests/test_sprint1.py)の`test_generation_alone_is_allowed`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。 |
-| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作inspect・7単体テスト。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | Sprint 1 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 合格 |
@@ -642,6 +699,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 05 自作判定処理 / 03 拒否系単体 / 001 |
+| 評価対象 | 自作ツール |
+| 検証方法（計画） | 単体テスト |
 | 期待値改訂 | 1 |
 | 検証目的 | 自作の判定処理の動作を限定確認する。機能性・再現性。 |
 | 公式文書・該当箇所・対象版 | L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3） |
@@ -652,7 +711,7 @@
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | この空配列形の拒否は利用可。すべての空・欠損形式を網羅しない。 |
 | 備考・技術Tips | [テスト関数](../../tests/test_sprint1.py)の`test_empty_scan_does_not_meet_detection_goal`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。 |
-| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作inspect・7単体テスト。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | Sprint 1 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 合格 |
@@ -668,6 +727,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 05 自作判定処理 / 03 拒否系単体 / 002 |
+| 評価対象 | 自作ツール |
+| 検証方法（計画） | 単体テスト |
 | 期待値改訂 | 1 |
 | 検証目的 | 自作の判定処理の動作を限定確認する。機能性・再現性。 |
 | 公式文書・該当箇所・対象版 | L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3） |
@@ -678,7 +739,7 @@
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | 全件不一致の拒否は利用可。一部一致と無関係なレコードが混在するときの厳密な全件整合性は保証しない。 |
 | 備考・技術Tips | [テスト関数](../../tests/test_sprint1.py)の`test_unrelated_findings_do_not_meet_detection_goal`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。 |
-| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作inspect・7単体テスト。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | Sprint 1 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 合格 |
@@ -694,6 +755,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 05 自作判定処理 / 03 拒否系単体 / 003 |
+| 評価対象 | 自作ツール |
+| 検証方法（計画） | 単体テスト |
 | 期待値改訂 | 1 |
 | 検証目的 | 自作の判定処理の動作を限定確認する。機能性・再現性。 |
 | 公式文書・該当箇所・対象版 | L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3） |
@@ -704,7 +767,7 @@
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | この部品欠落の検出は利用可。全必須フィールドや全欠落パターンを網羅しない。 |
 | 備考・技術Tips | [テスト関数](../../tests/test_sprint1.py)の`test_missing_input_component_is_rejected`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。 |
-| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作inspect・7単体テスト。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | Sprint 1 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 合格 |
@@ -720,6 +783,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 05 自作判定処理 / 03 拒否系単体 / 004 |
+| 評価対象 | 自作ツール |
+| 検証方法（計画） | 単体テスト |
 | 期待値改訂 | 1 |
 | 検証目的 | 自作の判定処理の動作を限定確認する。機能性・再現性。 |
 | 公式文書・該当箇所・対象版 | L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3） |
@@ -730,7 +795,7 @@
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | この未定義参照の拒否は利用可。依存グラフ全体の意味的完全性を保証しない。 |
 | 備考・技術Tips | [テスト関数](../../tests/test_sprint1.py)の`test_dangling_dependency_is_rejected`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。 |
-| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作inspect・7単体テスト。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | Sprint 1 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 合格 |
@@ -746,6 +811,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 05 自作判定処理 / 03 拒否系単体 / 005 |
+| 評価対象 | 自作ツール |
+| 検証方法（計画） | 単体テスト |
 | 期待値改訂 | 1 |
 | 検証目的 | 自作の判定処理の動作を限定確認する。機能性・再現性。 |
 | 公式文書・該当箇所・対象版 | L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3） |
@@ -756,7 +823,7 @@
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | 自作inspectの入力制限に利用可。Trivy自体がSPDX非対応という結論にはならない。 |
 | 備考・技術Tips | [テスト関数](../../tests/test_sprint1.py)の`test_wrong_format_is_rejected`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。 |
-| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作inspect・7単体テスト。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | Sprint 1 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 合格 |
@@ -772,6 +839,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 05 自作判定処理 / 03 拒否系単体 / 006 |
+| 評価対象 | 自作ツール |
+| 検証方法（計画） | 単体テスト |
 | 期待値改訂 | 1 |
 | 検証目的 | 実装の存在だけで負の試験済みとしない。機能性。 |
 | 公式文書・該当箇所・対象版 | L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3） |
@@ -782,7 +851,7 @@
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | 当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。 |
 | 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。 |
-| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作inspect・7単体テスト。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | 未実施 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 未検証 |
@@ -798,6 +867,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 05 自作判定処理 / 03 拒否系単体 / 007 |
+| 評価対象 | 自作ツール |
+| 検証方法（計画） | 単体テスト |
 | 期待値改訂 | 1 |
 | 検証目的 | 実装の存在だけで負の試験済みとしない。機能性。 |
 | 公式文書・該当箇所・対象版 | L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3） |
@@ -808,7 +879,7 @@
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | 当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。 |
 | 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。 |
-| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作inspect・7単体テスト。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | 未実施 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 未検証 |
@@ -824,6 +895,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 05 自作判定処理 / 03 拒否系単体 / 008 |
+| 評価対象 | 自作ツール |
+| 検証方法（計画） | 単体テスト |
 | 期待値改訂 | 1 |
 | 検証目的 | 実装の存在だけで負の試験済みとしない。機能性。 |
 | 公式文書・該当箇所・対象版 | L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3） |
@@ -834,7 +907,7 @@
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | 当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。 |
 | 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。 |
-| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作inspect・7単体テスト。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | 未実施 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 未検証 |
@@ -850,6 +923,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 05 自作判定処理 / 04 CLI例外経路 / 001 |
+| 評価対象 | 自作ツール |
+| 検証方法（計画） | CLI・結合試験 |
 | 期待値改訂 | 1 |
 | 検証目的 | DBなしでのCLI・スクリプトの挙動を確認する。運用性・閉域網適合性。 |
 | 公式文書・該当箇所・対象版 | L-CODE；T-CLI・T-AIR（Trivy 0.77.0、当時参照） |
@@ -860,7 +935,7 @@
 | 公式仕様との差異 | コード確認に限る。対象CLI版での実際の失敗挙動・通信との差異は未判定。 |
 | 利用可否・制約 | DB未配置時の運用制御は未判断。 |
 | 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[DBありC](../../results/sprint1/20261226T080916.554433Z/commands.json)。F-02。 |
-| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作inspect・7単体テスト。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | 未実施 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 未検証 |
@@ -876,6 +951,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 05 自作判定処理 / 04 CLI例外経路 / 002 |
+| 評価対象 | 自作ツール |
+| 検証方法（計画） | CLI・結合試験 |
 | 期待値改訂 | 1 |
 | 検証目的 | 失敗時の監査記録の限界を確認する。運用性。 |
 | 公式文書・該当箇所・対象版 | L-CODE（Python 3.12.3）；T-CLI（Trivy 0.77.0） |
@@ -886,7 +963,7 @@
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | タイムアウト時の完全なログ保存は未判断。コード上の制約を踏まえ、無条件の証跡保存保証はしない。 |
 | 備考・技術Tips | [run関数](../../scripts/run_sprint1.py)；[既存ケース](../../tests/test_sprint1.py)。今回は実装修正しない。F-02。 |
-| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作inspect・7単体テスト。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | 未実施 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 未検証 |
@@ -902,6 +979,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 05 自作判定処理 / 04 CLI例外経路 / 003 |
+| 評価対象 | 自作ツール |
+| 検証方法（計画） | CLI・結合試験 |
 | 期待値改訂 | 1 |
 | 検証目的 | パーサー失敗を期待どおり扱えるか確認する。機能性・運用性。 |
 | 公式文書・該当箇所・対象版 | L-CODE（Python 3.12.3）；CycloneDX 1.7は正常出力の観測版 |
@@ -912,7 +991,7 @@
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | 不正JSONのエラー処理の実行保証は未判断。 |
 | 備考・技術Tips | [read_json・main](../../scripts/run_sprint1.py)；[辞書ベースの単体試験](../../tests/test_sprint1.py)。F-02。 |
-| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作inspect・7単体テスト。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | 未実施 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 未検証 |
@@ -928,22 +1007,24 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 06 証跡・非機能・連携 / 01 証跡 / 001 |
+| 評価対象 | 検証基盤 |
+| 検証方法（計画） | 保存証跡照合 |
 | 期待値改訂 | 1 |
 | 検証目的 | 入力から結果・コマンドへ追跡できることを確認する。再現性・運用性。 |
-| 公式文書・該当箇所・対象版 | L-CODE；E-QUALITY（2026-12-26の保存品質記録） |
+| 公式文書・該当箇所・対象版 | REF-LOCAL（旧L-CODE：自作run_sprint1.pyの成功runチェックサム保存処理）・REF-QUALITY（旧E-QUALITY：2026-12-26の保存品質記録）。Trivy公式仕様の適合項目ではない。 |
 | 期待値の根拠 | 事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。 |
 | 前提条件・入力 | 成功B/C/Dの保存ファイルとsha256sums。DB本体はGit管理外。 |
 | 実行手順 | 当時のスクリプトが各runの最終チェックサムを保存。品質確認でSHA-256とJSON・リンク等を検査した。 |
 | 期待結果 | 成功runの入力・コマンド・結果・ログのハッシュと関連が保存される。失敗runの未生成物も明記する。 |
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | 保存対象37ファイルの完全性の確認に利用可。DB本体の配布・真正性や失敗Aの完全な証跡を保証しない。 |
-| 備考・技術Tips | [当時品質記録](../../results/quality-checks.txt)；[B sums](../../results/sprint1/20261226T080728.845966Z/sha256sums.txt)；[C sums](../../results/sprint1/20261226T080916.554433Z/sha256sums.txt)；[D sums](../../results/sprint1/20261226T081049.248896Z/sha256sums.txt)。今回の読取・保全確認は別の文書検査として報告する。 |
-| 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
-| 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
+| 備考・技術Tips | [当時品質記録](../../results/quality-checks.txt)；[B sums](../../results/sprint1/20261226T080728.845966Z/sha256sums.txt)；[C sums](../../results/sprint1/20261226T080916.554433Z/sha256sums.txt)；[D sums](../../results/sprint1/20261226T081049.248896Z/sha256sums.txt)。今回の読取・保全確認は別の文書検査として報告する。 [失敗Aの未生成物を記した旧結果報告](../verification/sprint1-test-report.md#証跡から読み取れる事実と制約)。2026-12-28のレビュー対応は参照・判定理由の明確化であり、過去の実行履歴を追記・変更するものではない。 |
+| 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
+| 参照 REF-QUALITY | 公式URL未選定／自作資料 旧E-QUALITY：2026-12-26の品質確認記録。37ファイルのSHA-256等。個別確認コマンド・各工程の終了コードは不足；2026-12-26保存原本。実行時検査コード版は未確保；確認日 2026-12-28（既存記録の読取り照合。新規PoCではない）；[保存参照](../../results/quality-checks.txt) |
 | 実施Sprint | Sprint 1 |
 | 候補Sprint | 未割当 |
 | 最終判定 | 合格 |
-| 判定根拠・選択履歴 | 保存証跡に基づく限定判定。公式仕様への全面適合ではない。 OBS-0034 |
+| 判定根拠・選択履歴 | OBS-0034の成功B/C/Dの保存37ファイル（15/13/9）と当時品質記録による限定合格。失敗Aのsummary・scan・最終チェックサム未生成は旧結果報告に明記。品質確認の個別コマンド・終了コード、実行時コード版、真正性や失敗時の完全保存は保証範囲外。 OBS-0034 |
 | 関連計画 | TP-D |
 
 | 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
@@ -955,6 +1036,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 06 証跡・非機能・連携 / 02 性能・資源 / 001 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 測定条件を定めて性能を評価する。性能。 |
 | 公式文書・該当箇所・対象版 | L-CODE；実機Trivy 0.77.0、性能要求値・反復条件未定 |
@@ -982,6 +1065,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 06 証跡・非機能・連携 / 02 性能・資源 / 002 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 実行時の資源負荷を確認する。リソース。 |
 | 公式文書・該当箇所・対象版 | E-ENV；Trivy 0.77.0／Python 3.12.3、資源計測手段・閾値未定 |
@@ -1009,32 +1094,43 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 06 証跡・非機能・連携 / 03 将来の評価領域 / 001 |
-| 期待値改訂 | 1 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 2 |
 | 検証目的 | 形式間比較の境界を明示する。拡張性・機能性。 |
-| 公式文書・該当箇所・対象版 | R2（SPDX仕様一覧、当時確認2026-12-26）；実機出力対象版は未選定 |
-| 期待値の根拠 | 事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。 |
-| 前提条件・入力 | Sprint 1の実機対象はCycloneDXのみ。Sprint 2は予定・未着手。 |
-| 実行手順 | 対象外。将来の別計画で同一入力のCycloneDX/SPDX比較・対象版選定を行う。今回実行しない。 |
-| 期待結果 | Sprint 1では判定しない。将来は保持情報・依存辺・変換差分を比較する。 |
-| 公式仕様との差異 | SPDXとの形式差異は未判定。 |
-| 利用可否・制約 | SPDXを扱う利用可否は未判断。 |
-| 備考・技術Tips | [Sprint 2予定](../sprints/sprint-02.md)；[当時調査](../research/01-sbom-basics.md#公式資料)。Sprint 2開始指示後にF-01と計画を調整する。 |
+| 公式文書・該当箇所・対象版 | REF-SPDX；REF-T077-SBOM；REF-SPDX23-FIXED；REF-CLI；REF-CDX17-FIXED；REF-SPDX23-REL；REF-SPDX23-PKG（版固定資料・確認日・本文SHA-256は参照データ） |
+| 期待値の根拠 | 所有者承認のSprint 2計画。初回実行前に対象3 IDの受入条件を改訂2として固定。 |
+| 前提条件・入力 | Trivy 0.77.0、Python 3.12.3。固定自作入力・独立正解・Schema閉包はsamples/sprint2/freeze-v2.json。厳密format補助依存は所有者承認後に専用venvへ指定版で導入済み、pip check成功。 |
+| 実行手順 | SPDX形式のSBOM生成：正解付き入力を固定し、同じ入力に--format spdx-jsonを指定して新しい実行先へ生成する。 spdxVersion=SPDX-2.3、dataLicense、SPDXID、packages・relationships・externalRefsを読取り、SPDX 2.3 Schemaと識別子参照を検査する。 終了コード・stdout/stderr・JSON・版・入力と生成物のハッシュを保存する。 CycloneDXとSPDXの比較：同一入力・同一ツール版・同一スキャナー設定でCycloneDX 1.7とSPDX 2.3を生成する。 libraryのname/version/purl、依存辺、既知license・欠落状態を入力の正解表へそれぞれ照合する。 CycloneDXのdependsOnとSPDXのDEPENDS_ONを同方向へ正規化する。root・CONTAINS・DESCRIBESはlibrary間依存と分け、対応表・除外根拠・差分を保存する。 |
+| 期待結果 | SPDX形式のSBOM生成：CLIが0で有効なJSONを生成し、spdxVersionはSPDX-2.3、dataLicenseはCC0-1.0である。 SPDX 2.3 Schema適合と、packages／relationships内IDの参照整合、入力のlibrary識別を確認する。 終了コード0だけを生成品質の合格や脆弱性なしの根拠にしない。 CycloneDXとSPDXの比較：既知部品・version/purl・入力が持つlibrary間依存・license情報の保持／欠落を形式ごとに説明できる。 形式固有ID・UUID・時刻・document namespace、root／fileラッパーは理由付きで比較対象を分離し、生JSONも保持する。 既知情報の欠落・誤った依存を差分なしとして扱わない。licenseDeclaredとlicenseConcluded、空欄／NOASSERTIONの意味を混同しない。ネイティブ出力比較が対象で、相互変換ツールの検証は今回対象外。 |
+| 公式仕様との差異 | 版固定公式資料と自作入力範囲で照合。自作固定データで差分0。Poetry単独のlicense取得非対応、requirements単独から未記載の推移依存を補完しない条件を維持。 |
+| 利用可否・制約 | 条件付き利用可。Trivy 0.77.0の同一自作入力に対するネイティブ出力比較に限定。CDXの厳密Schema適合は別IDで未達。相互変換、任意入力の完全性は未検証。 |
+| 備考・技術Tips | [Sprint 2予定](../sprints/sprint-02.md)；[当時調査](../research/01-sbom-basics.md#公式資料)。Sprint 2開始指示後にF-01と計画を調整する。 [Sprint 2実機報告](../verification/sprint2-report.md)。 |
 | 参照 REF-SPDX | [公式文書](https://spdx.dev/use/specifications/) 仕様一覧（R2）。実機版未選定；出力対象版未選定；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
-| 実施Sprint | 未実施 |
-| 候補Sprint | 未割当 |
-| 最終判定 | 未検証 |
-| 判定根拠・選択履歴 | 旧Sprint対象外から技術計画の今後の対象へ移行。未実行のため未検証。 OBS-0037 |
+| 参照 REF-T077-SBOM | [公式文書](https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/supply-chain/sbom.md) CycloneDX/SPDXの生成形式・CLI指定。文書内の出力例を現版の実機結果と混同しない；Trivy 0.77.0 / commit 4443afacf0ed5869ea54462418ba06d9aaecdc0d；確認日 2026-12-28（公式GitHub版固定本文を確認） |
+| 参照 REF-SPDX23-FIXED | [公式文書](https://raw.githubusercontent.com/spdx/spdx-spec/aadf3b0b8dbbabdb4d880b0fc714255fea436ff7/schemas/spdx-schema.json) SPDX 2.3の正式JSON Schema。Schema適合と意味上の完全性を区別；SPDX 2.3 / commit aadf3b0b8dbbabdb4d880b0fc714255fea436ff7；確認日 2026-12-28（公式Schema本文を確認。SBOM検証は未実施） |
+| 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
+| 参照 REF-CDX17-FIXED | [公式文書](https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/bom-1.7.schema.json) 正式JSON Schema、JSON Schema Draft-07。参照閉包・format検査は別途明示；CycloneDX 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e；確認日 2026-12-28（公式Schema本文を確認。SBOM検証は未実施） |
+| 参照 REF-SPDX23-REL | [公式文書](https://raw.githubusercontent.com/spdx/spdx-spec/aadf3b0b8dbbabdb4d880b0fc714255fea436ff7/chapters/relationships-between-SPDX-elements.md) SPDX 2.3：関係の型・方向；SPDX v2.3 / commit aadf3b0b8dbbabdb4d880b0fc714255fea436ff7；確認日 2026-12-28（公式版固定本文を確認） |
+| 参照 REF-SPDX23-PKG | [公式文書](https://raw.githubusercontent.com/spdx/spdx-spec/aadf3b0b8dbbabdb4d880b0fc714255fea436ff7/chapters/package-information.md) SPDX 2.3：パッケージ識別・purl・宣言ライセンスと結論ライセンス；SPDX v2.3 / commit aadf3b0b8dbbabdb4d880b0fc714255fea436ff7；確認日 2026-12-28（公式版固定本文を確認） |
+| 実施Sprint | Sprint 2 |
+| 候補Sprint | Sprint 2 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 改訂2・OBS-0044：CLI4工程すべて終了0。SPDX-2.3/dataLicense=CC0-1.0を確認し、SPDX 2.3 Schemaエラー0・参照不整合0。両形式のname/version/purl・2依存辺・既知3license・欠落状態を独立正解と照合し保持を確認。 OBS-0044 |
 | 関連計画 | TP-D |
 
 | 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
 | --- | --- | --- | --- | --- |
 | OBS-0037 / S1-06-03-001 | SPDX出力・比較の実行ID・終了コードなし。 | 対象外 |  /  /  | [Sprint 2予定](../sprints/sprint-02.md)；[当時調査](../research/01-sbom-basics.md#公式資料)。Sprint 2開始指示後にF-01と計画を調整する。 |
+| OBS-0044 / 新規実行 | CLI4工程すべて終了0。SPDX-2.3/dataLicense=CC0-1.0を確認し、SPDX 2.3 Schemaエラー0・参照不整合0。両形式のname/version/purl・2依存辺・既知3license・欠落状態を独立正解と照合し保持を確認。 | 合格 | Sprint 1はCycloneDX出力だけでSPDXと比較していなかった。 / 同じ固定入力・Trivy版・licenseスキャナー設定でネイティブ2形式を生成。root/fileラッパーとCONTAINS/DESCRIBESはlibrary依存辺から分離、生JSONと正規化結果を保存。 / SPDX 2.3の生成・Schema・ID参照を確認し、両形式の保持情報と欠落状態を説明。 | [実行・全工程終了コード](../../results/sprint2/S2-20261228-01/execution.json)；[Schema・対照](../../results/sprint2/S2-20261228-01/schema-validation.json)；[独立正解との差分](../../results/sprint2/S2-20261228-01/comparison.json)；[入力freeze](../../results/sprint2/S2-20261228-01/input-freeze.json) |
 
 ## TP-C-06-03-002：API・MCP・エージェント連携 {#tp-c-06-03-002}
 
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-C / 06 証跡・非機能・連携 / 03 将来の評価領域 / 002 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 将来構想を実装済みと扱わない。拡張性。 |
 | 公式文書・該当箇所・対象版 | 研究ロードマップ（2026-12-27）；API・MCP実装版・対象仕様未選定 |
@@ -1061,6 +1157,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-B / 06 証跡・非機能・連携 / 03 将来の評価領域 / 003 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 共通評価軸の対象外範囲を明示する。リソース。 |
 | 公式文書・該当箇所・対象版 | 研究方針の共通評価軸；対象GPU・ドライバー・計測手段の版は未選定 |
@@ -1087,6 +1185,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-D / 06 証跡・非機能・連携 / 03 将来の評価領域 / 004 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | セキュリティ評価の対象外範囲を明示する。セキュリティ。 |
 | 公式文書・該当箇所・対象版 | 研究方針の共通評価軸；対象サービス・認可製品・仕様の版は未選定 |
@@ -1113,6 +1213,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-D / 06 証跡・非機能・連携 / 03 将来の評価領域 / 005 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 運用評価の対象外範囲を明示する。運用性。 |
 | 公式文書・該当箇所・対象版 | 研究方針の共通評価軸；比較方式・費用基準・保守期間は未選定 |
@@ -1139,6 +1241,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 10 新規設計の研究課題 / 01 方式・用途評価 / 001 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | VEX適用前後でID・影響根拠・適用期限を追跡する。 |
 | 公式文書・該当箇所・対象版 | 公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。 |
@@ -1163,6 +1267,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-A / 10 新規設計の研究課題 / 01 方式・用途評価 / 002 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | モデル・データの由来、権利、版とSBOMの関連を記録する。 |
 | 公式文書・該当箇所・対象版 | 公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。 |
@@ -1187,6 +1293,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-B / 10 新規設計の研究課題 / 01 方式・用途評価 / 003 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 自作正解で回答品質と不適切回答・棄却条件を評価する。 |
 | 公式文書・該当箇所・対象版 | 公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。 |
@@ -1211,6 +1319,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-B / 10 新規設計の研究課題 / 01 方式・用途評価 / 004 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 同一用途でCPU・メモリ・時間・スループットの条件と差分を記録する。 |
 | 公式文書・該当箇所・対象版 | 公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。 |
@@ -1235,6 +1345,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-B / 10 新規設計の研究課題 / 01 方式・用途評価 / 005 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | モデル・ランタイムの真正性・互換性・権利を確認して隔離環境で復元する。 |
 | 公式文書・該当箇所・対象版 | 公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。 |
@@ -1259,6 +1371,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-C / 10 新規設計の研究課題 / 01 方式・用途評価 / 006 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 同期非同期・ジョブ・入力制限・証跡API・認可境界の方式と制約を比較し設計根拠を残す。 |
 | 公式文書・該当箇所・対象版 | 公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。 |
@@ -1283,6 +1397,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-C / 10 新規設計の研究課題 / 01 方式・用途評価 / 007 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 自作シナリオの達成率とツール権限・失敗・再開履歴を確認する。 |
 | 公式文書・該当箇所・対象版 | 公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。 |
@@ -1307,6 +1423,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-D / 10 新規設計の研究課題 / 01 方式・用途評価 / 008 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 許可と拒否が規則と一致し、人間承認・監査証跡が追跡できる。 |
 | 公式文書・該当箇所・対象版 | 公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。 |
@@ -1331,6 +1449,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-D / 10 新規設計の研究課題 / 01 方式・用途評価 / 009 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 実行時の入力・コード・DB・モデル版、時刻・終了コード・比較条件と信頼できる搬入元を記録する。 |
 | 公式文書・該当箇所・対象版 | 公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。 |
@@ -1355,6 +1475,8 @@
 | 管理項目 | 内容 |
 | --- | --- |
 | 計画・分類 | TP-D / 10 新規設計の研究課題 / 01 方式・用途評価 / 010 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | 9評価軸で同一用途・同一条件を比較し対象外とコストを含む利用判断を残す。 |
 | 公式文書・該当箇所・対象版 | 公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。 |

@@ -7,8 +7,10 @@
 | Sprint | テーマ | 状態 |
 | --- | --- | --- |
 | [Sprint 1](./sprint-01.md) | プロジェクト初期構築、SBOM・Trivy | 当時の実機検証は完了。テスト体系を事後整理・計画レビュー |
-| [Sprint 2](./sprint-02.md) | CycloneDX・SPDX・依存関係管理の実機検証 | 予定・未着手 |
+| [Sprint 2](./sprint-02.md) | CycloneDX・SPDX・依存関係管理の比較検証 | Done（所有者承認済み） |
 
-Sprint 2の実機検証は次回の依頼で開始します。以降のSprint追加時も、[資料の追加手順](../guide/documentation.md)に沿って一覧とサイドバーを更新します。
+Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](../verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。次Sprintは計画案のレビュー待ちで実作業は未着手です。
 
 現在の技術評価は[Sprint非依存の総合PoCテスト管理](../testing/sprints.md)を使用します。旧Sprint 1の事後整理・証跡は履歴として保全し、現在の判定と実施Sprintを分けます。
+
+Sprint 2は所有者承認によりDoneです。限定条件、Product Backlog、Retrospectiveと次Sprintのレビュー待ち計画案は[検証報告](../verification/sprint2-report.md)を参照してください。

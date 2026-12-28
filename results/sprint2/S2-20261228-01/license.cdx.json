@@ -1,0 +1,158 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:39d4f951-a81c-48d8-a3bc-fe759b0e2dce",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-28T03:58:33+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.77.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "c03f3d99-db5c-4fa7-a706-91f6d7da8c8c",
+      "type": "application",
+      "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/license",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "10d5445a-a556-4532-9ff5-8c67412da462",
+      "type": "application",
+      "name": "requirements.txt",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aegis-apache@1.0.0",
+      "type": "library",
+      "name": "aegis-apache",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/aegis-apache@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aegis-bsd@1.0.0",
+      "type": "library",
+      "name": "aegis-bsd",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/aegis-bsd@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aegis-mit@1.0.0",
+      "type": "library",
+      "name": "aegis-mit",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/aegis-mit@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aegis-unknown@1.0.0",
+      "type": "library",
+      "name": "aegis-unknown",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-unknown@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "10d5445a-a556-4532-9ff5-8c67412da462",
+      "dependsOn": [
+        "pkg:pypi/aegis-apache@1.0.0",
+        "pkg:pypi/aegis-bsd@1.0.0",
+        "pkg:pypi/aegis-mit@1.0.0",
+        "pkg:pypi/aegis-unknown@1.0.0"
+      ]
+    },
+    {
+      "ref": "c03f3d99-db5c-4fa7-a706-91f6d7da8c8c",
+      "dependsOn": [
+        "10d5445a-a556-4532-9ff5-8c67412da462"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/aegis-apache@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aegis-bsd@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aegis-mit@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aegis-unknown@1.0.0",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

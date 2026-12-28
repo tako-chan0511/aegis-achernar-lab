@@ -35,3 +35,10 @@ VitePressの組込UIアイコンはLucide由来です。Feather由来部分のMI
 Trivy 0.77.0のヘルプ等は[既存Apache-2.0通知](../licenses/trivy-0.77.0.txt)とともに収録します。
 脆弱性の照合データの出典は各JSONのDataSource・Referencesに保持しています。GitHub Advisory Database等に由来する第三者の長文説明は省略し、CVE・対象版・判定・修正版・CVSS・参照URLを保持しています。
 [GitHub Advisory Databaseと既存CC BY 4.0条件](https://github.com/github/advisory-database/blob/main/LICENSE.md)を参照してください。
+
+
+## Sprint 2で収録した版固定Schema
+
+CycloneDX Specification contributorsのCycloneDX 1.7 Schema閉包（commit `4b3f59453366e27c8073fd24e98bf21ef8892c8e`）は既存のApache-2.0条件で配布します。[公式出典](https://github.com/CycloneDX/specification/tree/4b3f59453366e27c8073fd24e98bf21ef8892c8e)・[既存ライセンス](../licenses/cyclonedx-1.7-Apache-2.0.txt)。SPDX Workgroup / SPDX Specification contributorsのSPDX 2.3 Schema（commit `aadf3b0b8dbbabdb4d880b0fc714255fea436ff7`）は配布元のCC BY 3.0条件を維持します。[公式出典](https://github.com/spdx/spdx-spec/tree/aadf3b0b8dbbabdb4d880b0fc714255fea436ff7)・[既存ライセンス](../licenses/spdx-spec-2.3-CC-BY-3.0.txt)。2026-12-28確認。公式Schemaは原文バイトを保持し、独自成果物のライセンスを適用しません。
+
+公開コピーの管理データ・入力freeze・ファイル一覧の照合ハッシュは匿名化後のバイト列へ再計算します。実行当時のJSON内に埋め込まれたrunner/toolの原本ハッシュは当時の来歴であり、匿名化後のソースのハッシュと区別してください。原本証跡と履歴は研究側で保全しています。

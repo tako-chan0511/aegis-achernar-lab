@@ -1,0 +1,24 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-28T00:00:00Z"
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "aegis-mit",
+      "version": "1.0.0",
+      "bom-ref": "pkg:pypi/aegis-mit@1.0.0",
+      "purl": "pkg:pypi/aegis-mit@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Not-A-License"
+          }
+        }
+      ]
+    }
+  ]
+}

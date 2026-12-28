@@ -1,0 +1,9 @@
+Looking in links: .cache/sprint2-execution/wheels
+Processing ./.cache/sprint2-execution/wheels/jsonschema-4.10.3-py3-none-any.whl (from -r results/sprint2/S2-20261228-02-schema/approved-requirements.txt (line 1))
+Processing ./.cache/sprint2-execution/wheels/attrs-23.2.0-py3-none-any.whl (from -r results/sprint2/S2-20261228-02-schema/approved-requirements.txt (line 2))
+Processing ./.cache/sprint2-execution/wheels/pyrsistent-0.20.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r results/sprint2/S2-20261228-02-schema/approved-requirements.txt (line 3))
+Processing ./.cache/sprint2-execution/wheels/six-1.16.0-py2.py3-none-any.whl (from -r results/sprint2/S2-20261228-02-schema/approved-requirements.txt (line 4))
+Processing ./.cache/sprint2-execution/wheels/rfc3339_validator-0.1.4-py2.py3-none-any.whl (from -r results/sprint2/S2-20261228-02-schema/approved-requirements.txt (line 5))
+Processing ./.cache/sprint2-execution/wheels/rfc3987-1.3.8-py2.py3-none-any.whl (from -r results/sprint2/S2-20261228-02-schema/approved-requirements.txt (line 6))
+Installing collected packages: rfc3987, six, rfc3339-validator, pyrsistent, jsonschema, attrs
+Successfully installed attrs-23.2.0 jsonschema-4.10.3 pyrsistent-0.20.0 rfc3339-validator-0.1.4 rfc3987-1.3.8 six-1.16.0

@@ -1,5 +1,5 @@
 {
-  "source_sha256": "7f73fd4a156c940935baf44ba9e47c6a88c850f5392749d4071b5af01d10f844",
+  "source_sha256": "d11c67d6921e9a9a012cafd0a02d1204373f27352124effd83c19a645d8a2d30",
   "plans": [
     {
       "id": "TP-A",
@@ -30,9 +30,9 @@
         "運用性": "DB切替・監査証跡・保守条件。費用比較はD",
         "再現性": "入力・DB・版・5フィールド比較。実行時コード固定は今後"
       },
-      "result_summary": "固定入力でのSBOM生成・脆弱性検出・同一DB再現を確認。DB初回取得も再試験後の機能評価は合格。",
-      "can_use": "確認した3ライブラリの構成列挙・当時DBによる静的照合。",
-      "limitations": "正式Schema、SPDX比較、精度・優先度、DB搬入復元と更新は未検証。"
+      "result_summary": "Sprint 2対象3 IDは限定合格。CDX1.7正式Schema、SPDX2.3生成・比較、自作グラフ3部品2辺と既知3licenseを確認。",
+      "can_use": "既存3部品の列挙・当時DB照合。Trivy 0.77.0で固定Poetryグラフ3部品2辺、requirements＋隔離metadataで既知3license取得、ネイティブ形式比較。",
+      "limitations": "任意入力の完全性・一般的な精度、性能、DB搬入復元・更新、物理遮断は未検証。"
     },
     {
       "id": "TP-B",
@@ -170,6 +170,8 @@
       "spec_difference": "保存CLIヘルプとの相違を示す記録なし。ただし版固定Web本文は未確認のため、公式仕様への完全適合は未判定。",
       "availability": "当該環境に限り条件付き利用可。別OS・別版との互換性は未判断。",
       "notes": "[環境JSON](../../results/environment.json)；[オンラインversion出力](../../results/sprint1/20261226T080728.845966Z/version.stdout.log)。端末の識別子を機能要件にはしない。",
+      "evaluation_target": "検証基盤",
+      "verification_method": "保存証跡照合",
       "actual_result": "Python 3.12.3、Trivy 0.77.0。環境確認と各version CLIは終了コード0。",
       "history": [
         {
@@ -231,6 +233,8 @@
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "固定テキストの解析に利用可。入力から未記載の依存を補完したとは言えない。",
       "notes": "[元入力](../../samples/python/requirements.txt)；[保存入力](../../results/sprint1/20261226T080728.845966Z/requirements.input.txt)；[チェックサム](../../results/sprint1/20261226T080728.845966Z/sha256sums.txt)。インストールを行う工程は保存コマンド・実装にないが、環境全体の操作監査を証明する項目ではない。",
+      "evaluation_target": "検証基盤",
+      "verification_method": "保存証跡照合",
       "actual_result": "成功3runに入力コピーとチェックサムが存在。初回失敗runにも入力コピーが残る。コピー操作単独の終了コードは記録なし。",
       "history": [
         {
@@ -294,6 +298,8 @@
       "spec_difference": "当時のWeb資料の概要に反する事象は記録されていない。0.77.0の版固定仕様・CycloneDX 1.7正式Schemaへの適合は未判定。",
       "availability": "当該入力での生成は利用可。正式Schema適合を保証しない。",
       "notes": "[B commands](../../results/sprint1/20261226T080728.845966Z/commands.json)；[SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[summary](../../results/sprint1/20261226T080728.845966Z/summary.json)。`$schema`は宣言であり実際の検証記録ではない。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "B・C・Dでgenerate CLIは0、`bomFormat=CycloneDX`、`specVersion=1.7`。",
       "history": [
         {
@@ -357,6 +363,8 @@
       "spec_difference": "当時のWeb資料の概要に反する事象は記録されていない。0.77.0の版固定仕様・CycloneDX 1.7正式Schemaへの適合は未判定。",
       "availability": "確認した3部品の識別に利用可。`inspect()`はpurlの存在のみ検査し、内容の正しさや一意性を一般に検証する実装ではない。",
       "notes": "[SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[部品集計](../../results/sprint1/20261226T080728.845966Z/summary.json)；[実装](../../scripts/run_sprint1.py)。JSON内の実値の保持と自動検査の保証範囲は別。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "componentsは依存ファイル1＋library3の4件。purlは`pkg:pypi/jinja2@2.10.1`、`pkg:pypi/requests@2.19.1`、`pkg:pypi/urllib3@1.24.1`。summary生成済み。専用の観察コマンドの終了コードは記録なし。",
       "history": [
         {
@@ -420,6 +428,8 @@
       "spec_difference": "当時のWeb資料の概要に反する事象は記録されていない。0.77.0の版固定仕様・CycloneDX 1.7正式Schemaへの適合は未判定。",
       "availability": "出力済み辺の基本確認に利用可。完全な推移的依存グラフの正しさは保証しない。",
       "notes": "[dependencies](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[summary](../../results/sprint1/20261226T080728.845966Z/summary.json)；[inspect](../../scripts/run_sprint1.py)。参照検査の成功と依存網羅性を混同しない。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "root→requirements.txt→3libraryの辺があり、libraryのdependsOnは空。成功runのsummaryあり。独立したSchema検査の終了コードはない。",
       "history": [
         {
@@ -453,35 +463,59 @@
       "middle_name": "依存・網羅性",
       "minor": "002",
       "title": "推移的依存・ライセンスの網羅性",
-      "revision": "1",
+      "revision": "2",
       "reference_ids": [
         "REF-TRIVY",
         "REF-CLI",
         "REF-CDX",
-        "REF-PY"
+        "REF-PY",
+        "REF-T077-PY",
+        "REF-CDX17-FIXED",
+        "REF-SPDX23-REL",
+        "REF-T077-LIC",
+        "REF-SPDX23-PKG",
+        "REF-CDX17-LICENSES"
       ],
       "related_plan_ids": [
         "TP-D"
       ],
-      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
+      "expectation_basis": "所有者承認のSprint 2計画。初回実行前に対象3 IDの受入条件を改訂2として固定。",
+      "executed_sprints": [
+        "Sprint 2"
+      ],
+      "planned_sprints": [
+        "Sprint 2"
+      ],
       "scope": "移行項目",
       "observation_ids": [
-        "OBS-0006"
+        "OBS-0006",
+        "OBS-0043"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0006",
+      "final_status": "合格",
+      "final_reason": "改訂2・OBS-0043：両形式のI-LOCKは3library・2辺が独立正解と一致、余分なlibrary間依存なし。I-LICENSEは4library、既知3件MIT/Apache-2.0/BSD-3-Clause一致。欠落対照はCDX空欄、SPDX licenseDeclared/Concluded=NOASSERTIONで取得成功に数えていない。",
+      "selected_observation": "OBS-0043",
       "purpose": "台帳の完全性を判断できるか確認する。精度。",
-      "reference_locator": "T-SBOM・T-PY（当時のlatest参照、2026-12-26）；実機Trivy 0.77.0／CycloneDX 1.7",
-      "preconditions": "現入力には推移的依存の正解一覧・導入済みsite-packagesがない。",
-      "procedure": "提案（未実行）: 公開・自作の完全性を定義したロックデータを準備し、依存辺・ライセンス期待値と出力を比較する。",
-      "expected": "正解データに対する欠落と理由を特定できる。現入力だけでは完全性を合格判定しない。",
-      "spec_difference": "T-PYで記録された入力制約と整合する観察。ライセンス欠落をTrivyの仕様違反と判定する根拠はない。",
-      "availability": "完全な台帳としての利用は未判断。記載済み部品の列挙に用途を限定する。",
-      "notes": "[既存SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[生成警告](../../results/sprint1/20261226T081049.248896Z/generate.stderr.log)。追加候補F-01。",
-      "actual_result": "既存SBOMにライセンス情報なし、library間の辺は空。Dのstderrにsite-packages未発見とlicense検出skip。網羅性の比較試験は未実行・終了コードなし。",
+      "reference_locator": "REF-TRIVY；REF-CLI；REF-CDX；REF-PY；REF-T077-PY；REF-CDX17-FIXED；REF-SPDX23-REL；REF-T077-LIC；REF-SPDX23-PKG；REF-CDX17-LICENSES（版固定資料・確認日・本文SHA-256は参照データ）",
+      "preconditions": "Trivy 0.77.0、Python 3.12.3。固定自作入力・独立正解・Schema閉包はsamples/sprint2/freeze-v2.json。厳密format補助依存は所有者承認後に専用venvへ指定版で導入済み、pip check成功。",
+      "procedure": "推移的依存関係の検出：requirements単独は記載された依存の列挙に限られるという基準を確認する。 I-LOCKの同一入力から2形式を生成し、直接alphaと推移beta/gamma、2本のlibrary間依存辺を正解と比較する。 部品の列挙と依存グラフの保持を別々に判定し、未対応・入力不足・検出欠落の原因を記録する。 ライセンス情報の取得：VIRTUAL_ENVを自作入力の隔離metadataへ子プロセス内だけ指定し、--scanners licenseで2形式を生成する。 既知3部品のLicense-Expressionと出力licenseを照合し、4番目の欠落対照が未知・未記載として区別されることを確認する。 抽出元・生値・正規化値・未知理由・警告と利用条件を保存し、依存ファイル形式ごとの対応差を説明する。",
+      "expected": "推移的依存関係の検出：I-LOCKの既知3libraryと2辺が両形式で保持され、余分なlibrary間依存がない。 requirementsの件数一致を推移的依存の網羅性と呼ばない。自作固定グラフの読取り範囲に結論を限定する。 ライセンス情報の取得：既知3部品のMIT・Apache-2.0・BSD-3-Clauseが識別可能で、入力にないライセンスを別環境から混入させない。 欠落対照の空／NOASSERTION等を取得成功と数えず、欠落と理由を報告する。Poetry lock単独のライセンス取得は公式非対応条件として区別する。",
+      "spec_difference": "版固定公式資料と自作入力範囲で照合。自作固定データで差分0。Poetry単独のlicense取得非対応、requirements単独から未記載の推移依存を補完しない条件を維持。",
+      "availability": "条件付き利用可。自作Poetry固定グラフの列挙・依存辺、pip requirements＋一致するmetadataによるlicense取得に限定。一般の依存解決精度・全ライセンス・利用権の認定は未検証。",
+      "notes": "[既存SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[生成警告](../../results/sprint1/20261226T081049.248896Z/generate.stderr.log)。追加候補F-01。 [Sprint 2実機報告](../verification/sprint2-report.md)。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
+      "expectation_revisions": [
+        {
+          "revision": "1",
+          "expected": "正解データに対する欠落と理由を特定できる。現入力だけでは完全性を合格判定しない。",
+          "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+          "preconditions": "現入力には推移的依存の正解一覧・導入済みsite-packagesがない。",
+          "procedure": "提案（未実行）: 公開・自作の完全性を定義したロックデータを準備し、依存辺・ライセンス期待値と出力を比較する。",
+          "recorded_at": "2026-12-28T03:49:41.237061+00:00",
+          "reason": "承認済みSprint 2受入条件の適用前の履歴保存。過去実行条件は不変。"
+        }
+      ],
+      "actual_result": "両形式のI-LOCKは3library・2辺が独立正解と一致、余分なlibrary間依存なし。I-LICENSEは4library、既知3件MIT/Apache-2.0/BSD-3-Clause一致。欠落対照はCDX空欄、SPDX licenseDeclared/Concluded=NOASSERTIONで取得成功に数えていない。",
       "history": [
         {
           "id": "OBS-0006",
@@ -503,6 +537,132 @@
           "success_conditions": "",
           "expectation_revision": "1",
           "organized_in": "Sprint 1の2026-12-27事後整理"
+        },
+        {
+          "id": "OBS-0043",
+          "case_id": "TP-A-02-02-002",
+          "legacy_id": null,
+          "observed_at": "2026-12-28T03:58:33.366097+00:00",
+          "sprint": "Sprint 2",
+          "kind": "承認済み計画の実機CLI・独立正解照合（Schemaの検証器不足を別記）",
+          "status": "合格",
+          "result": "両形式のI-LOCKは3library・2辺が独立正解と一致、余分なlibrary間依存なし。I-LICENSEは4library、既知3件MIT/Apache-2.0/BSD-3-Clause一致。欠落対照はCDX空欄、SPDX licenseDeclared/Concluded=NOASSERTIONで取得成功に数えていない。",
+          "evidence": "[実行・全工程終了コード](../../results/sprint2/S2-20261228-01/execution.json)；[Schema・対照](../../results/sprint2/S2-20261228-01/schema-validation.json)；[独立正解との差分](../../results/sprint2/S2-20261228-01/comparison.json)；[入力freeze](../../results/sprint2/S2-20261228-01/input-freeze.json)",
+          "run_ids": [
+            "S2-20261228-01"
+          ],
+          "cause_type": "入力・環境条件",
+          "cause": "旧入力には正解グラフとmetadataがなく、網羅性を判定できなかった。",
+          "change": "承認済みの自作poetry.lock/pyproject.toml、requirementsと隔離METADATAを追加し、子プロセスのVIRTUAL_ENVだけ指定。",
+          "success_conditions": "固定oracleの3部品2辺と、別入力の既知3license・欠落1件を両形式で確認。",
+          "expectation_revision": "2",
+          "expected_snapshot": "推移的依存関係の検出：I-LOCKの既知3libraryと2辺が両形式で保持され、余分なlibrary間依存がない。 requirementsの件数一致を推移的依存の網羅性と呼ばない。自作固定グラフの読取り範囲に結論を限定する。 ライセンス情報の取得：既知3部品のMIT・Apache-2.0・BSD-3-Clauseが識別可能で、入力にないライセンスを別環境から混入させない。 欠落対照の空／NOASSERTION等を取得成功と数えず、欠落と理由を報告する。Poetry lock単独のライセンス取得は公式非対応条件として区別する。",
+          "evidence_files": [
+            {
+              "path": "results/sprint2/S2-20261228-01/checksums.json",
+              "sha256": "8531002f80579e3d8dab6326ef9b4247e56df002b0359f6f7610d597fbd039ea"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/comparison.json",
+              "sha256": "3534c574f3ed8442a611941bf1b764cd545050ac0785b942e56dd6fe8bd86246"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/execution.json",
+              "sha256": "e9f153be52aee072b01b436755add7d74a6b8ab6917c074669549684b630ffd0"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/input-freeze.json",
+              "sha256": "934f87d424e556abc68292f59ee9982e079211f69a2f146db477b20560cc8479"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/legacy.cdx.json",
+              "sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.cdx.json",
+              "sha256": "4b4fb70fab5129237c2e9a609cc8e0d30d4b43df0dfbb49a7c4fa9da107441c3"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.cdx.normalized.json",
+              "sha256": "297e25a0ae3612bb22b9093ac978eef84f474d284fcbc811ad14355afec993e5"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.cdx.stderr.log",
+              "sha256": "017abb7c36ba3d16d1de187e3252236bc160fc391e4b5def9a2a93a27a0f467f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.cdx.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.spdx.json",
+              "sha256": "26e25377ea8d43c8b9a4046f9f3b4af9bf5913609b67260ad2f48ec10076540b"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.spdx.normalized.json",
+              "sha256": "af7c886330348b077351b27f3fe18e0463e3718af8badfa0a0eae7ec1db31c2f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.spdx.stderr.log",
+              "sha256": "017abb7c36ba3d16d1de187e3252236bc160fc391e4b5def9a2a93a27a0f467f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.spdx.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.cdx.json",
+              "sha256": "adb450ad0faea1cb1e6caad20be7d13a7360183cc04743cf88aa82e42533d12f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.cdx.normalized.json",
+              "sha256": "68161e3f35eb79898311c046c147898cb4e94cd9d251edd7845dc6240b43d72f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.cdx.stderr.log",
+              "sha256": "c99b2d56e19591a07b683a1dea4d74474435bbad3e00c559bfb509875c62fc60"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.cdx.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.spdx.json",
+              "sha256": "47f0e1a8fd8dce8b1129b5a8900bf7f2696c6eaa0422b282e6da5245b3fb37f2"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.spdx.normalized.json",
+              "sha256": "fb6cacd15ad9b825be32cb10f26bc225fe9c8e5f1d56f42b1c7c0e4409ed1fd8"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.spdx.stderr.log",
+              "sha256": "c99b2d56e19591a07b683a1dea4d74474435bbad3e00c559bfb509875c62fc60"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.spdx.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/management-at-start.json",
+              "sha256": "5f18f90b92fbad6fe018ad9f2d3dacb9a6bc82d0024a291cd00737fdfb6efbee"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/oracle.json",
+              "sha256": "0d7d566e1f5835f174dca34916e473a4020f52e870c3e048257c98779dda08f4"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/runner-source.py",
+              "sha256": "707422c7053df6d35aca336f0e77f28ca2e7795f1d5625e2907333ced6af6d76"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/schema-validation.json",
+              "sha256": "40bc5f2b3102c51d045ab868c637cfd2df5206b0d5bbe63b9b652645b2400ace"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/version.stdout.log",
+              "sha256": "64b2398a1191f37ec4021ba799444e1b7a31e0451f6ec7a2f4adb130b5934b00"
+            }
+          ]
         }
       ]
     },
@@ -515,35 +675,59 @@
       "middle_name": "正式Schema",
       "minor": "001",
       "title": "正式JSON Schema適合",
-      "revision": "1",
+      "revision": "2",
       "reference_ids": [
         "REF-TRIVY",
         "REF-CLI",
         "REF-CDX",
-        "REF-PY"
+        "REF-PY",
+        "REF-CDX17-FIXED",
+        "REF-CDX17-DEFS",
+        "REF-CDX17-JSF",
+        "REF-CDX17-LICENSES",
+        "REF-JSONSCHEMA410"
       ],
       "related_plan_ids": [
         "TP-D"
       ],
-      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
+      "expectation_basis": "所有者承認のSprint 2計画。初回実行前に対象3 IDの受入条件を改訂2として固定。",
+      "executed_sprints": [
+        "Sprint 2"
+      ],
+      "planned_sprints": [
+        "Sprint 2"
+      ],
       "scope": "移行項目",
       "observation_ids": [
-        "OBS-0007"
+        "OBS-0007",
+        "OBS-0042",
+        "OBS-0045"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0007",
+      "final_status": "合格",
+      "final_reason": "改訂2・OBS-0045：専用venvの承認済み固定6依存とpip check成功。5種類のformat登録、正常1・異常5のSchema対照、各formatの正常／異常対照が全成功。保存CDX3件・SPDX2件の正式Schemaエラー0。初回と同一freeze・期待値改訂2、Trivy生成の再実行なし。",
+      "selected_observation": "OBS-0045",
       "purpose": "宣言された形式への適合を独立に検証する。機能性・精度。",
-      "reference_locator": "C-SCHEMA（CycloneDX 1.7、宣言URLのみ保存）；L-CODE",
-      "preconditions": "既存SBOMの`$schema`は1.7を指す。Schema本体・参照先一式・検証器・検証器版は未固定。",
-      "procedure": "提案（未実行）: 対象Schema・参照を固定し、選定済み検証器で有効／無効な自作データと保存SBOMを検証する。追加導入は事前相談。",
-      "expected": "対象版の正式Schemaに対する成功／失敗とエラー位置を記録できる。",
-      "spec_difference": "正式Schemaとの差異は未判定。`$schema`宣言と`inspect()`の成功は適合証明ではない。",
-      "availability": "正式適合を前提とする相互運用は未判断。",
-      "notes": "[Schema宣言](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[検査範囲](../../results/sprint1/20261226T080728.845966Z/summary.json)。追加候補F-01。",
-      "actual_result": "JSON読取・独自の基本検査のみ実施。正式Schema検証のログ・終了コードはない。",
+      "reference_locator": "REF-TRIVY；REF-CLI；REF-CDX；REF-PY；REF-CDX17-FIXED；REF-CDX17-DEFS；REF-CDX17-JSF；REF-CDX17-LICENSES；REF-JSONSCHEMA410（版固定資料・確認日・本文SHA-256は参照データ）",
+      "preconditions": "Trivy 0.77.0、Python 3.12.3。固定自作入力・独立正解・Schema閉包はsamples/sprint2/freeze-v2.json。厳密format補助依存は所有者承認後に専用venvへ指定版で導入済み、pip check成功。",
+      "procedure": "CycloneDXの正式Schema適合：公式Schemaと参照先の取得元・コミット・SHA-256を照合する。 レビュー済みプロファイルでローカル参照だけを許可し、Schema自体の検査と正負対照を先に実行する。 コピーした保存SBOMと、後続の同版生成SBOMへ適用し、コマンド・終了コード・JSONパス・エラー内容を保存する。",
+      "expected": "CycloneDXの正式Schema適合：正常対照が成功し、必須項目欠落・型違反・不正timestamp等の負例が予定どおり失敗する。 CycloneDX 1.7の生成物が版固定Schemaに適合することを独立検証する。失敗時は差異・位置・利用制約を記録して未達とする。 必須formatを実際に検査できることを確認する。未登録format・未解決参照・JSON読取だけでは合格としない。",
+      "spec_difference": "保存CDX3件の正式1.7 Schemaエラー0。初回の検証器不足は解消。検証器が実装するformat検査範囲に限定。",
+      "availability": "条件付き利用可。固定CycloneDX 1.7 Schema閉包とDraft7Validator/FormatChecker、承認済み専用venvの範囲で正式適合を確認。Schema適合は部品・依存・licenseの一般的な完全性を保証しない。",
+      "notes": "[Schema宣言](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[検査範囲](../../results/sprint1/20261226T080728.845966Z/summary.json)。追加候補F-01。 [Sprint 2実機報告](../verification/sprint2-report.md)。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
+      "expectation_revisions": [
+        {
+          "revision": "1",
+          "expected": "対象版の正式Schemaに対する成功／失敗とエラー位置を記録できる。",
+          "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+          "preconditions": "既存SBOMの`$schema`は1.7を指す。Schema本体・参照先一式・検証器・検証器版は未固定。",
+          "procedure": "提案（未実行）: 対象Schema・参照を固定し、選定済み検証器で有効／無効な自作データと保存SBOMを検証する。追加導入は事前相談。",
+          "recorded_at": "2026-12-28T03:49:41.237061+00:00",
+          "reason": "承認済みSprint 2受入条件の適用前の履歴保存。過去実行条件は不変。"
+        }
+      ],
+      "actual_result": "専用venvの承認済み固定6依存とpip check成功。5種類のformat登録、正常1・異常5のSchema対照、各formatの正常／異常対照が全成功。保存CDX3件・SPDX2件の正式Schemaエラー0。初回と同一freeze・期待値改訂2、Trivy生成の再実行なし。",
       "history": [
         {
           "id": "OBS-0007",
@@ -564,6 +748,298 @@
           "success_conditions": "",
           "expectation_revision": "1",
           "organized_in": "Sprint 1の2026-12-27事後整理"
+        },
+        {
+          "id": "OBS-0042",
+          "case_id": "TP-A-02-03-001",
+          "legacy_id": null,
+          "observed_at": "2026-12-28T03:58:33.366097+00:00",
+          "sprint": "Sprint 2",
+          "kind": "承認済み計画の実機CLI・独立正解照合（Schemaの検証器不足を別記）",
+          "status": "不合格",
+          "result": "固定Schema閉包の構造検査では保存SBOMと新規4生成物にエラー0。ただしdate-time・uri・iri-referenceが未登録で、不正timestamp/IRI対照を拒否できず、厳密profile_ready=false。正式Schemaの受入条件は未達。",
+          "evidence": "[実行・全工程終了コード](../../results/sprint2/S2-20261228-01/execution.json)；[Schema・対照](../../results/sprint2/S2-20261228-01/schema-validation.json)；[独立正解との差分](../../results/sprint2/S2-20261228-01/comparison.json)；[入力freeze](../../results/sprint2/S2-20261228-01/input-freeze.json)",
+          "run_ids": [
+            "S2-20261228-01"
+          ],
+          "cause_type": "検証器の環境不足",
+          "cause": "既存jsonschema環境の追加format補助依存不足。Trivy出力のSchema違反が確認されたわけではない。",
+          "change": "追加6依存の固定版・導入理由を提示済み。事前承認がないため未導入。",
+          "success_conditions": "厳密format不足の解消・正負対照成功・全対象Schema検証エラー0",
+          "expectation_revision": "2",
+          "expected_snapshot": "CycloneDXの正式Schema適合：正常対照が成功し、必須項目欠落・型違反・不正timestamp等の負例が予定どおり失敗する。 CycloneDX 1.7の生成物が版固定Schemaに適合することを独立検証する。失敗時は差異・位置・利用制約を記録して未達とする。 必須formatを実際に検査できることを確認する。未登録format・未解決参照・JSON読取だけでは合格としない。",
+          "evidence_files": [
+            {
+              "path": "results/sprint2/S2-20261228-01/checksums.json",
+              "sha256": "8531002f80579e3d8dab6326ef9b4247e56df002b0359f6f7610d597fbd039ea"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/comparison.json",
+              "sha256": "3534c574f3ed8442a611941bf1b764cd545050ac0785b942e56dd6fe8bd86246"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/execution.json",
+              "sha256": "e9f153be52aee072b01b436755add7d74a6b8ab6917c074669549684b630ffd0"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/input-freeze.json",
+              "sha256": "934f87d424e556abc68292f59ee9982e079211f69a2f146db477b20560cc8479"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/legacy.cdx.json",
+              "sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.cdx.json",
+              "sha256": "4b4fb70fab5129237c2e9a609cc8e0d30d4b43df0dfbb49a7c4fa9da107441c3"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.cdx.normalized.json",
+              "sha256": "297e25a0ae3612bb22b9093ac978eef84f474d284fcbc811ad14355afec993e5"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.cdx.stderr.log",
+              "sha256": "017abb7c36ba3d16d1de187e3252236bc160fc391e4b5def9a2a93a27a0f467f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.cdx.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.spdx.json",
+              "sha256": "26e25377ea8d43c8b9a4046f9f3b4af9bf5913609b67260ad2f48ec10076540b"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.spdx.normalized.json",
+              "sha256": "af7c886330348b077351b27f3fe18e0463e3718af8badfa0a0eae7ec1db31c2f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.spdx.stderr.log",
+              "sha256": "017abb7c36ba3d16d1de187e3252236bc160fc391e4b5def9a2a93a27a0f467f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.spdx.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.cdx.json",
+              "sha256": "adb450ad0faea1cb1e6caad20be7d13a7360183cc04743cf88aa82e42533d12f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.cdx.normalized.json",
+              "sha256": "68161e3f35eb79898311c046c147898cb4e94cd9d251edd7845dc6240b43d72f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.cdx.stderr.log",
+              "sha256": "c99b2d56e19591a07b683a1dea4d74474435bbad3e00c559bfb509875c62fc60"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.cdx.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.spdx.json",
+              "sha256": "47f0e1a8fd8dce8b1129b5a8900bf7f2696c6eaa0422b282e6da5245b3fb37f2"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.spdx.normalized.json",
+              "sha256": "fb6cacd15ad9b825be32cb10f26bc225fe9c8e5f1d56f42b1c7c0e4409ed1fd8"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.spdx.stderr.log",
+              "sha256": "c99b2d56e19591a07b683a1dea4d74474435bbad3e00c559bfb509875c62fc60"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.spdx.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/management-at-start.json",
+              "sha256": "5f18f90b92fbad6fe018ad9f2d3dacb9a6bc82d0024a291cd00737fdfb6efbee"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/oracle.json",
+              "sha256": "0d7d566e1f5835f174dca34916e473a4020f52e870c3e048257c98779dda08f4"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/runner-source.py",
+              "sha256": "707422c7053df6d35aca336f0e77f28ca2e7795f1d5625e2907333ced6af6d76"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/schema-validation.json",
+              "sha256": "40bc5f2b3102c51d045ab868c637cfd2df5206b0d5bbe63b9b652645b2400ace"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/version.stdout.log",
+              "sha256": "64b2398a1191f37ec4021ba799444e1b7a31e0451f6ec7a2f4adb130b5934b00"
+            }
+          ]
+        },
+        {
+          "id": "OBS-0045",
+          "case_id": "TP-A-02-03-001",
+          "legacy_id": null,
+          "observed_at": "2026-12-28T06:01:33.650239+00:00",
+          "sprint": "Sprint 2",
+          "kind": "専用venvによる保存出力の正式Schema再検証（Trivy再実行なし）",
+          "status": "合格",
+          "result": "専用venvの承認済み固定6依存とpip check成功。5種類のformat登録、正常1・異常5のSchema対照、各formatの正常／異常対照が全成功。保存CDX3件・SPDX2件の正式Schemaエラー0。初回と同一freeze・期待値改訂2、Trivy生成の再実行なし。",
+          "evidence": "[再検証](../../results/sprint2/S2-20261228-02-schema/schema-validation.json)；[コマンド・版](../../results/sprint2/S2-20261228-02-schema/execution.json)；[pip check](../../results/sprint2/S2-20261228-02-schema/pip-check.stdout.log)；[異常formatのエラー内容](../../results/sprint2/S2-20261228-02-schema/format-error-details.json)",
+          "run_ids": [
+            "S2-20261228-02-schema"
+          ],
+          "cause_type": "検証器の環境不足の解消",
+          "cause": "初回は日時・URI/IRIの検証器依存が不足。",
+          "change": "所有者の明示承認後、固定6依存を専用venvだけへ導入し同じ入力と期待値で再検証。",
+          "success_conditions": "pip check終了0、format未登録0、全正負対照成功、保存出力の正式Schemaエラー0。",
+          "expectation_revision": "2",
+          "expected_snapshot": "CycloneDXの正式Schema適合：正常対照が成功し、必須項目欠落・型違反・不正timestamp等の負例が予定どおり失敗する。 CycloneDX 1.7の生成物が版固定Schemaに適合することを独立検証する。失敗時は差異・位置・利用制約を記録して未達とする。 必須formatを実際に検査できることを確認する。未登録format・未解決参照・JSON読取だけでは合格としない。",
+          "evidence_files": [
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/approved-requirements.txt",
+              "sha256": "063cdba7b449b82d1f0cd00c1f84b23a4575f18d8d78d6c296b2e5477fc65602"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/checksums.json",
+              "sha256": "183da59b16bbda26d2cb2977464411881d627bbbaa7a2a12b431c884dc0ca26f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/download-attrs.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/download-attrs.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/download-jsonschema.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/download-jsonschema.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/download-pyrsistent.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/download-pyrsistent.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/download-rfc3339-validator.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/download-rfc3339-validator.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/download-rfc3987.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/download-rfc3987.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/download-six.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/download-six.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/execution.json",
+              "sha256": "914e5c2572eebbded59765e60efec7f1c8d98564a567d54bcfeb0cd6b2e20cfd"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/format-error-details.json",
+              "sha256": "3c66529a60a2e44343376274c5211e97aaf1f9ea2ac8956cc2c1decb82e6e5fc"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/freeze-v2.json",
+              "sha256": "934f87d424e556abc68292f59ee9982e079211f69a2f146db477b20560cc8479"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/install.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/install.stdout.log",
+              "sha256": "f6264386b5cefeb462470f532f72c7b1e09bebc81c78116b6dbb14c1c621cd5f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/installation.json",
+              "sha256": "4a782449cff5ba287fa9554efbaa1b3ce985c9218da19555fe783f8a04fdb299"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/legacy.cdx.json",
+              "sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/license.cdx.json",
+              "sha256": "4b4fb70fab5129237c2e9a609cc8e0d30d4b43df0dfbb49a7c4fa9da107441c3"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/license.spdx.json",
+              "sha256": "26e25377ea8d43c8b9a4046f9f3b4af9bf5913609b67260ad2f48ec10076540b"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/lock.cdx.json",
+              "sha256": "adb450ad0faea1cb1e6caad20be7d13a7360183cc04743cf88aa82e42533d12f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/lock.spdx.json",
+              "sha256": "47f0e1a8fd8dce8b1129b5a8900bf7f2696c6eaa0422b282e6da5245b3fb37f2"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/oracle.json",
+              "sha256": "0d7d566e1f5835f174dca34916e473a4020f52e870c3e048257c98779dda08f4"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/pip-check.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/pip-check.stdout.log",
+              "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/recheck.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/recheck.stdout.log",
+              "sha256": "973b487c9f1d67ad08ed77d4eb1054e49a1cfde4087a080756ae3671a96425c9"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/recheck_sprint2_schema.py",
+              "sha256": "8cc8e5d225bb04516e74420bab34cb165b04f2d70080f2cd3570329006335f4e"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/run_sprint2.py",
+              "sha256": "d50be331ee3f417143d620c8e3d15f23d66e2d517a9b7bd8d944f6bd57b55441"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/schema-validation.json",
+              "sha256": "b78711fa86ddede1afed42f24370ede3b64519798a1734547e61fb86a18442d0"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/venv.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/venv.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-02-schema/wheel-provenance.json",
+              "sha256": "b9e1c46d6d6eb98ea45e2ede112da0e45dd5df1ed5c5d0c58a6813b305304869"
+            }
+          ]
         }
       ]
     },
@@ -604,6 +1080,8 @@
       "spec_difference": "保存CLIヘルプとの相違を示す記録なし。ただし版固定Web本文は未確認のため、公式仕様への完全適合は未判定。",
       "availability": "当時の入力・DBに対する静的照合は利用可。検出精度・到達可能性・安全性の認定には使わない。",
       "notes": "[scan](../../results/sprint1/20261226T080728.845966Z/scan.json)；[集計](../../results/sprint1/20261226T080728.845966Z/summary.json)；[commands](../../results/sprint1/20261226T080728.845966Z/commands.json)。`--exit-code 0`と検出なしは同義ではない。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "scan CLIは0。23レコード・一意ID23、HIGH8・MEDIUM15、Jinja2 5・requests5・urllib3 13。",
       "history": [
         {
@@ -665,6 +1143,8 @@
       "spec_difference": "当時のWeb資料の概要に反する事象は記録されていない。0.77.0の版固定仕様・CycloneDX 1.7正式Schemaへの適合は未判定。",
       "availability": "台帳と評価結果を分けて保存する方式は条件付き利用可。SBOM形式自体が脆弱性を格納できないという意味ではない。",
       "notes": "[SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[scan](../../results/sprint1/20261226T080728.845966Z/scan.json)；[生成ログ](../../results/sprint1/20261226T080728.845966Z/generate.stderr.log)。安全性の独立評価ではない。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "SBOMのvulnerabilitiesは空配列、別scanは23件。generate・scan CLIとも0。",
       "history": [
         {
@@ -727,6 +1207,8 @@
       "spec_difference": "CVSS採点計算自体は検証していない。採点元の異なる値を仕様違反とは判定しない。対象版仕様への適合は未判定。",
       "availability": "出所の追跡に利用可。単一CVSS値や修正版1件から全体の対応優先度・推奨版を確定しない。",
       "notes": "[CVSS・FixedVersion](../../results/sprint1/20261226T080728.845966Z/scan.json)の`CVSS.ghsa.V3Score`・`CVSS.ghsa.V40Score`・`CVSS.redhat.V3Score`；[当時の考察](../verification/sprint1-trivy.md#脆弱性検出)。追加の個別影響調査はF-05。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "23件のSeveritySourceはghsa。CVE-2020-28493にGHSA v3.1=5.3・v4.0=6.9、Red Hat v3.1=7.5が併存。CVE-2018-18074のFixedVersionは2.20.0。scan CLIは0、観察専用コマンドの終了コードは記録なし。",
       "history": [
         {
@@ -786,6 +1268,8 @@
       "spec_difference": "公式仕様との精度差は未判定。件数一致は精度保証ではない。",
       "availability": "精度を条件とする自動判断への利用可否は未判断。",
       "notes": "[観測した検出](../../results/sprint1/20261226T080728.845966Z/scan.json)。正解データ・指標の設計が先行条件。F-05。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "23件検出と保存のみ。再現一致はあるが、精度評価の実行ID・終了コード・正解表はない。",
       "history": [
         {
@@ -845,6 +1329,8 @@
       "spec_difference": "DBのFixedVersionは観測値。安全な推奨版や環境別の修正保証との差異は未判定。",
       "availability": "自動修正・本番への適用判断は未判断。",
       "notes": "[修正版情報](../../results/sprint1/20261226T080728.845966Z/scan.json)；[残課題](../verification/sprint1-report.md#_7-問題点・制約事項・残課題)。F-05。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "HIGH/MEDIUMの整理まで。環境別優先順位・修正版導入・解消・互換性の試験記録なし。",
       "history": [
         {
@@ -908,6 +1394,8 @@
       "spec_difference": "環境制約による正常系未達。Trivyの仕様違反や、計画済み通信遮断試験の成功とは扱わない。",
       "availability": "通信許可・専用キャッシュというBの条件では取得可能。AのDNS制限下では取得不可。閉域搬入・復元・異世代更新・真正性は別項目で未検証。",
       "notes": "[A commands](../../results/sprint1/20261226T080703.289610Z/commands.json)；[失敗stderr](../../results/sprint1/20261226T080703.289610Z/download-db.stderr.log)。上位スクリプト自身の終了コードはcommands.jsonには格納されていない。失敗の観察と自動エラー処理の網羅試験は別。；再試行のDB情報・ログは対応履歴一覧と旧ID対応表を参照。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "取得CLI0。配布ログはmirror.gcr.io/aquasec/trivy-db:2、Schema2。UpdatedAt=2026-12-26T01:21:17.553551056Z、DownloadedAt=2026-12-26T08:08:10.091715294Z。",
       "history": [
         {
@@ -990,6 +1478,8 @@
       "spec_difference": "保存CLIヘルプとの相違を示す記録なし。ただし版固定Web本文は未確認のため、公式仕様への完全適合は未判定。",
       "availability": "既存DBでの限定再現は条件付き利用可。全JSONのバイト一致、CVSS全項目一致、通信ゼロは未確認。",
       "notes": "[C commands](../../results/sprint1/20261226T080916.554433Z/commands.json)；[C summary](../../results/sprint1/20261226T080916.554433Z/summary.json)；[B scan](../../results/sprint1/20261226T080728.845966Z/scan.json)；[C scan](../../results/sprint1/20261226T080916.554433Z/scan.json)；[比較](../../results/replay-comparison.json)。UUID・生成日時を比較から除いた事後基準である。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "Cの全CLIは0。比較JSONにfindings_equal=true、database_sha256_equal=true、finding_count=23。DB SHA-256は`2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5`。比較コマンド自体の詳細ログはない。",
       "history": [
         {
@@ -1051,6 +1541,8 @@
       "spec_difference": "当時の公式概要と搬入案の版固定互換性は未判定。",
       "availability": "閉域網の搬入・復元方式としての利用可否は未判断。",
       "notes": "[搬入手順案](../verification/sprint1-trivy.md#db取得・更新と閉域網)；[当時DB情報](../../results/sprint1/20261226T080728.845966Z/db-metadata.json)。ハッシュだけで真正性は保証しない。F-03。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "実行ID・復元ログなし。既存DBの同一キャッシュでの再実行は代替しない。",
       "history": [
         {
@@ -1111,6 +1603,8 @@
       "spec_difference": "NextUpdateやdownload-db-onlyの存在は更新試験の実施証明ではない。",
       "availability": "継続更新方式の利用可否は未判断。",
       "notes": "[同一DB比較](../../results/replay-comparison.json)。F-03。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "初回取得と更新抑止再実行のみ。異なるDB世代の更新試験はない。",
       "history": [
         {
@@ -1169,6 +1663,8 @@
       "spec_difference": "ロールバック仕様・互換性の版固定確認も未実施。",
       "availability": "ロールバック方式の利用可否は未判断。",
       "notes": "[既存の運用上の課題](../verification/sprint1-trivy.md#db取得・更新と閉域網)。F-03。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "切替・復帰のコマンド、実行ID、終了コードなし。",
       "history": [
         {
@@ -1202,7 +1698,8 @@
       "title": "物理的な通信遮断での実行",
       "revision": "1",
       "reference_ids": [
-        "REF-PENDING"
+        "REF-AIR",
+        "REF-CLI"
       ],
       "related_plan_ids": [],
       "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
@@ -1213,16 +1710,18 @@
         "OBS-0019"
       ],
       "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "final_reason": "通信遮断・通信観測の実行証跡がなく未検証を維持。既存runの更新抑止引数や初回DNS失敗を完全遮断の成功証跡としない。",
       "selected_observation": "OBS-0019",
       "purpose": "完全閉域想定を更新抑止オプションと区別する。閉域網適合性。",
-      "reference_locator": "T-AIR・T-CLI（当時参照）；実機Trivy 0.77.0、遮断条件未定",
+      "reference_locator": "REF-AIR（旧T-AIR：2026-12-26当時latest）・REF-CLI（旧T-CLI：保存済みTrivy 0.77.0ヘルプ）。0.77.0版固定本文・遮断条件は未確定。",
       "preconditions": "DB等の事前搬入と、許可された隔離環境・遮断確認手段が必要。既存環境の設定変更を行わない。",
       "procedure": "提案（未実行）: 独立した試験計画で遮断を確認し、準備済み資材で生成・scanを実行、通信観測と終了コードを保存する。",
       "expected": "遮断条件・観測範囲が明確で、外部通信なしに必要機能が完了する。",
       "spec_difference": "`--offline-scan`単体やskip系オプションを完全閉域保証と解釈しない。",
       "availability": "完全閉域環境での利用可否は未判断。",
       "notes": "[更新抑止引数](../../results/sprint1/20261226T080916.554433Z/commands.json)；[既存の制約](../verification/sprint1-trivy.md#db取得・更新と閉域網)。F-04。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "Cは更新抑止オプションのみ。通信キャプチャ・遮断証跡なし。AのDNS失敗は完全遮断試験ではない。",
       "history": [
         {
@@ -1283,6 +1782,8 @@
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "生成のみの用途で利用可。scan未実施なので脆弱性なしとは判定しない。",
       "notes": "[D commands](../../results/sprint1/20261226T081049.248896Z/commands.json)；[D summary](../../results/sprint1/20261226T081049.248896Z/summary.json)；[D checksums](../../results/sprint1/20261226T081049.248896Z/sha256sums.txt)。単体のgenerate検査とはS1-05-02-002で区別。",
+      "evaluation_target": "自作ツール",
+      "verification_method": "CLI・結合試験",
       "actual_result": "DのCLI2件は0。summary.mode=generate、finding_count=0、database項目なし、scanコマンド・scan.jsonなし。",
       "history": [
         {
@@ -1343,6 +1844,8 @@
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "集計処理に限定して条件付き利用可。すべての深刻度・重複パターンを網羅しない。",
       "notes": "[テスト関数](../../tests/test_sprint1.py)の`test_findings_and_severity_are_counted`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+      "evaluation_target": "自作ツール",
+      "verification_method": "単体テスト",
       "actual_result": "戻り値に対する3assertがok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
       "history": [
         {
@@ -1401,6 +1904,8 @@
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "scan省略を許容する単体処理に利用可。CLIモード実行とは別。",
       "notes": "[テスト関数](../../tests/test_sprint1.py)の`test_generation_alone_is_allowed`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+      "evaluation_target": "自作ツール",
+      "verification_method": "単体テスト",
       "actual_result": "戻り値のfinding_countのassertがok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
       "history": [
         {
@@ -1459,6 +1964,8 @@
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "この空配列形の拒否は利用可。すべての空・欠損形式を網羅しない。",
       "notes": "[テスト関数](../../tests/test_sprint1.py)の`test_empty_scan_does_not_meet_detection_goal`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+      "evaluation_target": "自作ツール",
+      "verification_method": "単体テスト",
       "actual_result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
       "history": [
         {
@@ -1517,6 +2024,8 @@
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "全件不一致の拒否は利用可。一部一致と無関係なレコードが混在するときの厳密な全件整合性は保証しない。",
       "notes": "[テスト関数](../../tests/test_sprint1.py)の`test_unrelated_findings_do_not_meet_detection_goal`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+      "evaluation_target": "自作ツール",
+      "verification_method": "単体テスト",
       "actual_result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
       "history": [
         {
@@ -1575,6 +2084,8 @@
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "この部品欠落の検出は利用可。全必須フィールドや全欠落パターンを網羅しない。",
       "notes": "[テスト関数](../../tests/test_sprint1.py)の`test_missing_input_component_is_rejected`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+      "evaluation_target": "自作ツール",
+      "verification_method": "単体テスト",
       "actual_result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
       "history": [
         {
@@ -1633,6 +2144,8 @@
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "この未定義参照の拒否は利用可。依存グラフ全体の意味的完全性を保証しない。",
       "notes": "[テスト関数](../../tests/test_sprint1.py)の`test_dangling_dependency_is_rejected`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+      "evaluation_target": "自作ツール",
+      "verification_method": "単体テスト",
       "actual_result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
       "history": [
         {
@@ -1691,6 +2204,8 @@
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "自作inspectの入力制限に利用可。Trivy自体がSPDX非対応という結論にはならない。",
       "notes": "[テスト関数](../../tests/test_sprint1.py)の`test_wrong_format_is_rejected`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+      "evaluation_target": "自作ツール",
+      "verification_method": "単体テスト",
       "actual_result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
       "history": [
         {
@@ -1747,6 +2262,8 @@
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。",
       "notes": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。",
+      "evaluation_target": "自作ツール",
+      "verification_method": "単体テスト",
       "actual_result": "`len(set(refs)) != len(refs)`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。",
       "history": [
         {
@@ -1803,6 +2320,8 @@
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。",
       "notes": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。",
+      "evaluation_target": "自作ツール",
+      "verification_method": "単体テスト",
       "actual_result": "対象名の`not c.get(\"purl\")`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。",
       "history": [
         {
@@ -1859,6 +2378,8 @@
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。",
       "notes": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。",
+      "evaluation_target": "自作ツール",
+      "verification_method": "単体テスト",
       "actual_result": "`not sbom.get(\"specVersion\")`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。",
       "history": [
         {
@@ -1915,6 +2436,8 @@
       "spec_difference": "コード確認に限る。対象CLI版での実際の失敗挙動・通信との差異は未判定。",
       "availability": "DB未配置時の運用制御は未判断。",
       "notes": "[実装](../../scripts/run_sprint1.py)；[DBありC](../../results/sprint1/20261226T080916.554433Z/commands.json)。F-02。",
+      "evaluation_target": "自作ツール",
+      "verification_method": "CLI・結合試験",
       "actual_result": "コードはofflineでdownload-dbを呼ばずskip系を指定。CはDBありなので、DBなしの失敗と通信抑止の実機証跡にはならない。",
       "history": [
         {
@@ -1973,6 +2496,8 @@
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "タイムアウト時の完全なログ保存は未判断。コード上の制約を踏まえ、無条件の証跡保存保証はしない。",
       "notes": "[run関数](../../scripts/run_sprint1.py)；[既存ケース](../../tests/test_sprint1.py)。今回は実装修正しない。F-02。",
+      "evaluation_target": "自作ツール",
+      "verification_method": "CLI・結合試験",
       "actual_result": "例外処理はコード上にある。実タイムアウトの実行IDなし。コードではTimeoutExpired時にerrorを保存するが、通常時と同じstdout/stderr保存やexit_codeが保証される形ではない。",
       "history": [
         {
@@ -2029,6 +2554,8 @@
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "不正JSONのエラー処理の実行保証は未判断。",
       "notes": "[read_json・main](../../scripts/run_sprint1.py)；[辞書ベースの単体試験](../../tests/test_sprint1.py)。F-02。",
+      "evaluation_target": "自作ツール",
+      "verification_method": "CLI・結合試験",
       "actual_result": "保存SBOMは正常JSONであり、7単体テストも辞書入力のみ。壊れたJSON読取の実行記録なし。",
       "history": [
         {
@@ -2062,8 +2589,8 @@
       "title": "成功runの証跡・チェックサム",
       "revision": "1",
       "reference_ids": [
-        "REF-TRIVY",
-        "REF-CLI"
+        "REF-LOCAL",
+        "REF-QUALITY"
       ],
       "related_plan_ids": [
         "TP-D"
@@ -2078,16 +2605,18 @@
         "OBS-0034"
       ],
       "final_status": "合格",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "final_reason": "OBS-0034の成功B/C/Dの保存37ファイル（15/13/9）と当時品質記録による限定合格。失敗Aのsummary・scan・最終チェックサム未生成は旧結果報告に明記。品質確認の個別コマンド・終了コード、実行時コード版、真正性や失敗時の完全保存は保証範囲外。",
       "selected_observation": "OBS-0034",
       "purpose": "入力から結果・コマンドへ追跡できることを確認する。再現性・運用性。",
-      "reference_locator": "L-CODE；E-QUALITY（2026-12-26の保存品質記録）",
+      "reference_locator": "REF-LOCAL（旧L-CODE：自作run_sprint1.pyの成功runチェックサム保存処理）・REF-QUALITY（旧E-QUALITY：2026-12-26の保存品質記録）。Trivy公式仕様の適合項目ではない。",
       "preconditions": "成功B/C/Dの保存ファイルとsha256sums。DB本体はGit管理外。",
       "procedure": "当時のスクリプトが各runの最終チェックサムを保存。品質確認でSHA-256とJSON・リンク等を検査した。",
       "expected": "成功runの入力・コマンド・結果・ログのハッシュと関連が保存される。失敗runの未生成物も明記する。",
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
       "availability": "保存対象37ファイルの完全性の確認に利用可。DB本体の配布・真正性や失敗Aの完全な証跡を保証しない。",
-      "notes": "[当時品質記録](../../results/quality-checks.txt)；[B sums](../../results/sprint1/20261226T080728.845966Z/sha256sums.txt)；[C sums](../../results/sprint1/20261226T080916.554433Z/sha256sums.txt)；[D sums](../../results/sprint1/20261226T081049.248896Z/sha256sums.txt)。今回の読取・保全確認は別の文書検査として報告する。",
+      "notes": "[当時品質記録](../../results/quality-checks.txt)；[B sums](../../results/sprint1/20261226T080728.845966Z/sha256sums.txt)；[C sums](../../results/sprint1/20261226T080916.554433Z/sha256sums.txt)；[D sums](../../results/sprint1/20261226T081049.248896Z/sha256sums.txt)。今回の読取・保全確認は別の文書検査として報告する。 [失敗Aの未生成物を記した旧結果報告](../verification/sprint1-test-report.md#証跡から読み取れる事実と制約)。2026-12-28のレビュー対応は参照・判定理由の明確化であり、過去の実行履歴を追記・変更するものではない。",
+      "evaluation_target": "検証基盤",
+      "verification_method": "保存証跡照合",
       "actual_result": "品質記録は37artifacts OK（B15、C13、D9）。JSON17、当時のローカルリンク31もOKと記載。品質検査の詳細な実行スクリプト・各工程の終了コードは残っていない。",
       "history": [
         {
@@ -2149,6 +2678,8 @@
       "spec_difference": "性能に関する版固定仕様や受入閾値との比較は未判定。",
       "availability": "性能要件を前提とする利用可否は未判断。",
       "notes": "[時刻記録](../../results/sprint1/20261226T080728.845966Z/commands.json)；[完了時刻](../../results/sprint1/20261226T080728.845966Z/summary.json)。時刻差を正式なベンチマーク値へ読み替えない。F-06。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "commandsにstarted_at、summaryにcompleted_atはあるが、段階別の終了日時・反復負荷・スループット測定はない。",
       "history": [
         {
@@ -2208,6 +2739,8 @@
       "spec_difference": "版固定仕様・受入閾値との比較は未判定。",
       "availability": "資源上限のある環境への適合は未判断。",
       "notes": "[当時環境](../../results/environment.json)。メモリ搭載量を処理の使用量と扱わない。F-06。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "環境記録のfree -hは環境全体のスナップショット。Trivy/PythonのCPU・ピークメモリ測定はない。",
       "history": [
         {
@@ -2239,32 +2772,56 @@
       "middle_name": "将来の評価領域",
       "minor": "001",
       "title": "SPDX比較",
-      "revision": "1",
+      "revision": "2",
       "reference_ids": [
-        "REF-SPDX"
+        "REF-SPDX",
+        "REF-T077-SBOM",
+        "REF-SPDX23-FIXED",
+        "REF-CLI",
+        "REF-CDX17-FIXED",
+        "REF-SPDX23-REL",
+        "REF-SPDX23-PKG"
       ],
       "related_plan_ids": [
         "TP-D"
       ],
-      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
+      "expectation_basis": "所有者承認のSprint 2計画。初回実行前に対象3 IDの受入条件を改訂2として固定。",
+      "executed_sprints": [
+        "Sprint 2"
+      ],
+      "planned_sprints": [
+        "Sprint 2"
+      ],
       "scope": "移行項目",
       "observation_ids": [
-        "OBS-0037"
+        "OBS-0037",
+        "OBS-0044"
       ],
-      "final_status": "未検証",
-      "final_reason": "旧Sprint対象外から技術計画の今後の対象へ移行。未実行のため未検証。",
-      "selected_observation": "OBS-0037",
+      "final_status": "合格",
+      "final_reason": "改訂2・OBS-0044：CLI4工程すべて終了0。SPDX-2.3/dataLicense=CC0-1.0を確認し、SPDX 2.3 Schemaエラー0・参照不整合0。両形式のname/version/purl・2依存辺・既知3license・欠落状態を独立正解と照合し保持を確認。",
+      "selected_observation": "OBS-0044",
       "purpose": "形式間比較の境界を明示する。拡張性・機能性。",
-      "reference_locator": "R2（SPDX仕様一覧、当時確認2026-12-26）；実機出力対象版は未選定",
-      "preconditions": "Sprint 1の実機対象はCycloneDXのみ。Sprint 2は予定・未着手。",
-      "procedure": "対象外。将来の別計画で同一入力のCycloneDX/SPDX比較・対象版選定を行う。今回実行しない。",
-      "expected": "Sprint 1では判定しない。将来は保持情報・依存辺・変換差分を比較する。",
-      "spec_difference": "SPDXとの形式差異は未判定。",
-      "availability": "SPDXを扱う利用可否は未判断。",
-      "notes": "[Sprint 2予定](../sprints/sprint-02.md)；[当時調査](../research/01-sbom-basics.md#公式資料)。Sprint 2開始指示後にF-01と計画を調整する。",
-      "actual_result": "SPDX出力・比較の実行ID・終了コードなし。",
+      "reference_locator": "REF-SPDX；REF-T077-SBOM；REF-SPDX23-FIXED；REF-CLI；REF-CDX17-FIXED；REF-SPDX23-REL；REF-SPDX23-PKG（版固定資料・確認日・本文SHA-256は参照データ）",
+      "preconditions": "Trivy 0.77.0、Python 3.12.3。固定自作入力・独立正解・Schema閉包はsamples/sprint2/freeze-v2.json。厳密format補助依存は所有者承認後に専用venvへ指定版で導入済み、pip check成功。",
+      "procedure": "SPDX形式のSBOM生成：正解付き入力を固定し、同じ入力に--format spdx-jsonを指定して新しい実行先へ生成する。 spdxVersion=SPDX-2.3、dataLicense、SPDXID、packages・relationships・externalRefsを読取り、SPDX 2.3 Schemaと識別子参照を検査する。 終了コード・stdout/stderr・JSON・版・入力と生成物のハッシュを保存する。 CycloneDXとSPDXの比較：同一入力・同一ツール版・同一スキャナー設定でCycloneDX 1.7とSPDX 2.3を生成する。 libraryのname/version/purl、依存辺、既知license・欠落状態を入力の正解表へそれぞれ照合する。 CycloneDXのdependsOnとSPDXのDEPENDS_ONを同方向へ正規化する。root・CONTAINS・DESCRIBESはlibrary間依存と分け、対応表・除外根拠・差分を保存する。",
+      "expected": "SPDX形式のSBOM生成：CLIが0で有効なJSONを生成し、spdxVersionはSPDX-2.3、dataLicenseはCC0-1.0である。 SPDX 2.3 Schema適合と、packages／relationships内IDの参照整合、入力のlibrary識別を確認する。 終了コード0だけを生成品質の合格や脆弱性なしの根拠にしない。 CycloneDXとSPDXの比較：既知部品・version/purl・入力が持つlibrary間依存・license情報の保持／欠落を形式ごとに説明できる。 形式固有ID・UUID・時刻・document namespace、root／fileラッパーは理由付きで比較対象を分離し、生JSONも保持する。 既知情報の欠落・誤った依存を差分なしとして扱わない。licenseDeclaredとlicenseConcluded、空欄／NOASSERTIONの意味を混同しない。ネイティブ出力比較が対象で、相互変換ツールの検証は今回対象外。",
+      "spec_difference": "版固定公式資料と自作入力範囲で照合。自作固定データで差分0。Poetry単独のlicense取得非対応、requirements単独から未記載の推移依存を補完しない条件を維持。",
+      "availability": "条件付き利用可。Trivy 0.77.0の同一自作入力に対するネイティブ出力比較に限定。CDXの厳密Schema適合は別IDで未達。相互変換、任意入力の完全性は未検証。",
+      "notes": "[Sprint 2予定](../sprints/sprint-02.md)；[当時調査](../research/01-sbom-basics.md#公式資料)。Sprint 2開始指示後にF-01と計画を調整する。 [Sprint 2実機報告](../verification/sprint2-report.md)。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
+      "expectation_revisions": [
+        {
+          "revision": "1",
+          "expected": "Sprint 1では判定しない。将来は保持情報・依存辺・変換差分を比較する。",
+          "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+          "preconditions": "Sprint 1の実機対象はCycloneDXのみ。Sprint 2は予定・未着手。",
+          "procedure": "対象外。将来の別計画で同一入力のCycloneDX/SPDX比較・対象版選定を行う。今回実行しない。",
+          "recorded_at": "2026-12-28T03:49:41.237061+00:00",
+          "reason": "承認済みSprint 2受入条件の適用前の履歴保存。過去実行条件は不変。"
+        }
+      ],
+      "actual_result": "CLI4工程すべて終了0。SPDX-2.3/dataLicense=CC0-1.0を確認し、SPDX 2.3 Schemaエラー0・参照不整合0。両形式のname/version/purl・2依存辺・既知3license・欠落状態を独立正解と照合し保持を確認。",
       "history": [
         {
           "id": "OBS-0037",
@@ -2283,6 +2840,132 @@
           "success_conditions": "",
           "expectation_revision": "1",
           "organized_in": "Sprint 1の2026-12-27事後整理"
+        },
+        {
+          "id": "OBS-0044",
+          "case_id": "TP-A-06-03-001",
+          "legacy_id": null,
+          "observed_at": "2026-12-28T03:58:33.366097+00:00",
+          "sprint": "Sprint 2",
+          "kind": "承認済み計画の実機CLI・独立正解照合（Schemaの検証器不足を別記）",
+          "status": "合格",
+          "result": "CLI4工程すべて終了0。SPDX-2.3/dataLicense=CC0-1.0を確認し、SPDX 2.3 Schemaエラー0・参照不整合0。両形式のname/version/purl・2依存辺・既知3license・欠落状態を独立正解と照合し保持を確認。",
+          "evidence": "[実行・全工程終了コード](../../results/sprint2/S2-20261228-01/execution.json)；[Schema・対照](../../results/sprint2/S2-20261228-01/schema-validation.json)；[独立正解との差分](../../results/sprint2/S2-20261228-01/comparison.json)；[入力freeze](../../results/sprint2/S2-20261228-01/input-freeze.json)",
+          "run_ids": [
+            "S2-20261228-01"
+          ],
+          "cause_type": "形式比較条件",
+          "cause": "Sprint 1はCycloneDX出力だけでSPDXと比較していなかった。",
+          "change": "同じ固定入力・Trivy版・licenseスキャナー設定でネイティブ2形式を生成。root/fileラッパーとCONTAINS/DESCRIBESはlibrary依存辺から分離、生JSONと正規化結果を保存。",
+          "success_conditions": "SPDX 2.3の生成・Schema・ID参照を確認し、両形式の保持情報と欠落状態を説明。",
+          "expectation_revision": "2",
+          "expected_snapshot": "SPDX形式のSBOM生成：CLIが0で有効なJSONを生成し、spdxVersionはSPDX-2.3、dataLicenseはCC0-1.0である。 SPDX 2.3 Schema適合と、packages／relationships内IDの参照整合、入力のlibrary識別を確認する。 終了コード0だけを生成品質の合格や脆弱性なしの根拠にしない。 CycloneDXとSPDXの比較：既知部品・version/purl・入力が持つlibrary間依存・license情報の保持／欠落を形式ごとに説明できる。 形式固有ID・UUID・時刻・document namespace、root／fileラッパーは理由付きで比較対象を分離し、生JSONも保持する。 既知情報の欠落・誤った依存を差分なしとして扱わない。licenseDeclaredとlicenseConcluded、空欄／NOASSERTIONの意味を混同しない。ネイティブ出力比較が対象で、相互変換ツールの検証は今回対象外。",
+          "evidence_files": [
+            {
+              "path": "results/sprint2/S2-20261228-01/checksums.json",
+              "sha256": "8531002f80579e3d8dab6326ef9b4247e56df002b0359f6f7610d597fbd039ea"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/comparison.json",
+              "sha256": "3534c574f3ed8442a611941bf1b764cd545050ac0785b942e56dd6fe8bd86246"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/execution.json",
+              "sha256": "e9f153be52aee072b01b436755add7d74a6b8ab6917c074669549684b630ffd0"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/input-freeze.json",
+              "sha256": "934f87d424e556abc68292f59ee9982e079211f69a2f146db477b20560cc8479"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/legacy.cdx.json",
+              "sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.cdx.json",
+              "sha256": "4b4fb70fab5129237c2e9a609cc8e0d30d4b43df0dfbb49a7c4fa9da107441c3"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.cdx.normalized.json",
+              "sha256": "297e25a0ae3612bb22b9093ac978eef84f474d284fcbc811ad14355afec993e5"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.cdx.stderr.log",
+              "sha256": "017abb7c36ba3d16d1de187e3252236bc160fc391e4b5def9a2a93a27a0f467f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.cdx.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.spdx.json",
+              "sha256": "26e25377ea8d43c8b9a4046f9f3b4af9bf5913609b67260ad2f48ec10076540b"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.spdx.normalized.json",
+              "sha256": "af7c886330348b077351b27f3fe18e0463e3718af8badfa0a0eae7ec1db31c2f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.spdx.stderr.log",
+              "sha256": "017abb7c36ba3d16d1de187e3252236bc160fc391e4b5def9a2a93a27a0f467f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/license.spdx.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.cdx.json",
+              "sha256": "adb450ad0faea1cb1e6caad20be7d13a7360183cc04743cf88aa82e42533d12f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.cdx.normalized.json",
+              "sha256": "68161e3f35eb79898311c046c147898cb4e94cd9d251edd7845dc6240b43d72f"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.cdx.stderr.log",
+              "sha256": "c99b2d56e19591a07b683a1dea4d74474435bbad3e00c559bfb509875c62fc60"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.cdx.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.spdx.json",
+              "sha256": "47f0e1a8fd8dce8b1129b5a8900bf7f2696c6eaa0422b282e6da5245b3fb37f2"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.spdx.normalized.json",
+              "sha256": "fb6cacd15ad9b825be32cb10f26bc225fe9c8e5f1d56f42b1c7c0e4409ed1fd8"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.spdx.stderr.log",
+              "sha256": "c99b2d56e19591a07b683a1dea4d74474435bbad3e00c559bfb509875c62fc60"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/lock.spdx.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/management-at-start.json",
+              "sha256": "5f18f90b92fbad6fe018ad9f2d3dacb9a6bc82d0024a291cd00737fdfb6efbee"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/oracle.json",
+              "sha256": "0d7d566e1f5835f174dca34916e473a4020f52e870c3e048257c98779dda08f4"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/runner-source.py",
+              "sha256": "707422c7053df6d35aca336f0e77f28ca2e7795f1d5625e2907333ced6af6d76"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/schema-validation.json",
+              "sha256": "40bc5f2b3102c51d045ab868c637cfd2df5206b0d5bbe63b9b652645b2400ace"
+            },
+            {
+              "path": "results/sprint2/S2-20261228-01/version.stdout.log",
+              "sha256": "64b2398a1191f37ec4021ba799444e1b7a31e0451f6ec7a2f4adb130b5934b00"
+            }
+          ]
         }
       ]
     },
@@ -2318,6 +3001,8 @@
       "spec_difference": "対象API・MCP仕様との差異は未判定。",
       "availability": "API/MCP経由の機能利用は未判断。",
       "notes": "[ロードマップ](../architecture/research-roadmap.md)。再評価はAPI方式整理の着手時。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "連携実行の証跡なし。",
       "history": [
         {
@@ -2372,6 +3057,8 @@
       "spec_difference": "GPUに関する受入仕様がなく、仕様差異は未判定。",
       "availability": "GPU環境での適合は未判断。",
       "notes": "[共通評価軸](../architecture/project-identity.md#共通評価軸)；[当時の環境条件](../../README.md)。見直しはGPUを対象とする計画の作成時。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "GPU負荷測定は未検証。実行ID・測定ログなし。",
       "history": [
         {
@@ -2426,6 +3113,8 @@
       "spec_difference": "対象機能の公式仕様・受入仕様が未選定であり、差異は未判定。",
       "availability": "サービスとしての安全な運用は未判断。",
       "notes": "[共通評価軸](../architecture/project-identity.md#共通評価軸)；[Sprint 1の対象範囲](../verification/sprint1-trivy.md#前提・入力)。見直しはAPI化・権限設計の着手時。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "認証認可・秘密情報保護の試験は未検証。該当ログなし。",
       "history": [
         {
@@ -2480,6 +3169,8 @@
       "spec_difference": "比較対象・基準が未選定であり、差異は未判定。",
       "availability": "費用上の適合や他方式に対する優位性は未判断。",
       "notes": "[共通評価軸](../architecture/project-identity.md#共通評価軸)；[方式比較の計画](../comparison/index.md)。見直しは方式比較の実行指示後。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "保守・費用比較は未検証。比較実行・集計記録なし。",
       "history": [
         {
@@ -2536,6 +3227,8 @@
       "final_status": "未検証",
       "selected_observation": null,
       "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "未実施。実機結果なし。",
       "history": []
     },
@@ -2573,6 +3266,8 @@
       "final_status": "未検証",
       "selected_observation": null,
       "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "未実施。実機結果なし。",
       "history": []
     },
@@ -2610,6 +3305,8 @@
       "final_status": "未検証",
       "selected_observation": null,
       "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "未実施。実機結果なし。",
       "history": []
     },
@@ -2647,6 +3344,8 @@
       "final_status": "未検証",
       "selected_observation": null,
       "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "未実施。実機結果なし。",
       "history": []
     },
@@ -2684,6 +3383,8 @@
       "final_status": "未検証",
       "selected_observation": null,
       "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "未実施。実機結果なし。",
       "history": []
     },
@@ -2721,6 +3422,8 @@
       "final_status": "未検証",
       "selected_observation": null,
       "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "未実施。実機結果なし。",
       "history": []
     },
@@ -2758,6 +3461,8 @@
       "final_status": "未検証",
       "selected_observation": null,
       "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "未実施。実機結果なし。",
       "history": []
     },
@@ -2795,6 +3500,8 @@
       "final_status": "未検証",
       "selected_observation": null,
       "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "未実施。実機結果なし。",
       "history": []
     },
@@ -2832,6 +3539,8 @@
       "final_status": "未検証",
       "selected_observation": null,
       "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "未実施。実機結果なし。",
       "history": []
     },
@@ -2869,18 +3578,695 @@
       "final_status": "未検証",
       "selected_observation": null,
       "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
       "actual_result": "未実施。実機結果なし。",
       "history": []
     }
   ],
+  "preparations": [
+    {
+      "sprint": "Sprint 2",
+      "plan_id": "TP-A",
+      "theme": "CycloneDX・SPDX・依存関係管理の比較検証",
+      "prepared_at": "2026-12-28",
+      "status": "Done（所有者承認済み）",
+      "execution_authorized": true,
+      "goal": "Trivy 0.77.0と版固定した公式Schemaを用い、同じ自作・既存入力に対するCycloneDX 1.7／SPDX 2.3の構造適合、部品・依存辺・ライセンス表現の保持・欠落と入力条件の差を、証跡に基づいて説明できる状態にする。",
+      "case_ids": [
+        "TP-A-02-03-001",
+        "TP-A-06-03-001",
+        "TP-A-02-02-002"
+      ],
+      "supporting_case_ids": [
+        "TP-A-02-01-001",
+        "TP-A-02-01-002",
+        "TP-A-02-02-001"
+      ],
+      "expectation_policy": "承認済み受入条件を実行前に改訂2として適用する。改訂1の期待値・既存観察・原本証跡は保持。期待値変更と再実行履歴を分離し、Schemaと網羅性、個別合否とSprint Goalを別評価する。",
+      "scope": "対象はJSON形式のネイティブSBOM生成・公式Schema検証・部品／依存／ライセンス比較。パッケージのインストール・実行、DB取得・更新、脆弱性スキャン、Docker/GPU、完全なネットワーク物理遮断、全形式への相互変換、ライセンスの法的適合性評価は対象外。",
+      "versions": "Trivy 0.77.0（既存版）、CycloneDX JSON 1.7、SPDX JSON 2.3、JSON Schema Draft-07、Python 3.12.3、jsonschema 4.10.3。生成物の版フィールドは実行時にも照合し、想定外の版へ無断で基準を切り替えない。",
+      "environment": {
+        "checked_at": "2026-12-28T06:01:33.650239+00:00",
+        "finding": "実機CLI4工程と独立正解比較・Schema対照を実行。既存環境の厳密format不足を対照で確認。",
+        "os": "Ubuntu 24.04.3 LTS / WSL2 / x86_64",
+        "available": "Trivy 0.77.0、Python 3.12.3、jsonschema 4.10.3、Draft7Validator、ローカルRefResolverを確認。Poetry/uv、CycloneDX CLI、spdx-toolsの追加導入を必須としない。",
+        "limitation": "専用venvのformat有効化を確認。一般的な完全性、性能、物理的通信遮断は未検証。",
+        "decision": "WSL2で対象3 ID・5観点の受入条件を確認。",
+        "approval": "指定6依存の専用venv導入を所有者が明示承認。追加依存・版変更は改めて承認が必要。"
+      },
+      "inputs": [
+        {
+          "id": "I0",
+          "title": "既存の解析専用requirementsと保存SBOM",
+          "design": "samples/python/requirements.txtと既存CycloneDX 1.7の保存SBOMを読取り専用で使用。脆弱な実体はインストール・実行しない。Schema検証時はコピーをresults配下へ保存する。",
+          "oracle": "固定入力の3ライブラリだけを基準とする。requirements単独から未記載の推移依存やライセンスを補完できるという期待は置かない。",
+          "readiness": "実行前に固定済み。samples/sprint2/freeze-v2.jsonと独立正解oracle.json参照。"
+        },
+        {
+          "id": "I-LOCK",
+          "title": "自作の固定依存グラフ",
+          "design": "レビュー後に自作pyproject.toml＋poetry.lock（lock-version 2.0）を作成する。aegis-alpha 1.0.0 → aegis-beta 1.0.0 → aegis-gamma 1.0.0。アプリからの直接依存はalphaだけ。Poetryやパッケージをインストール・実行しない。",
+          "oracle": "library集合3、library間の依存辺2（alpha→beta、beta→gamma）。出力を見て正解を作らず、入力と正解を実行前に版・SHA-256で固定する。依存解決器の正しさを評価する入力ではない。",
+          "readiness": "実行前に固定済み。samples/sprint2/freeze-v2.jsonと独立正解oracle.json参照。"
+        },
+        {
+          "id": "I-LICENSE",
+          "title": "自作ライセンスmetadataと欠落対照",
+          "design": "レビュー後に自作requirementsと隔離したenv/lib/python3.12/site-packages内の.dist-info/METADATAを作成。既知3部品のLicense-ExpressionをMIT・Apache-2.0・BSD-3-Clauseとし、4番目はLicense情報欠落の対照。VIRTUAL_ENVは当該Trivy子プロセスだけに指定し、既存Python環境を変更しない。",
+          "oracle": "既知3部品のライセンス識別子が保持され、欠落対照は空／NOASSERTION等の状態と理由を記録する。ライセンス未対応のPoetry入力へ取得成功を期待しない。自作ダミーmetadataの読取りであり、実在依存の利用権を認定しない。",
+          "readiness": "実行前に固定済み。samples/sprint2/freeze-v2.jsonと独立正解oracle.json参照。"
+        },
+        {
+          "id": "I-SCHEMA",
+          "title": "公式Schema閉包と正負の対照",
+          "design": "CycloneDX 1.7の本体・spdx.schema.json・jsf-0.82.schema.json・cryptography-defs.schema.json、SPDX 2.3 Schemaを公式コミット・SHA-256で固定。レビュー後に正常な自作JSONと、bomFormat必須欠落・型違反・不正timestamp等の負例を用意する。",
+          "oracle": "参照はローカルstoreだけで解決し、未取得参照や必須format未登録を検証成功としない。全対照の期待合否・エラー位置を先に固定する。",
+          "readiness": "実行前に固定済み。samples/sprint2/freeze-v2.jsonと独立正解oracle.json参照。"
+        }
+      ],
+      "targets": [
+        {
+          "topic": "schema",
+          "title": "CycloneDXの正式Schema適合",
+          "case_id": "TP-A-02-03-001",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-CDX17-FIXED",
+            "REF-CDX17-DEFS",
+            "REF-CDX17-JSF",
+            "REF-CDX17-LICENSES",
+            "REF-JSONSCHEMA410"
+          ],
+          "input_ids": [
+            "I0",
+            "I-SCHEMA"
+          ],
+          "tools": "専用venv：jsonschema 4.10.3、attrs 23.2.0、pyrsistent 0.20.0、six 1.16.0、rfc3339-validator 0.1.4、rfc3987 1.3.8。Draft7Validator＋全format有効。",
+          "steps": [
+            "公式Schemaと参照先の取得元・コミット・SHA-256を照合する。",
+            "レビュー済みプロファイルでローカル参照だけを許可し、Schema自体の検査と正負対照を先に実行する。",
+            "コピーした保存SBOMと、後続の同版生成SBOMへ適用し、コマンド・終了コード・JSONパス・エラー内容を保存する。"
+          ],
+          "acceptance": [
+            "正常対照が成功し、必須項目欠落・型違反・不正timestamp等の負例が予定どおり失敗する。",
+            "CycloneDX 1.7の生成物が版固定Schemaに適合することを独立検証する。失敗時は差異・位置・利用制約を記録して未達とする。",
+            "必須formatを実際に検査できることを確認する。未登録format・未解決参照・JSON読取だけでは合格としない。"
+          ],
+          "start_condition": "計画・検証プロファイルのレビュー、厳密format検査不足の解消または明示的な範囲判断。追加依存の導入は事前承認。",
+          "assessment": {
+            "status": "確認済み（限定条件）",
+            "result": "専用venvの承認済み固定6依存とpip check成功。5種類のformat登録、正常1・異常5のSchema対照、各formatの正常／異常対照が全成功。保存CDX3件・SPDX2件の正式Schemaエラー0。初回と同一freeze・期待値改訂2、Trivy生成の再実行なし。"
+          }
+        },
+        {
+          "topic": "spdx-generation",
+          "title": "SPDX形式のSBOM生成",
+          "case_id": "TP-A-06-03-001",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-T077-SBOM",
+            "REF-SPDX23-FIXED",
+            "REF-CLI"
+          ],
+          "input_ids": [
+            "I-LOCK",
+            "I-LICENSE"
+          ],
+          "tools": "既存Trivy 0.77.0、Python jsonschema 4.10.3。spdx-jsonを使用し、タグ値のテキスト形式とは混同しない。",
+          "steps": [
+            "正解付き入力を固定し、同じ入力に--format spdx-jsonを指定して新しい実行先へ生成する。",
+            "spdxVersion=SPDX-2.3、dataLicense、SPDXID、packages・relationships・externalRefsを読取り、SPDX 2.3 Schemaと識別子参照を検査する。",
+            "終了コード・stdout/stderr・JSON・版・入力と生成物のハッシュを保存する。"
+          ],
+          "acceptance": [
+            "CLIが0で有効なJSONを生成し、spdxVersionはSPDX-2.3、dataLicenseはCC0-1.0である。",
+            "SPDX 2.3 Schema適合と、packages／relationships内IDの参照整合、入力のlibrary識別を確認する。",
+            "終了コード0だけを生成品質の合格や脆弱性なしの根拠にしない。"
+          ],
+          "start_condition": "計画レビュー・実行指示と自作入力／正解の固定。SPDX実出力版は未観測のため実行時に必ず照合。",
+          "assessment": {
+            "status": "確認済み（限定条件）",
+            "result": "SPDX-2.3、CC0-1.0、2入力のCLI0、SPDX Schemaエラー0、参照不整合0。"
+          }
+        },
+        {
+          "topic": "comparison",
+          "title": "CycloneDXとSPDXの比較",
+          "case_id": "TP-A-06-03-001",
+          "priority": "P1",
+          "reference_ids": [
+            "REF-T077-SBOM",
+            "REF-CDX17-FIXED",
+            "REF-SPDX23-FIXED",
+            "REF-SPDX23-REL",
+            "REF-SPDX23-PKG"
+          ],
+          "input_ids": [
+            "I-LOCK",
+            "I-LICENSE"
+          ],
+          "tools": "Trivy 0.77.0の2つのネイティブ出力と、Python標準ライブラリによる自作の正規化比較。比較コード自体の単体試験を技術評価と区別。",
+          "steps": [
+            "同一入力・同一ツール版・同一スキャナー設定でCycloneDX 1.7とSPDX 2.3を生成する。",
+            "libraryのname/version/purl、依存辺、既知license・欠落状態を入力の正解表へそれぞれ照合する。",
+            "CycloneDXのdependsOnとSPDXのDEPENDS_ONを同方向へ正規化する。root・CONTAINS・DESCRIBESはlibrary間依存と分け、対応表・除外根拠・差分を保存する。"
+          ],
+          "acceptance": [
+            "既知部品・version/purl・入力が持つlibrary間依存・license情報の保持／欠落を形式ごとに説明できる。",
+            "形式固有ID・UUID・時刻・document namespace、root／fileラッパーは理由付きで比較対象を分離し、生JSONも保持する。",
+            "既知情報の欠落・誤った依存を差分なしとして扱わない。licenseDeclaredとlicenseConcluded、空欄／NOASSERTIONの意味を混同しない。ネイティブ出力比較が対象で、相互変換ツールの検証は今回対象外。"
+          ],
+          "start_condition": "両形式の生成・Schema結果を確認し、正規化対象・許容差・除外理由を実行前に固定。",
+          "assessment": {
+            "status": "確認済み（限定条件）",
+            "result": "同一入力の両形式でname/version/purl・依存辺・licenseが正解と一致。宣言／結論license、生値・欠落・ラッパーを分離。"
+          }
+        },
+        {
+          "topic": "transitive",
+          "title": "推移的依存関係の検出",
+          "case_id": "TP-A-02-02-002",
+          "priority": "P1",
+          "reference_ids": [
+            "REF-T077-PY",
+            "REF-CDX17-FIXED",
+            "REF-SPDX23-REL"
+          ],
+          "input_ids": [
+            "I0",
+            "I-LOCK"
+          ],
+          "tools": "Trivy 0.77.0、自己作成のpoetry.lock＋pyproject.toml、Python標準ライブラリ。Poetry実行・pip install不要。",
+          "steps": [
+            "requirements単独は記載された依存の列挙に限られるという基準を確認する。",
+            "I-LOCKの同一入力から2形式を生成し、直接alphaと推移beta/gamma、2本のlibrary間依存辺を正解と比較する。",
+            "部品の列挙と依存グラフの保持を別々に判定し、未対応・入力不足・検出欠落の原因を記録する。"
+          ],
+          "acceptance": [
+            "I-LOCKの既知3libraryと2辺が両形式で保持され、余分なlibrary間依存がない。",
+            "requirementsの件数一致を推移的依存の網羅性と呼ばない。自作固定グラフの読取り範囲に結論を限定する。"
+          ],
+          "start_condition": "自作入力と独立正解のレビュー・版とハッシュ固定。未対応を推測で合格にしない。",
+          "assessment": {
+            "status": "確認済み（限定条件）",
+            "result": "Poetry固定グラフの3library・alpha→beta→gammaの2辺が両形式で一致。依存解決器そのものの検証ではない。"
+          }
+        },
+        {
+          "topic": "licenses",
+          "title": "ライセンス情報の取得",
+          "case_id": "TP-A-02-02-002",
+          "priority": "P1",
+          "reference_ids": [
+            "REF-T077-PY",
+            "REF-T077-LIC",
+            "REF-SPDX23-PKG",
+            "REF-CDX17-LICENSES"
+          ],
+          "input_ids": [
+            "I-LICENSE"
+          ],
+          "tools": "Trivy 0.77.0の標準licenseスキャナー、自作の隔離METADATA。--license-fullや外部依存導入は必須としない。",
+          "steps": [
+            "VIRTUAL_ENVを自作入力の隔離metadataへ子プロセス内だけ指定し、--scanners licenseで2形式を生成する。",
+            "既知3部品のLicense-Expressionと出力licenseを照合し、4番目の欠落対照が未知・未記載として区別されることを確認する。",
+            "抽出元・生値・正規化値・未知理由・警告と利用条件を保存し、依存ファイル形式ごとの対応差を説明する。"
+          ],
+          "acceptance": [
+            "既知3部品のMIT・Apache-2.0・BSD-3-Clauseが識別可能で、入力にないライセンスを別環境から混入させない。",
+            "欠落対照の空／NOASSERTION等を取得成功と数えず、欠落と理由を報告する。Poetry lock単独のライセンス取得は公式非対応条件として区別する。"
+          ],
+          "start_condition": "対象metadataの安全性・正解・環境分離をレビュー。既存venvや解析用の脆弱依存をインストール・変更しない。",
+          "assessment": {
+            "status": "確認済み（限定条件）",
+            "result": "隔離metadataの既知3license一致、未知1件は空欄/NOASSERTION。Poetry lock単独からのlicense取得は非対応条件として分離。"
+          }
+        }
+      ],
+      "command_templates": [
+        "承認済み実行。実引数・日時・終了コード・環境上書きはresults/sprint2/S2-20261228-01/execution.jsonに保存。",
+        "trivy --config '' --cache-dir \"$RUN_CACHE\" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output \"$RUN_DIR/bom.cdx.json\" \"$INPUT_DIR\"",
+        "同じ入力・条件で--format spdx-json、出力先は\"$RUN_DIR/bom.spdx.json\"へ変更する。I-LICENSEではVIRTUAL_ENVを自作のmetadata領域へ子プロセス内だけ指定する。",
+        "自作runner・独立正解・正負対照を固定し実行。自作比較器の単体試験はTrivy技術評価と別集計。"
+      ],
+      "start_gates": [
+        "計画・実機開始と指定6依存の専用venv導入は所有者承認済み。版変更・追加導入は改めて事前承認。",
+        "対象3項目の適用条件・期待値改訂をレビューし、現在の判定・過去41観察を保全。",
+        "自作入力と正解、出力／正規化仕様、コード・ツール・Schema版・全参照のハッシュを実行前に固定。",
+        "厳密format検証の不足を解消する方針と、必要な追加依存の版・導入範囲を事前承認。",
+        "独立キャッシュと新規results実行先、コマンド・時刻・上位／工程終了コード・失敗時生成物を保存する手順を確認。"
+      ],
+      "completion_criteria": [
+        "正式Schemaの正負対照と生成物検証、SPDX生成、形式比較、推移依存、ライセンスの5観点に独立した根拠・実行ID・結果・差異・利用制約をそろえる。",
+        "既存3テストIDの各受入条件を満たす。複数観点を含む項目は一部成功だけで合格にせず、未達・証拠不足を残して所有者へ報告する。",
+        "入力・ツール／DB使用有無・コード版・Schema閉包・生成物・比較設定・日時・コマンド・終了コード・SHA-256を保存し、再現条件を説明できる。",
+        "DRIVEのV（確認事実）とE（差異・原因）を分け、期待値自体の誤りも理由と改訂を残す。許可された改善・再試行は元履歴を残す。",
+        "共通JSONから3シートExcel・Wikiを生成し、単体試験・ビルド・リンク・全実セルと表示データ・HTMLの突合、ローカル表示・ダウンロードを確認する。",
+        "G2のSPDX比較に関する判断材料をそろえる。全Achernar・完全閉域・精度全般の完了を自動宣言せず、未達条件を隠してSprint完了扱いしない。"
+      ],
+      "drive_application": {
+        "D": "形式間で何が保持・欠落するかを研究課題として固定し、対象3 IDと5観点の範囲を定める。",
+        "I": "固定入力・独立正解・2形式生成・ハッシュ・工程終了コード・対照検証・比較を自作runnerで自動化。",
+        "V": "CLI結果、Schemaと対照、部品・依存辺・licenseの観測値を保存する。",
+        "E": "仕様差、入力不足、実装制約、環境・検証器不足、期待値の不備を区別して分析する。",
+        "R": "固定6依存を承認後に隔離導入し、同一freeze・期待値改訂2で厳密Schemaを再検証。初回失敗と今回成功を両方保存。"
+      },
+      "evaluation_axes": {
+        "機能性": "対象3 IDの生成・Schema・比較を評価。",
+        "精度": "既知の自作グラフ・license正解に限定して欠落と誤検出を確認。一般的な検出精度へ拡張しない。",
+        "性能": "対象外：正式ベンチマークは含めない。将来の入力規模・許容時間選定時に見直す。実行時刻は来歴として保存。",
+        "リソース": "対象外：CPU/メモリ/GPU負荷測定は含めない。負荷要件が定まった段階で別途見直す。",
+        "セキュリティ": "脆弱な実体は導入・実行せず、公開・自作データだけを解析する。脆弱性検出・法的評価は今回対象外。",
+        "閉域網適合性": "DB更新・外部参照取得を抑止した検証条件を記録。物理遮断・通信観測の試験は対象外で、G5の合格へ流用しない。",
+        "拡張性": "CycloneDX/SPDXの相互運用上の保持・欠落を確認。API/MCP・全形式変換は対象外。",
+        "運用性": "工程の終了コード・失敗理由・未生成物・利用条件を保存する。",
+        "再現性": "版固定資料・入力・正解・コード・Schema閉包・比較設定をハッシュと実行IDへ対応付ける。"
+      },
+      "preparation_checks": "S2-20261228-02-schemaで厳密format・正式Schemaの再検証が成功。pip check終了0。初回失敗を保持し、対象3件が限定合格、5観点の受入条件を確認。Sprint Goalは技術的達成、所有者の最終判断待ち。 所有者がSprint Goal達成を承認しSprint 2をDoneとした。次Sprintは計画案のレビュー待ち。",
+      "approved_at": "2026-12-28T03:49:41.237061+00:00",
+      "approval_basis": "所有者がSprint 2計画を承認し実機開始を指示。追加依存は名称・版・理由を提示後に個別承認。",
+      "goal_assessment": {
+        "status": "達成",
+        "reason": "版固定の正式Schemaと全正負対照、SPDX生成・形式比較、固定グラフ3部品2辺、既知3licenseと欠落1件を確認。対象3 IDは改訂2で限定合格。回帰45件、3シートExcel・Wiki・HTMLの整合、PC/モバイル表示と実ダウンロードを確認し、承認済み受入条件を満たした。",
+        "owner_decision": "所有者が受入基準の充足に基づきSprint Goal達成を承認。Sprint 2はDone。Achernar全体の完了判断とは別。"
+      },
+      "expectations_adopted": true,
+      "input_freeze": {
+        "path": "samples/sprint2/freeze-v2.json",
+        "sha256": "934f87d424e556abc68292f59ee9982e079211f69a2f146db477b20560cc8479",
+        "frozen_at": "2026-12-28T03:49:41.218411+00:00"
+      },
+      "report_link": "../verification/sprint2-report.md",
+      "dependency_request": {
+        "status": "所有者承認済み・指定6版を専用venvへ導入済み・pip check成功",
+        "venv": ".cache/sprint2-execution/schema-venv",
+        "packages": [
+          {
+            "name": "jsonschema",
+            "version": "4.10.3",
+            "reason": "既存版に合わせたDraft7検証器"
+          },
+          {
+            "name": "attrs",
+            "version": "23.2.0",
+            "reason": "jsonschemaの依存"
+          },
+          {
+            "name": "pyrsistent",
+            "version": "0.20.0",
+            "reason": "jsonschemaの依存"
+          },
+          {
+            "name": "six",
+            "version": "1.16.0",
+            "reason": "rfc3339-validatorの依存"
+          },
+          {
+            "name": "rfc3339-validator",
+            "version": "0.1.4",
+            "reason": "date-time検査"
+          },
+          {
+            "name": "rfc3987",
+            "version": "1.3.8",
+            "reason": "uri・iri-reference検査"
+          }
+        ],
+        "approval_required": "所有者指定：名称・版・理由を提示し承認後に専用venvへ導入。グローバル環境は変更しない。",
+        "approved_at": "2026-12-28T06:01:33.380888+00:00"
+      },
+      "execution_report": {
+        "sections": [
+          {
+            "heading": "所有者承認・Sprint 2 Done",
+            "body": "所有者は報告された受入基準の充足に基づきSprint Goalの達成を承認しました。Sprint 2を正式にDoneとします。承認の登録日時は2026-12-28T06:15:24.523798+00:00です。対象3 IDの改訂2・固定対象版と自作入力の範囲での限定合格を維持し、任意入力の完全性や物理遮断を達成済みへ変更しません。Achernar全体の完了を意味しません。"
+          },
+          {
+            "heading": "Sprint Retrospective",
+            "body": "### 成果\n\n- 版固定公式Schema・独立正解・正常／異常対照を実行前に固定し、構造適合と網羅性を分離できた。\n- Trivyを再生成せず、固定6依存の隔離導入によって保存出力の厳密format再検証を完了。\n- 初回失敗から再検証成功までの履歴と限定利用条件を同じ正本からExcel・Wikiへ反映。\n\n### 課題\n\n- Schema検証器のformat補助依存不足により初回未達。\n- 手書きグラフ・少数のライセンス対照の結果を任意入力へ一般化できない。\n- 既存の試験fixtureが新規履歴・状態追加を想定せず、検査側の修正が必要だった。\n\n### 改善\n\n- 次回は実行前ゲートでSchema閉包・必須format・依存整合と対照検査を確認する。\n- 入力規模・欠落・循環・複数ライセンス等の正解付きケースを、別途計画レビューして拡張する。\n- 公開用の入力freeze・証跡ハッシュは匿名化後のバイト列へ照合し、原本と公開コピーを区別する。"
+          },
+          {
+            "heading": "Product Backlogと次Sprint計画案（レビュー待ち）",
+            "body": "ISS-11に任意入力の完全性、既存ISS-04に物理遮断と通信観測をProduct Backlogとして登録しました。双方とも未着手で、開始条件・必要な承認・期待証跡を[既存の課題一覧](../testing/issues.md)へ正本から反映します。\n\n次Sprintの案は「入力多様性に対する依存関係・ライセンス網羅性の評価」です。候補IDはTP-A-02-02-002、TP-A-06-03-001、対象BacklogはISS-11。まず入力種・規模・正解・採点規則・許容差をレビューします。具体的な閾値は未決定です。物理遮断は別の計画・設定変更承認が必要です。\n\n計画案の提示のみで、実行・入力作成・追加導入・DB更新には着手しません。所有者のレビューと明示実行指示を待ちます。"
+          },
+          {
+            "heading": "再検証：固定6依存・pip check・正式Schema",
+            "body": "専用venvの承認済み固定6依存とpip check成功。5種類のformat登録、正常1・異常5のSchema対照、各formatの正常／異常対照が全成功。保存CDX3件・SPDX2件の正式Schemaエラー0。初回と同一freeze・期待値改訂2、Trivy生成の再実行なし。\n\n```bash\npython3 -m venv --without-pip .cache/sprint2-execution/schema-venv\npython3 -m pip --python .cache/sprint2-execution/schema-venv/bin/python install --no-index --find-links .cache/sprint2-execution/wheels --require-hashes --no-deps -r results/sprint2/S2-20261228-02-schema/approved-requirements.txt\npython3 -m pip --python .cache/sprint2-execution/schema-venv/bin/python check\n.cache/sprint2-execution/schema-venv/bin/python -B scripts/recheck_sprint2_schema.py\n```\n\n[全導入コマンド・終了コード](../../results/sprint2/S2-20261228-02-schema/installation.json)、[使用版・実行日時・入力ハッシュ](../../results/sprint2/S2-20261228-02-schema/execution.json)、[対照と生成物のSchema結果](../../results/sprint2/S2-20261228-02-schema/schema-validation.json)、[formatエラー内容](../../results/sprint2/S2-20261228-02-schema/format-error-details.json)を保存しました。venvには承認された6件だけが存在します。既存Python環境は変更していません。初回失敗のOBS-0042と今回成功のOBS-0045を同一IDへ追記し、期待値・正解を変えていません。\n\n最終確認：回帰45件成功、全50項目・3シート実セル・Wikiデータ・HTML一致。ホーム・計画A・報告PC/モバイルの最新表示、検索・遷移・Excel実ダウンロードを確認しました。指定6依存以外は導入していません。既存開発環境の依存版は不変で、新規format補助2件は専用venvだけに存在します。Sprint Goalは受入条件に基づき技術的達成、所有者の最終判断待ちです。"
+          },
+          {
+            "heading": "初回記録：目的・仮説・事前固定",
+            "body": "以下は初回実行時点の記録です。依存不足の現在の解消結果は冒頭の再検証記録を参照してください。\n\n所有者がSprint 2計画と実機開始を承認した後、初回実行前に受入条件を改訂2として適用しました。改訂1の期待値・旧41観察・既存原本証跡は保持します。仮説は、同じ固定入力を使うと2形式で既知部品・依存辺・licenseを照合でき、Schema適合と内容の網羅性を独立に評価できることです。\n\n[入力freeze v2](../../samples/sprint2/freeze-v2.json)と[独立正解](../../samples/sprint2/oracle.json)を実行前に固定しました。初版freezeも保持しています。v2は実行前にSchema本文へ照らしてIRI対照の予期エラー位置・キーワードを訂正したもので、入力・技術の期待条件を実行結果に合わせた変更ではありません。ロックは手書きの読取fixtureで、Poetryによる解決結果・実在パッケージの構成ではありません。"
+          },
+          {
+            "heading": "初回記録：実行手順・コマンド・来歴",
+            "body": "以下は初回実行時点の記録です。依存不足の現在の解消結果は冒頭の再検証記録を参照してください。\n\n実行日時：2026-12-28T03:58:30.030763+00:00 ～ 2026-12-28T03:58:33.366097+00:00。WSL2 Ubuntu 24.04.3、Python 3.12.3、Trivy 0.77.0。\n\n```bash\npython3 -B -m unittest discover -s tests -p test_sprint2.py -v\npython3 -B scripts/run_sprint2.py --run-id S2-20261228-01\n```\n\n初回runner終了コードは1。Trivy CLIの4工程はすべて0ですが、厳密formatプロファイル未達のため全体は成功にしません。[実引数・子プロセス環境上書き・日時・終了コード](../../results/sprint2/S2-20261228-01/execution.json)、[実行時ソース](../../results/sprint2/S2-20261228-01/runner-source.py)、[成果物SHA-256](../../results/sprint2/S2-20261228-01/checksums.json)を保存しました。実行時ソースと後続の比較器強化は版を区別します。\n\nlicenseスキャナー、独立キャッシュ、offline/skip DB/version/telemetry指定を使用し、脆弱性DBは使用・更新していません。物理的な通信遮断・パケット観測は実施していません。"
+          },
+          {
+            "heading": "初回記録：V：実機で確認した事実",
+            "body": "以下は初回実行時点の記録です。依存不足の現在の解消結果は冒頭の再検証記録を参照してください。\n\n[独立正解との比較](../../results/sprint2/S2-20261228-01/comparison.json)は2入力×2形式の4件すべて差分0です。I-LOCKは3library・2辺、I-LICENSEは4library・既知license3件・欠落1件です。CycloneDX 1.7とSPDX 2.3を実出力の宣言で確認しました。SPDXのlicenseDeclaredとlicenseConcludedは生値を別々に保存し、欠落は双方NOASSERTIONでした。CDX欠落はlicenseの空状態です。\n\n[Schema・対照](../../results/sprint2/S2-20261228-01/schema-validation.json)ではSPDX 2入力の正式Schemaにエラー0、ID参照不整合0。保存CDXと新規CDXにも構造上のエラーは出ませんでした。ただし不正timestamp・IRIが拒否されなかったので、CDXの正式適合は確認済みと記載しません。"
+          },
+          {
+            "heading": "初回記録：E：差異・原因分析と改善・再検証条件",
+            "body": "以下は初回実行時点の記録です。依存不足の現在の解消結果は冒頭の再検証記録を参照してください。\n\n初回環境のjsonschema 4.10.3にはdate-time・uri・iri-referenceの補助ライブラリがなく、FormatCheckerの当該検査が未登録でした。これは検証器の環境起因であり、Trivy出力のSchema違反という観測ではありません。\n\nDRIVEのDで形式比較の範囲を固定し、Iで記録と比較を自動化、VでCLIと正負対照の結果を保存、Eで構造検査成功と厳密検証不足を分けました。Rとして6依存を専用venvへ固定版で導入する案を提示し承認待ちです。導入後は期待値・oracleを変更せず、別run IDで同じ入力を再検証し、初回の環境失敗を保持します。現時点で依存導入・厳密検証の改善実行は行っていません。TIP-04/05とISS-01へ利用条件・未達条件を反映しました。"
+          },
+          {
+            "heading": "初回記録：比較器の強化と保存rawの再照合",
+            "body": "以下は初回実行時点の記録です。依存不足の現在の解消結果は冒頭の再検証記録を参照してください。\n\nCLI実行後のコード確認で、primaryPackagePurpose=LIBRARYなのにpurlを欠くSPDXノードや未分類ノードも隠さず扱い、既知license部品の欠落をlicense観点にも反映するよう比較器を強化しました。固定入力への未収録ファイル・シンボリックリンクの追加も拒否します。単体試験でこれらの境界を確認した後、[保存raw 4件を再照合](../../results/sprint2/S2-20261228-01-comparison-audit/comparison-audit.json)し差分0を確認しました。これはTrivy CLIの再実行でも、厳密Schemaの改善再検証でもありません。[再照合時ソース](../../results/sprint2/S2-20261228-01-comparison-audit/comparison-source.py)と初回実行時ソースの版を区別し、初回のraw・実行記録・判定は上書きしていません。"
+          },
+          {
+            "heading": "初回記録：追加依存の事前承認",
+            "body": "以下は初回実行時点の記録です。依存不足の現在の解消結果は冒頭の再検証記録を参照してください。\n\n依存候補はjsonschema 4.10.3（Draft7検証）、attrs 23.2.0とpyrsistent 0.20.0（その依存）、six 1.16.0（日時補助の依存）、rfc3339-validator 0.1.4（date-time）、rfc3987 1.3.8（URI/IRI）です。前4件は既存環境と同版で、後2件が不足機能を補います。専用venvのみへ導入する案を提示済みですが未承認・未導入です。\n\n[jsonschema 4.10.3公式文書](https://python-jsonschema.readthedocs.io/en/v4.10.3/validate/)、[rfc3339-validator 0.1.4](https://pypi.org/project/rfc3339-validator/0.1.4/)、[rfc3987 1.3.8](https://pypi.org/project/rfc3987/1.3.8/)を2026-12-28に確認しました。実際の導入は所有者承認後に限ります。"
+          },
+          {
+            "heading": "初回記録：利用条件・確認できなかったこと",
+            "body": "以下は初回実行時点の記録です。依存不足の現在の解消結果は冒頭の再検証記録を参照してください。\n\n利用条件はTrivy 0.77.0、自作の固定Poetryグラフ、または同版requirementsと隔離した一致METADATAです。Poetry lock単独のlicense検出非対応と、requirementsから未記載の推移依存を推論しない条件は版固定公式資料に従います。[Trivy Python対応](https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/coverage/language/python.md)／[SBOM生成](https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/supply-chain/sbom.md)／[licenseスキャナー](https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/scanner/license.md)を参照してください。\n\n未確認はCDX厳密Schema適合、任意規模の完全性・依存解決器の精度、全ライセンス式の意味・法的評価、実体の導入、相互変換ツール、物理遮断、性能・リソース測定です。ハッシュは完全性の確認で、電子署名による真正性の検証ではありません。"
+          },
+          {
+            "heading": "初回記録：管理反映・Sprint Goal・残課題",
+            "body": "以下は初回実行時点の記録です。依存不足の現在の解消結果は冒頭の再検証記録を参照してください。\n\n唯一の管理正本はmanagement/poc/achernar.jsonです。既存50項目のIDを維持し、対象3件の改訂2と実行履歴を追加しました。Wiki・正式Excel3シートは正本から自動生成します。単体試験の合格数は技術評価50項目へ加算しません。\n\n個別2件の合格だけでSprint Goalを達成としません。厳密Schemaの受入条件が未達のためSprint 2は未完了です。次の作業は依存導入の承認、専用venv導入、全正負対照・同一入力での厳密Schema再検証です。AchernarのG1〜G6、署名による真正性、計画横断E2E等の既存候補は今回の結果から完了へ変更しません。"
+          }
+        ]
+      },
+      "completion_checks": {
+        "regression_tests": 45,
+        "regression_result": "passed",
+        "consistency": "全50項目・3シート実セル・Wikiデータ・HTML一致",
+        "browser": "ホーム・計画A・報告PC/モバイルで最新判定とGoalを確認。Excel実ダウンロード一致。",
+        "pip_check": "exit 0",
+        "global_environment": "既存4依存の版は不変。新規format補助2依存はグローバルに存在せず専用venvだけに存在。",
+        "legacy": "旧41観察・完了条件・新旧ID対応を保持。",
+        "scope": "TrivyのSBOM再生成は実施せず保存出力を再検証。"
+      },
+      "owner_approval": {
+        "decision": "Sprint Goal達成・Sprint 2完了承認",
+        "recorded_at": "2026-12-28T06:15:24.523798+00:00",
+        "basis": "所有者が報告された受入基準の充足に基づきSprint Goal達成を承認し、Done反映と公開を明示指示。",
+        "publication_authorized": true,
+        "next_sprint_execution_authorized": false
+      },
+      "retrospective": {
+        "成果": [
+          "版固定公式Schema・独立正解・正常／異常対照を実行前に固定し、構造適合と網羅性を分離できた。",
+          "Trivyを再生成せず、固定6依存の隔離導入によって保存出力の厳密format再検証を完了。",
+          "初回失敗から再検証成功までの履歴と限定利用条件を同じ正本からExcel・Wikiへ反映。"
+        ],
+        "課題": [
+          "Schema検証器のformat補助依存不足により初回未達。",
+          "手書きグラフ・少数のライセンス対照の結果を任意入力へ一般化できない。",
+          "既存の試験fixtureが新規履歴・状態追加を想定せず、検査側の修正が必要だった。"
+        ],
+        "改善": [
+          "次回は実行前ゲートでSchema閉包・必須format・依存整合と対照検査を確認する。",
+          "入力規模・欠落・循環・複数ライセンス等の正解付きケースを、別途計画レビューして拡張する。",
+          "公開用の入力freeze・証跡ハッシュは匿名化後のバイト列へ照合し、原本と公開コピーを区別する。"
+        ]
+      },
+      "next_sprint_proposal": {
+        "status": "計画案・レビュー待ち",
+        "execution_authorized": false,
+        "theme": "入力多様性に対する依存関係・ライセンス網羅性の評価",
+        "goal_proposal": "代表的な正解付き入力群で部品・依存辺・licenseの保持／欠落を定量化し、利用条件を拡張できるか判断する。",
+        "candidate_case_ids": [
+          "TP-A-02-02-002",
+          "TP-A-06-03-001"
+        ],
+        "backlog_ids": [
+          "ISS-11"
+        ],
+        "priority": "P0:入力と独立正解の設計、P1:異常・境界条件、P2:規模拡張の計画",
+        "acceptance_proposal": "入力ごとの期待部品・辺・license、欠落と誤検出の採点規則、許容差・再現条件を事前レビューする。具体的な閾値・追加ツールは未決定。",
+        "exclusions": "物理遮断（ISS-04）は設定変更を伴う別計画でレビュー。次Sprintの実行・入力作成・追加導入・DB更新は今回は行わない。",
+        "start_condition": "所有者による計画レビューと明示的な実行指示。"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "technology",
+      "title": "対象技術・研究評価",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価"
+    },
+    {
+      "id": "unit",
+      "title": "自作ツールの単体テスト",
+      "evaluation_target": "自作ツール",
+      "verification_method": "単体テスト"
+    },
+    {
+      "id": "integration",
+      "title": "自作ツールのCLI・結合経路",
+      "evaluation_target": "自作ツール",
+      "verification_method": "CLI・結合試験"
+    },
+    {
+      "id": "evidence",
+      "title": "環境・入力・証跡管理",
+      "evaluation_target": "検証基盤",
+      "verification_method": "保存証跡照合"
+    }
+  ],
+  "category_summary": [
+    {
+      "id": "technology",
+      "title": "対象技術・研究評価",
+      "evaluation_target": "対象技術",
+      "verification_method": "実機・設計評価",
+      "total": 33,
+      "合格": 11,
+      "不合格": 0,
+      "未検証": 22,
+      "対象外": 0
+    },
+    {
+      "id": "unit",
+      "title": "自作ツールの単体テスト",
+      "evaluation_target": "自作ツール",
+      "verification_method": "単体テスト",
+      "total": 10,
+      "合格": 7,
+      "不合格": 0,
+      "未検証": 3,
+      "対象外": 0
+    },
+    {
+      "id": "integration",
+      "title": "自作ツールのCLI・結合経路",
+      "evaluation_target": "自作ツール",
+      "verification_method": "CLI・結合試験",
+      "total": 4,
+      "合格": 1,
+      "不合格": 0,
+      "未検証": 3,
+      "対象外": 0
+    },
+    {
+      "id": "evidence",
+      "title": "環境・入力・証跡管理",
+      "evaluation_target": "検証基盤",
+      "verification_method": "保存証跡照合",
+      "total": 3,
+      "合格": 3,
+      "不合格": 0,
+      "未検証": 0,
+      "対象外": 0
+    }
+  ],
+  "category_by_plan": {
+    "TP-A": [
+      {
+        "id": "technology",
+        "title": "対象技術・研究評価",
+        "evaluation_target": "対象技術",
+        "verification_method": "実機・設計評価",
+        "total": 20,
+        "合格": 11,
+        "不合格": 0,
+        "未検証": 9,
+        "対象外": 0
+      },
+      {
+        "id": "unit",
+        "title": "自作ツールの単体テスト",
+        "evaluation_target": "自作ツール",
+        "verification_method": "単体テスト",
+        "total": 10,
+        "合格": 7,
+        "不合格": 0,
+        "未検証": 3,
+        "対象外": 0
+      },
+      {
+        "id": "integration",
+        "title": "自作ツールのCLI・結合経路",
+        "evaluation_target": "自作ツール",
+        "verification_method": "CLI・結合試験",
+        "total": 4,
+        "合格": 1,
+        "不合格": 0,
+        "未検証": 3,
+        "対象外": 0
+      },
+      {
+        "id": "evidence",
+        "title": "環境・入力・証跡管理",
+        "evaluation_target": "検証基盤",
+        "verification_method": "保存証跡照合",
+        "total": 3,
+        "合格": 3,
+        "不合格": 0,
+        "未検証": 0,
+        "対象外": 0
+      }
+    ],
+    "TP-B": [
+      {
+        "id": "technology",
+        "title": "対象技術・研究評価",
+        "evaluation_target": "対象技術",
+        "verification_method": "実機・設計評価",
+        "total": 4,
+        "合格": 0,
+        "不合格": 0,
+        "未検証": 4,
+        "対象外": 0
+      },
+      {
+        "id": "unit",
+        "title": "自作ツールの単体テスト",
+        "evaluation_target": "自作ツール",
+        "verification_method": "単体テスト",
+        "total": 0,
+        "合格": 0,
+        "不合格": 0,
+        "未検証": 0,
+        "対象外": 0
+      },
+      {
+        "id": "integration",
+        "title": "自作ツールのCLI・結合経路",
+        "evaluation_target": "自作ツール",
+        "verification_method": "CLI・結合試験",
+        "total": 0,
+        "合格": 0,
+        "不合格": 0,
+        "未検証": 0,
+        "対象外": 0
+      },
+      {
+        "id": "evidence",
+        "title": "環境・入力・証跡管理",
+        "evaluation_target": "検証基盤",
+        "verification_method": "保存証跡照合",
+        "total": 0,
+        "合格": 0,
+        "不合格": 0,
+        "未検証": 0,
+        "対象外": 0
+      }
+    ],
+    "TP-C": [
+      {
+        "id": "technology",
+        "title": "対象技術・研究評価",
+        "evaluation_target": "対象技術",
+        "verification_method": "実機・設計評価",
+        "total": 3,
+        "合格": 0,
+        "不合格": 0,
+        "未検証": 3,
+        "対象外": 0
+      },
+      {
+        "id": "unit",
+        "title": "自作ツールの単体テスト",
+        "evaluation_target": "自作ツール",
+        "verification_method": "単体テスト",
+        "total": 0,
+        "合格": 0,
+        "不合格": 0,
+        "未検証": 0,
+        "対象外": 0
+      },
+      {
+        "id": "integration",
+        "title": "自作ツールのCLI・結合経路",
+        "evaluation_target": "自作ツール",
+        "verification_method": "CLI・結合試験",
+        "total": 0,
+        "合格": 0,
+        "不合格": 0,
+        "未検証": 0,
+        "対象外": 0
+      },
+      {
+        "id": "evidence",
+        "title": "環境・入力・証跡管理",
+        "evaluation_target": "検証基盤",
+        "verification_method": "保存証跡照合",
+        "total": 0,
+        "合格": 0,
+        "不合格": 0,
+        "未検証": 0,
+        "対象外": 0
+      }
+    ],
+    "TP-D": [
+      {
+        "id": "technology",
+        "title": "対象技術・研究評価",
+        "evaluation_target": "対象技術",
+        "verification_method": "実機・設計評価",
+        "total": 6,
+        "合格": 0,
+        "不合格": 0,
+        "未検証": 6,
+        "対象外": 0
+      },
+      {
+        "id": "unit",
+        "title": "自作ツールの単体テスト",
+        "evaluation_target": "自作ツール",
+        "verification_method": "単体テスト",
+        "total": 0,
+        "合格": 0,
+        "不合格": 0,
+        "未検証": 0,
+        "対象外": 0
+      },
+      {
+        "id": "integration",
+        "title": "自作ツールのCLI・結合経路",
+        "evaluation_target": "自作ツール",
+        "verification_method": "CLI・結合試験",
+        "total": 0,
+        "合格": 0,
+        "不合格": 0,
+        "未検証": 0,
+        "対象外": 0
+      },
+      {
+        "id": "evidence",
+        "title": "環境・入力・証跡管理",
+        "evaluation_target": "検証基盤",
+        "verification_method": "保存証跡照合",
+        "total": 0,
+        "合格": 0,
+        "不合格": 0,
+        "未検証": 0,
+        "対象外": 0
+      }
+    ]
+  },
   "summary": [
     [
       "TP-A",
       "SBOM・サプライチェーン管理",
       37,
-      19,
+      22,
       0,
-      18,
+      15,
       0,
       "設計レビュー待ち"
     ],
@@ -2925,10 +4311,11 @@
         "TP-A-06-03-001"
       ],
       "priority": "高",
-      "status": "未解決",
-      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
-      "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
-      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。"
+      "status": "解決（Sprint 2の限定入力範囲）",
+      "reason": "正式CDX/SPDX Schema、固定入力の形式比較・依存グラフ・license取得を確認。一般的な完全性は未証明。",
+      "start_condition": "任意入力・規模・新しい版へ一般化する場合は別途条件を固定してレビュー。",
+      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。",
+      "required_approval": "今回の指定6依存導入・検証は承認済み。追加依存・版変更は改めて事前承認。"
     },
     {
       "id": "ISS-02",
@@ -2945,7 +4332,8 @@
       "status": "未解決",
       "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
       "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
-      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。"
+      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。",
+      "required_approval": "追加実行は研究オーナーの明示指示後。追加ツール導入・設定変更は事前相談。"
     },
     {
       "id": "ISS-03",
@@ -2959,7 +4347,8 @@
       "status": "未解決",
       "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
       "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
-      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。"
+      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。",
+      "required_approval": "追加実行は研究オーナーの明示指示後。追加ツール導入・設定変更は事前相談。"
     },
     {
       "id": "ISS-04",
@@ -2968,10 +4357,11 @@
         "TP-D-04-04-001"
       ],
       "priority": "高",
-      "status": "未解決",
-      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
-      "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
-      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。"
+      "status": "Product Backlog・未着手",
+      "reason": "offline指定での成功は物理遮断の証明ではない。Sprint 2では通信の物理遮断・観測を実施していない。",
+      "start_condition": "遮断対象・ネットワーク経路・観測方法・復帰手順・安全な対象環境を計画で固定し、レビュー後に明示実行指示。",
+      "required_evidence": "遮断条件、通信観測ログ、成功／失敗の対照、コマンド・終了コード・入力／DB版・復帰結果。",
+      "required_approval": "ネットワーク設定変更・隔離条件を含む計画の所有者レビューと明示承認が必要。今回は未承認・未実行。"
     },
     {
       "id": "ISS-05",
@@ -2984,7 +4374,8 @@
       "status": "未解決",
       "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
       "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
-      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。"
+      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。",
+      "required_approval": "追加実行は研究オーナーの明示指示後。追加ツール導入・設定変更は事前相談。"
     },
     {
       "id": "ISS-06",
@@ -2997,19 +4388,21 @@
       "status": "未解決",
       "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
       "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
-      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。"
+      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。",
+      "required_approval": "追加実行は研究オーナーの明示指示後。追加ツール導入・設定変更は事前相談。"
     },
     {
       "id": "ISS-07",
-      "title": "版固定資料・実行時コード等の証跡不足",
+      "title": "版固定資料・実行コード版の追跡",
       "case_ids": [
         "TP-D-10-01-009"
       ],
       "priority": "高",
       "status": "未解決",
-      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
-      "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
-      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。"
+      "reason": "実行時ソースのハッシュ・版が未確保。現在のソースや公開Gitのコミットから、過去の実行時コード版を遡及確定できない。",
+      "start_condition": "次回の許可済み実行前に保存方式と対象コードをレビュー。コード版・差分・依存版・ファイルハッシュを同じ実行IDへ結び付ける。",
+      "required_evidence": "実行時のソース保存・SHA-256、利用できる場合のコミットSHAと未コミット差分、ツール・依存版、実行ID・日時・コマンド・終了コード。過去ログへ値を後付けしない。",
+      "required_approval": "追加実行は研究オーナーの明示指示後。追加ツール導入・設定変更は事前相談。"
     },
     {
       "id": "ISS-08",
@@ -3019,7 +4412,53 @@
       "status": "解決（定義確認済み）",
       "reason": "所有者指定の公開ページから正式名称・実践サイクル・V/Eの区別を確認。",
       "start_condition": "追加実行不要。設計の適用内容は所有者レビュー待ち。",
-      "required_evidence": "参照URL・確認日・該当節・確認時HTMLのSHA-256をdrive_sourceへ保存。"
+      "required_evidence": "参照URL・確認日・該当節・確認時HTMLのSHA-256をdrive_sourceへ保存。",
+      "required_approval": "定義確認の追加実行は不要。管理方式の適用は所有者レビュー対象。"
+    },
+    {
+      "id": "ISS-09",
+      "title": "電子署名による搬入資材の真正性検証候補",
+      "case_ids": [
+        "TP-D-10-01-009",
+        "TP-A-04-03-001",
+        "TP-A-04-03-002",
+        "TP-A-04-03-003"
+      ],
+      "priority": "高",
+      "status": "候補（未着手）",
+      "reason": "SHA-256の一致は保存完全性の確認であり、配布元の真正性・信頼経路の確認を代替しない。署名検証は未実装・未検証。",
+      "start_condition": "対象資材・署名方式・検証器版・期待する署名者・信頼元と閉域での確認方法を選定し、期待条件を実行前レビューする。",
+      "required_approval": "方式・資材・実行範囲を研究オーナーが承認した後。検証器の追加導入・設定変更は事前相談。",
+      "required_evidence": "署名対象のダイジェスト、署名と公開の検証資材、検証器版、期待する署名者・信頼根拠、検証結果・コマンド・終了コード・実行ID。秘密鍵・認証情報は含めない。"
+    },
+    {
+      "id": "ISS-10",
+      "title": "計画横断E2Eの検証候補",
+      "case_ids": [
+        "TP-C-10-01-007",
+        "TP-C-06-03-002",
+        "TP-D-10-01-009"
+      ],
+      "priority": "中",
+      "status": "候補（未着手）",
+      "reason": "各計画の限定結果や単体テスト合格だけでは、技術間の受渡し・承認・監査を含む一連の処理を保証できない。",
+      "start_condition": "関係する機能・連携経路の準備後に、入力・出力契約・受入条件・失敗経路・責任境界を固定する。A〜D全体を無条件にv0.1必須へ追加しない。",
+      "required_approval": "対象経路・計画境界・期待条件をレビューし、研究オーナーの明示的な実行指示後に開始。新しい判定単位が必要なら実行前に新規IDを発行する。",
+      "required_evidence": "計画間の入出力、端から端までの実行ID・関連実行ID、版・ハッシュ・承認・監査ログ・終了コード、期待結果との差分・失敗原因・利用制約。主管項目で一度だけ集計。"
+    },
+    {
+      "id": "ISS-11",
+      "title": "任意入力に対する部品・依存辺・ライセンスの完全性",
+      "case_ids": [
+        "TP-A-02-02-002",
+        "TP-A-06-03-001"
+      ],
+      "priority": "高",
+      "status": "Product Backlog・未着手",
+      "reason": "Sprint 2の限定合格は自作3部品2辺と既知3license・欠落1件の範囲。任意入力の完全性・依存解決精度・複合ライセンスの一般的網羅性は未検証。",
+      "start_condition": "代表入力の種類・規模・正解データ・欠落／循環／条件付き依存の対照・評価指標と許容差を実行前に固定して計画レビュー。",
+      "required_approval": "新しい入力・期待条件をレビューし所有者の明示実行指示後に開始。追加依存・版変更は別途承認。",
+      "required_evidence": "入力と独立正解の固定版・SHA-256、検出部品／辺／licenseの欠落・余分・理由、入力別比較結果・実行来歴。"
     }
   ],
   "tips": [
@@ -3061,6 +4500,32 @@
       "success_condition": "未確認。成功Tipsとして扱わない。",
       "limitation": "完全なライセンス・依存台帳としては利用未判断。",
       "evidence": "../verification/sprint1-trivy.md#sbomのjson構造"
+    },
+    {
+      "id": "TIP-04",
+      "case_ids": [
+        "TP-A-02-03-001"
+      ],
+      "kind": "初回未達から改善・再検証成功",
+      "cause_type": "検証器の環境不足",
+      "cause": "jsonschema 4.10.3のFormatCheckerは未登録formatを検査せず通過する。初回環境はdate-time/uri/iri-referenceが欠落し、負例2件を拒否できなかった。",
+      "change": "所有者承認後に指定6依存を専用venvへ導入しpip check成功。同一freeze・期待値で再検証。",
+      "success_condition": "専用venvの承認済み固定6依存とpip check成功。5種類のformat登録、正常1・異常5のSchema対照、各formatの正常／異常対照が全成功。保存CDX3件・SPDX2件の正式Schemaエラー0。初回と同一freeze・期待値改訂2、Trivy生成の再実行なし。",
+      "limitation": "Schemaと検証器の対応範囲に限定。電子署名の真正性、任意入力の完全性や物理遮断の証明ではない。",
+      "evidence": "../../results/sprint2/S2-20261228-02-schema/schema-validation.json"
+    },
+    {
+      "id": "TIP-05",
+      "case_ids": [
+        "TP-A-02-02-002"
+      ],
+      "kind": "実機で確認した利用条件",
+      "cause_type": "入力方式とmetadata",
+      "cause": "requirements単独ではlicense metadataがない。Poetryの推移依存対応とlicense取得対応は異なる。",
+      "change": "自作pip入力と一致する隔離METADATAを用意し、VIRTUAL_ENVをTrivy子プロセスだけへ設定。Poetryのグラフ検証とは入力を分離。",
+      "success_condition": "CDX/SPDX双方で4部品と既知3licenseが正解と一致し、欠落1件を空欄/NOASSERTIONとして区別。Poetryは3部品2辺を確認。",
+      "limitation": "自作パッケージはインストールしていない。任意環境・依存解決器の正しさ・法的な利用権へ一般化しない。",
+      "evidence": "../../results/sprint2/S2-20261228-01/comparison.json"
     }
   ],
   "references": [
@@ -3123,7 +4588,7 @@
     {
       "id": "REF-LOCAL",
       "url": "",
-      "section": "自作inspect・7単体テスト。公式仕様ではない",
+      "section": "自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない",
       "version": "既存研究原本。実行時ソースハッシュ未確保",
       "checked_at": "2026-12-27（文書整理）",
       "local": "../../scripts/run_sprint1.py"
@@ -3143,6 +4608,112 @@
       "version": "公開ページ、版番号なし。思想・行動原則の一次資料。技術製品の仕様とは区別",
       "checked_at": "2026-12-27",
       "local": "../guide/test-management.md"
+    },
+    {
+      "id": "REF-QUALITY",
+      "url": "",
+      "section": "旧E-QUALITY：2026-12-26の品質確認記録。37ファイルのSHA-256等。個別確認コマンド・各工程の終了コードは不足",
+      "version": "2026-12-26保存原本。実行時検査コード版は未確保",
+      "checked_at": "2026-12-28（既存記録の読取り照合。新規PoCではない）",
+      "local": "../../results/quality-checks.txt"
+    },
+    {
+      "id": "REF-T077-PY",
+      "url": "https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/coverage/language/python.md",
+      "section": "Python：入力別の推移的依存・依存グラフ・ライセンス対応とMETADATA条件",
+      "version": "Trivy 0.77.0 / commit 4443afacf0ed5869ea54462418ba06d9aaecdc0d",
+      "checked_at": "2026-12-28（公式GitHub版固定本文を確認）",
+      "local": "",
+      "sha256": "2dc1127da48c028c614509b9d5f86ea242e7d77c2bbacd575fa606959c68b968"
+    },
+    {
+      "id": "REF-T077-LIC",
+      "url": "https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/scanner/license.md",
+      "section": "標準のライセンス検出とfull検出の違い。今回はmetadata抽出を対象とする",
+      "version": "Trivy 0.77.0 / commit 4443afacf0ed5869ea54462418ba06d9aaecdc0d",
+      "checked_at": "2026-12-28（公式GitHub版固定本文を確認）",
+      "local": "",
+      "sha256": "802e236c6292f9c34ca961a17aa2eca167dd9194794afe39f520442c613c9b17"
+    },
+    {
+      "id": "REF-T077-SBOM",
+      "url": "https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/supply-chain/sbom.md",
+      "section": "CycloneDX/SPDXの生成形式・CLI指定。文書内の出力例を現版の実機結果と混同しない",
+      "version": "Trivy 0.77.0 / commit 4443afacf0ed5869ea54462418ba06d9aaecdc0d",
+      "checked_at": "2026-12-28（公式GitHub版固定本文を確認）",
+      "local": "",
+      "sha256": "9f729a8f1af3786a0ad79325ec84314803f1bed1b0eb4d57ac99be0c92e3ba28"
+    },
+    {
+      "id": "REF-CDX17-FIXED",
+      "url": "https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/bom-1.7.schema.json",
+      "section": "正式JSON Schema、JSON Schema Draft-07。参照閉包・format検査は別途明示",
+      "version": "CycloneDX 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e",
+      "checked_at": "2026-12-28（公式Schema本文を確認。SBOM検証は未実施）",
+      "local": "",
+      "sha256": "df472ef4aaf593904c479293723a1a5c191d6672715c93b3c0b5c318f3914221"
+    },
+    {
+      "id": "REF-SPDX23-FIXED",
+      "url": "https://raw.githubusercontent.com/spdx/spdx-spec/aadf3b0b8dbbabdb4d880b0fc714255fea436ff7/schemas/spdx-schema.json",
+      "section": "SPDX 2.3の正式JSON Schema。Schema適合と意味上の完全性を区別",
+      "version": "SPDX 2.3 / commit aadf3b0b8dbbabdb4d880b0fc714255fea436ff7",
+      "checked_at": "2026-12-28（公式Schema本文を確認。SBOM検証は未実施）",
+      "local": "",
+      "sha256": "239208b7ac287b3cf5d9a9af23f9d69863971102a5e1587a27a398b43490b89b"
+    },
+    {
+      "id": "REF-CDX17-DEFS",
+      "url": "https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/cryptography-defs.schema.json",
+      "section": "CycloneDX 1.7の参照Schema：cryptography-defs.schema.json",
+      "version": "CycloneDX specification 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e",
+      "checked_at": "2026-12-28（公式本文・参照閉包を確認）",
+      "local": "",
+      "sha256": "018ea7f78b5208ec647cfd10f669cc9c26aba6aceb79c4da7f9c0ef4c99b60de"
+    },
+    {
+      "id": "REF-CDX17-JSF",
+      "url": "https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/jsf-0.82.schema.json",
+      "section": "CycloneDX 1.7の参照Schema：jsf-0.82.schema.json",
+      "version": "CycloneDX specification 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e",
+      "checked_at": "2026-12-28（公式本文・参照閉包を確認）",
+      "local": "",
+      "sha256": "8bae002c25e723db7ee1f26afde680ae1a2b1a8f6b4b4b0fd65dc3becb090aae"
+    },
+    {
+      "id": "REF-CDX17-LICENSES",
+      "url": "https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/spdx.schema.json",
+      "section": "CycloneDX 1.7の参照Schema：spdx.schema.json",
+      "version": "CycloneDX specification 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e",
+      "checked_at": "2026-12-28（公式本文・参照閉包を確認）",
+      "local": "",
+      "sha256": "54a6288292bc6c90b0d3952f5f939f17436fa76704ffe68a46e5b78539c7cc1b"
+    },
+    {
+      "id": "REF-JSONSCHEMA410",
+      "url": "https://python-jsonschema.readthedocs.io/en/v4.10.3/validate/",
+      "section": "Draft7Validator、RefResolver、FormatChecker。未登録formatは厳密検査の成功根拠にしない",
+      "version": "jsonschema 4.10.3（現在の導入版）",
+      "checked_at": "2026-12-28（版固定公式文書を確認）",
+      "local": ""
+    },
+    {
+      "id": "REF-SPDX23-REL",
+      "url": "https://raw.githubusercontent.com/spdx/spdx-spec/aadf3b0b8dbbabdb4d880b0fc714255fea436ff7/chapters/relationships-between-SPDX-elements.md",
+      "section": "SPDX 2.3：関係の型・方向",
+      "version": "SPDX v2.3 / commit aadf3b0b8dbbabdb4d880b0fc714255fea436ff7",
+      "checked_at": "2026-12-28（公式版固定本文を確認）",
+      "local": "",
+      "sha256": "e2a917031ac013422d4c2a350343682f64e917602537641b84791eb639b76f98"
+    },
+    {
+      "id": "REF-SPDX23-PKG",
+      "url": "https://raw.githubusercontent.com/spdx/spdx-spec/aadf3b0b8dbbabdb4d880b0fc714255fea436ff7/chapters/package-information.md",
+      "section": "SPDX 2.3：パッケージ識別・purl・宣言ライセンスと結論ライセンス",
+      "version": "SPDX v2.3 / commit aadf3b0b8dbbabdb4d880b0fc714255fea436ff7",
+      "checked_at": "2026-12-28（公式版固定本文を確認）",
+      "local": "",
+      "sha256": "100080d1bd421b014e49dc2e6bfea7d56bc8d112065f2586b54b7f4b373ebe08"
     }
   ],
   "gates": [
@@ -3152,7 +4723,13 @@
       "case_ids": [
         "TP-A-02-01-001"
       ],
-      "decision": "未判断（設計レビュー待ち）"
+      "decision": "未判断（設計レビュー待ち）",
+      "supporting_case_ids": [
+        "TP-A-02-01-002",
+        "TP-A-02-02-001",
+        "TP-A-05-01-001"
+      ],
+      "scope_note": "必須条件は既存の生成CLI成功・CycloneDXのJSON読取。補助証拠は部品識別・基本参照整合・生成専用経路を説明するもので、必須条件への追加や別件の合格集計を意味しない。正式Schema・網羅性は別評価。G1の達成は所有者が判断し、未判断を維持する。"
     },
     {
       "id": "G2",
@@ -3202,12 +4779,12 @@
       "decision": "未判断（設計レビュー待ち）"
     }
   ],
-  "review_status": "設計レビュー待ち・実行許可なし",
+  "review_status": "Sprint 2は所有者承認によりDone。限定合格の条件を維持。次Sprintは計画案のレビュー待ち・実行未承認。",
   "counts": {
     "total": 50,
-    "合格": 19,
+    "合格": 22,
     "不合格": 0,
-    "未検証": 31,
+    "未検証": 28,
     "対象外": 0
   },
   "migration": {

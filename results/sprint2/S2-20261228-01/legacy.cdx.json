@@ -1,0 +1,119 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:447c7f9c-9032-43bd-b256-8e3d39a96537",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-26T08:07:29+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.77.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "cf592bbf-2a96-48b9-b81f-7b2430f5d5bb",
+      "type": "application",
+      "name": "samples/python",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "e5efab2b-dd9e-4b3e-8471-6cb8c75c4615",
+      "type": "application",
+      "name": "requirements.txt",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/jinja2@2.10.1",
+      "type": "library",
+      "name": "Jinja2",
+      "version": "2.10.1",
+      "purl": "pkg:pypi/jinja2@2.10.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/requests@2.19.1",
+      "type": "library",
+      "name": "requests",
+      "version": "2.19.1",
+      "purl": "pkg:pypi/requests@2.19.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/urllib3@1.24.1",
+      "type": "library",
+      "name": "urllib3",
+      "version": "1.24.1",
+      "purl": "pkg:pypi/urllib3@1.24.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "cf592bbf-2a96-48b9-b81f-7b2430f5d5bb",
+      "dependsOn": [
+        "e5efab2b-dd9e-4b3e-8471-6cb8c75c4615"
+      ]
+    },
+    {
+      "ref": "e5efab2b-dd9e-4b3e-8471-6cb8c75c4615",
+      "dependsOn": [
+        "pkg:pypi/jinja2@2.10.1",
+        "pkg:pypi/requests@2.19.1",
+        "pkg:pypi/urllib3@1.24.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/jinja2@2.10.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/requests@2.19.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/urllib3@1.24.1",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

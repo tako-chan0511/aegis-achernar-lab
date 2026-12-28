@@ -1,0 +1,4 @@
+aegis-mit==1.0.0
+aegis-apache==1.0.0
+aegis-bsd==1.0.0
+aegis-unknown==1.0.0

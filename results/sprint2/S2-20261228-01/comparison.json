@@ -1,0 +1,74 @@
+[
+  {
+    "input": "lock",
+    "format": "cyclonedx",
+    "file": "lock.cdx.json",
+    "passed": true,
+    "facets": {
+      "components": true,
+      "licenses": true,
+      "edges": true,
+      "references": true
+    },
+    "differences": {
+      "components": [],
+      "licenses": [],
+      "edges": [],
+      "references": []
+    }
+  },
+  {
+    "input": "lock",
+    "format": "spdx-json",
+    "file": "lock.spdx.json",
+    "passed": true,
+    "facets": {
+      "components": true,
+      "licenses": true,
+      "edges": true,
+      "references": true
+    },
+    "differences": {
+      "components": [],
+      "licenses": [],
+      "edges": [],
+      "references": []
+    }
+  },
+  {
+    "input": "license",
+    "format": "cyclonedx",
+    "file": "license.cdx.json",
+    "passed": true,
+    "facets": {
+      "components": true,
+      "licenses": true,
+      "edges": true,
+      "references": true
+    },
+    "differences": {
+      "components": [],
+      "licenses": [],
+      "edges": [],
+      "references": []
+    }
+  },
+  {
+    "input": "license",
+    "format": "spdx-json",
+    "file": "license.spdx.json",
+    "passed": true,
+    "facets": {
+      "components": true,
+      "licenses": true,
+      "edges": true,
+      "references": true
+    },
+    "differences": {
+      "components": [],
+      "licenses": [],
+      "edges": [],
+      "references": []
+    }
+  }
+]

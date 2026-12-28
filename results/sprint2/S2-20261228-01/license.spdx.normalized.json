@@ -1,0 +1,100 @@
+{
+  "libraries": {
+    "aegis-apache": {
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-apache@1.0.0",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "raw_license": {
+        "licenseDeclared": "Apache-2.0",
+        "licenseConcluded": "Apache-2.0"
+      }
+    },
+    "aegis-bsd": {
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-bsd@1.0.0",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "raw_license": {
+        "licenseDeclared": "BSD-3-Clause",
+        "licenseConcluded": "BSD-3-Clause"
+      }
+    },
+    "aegis-mit": {
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-mit@1.0.0",
+      "licenses": [
+        "MIT"
+      ],
+      "raw_license": {
+        "licenseDeclared": "MIT",
+        "licenseConcluded": "MIT"
+      }
+    },
+    "aegis-unknown": {
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-unknown@1.0.0",
+      "licenses": [],
+      "raw_license": {
+        "licenseDeclared": "NOASSERTION",
+        "licenseConcluded": "NOASSERTION"
+      }
+    }
+  },
+  "edges": [],
+  "excluded_nodes": [
+    {
+      "id": "SPDXRef-Application-243836e57ed785a5",
+      "name": "requirements.txt",
+      "reason": "root/file or non-Python package",
+      "purls": []
+    },
+    {
+      "id": "SPDXRef-Filesystem-c84b7cede053d535",
+      "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/license",
+      "reason": "root/file or non-Python package",
+      "purls": []
+    }
+  ],
+  "other_relationships": [
+    {
+      "from": "SPDXRef-Application-243836e57ed785a5",
+      "to": "SPDXRef-Package-1f0806cad841746a",
+      "kind": "CONTAINS",
+      "reason": "wrapper edge or non-dependency relationship"
+    },
+    {
+      "from": "SPDXRef-Application-243836e57ed785a5",
+      "to": "SPDXRef-Package-35b6d5cf1cd86af6",
+      "kind": "CONTAINS",
+      "reason": "wrapper edge or non-dependency relationship"
+    },
+    {
+      "from": "SPDXRef-Application-243836e57ed785a5",
+      "to": "SPDXRef-Package-a98c849c8c155340",
+      "kind": "CONTAINS",
+      "reason": "wrapper edge or non-dependency relationship"
+    },
+    {
+      "from": "SPDXRef-Application-243836e57ed785a5",
+      "to": "SPDXRef-Package-f31083be8ce67e3d",
+      "kind": "CONTAINS",
+      "reason": "wrapper edge or non-dependency relationship"
+    },
+    {
+      "from": "SPDXRef-DOCUMENT",
+      "to": "SPDXRef-Filesystem-c84b7cede053d535",
+      "kind": "DESCRIBES",
+      "reason": "wrapper edge or non-dependency relationship"
+    },
+    {
+      "from": "SPDXRef-Filesystem-c84b7cede053d535",
+      "to": "SPDXRef-Application-243836e57ed785a5",
+      "kind": "CONTAINS",
+      "reason": "wrapper edge or non-dependency relationship"
+    }
+  ],
+  "errors": []
+}

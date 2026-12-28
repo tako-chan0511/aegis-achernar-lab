@@ -1,0 +1,44 @@
+[
+  {
+    "name": "jsonschema",
+    "version": "4.10.3",
+    "filename": "jsonschema-4.10.3-py3-none-any.whl",
+    "sha256": "443442f9ac2fdfde7bc99079f0ba08e5d167fc67749e9fc706a393bc8857ca48",
+    "url": "https://files.pythonhosted.org/packages/bd/d1/860e2448fa9b6e599ce84fe51dc71b0568470840d433db2d25c95428236e/jsonschema-4.10.3-py3-none-any.whl"
+  },
+  {
+    "name": "attrs",
+    "version": "23.2.0",
+    "filename": "attrs-23.2.0-py3-none-any.whl",
+    "sha256": "99b87a485a5820b23b879f04c2305b44b951b502fd64be915879d77a7e8fc6f1",
+    "url": "https://files.pythonhosted.org/packages/e0/44/827b2a91a5816512fcaf3cc4ebc465ccd5d598c45cefa6703fcf4a79018f/attrs-23.2.0-py3-none-any.whl"
+  },
+  {
+    "name": "pyrsistent",
+    "version": "0.20.0",
+    "filename": "pyrsistent-0.20.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "b14decb628fac50db5e02ee5a35a9c0772d20277824cfe845c8a8b717c15daa3",
+    "url": "https://files.pythonhosted.org/packages/07/3a/e56d6431b713518094fae6ff833a04a6f49ad0fbe25fb7c0dc7408e19d20/pyrsistent-0.20.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  },
+  {
+    "name": "six",
+    "version": "1.16.0",
+    "filename": "six-1.16.0-py2.py3-none-any.whl",
+    "sha256": "8abb2f1d86890a2dfb989f9a77cfcfd3e47c2a354b01111771326f8aa26e0254",
+    "url": "https://files.pythonhosted.org/packages/d9/5a/e7c31adbe875f2abbb91bd84cf2dc52d792b5a01506781dbcf25c91daf11/six-1.16.0-py2.py3-none-any.whl"
+  },
+  {
+    "name": "rfc3339-validator",
+    "version": "0.1.4",
+    "filename": "rfc3339_validator-0.1.4-py2.py3-none-any.whl",
+    "sha256": "24f6ec1eda14ef823da9e36ec7113124b39c04d50a4d3d3a3c2859577e7791fa",
+    "url": "https://files.pythonhosted.org/packages/7b/44/4e421b96b67b2daff264473f7465db72fbdf36a07e05494f50300cc7b0c6/rfc3339_validator-0.1.4-py2.py3-none-any.whl"
+  },
+  {
+    "name": "rfc3987",
+    "version": "1.3.8",
+    "filename": "rfc3987-1.3.8-py2.py3-none-any.whl",
+    "sha256": "10702b1e51e5658843460b189b185c0366d2cf4cff716f13111b0ea9fd2dce53",
+    "url": "https://files.pythonhosted.org/packages/65/d4/f7407c3d15d5ac779c3dd34fbbc6ea2090f77bd7dd12f207ccf881551208/rfc3987-1.3.8-py2.py3-none-any.whl"
+  }
+]

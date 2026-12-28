@@ -1,0 +1,59 @@
+{
+  "libraries": {
+    "aegis-alpha": {
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-alpha@1.0.0",
+      "licenses": [],
+      "raw_license": []
+    },
+    "aegis-beta": {
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-beta@1.0.0",
+      "licenses": [],
+      "raw_license": []
+    },
+    "aegis-gamma": {
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-gamma@1.0.0",
+      "licenses": [],
+      "raw_license": []
+    }
+  },
+  "edges": [
+    [
+      "aegis-alpha",
+      "aegis-beta"
+    ],
+    [
+      "aegis-beta",
+      "aegis-gamma"
+    ]
+  ],
+  "excluded_nodes": [
+    {
+      "id": "c3621884-e76d-432c-8648-c7ee7245a437",
+      "type": "application",
+      "name": "poetry.lock"
+    },
+    {
+      "id": "76c4089d-2dcb-4947-91f7-1fb002b3b2bc",
+      "type": "application",
+      "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/lock"
+    }
+  ],
+  "other_relationships": [
+    {
+      "from": "76c4089d-2dcb-4947-91f7-1fb002b3b2bc",
+      "to": "c3621884-e76d-432c-8648-c7ee7245a437",
+      "kind": "DEPENDS_ON",
+      "reason": "wrapper edge or non-dependency relationship"
+    },
+    {
+      "from": "c3621884-e76d-432c-8648-c7ee7245a437",
+      "to": "pkg:pypi/aegis-alpha@1.0.0",
+      "kind": "DEPENDS_ON",
+      "reason": "wrapper edge or non-dependency relationship"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,417 @@
+{
+  "kind": "保存raw出力の独立再照合。Trivy再実行ではない。",
+  "observed_at": "2026-12-28T04:07:41.063273+00:00",
+  "source_sha256": "d50be331ee3f417143d620c8e3d15f23d66e2d517a9b7bd8d944f6bd57b55441",
+  "reason": "比較器の未分類SPDX library・欠落license判定・入力追加禁止を強化し、保存raw出力の結論が変わらないことを確認。期待値・入力は変更しない。",
+  "results": [
+    {
+      "input": "lock",
+      "format": "cyclonedx",
+      "artifact": "results/sprint2/S2-20261228-01/lock.cdx.json",
+      "sha256": "48f520a18c23f86082d576d7fc386cd6cea5c4d1aeb386ff9d7c3e1c749af5b3",
+      "normalized": {
+        "libraries": {
+          "aegis-alpha": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-alpha@1.0.0",
+            "licenses": [],
+            "raw_license": []
+          },
+          "aegis-beta": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-beta@1.0.0",
+            "licenses": [],
+            "raw_license": []
+          },
+          "aegis-gamma": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-gamma@1.0.0",
+            "licenses": [],
+            "raw_license": []
+          }
+        },
+        "edges": [
+          [
+            "aegis-alpha",
+            "aegis-beta"
+          ],
+          [
+            "aegis-beta",
+            "aegis-gamma"
+          ]
+        ],
+        "excluded_nodes": [
+          {
+            "id": "c3621884-e76d-432c-8648-c7ee7245a437",
+            "type": "application",
+            "name": "poetry.lock"
+          },
+          {
+            "id": "76c4089d-2dcb-4947-91f7-1fb002b3b2bc",
+            "type": "application",
+            "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/lock"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "76c4089d-2dcb-4947-91f7-1fb002b3b2bc",
+            "to": "c3621884-e76d-432c-8648-c7ee7245a437",
+            "kind": "DEPENDS_ON",
+            "reason": "wrapper edge or non-dependency relationship"
+          },
+          {
+            "from": "c3621884-e76d-432c-8648-c7ee7245a437",
+            "to": "pkg:pypi/aegis-alpha@1.0.0",
+            "kind": "DEPENDS_ON",
+            "reason": "wrapper edge or non-dependency relationship"
+          }
+        ],
+        "errors": []
+      },
+      "passed": true,
+      "facets": {
+        "components": true,
+        "licenses": true,
+        "edges": true,
+        "references": true
+      },
+      "differences": {
+        "components": [],
+        "licenses": [],
+        "edges": [],
+        "references": []
+      }
+    },
+    {
+      "input": "lock",
+      "format": "spdx-json",
+      "artifact": "results/sprint2/S2-20261228-01/lock.spdx.json",
+      "sha256": "fe3bf54a0ee94f0aeb5f7f021186e5c7769b8740b5e9c341839f03ae3e2e2829",
+      "normalized": {
+        "libraries": {
+          "aegis-alpha": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-alpha@1.0.0",
+            "licenses": [],
+            "raw_license": {
+              "licenseDeclared": "NOASSERTION",
+              "licenseConcluded": "NOASSERTION"
+            }
+          },
+          "aegis-beta": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-beta@1.0.0",
+            "licenses": [],
+            "raw_license": {
+              "licenseDeclared": "NOASSERTION",
+              "licenseConcluded": "NOASSERTION"
+            }
+          },
+          "aegis-gamma": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-gamma@1.0.0",
+            "licenses": [],
+            "raw_license": {
+              "licenseDeclared": "NOASSERTION",
+              "licenseConcluded": "NOASSERTION"
+            }
+          }
+        },
+        "edges": [
+          [
+            "aegis-alpha",
+            "aegis-beta"
+          ],
+          [
+            "aegis-beta",
+            "aegis-gamma"
+          ]
+        ],
+        "excluded_nodes": [
+          {
+            "id": "SPDXRef-Application-2a715429fbdbac2b",
+            "name": "poetry.lock",
+            "reason": "root/file wrapper",
+            "purls": []
+          },
+          {
+            "id": "SPDXRef-Filesystem-90d7cf716b49b05",
+            "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/lock",
+            "reason": "root/file wrapper",
+            "purls": []
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "SPDXRef-Application-2a715429fbdbac2b",
+            "to": "SPDXRef-Package-5feab546f1f262f8",
+            "kind": "CONTAINS",
+            "reason": "wrapper edge or non-dependency relationship"
+          },
+          {
+            "from": "SPDXRef-DOCUMENT",
+            "to": "SPDXRef-Filesystem-90d7cf716b49b05",
+            "kind": "DESCRIBES",
+            "reason": "wrapper edge or non-dependency relationship"
+          },
+          {
+            "from": "SPDXRef-Filesystem-90d7cf716b49b05",
+            "to": "SPDXRef-Application-2a715429fbdbac2b",
+            "kind": "CONTAINS",
+            "reason": "wrapper edge or non-dependency relationship"
+          }
+        ],
+        "errors": []
+      },
+      "passed": true,
+      "facets": {
+        "components": true,
+        "licenses": true,
+        "edges": true,
+        "references": true
+      },
+      "differences": {
+        "components": [],
+        "licenses": [],
+        "edges": [],
+        "references": []
+      }
+    },
+    {
+      "input": "license",
+      "format": "cyclonedx",
+      "artifact": "results/sprint2/S2-20261228-01/license.cdx.json",
+      "sha256": "6bd91235a2537dbd8e79dc89d43c9d3bc29dd1459010059e61594eb6dd60e66a",
+      "normalized": {
+        "libraries": {
+          "aegis-apache": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-apache@1.0.0",
+            "licenses": [
+              "Apache-2.0"
+            ],
+            "raw_license": [
+              {
+                "license": {
+                  "id": "Apache-2.0"
+                }
+              }
+            ]
+          },
+          "aegis-bsd": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-bsd@1.0.0",
+            "licenses": [
+              "BSD-3-Clause"
+            ],
+            "raw_license": [
+              {
+                "license": {
+                  "id": "BSD-3-Clause"
+                }
+              }
+            ]
+          },
+          "aegis-mit": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-mit@1.0.0",
+            "licenses": [
+              "MIT"
+            ],
+            "raw_license": [
+              {
+                "license": {
+                  "id": "MIT"
+                }
+              }
+            ]
+          },
+          "aegis-unknown": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-unknown@1.0.0",
+            "licenses": [],
+            "raw_license": []
+          }
+        },
+        "edges": [],
+        "excluded_nodes": [
+          {
+            "id": "10d5445a-a556-4532-9ff5-8c67412da462",
+            "type": "application",
+            "name": "requirements.txt"
+          },
+          {
+            "id": "c03f3d99-db5c-4fa7-a706-91f6d7da8c8c",
+            "type": "application",
+            "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/license"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "10d5445a-a556-4532-9ff5-8c67412da462",
+            "to": "pkg:pypi/aegis-apache@1.0.0",
+            "kind": "DEPENDS_ON",
+            "reason": "wrapper edge or non-dependency relationship"
+          },
+          {
+            "from": "10d5445a-a556-4532-9ff5-8c67412da462",
+            "to": "pkg:pypi/aegis-bsd@1.0.0",
+            "kind": "DEPENDS_ON",
+            "reason": "wrapper edge or non-dependency relationship"
+          },
+          {
+            "from": "10d5445a-a556-4532-9ff5-8c67412da462",
+            "to": "pkg:pypi/aegis-mit@1.0.0",
+            "kind": "DEPENDS_ON",
+            "reason": "wrapper edge or non-dependency relationship"
+          },
+          {
+            "from": "10d5445a-a556-4532-9ff5-8c67412da462",
+            "to": "pkg:pypi/aegis-unknown@1.0.0",
+            "kind": "DEPENDS_ON",
+            "reason": "wrapper edge or non-dependency relationship"
+          },
+          {
+            "from": "c03f3d99-db5c-4fa7-a706-91f6d7da8c8c",
+            "to": "10d5445a-a556-4532-9ff5-8c67412da462",
+            "kind": "DEPENDS_ON",
+            "reason": "wrapper edge or non-dependency relationship"
+          }
+        ],
+        "errors": []
+      },
+      "passed": true,
+      "facets": {
+        "components": true,
+        "licenses": true,
+        "edges": true,
+        "references": true
+      },
+      "differences": {
+        "components": [],
+        "licenses": [],
+        "edges": [],
+        "references": []
+      }
+    },
+    {
+      "input": "license",
+      "format": "spdx-json",
+      "artifact": "results/sprint2/S2-20261228-01/license.spdx.json",
+      "sha256": "b33fd758c9556a5419300ef3ce233a08f73c4cbc76a85299b08136109b16ccb9",
+      "normalized": {
+        "libraries": {
+          "aegis-apache": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-apache@1.0.0",
+            "licenses": [
+              "Apache-2.0"
+            ],
+            "raw_license": {
+              "licenseDeclared": "Apache-2.0",
+              "licenseConcluded": "Apache-2.0"
+            }
+          },
+          "aegis-bsd": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-bsd@1.0.0",
+            "licenses": [
+              "BSD-3-Clause"
+            ],
+            "raw_license": {
+              "licenseDeclared": "BSD-3-Clause",
+              "licenseConcluded": "BSD-3-Clause"
+            }
+          },
+          "aegis-mit": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-mit@1.0.0",
+            "licenses": [
+              "MIT"
+            ],
+            "raw_license": {
+              "licenseDeclared": "MIT",
+              "licenseConcluded": "MIT"
+            }
+          },
+          "aegis-unknown": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-unknown@1.0.0",
+            "licenses": [],
+            "raw_license": {
+              "licenseDeclared": "NOASSERTION",
+              "licenseConcluded": "NOASSERTION"
+            }
+          }
+        },
+        "edges": [],
+        "excluded_nodes": [
+          {
+            "id": "SPDXRef-Application-243836e57ed785a5",
+            "name": "requirements.txt",
+            "reason": "root/file wrapper",
+            "purls": []
+          },
+          {
+            "id": "SPDXRef-Filesystem-c84b7cede053d535",
+            "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/license",
+            "reason": "root/file wrapper",
+            "purls": []
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "SPDXRef-Application-243836e57ed785a5",
+            "to": "SPDXRef-Package-1f0806cad841746a",
+            "kind": "CONTAINS",
+            "reason": "wrapper edge or non-dependency relationship"
+          },
+          {
+            "from": "SPDXRef-Application-243836e57ed785a5",
+            "to": "SPDXRef-Package-35b6d5cf1cd86af6",
+            "kind": "CONTAINS",
+            "reason": "wrapper edge or non-dependency relationship"
+          },
+          {
+            "from": "SPDXRef-Application-243836e57ed785a5",
+            "to": "SPDXRef-Package-a98c849c8c155340",
+            "kind": "CONTAINS",
+            "reason": "wrapper edge or non-dependency relationship"
+          },
+          {
+            "from": "SPDXRef-Application-243836e57ed785a5",
+            "to": "SPDXRef-Package-f31083be8ce67e3d",
+            "kind": "CONTAINS",
+            "reason": "wrapper edge or non-dependency relationship"
+          },
+          {
+            "from": "SPDXRef-DOCUMENT",
+            "to": "SPDXRef-Filesystem-c84b7cede053d535",
+            "kind": "DESCRIBES",
+            "reason": "wrapper edge or non-dependency relationship"
+          },
+          {
+            "from": "SPDXRef-Filesystem-c84b7cede053d535",
+            "to": "SPDXRef-Application-243836e57ed785a5",
+            "kind": "CONTAINS",
+            "reason": "wrapper edge or non-dependency relationship"
+          }
+        ],
+        "errors": []
+      },
+      "passed": true,
+      "facets": {
+        "components": true,
+        "licenses": true,
+        "edges": true,
+        "references": true
+      },
+      "differences": {
+        "components": [],
+        "licenses": [],
+        "edges": [],
+        "references": []
+      }
+    }
+  ]
+}

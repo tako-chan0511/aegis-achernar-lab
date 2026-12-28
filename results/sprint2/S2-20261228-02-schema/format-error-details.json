@@ -1,0 +1,77 @@
+[
+  {
+    "format": "date-time",
+    "kind": "valid",
+    "value": "2026-12-28T00:00:00Z",
+    "error": null
+  },
+  {
+    "format": "date-time",
+    "kind": "invalid",
+    "value": "2026-02-30T25:61:00Z",
+    "error": {
+      "type": "FormatError",
+      "message": "'2026-02-30T25:61:00Z' is not a 'date-time'"
+    }
+  },
+  {
+    "format": "uri",
+    "kind": "valid",
+    "value": "https://example.invalid/spec",
+    "error": null
+  },
+  {
+    "format": "uri",
+    "kind": "invalid",
+    "value": "http://bad host/%ZZ",
+    "error": {
+      "type": "FormatError",
+      "message": "'http://bad host/%ZZ' is not a 'uri'"
+    }
+  },
+  {
+    "format": "iri-reference",
+    "kind": "valid",
+    "value": "https://example.invalid/資料",
+    "error": null
+  },
+  {
+    "format": "iri-reference",
+    "kind": "invalid",
+    "value": "http://bad host/%ZZ",
+    "error": {
+      "type": "FormatError",
+      "message": "'http://bad host/%ZZ' is not a 'iri-reference'"
+    }
+  },
+  {
+    "format": "date",
+    "kind": "valid",
+    "value": "2026-12-28",
+    "error": null
+  },
+  {
+    "format": "date",
+    "kind": "invalid",
+    "value": "2026-02-30",
+    "error": {
+      "type": "FormatError",
+      "message": "'2026-02-30' is not a 'date'"
+    }
+  },
+  {
+    "format": "idn-email",
+    "kind": "valid",
+    "value": "fixture@example.invalid",
+    "error": null
+  },
+  {
+    "format": "idn-email",
+    "kind": "invalid",
+    "value": "invalid-address",
+    "error": {
+      "type": "FormatError",
+      "message": "'invalid-address' is not a 'idn-email'"
+    }
+  }
+]

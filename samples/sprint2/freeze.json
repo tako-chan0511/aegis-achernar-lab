@@ -1,0 +1,29 @@
+{
+  "frozen_at": "2026-12-28T03:47:10.238262+00:00",
+  "reason": "所有者承認の計画に基づきCLI実行前に固定。正解は自作入力設計から定義。",
+  "files": {
+    "controls/bad-iri.json": "9f16e88bef994169993e82ea174c8eddf01cec9186af092d3eb7804962757764",
+    "controls/bad-license-id.json": "0bb68652cddbb163df493b9324dc2e780997400c1d31998c6a9e1ca3150785e2",
+    "controls/bad-timestamp.json": "17acc4ad1489c6d92ff7461b36664892b96161ebe328cdd96be6c02cb2ddee1f",
+    "controls/missing-bom-format.json": "3901d3ef12a3569669f1bbd998fd345f6dedfed44efe033d27648b3c5ec417b6",
+    "controls/valid.json": "112a5053e7501fbf367ddcb7b480da24c28858212f6b107746fefbfd15420b9f",
+    "controls/wrong-version-type.json": "b303d5f6de08dc50c9d96be280e454c863c8579cdaf09c034819b9a1964dd792",
+    "license/requirements.txt": "561b3ddf501e4541d31d7526a58ad7bcac68c7f10689836e640dd8484f72a5b0",
+    "license-metadata/lib/python3.12/site-packages/aegis_apache-1.0.0.dist-info/METADATA": "95678442e1df5fcafee455c353938b99ceffbd6b30430b22ef9f5af0f501e225",
+    "license-metadata/lib/python3.12/site-packages/aegis_bsd-1.0.0.dist-info/METADATA": "09aeda36cc5f2e2aafede71b083390da30a9f95f6d6491b909fe2fc58108aa3f",
+    "license-metadata/lib/python3.12/site-packages/aegis_mit-1.0.0.dist-info/METADATA": "187613ede6c36fe1ba8383e860e710fc04a9775dafb75371e1d304533382c2fd",
+    "license-metadata/lib/python3.12/site-packages/aegis_unknown-1.0.0.dist-info/METADATA": "bbd03c16ee18d9441b635bbac82415150cc07790c3484d0f4a75e215bc2a1488",
+    "lock/poetry.lock": "72d547c9569e4b9bb4a9a92e63fd7a87fa7d58006c1273840a006113da3fd6b2",
+    "lock/pyproject.toml": "a485093f8df4c69c621d45955ab2d02509ee6cac078c82da3a1182ad626a36e7",
+    "oracle.json": "aebd63767603368297806e6c8858a77d9f465bbc81a02c608a41837840a6819a",
+    "schemas/cryptography-defs.schema.json": "018ea7f78b5208ec647cfd10f669cc9c26aba6aceb79c4da7f9c0ef4c99b60de",
+    "schemas/cyclonedx-1.7.schema.json": "df472ef4aaf593904c479293723a1a5c191d6672715c93b3c0b5c318f3914221",
+    "schemas/jsf-0.82.schema.json": "8bae002c25e723db7ee1f26afde680ae1a2b1a8f6b4b4b0fd65dc3becb090aae",
+    "schemas/spdx-2.3.schema.json": "239208b7ac287b3cf5d9a9af23f9d69863971102a5e1587a27a398b43490b89b",
+    "schemas/spdx.schema.json": "54a6288292bc6c90b0d3952f5f939f17436fa76704ffe68a46e5b78539c7cc1b"
+  },
+  "legacy_inputs": {
+    "samples/python/requirements.txt": "e5f917d9ec294be36c56b636d4daf4a7774092cbe57a84edf3372f1083e0aa9b",
+    "results/sprint1/20261226T080728.845966Z/sbom.cdx.json": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad"
+  }
+}

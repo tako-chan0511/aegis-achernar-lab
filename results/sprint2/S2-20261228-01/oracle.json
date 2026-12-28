@@ -1,0 +1,136 @@
+{
+  "lock": {
+    "libraries": {
+      "aegis-alpha": {
+        "version": "1.0.0",
+        "purl": "pkg:pypi/aegis-alpha@1.0.0",
+        "licenses": []
+      },
+      "aegis-beta": {
+        "version": "1.0.0",
+        "purl": "pkg:pypi/aegis-beta@1.0.0",
+        "licenses": []
+      },
+      "aegis-gamma": {
+        "version": "1.0.0",
+        "purl": "pkg:pypi/aegis-gamma@1.0.0",
+        "licenses": []
+      }
+    },
+    "edges": [
+      [
+        "aegis-alpha",
+        "aegis-beta"
+      ],
+      [
+        "aegis-beta",
+        "aegis-gamma"
+      ]
+    ],
+    "direct": [
+      "aegis-alpha"
+    ]
+  },
+  "license": {
+    "libraries": {
+      "aegis-mit": {
+        "version": "1.0.0",
+        "purl": "pkg:pypi/aegis-mit@1.0.0",
+        "licenses": [
+          "MIT"
+        ]
+      },
+      "aegis-apache": {
+        "version": "1.0.0",
+        "purl": "pkg:pypi/aegis-apache@1.0.0",
+        "licenses": [
+          "Apache-2.0"
+        ]
+      },
+      "aegis-bsd": {
+        "version": "1.0.0",
+        "purl": "pkg:pypi/aegis-bsd@1.0.0",
+        "licenses": [
+          "BSD-3-Clause"
+        ]
+      },
+      "aegis-unknown": {
+        "version": "1.0.0",
+        "purl": "pkg:pypi/aegis-unknown@1.0.0",
+        "licenses": []
+      }
+    },
+    "edges": [],
+    "unknown": [
+      "aegis-unknown"
+    ]
+  },
+  "schema_controls": [
+    {
+      "file": "controls/valid.json",
+      "valid": true,
+      "pointer": "",
+      "keyword": ""
+    },
+    {
+      "file": "controls/missing-bom-format.json",
+      "valid": false,
+      "pointer": "",
+      "keyword": "required"
+    },
+    {
+      "file": "controls/wrong-version-type.json",
+      "valid": false,
+      "pointer": "/version",
+      "keyword": "type"
+    },
+    {
+      "file": "controls/bad-timestamp.json",
+      "valid": false,
+      "pointer": "/metadata/timestamp",
+      "keyword": "format"
+    },
+    {
+      "file": "controls/bad-license-id.json",
+      "valid": false,
+      "pointer": "/components/0/licenses",
+      "keyword": "oneOf"
+    },
+    {
+      "file": "controls/bad-iri.json",
+      "valid": false,
+      "pointer": "/metadata/supplier/url/0",
+      "keyword": "format"
+    }
+  ],
+  "format_controls": {
+    "date-time": {
+      "valid": "2026-12-28T00:00:00Z",
+      "invalid": "2026-02-30T25:61:00Z"
+    },
+    "uri": {
+      "valid": "https://example.invalid/spec",
+      "invalid": "http://bad host/%ZZ"
+    },
+    "iri-reference": {
+      "valid": "https://example.invalid/資料",
+      "invalid": "http://bad host/%ZZ"
+    },
+    "date": {
+      "valid": "2026-12-28",
+      "invalid": "2026-02-30"
+    },
+    "idn-email": {
+      "valid": "fixture@example.invalid",
+      "invalid": "invalid-address"
+    }
+  },
+  "normalization": {
+    "identity": "library only; name/version/purl exact. All library nodes including unexpected nodes retained.",
+    "edges": "CDX dependsOn; SPDX DEPENDS_ON and reverse DEPENDENCY_OF; endpoints resolved, library-library edges compared. Root/file wrappers and CONTAINS/DESCRIBES recorded separately.",
+    "licenses": "CDX license.id or expression; SPDX licenseDeclared and licenseConcluded separately. Blank/NONE/NOASSERTION never count as an obtained license.",
+    "ignored": "format-specific IDs, UUID, timestamps, namespace and root/file wrapper identities; raw JSON preserved.",
+    "unknown_reference": "Unresolved relationship endpoints are an error; no remote Schema fetching allowed.",
+    "schema_vs_completeness": "Structural validity does not imply node/edge/license completeness."
+  }
+}

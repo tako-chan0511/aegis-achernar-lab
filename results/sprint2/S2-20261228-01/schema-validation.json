@@ -1,0 +1,150 @@
+{
+  "formats": [
+    "date",
+    "date-time",
+    "idn-email",
+    "iri-reference",
+    "uri"
+  ],
+  "missing_formats": [
+    "date-time",
+    "iri-reference",
+    "uri"
+  ],
+  "format_controls": [
+    {
+      "format": "date-time",
+      "passed": false,
+      "reason": "not registered"
+    },
+    {
+      "format": "uri",
+      "passed": false,
+      "reason": "not registered"
+    },
+    {
+      "format": "iri-reference",
+      "passed": false,
+      "reason": "not registered"
+    },
+    {
+      "format": "date",
+      "valid_accepted": true,
+      "invalid_accepted": false,
+      "passed": true
+    },
+    {
+      "format": "idn-email",
+      "valid_accepted": true,
+      "invalid_accepted": false,
+      "passed": true
+    }
+  ],
+  "schema_controls": [
+    {
+      "file": "controls/valid.json",
+      "valid": true,
+      "pointer": "",
+      "keyword": "",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "file": "controls/missing-bom-format.json",
+      "valid": false,
+      "pointer": "",
+      "keyword": "required",
+      "errors": [
+        {
+          "pointer": "",
+          "keyword": "required",
+          "message": "'bomFormat' is a required property"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "controls/wrong-version-type.json",
+      "valid": false,
+      "pointer": "/version",
+      "keyword": "type",
+      "errors": [
+        {
+          "pointer": "/version",
+          "keyword": "type",
+          "message": "'1' is not of type 'integer'"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "controls/bad-timestamp.json",
+      "valid": false,
+      "pointer": "/metadata/timestamp",
+      "keyword": "format",
+      "errors": [],
+      "passed": false
+    },
+    {
+      "file": "controls/bad-license-id.json",
+      "valid": false,
+      "pointer": "/components/0/licenses",
+      "keyword": "oneOf",
+      "errors": [
+        {
+          "pointer": "/components/0/licenses/0",
+          "keyword": "oneOf",
+          "message": "{'license': {'id': 'Not-A-License'}} is not valid under any of the given schemas"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "file": "controls/bad-iri.json",
+      "valid": false,
+      "pointer": "/metadata/supplier/url/0",
+      "keyword": "format",
+      "errors": [],
+      "passed": false
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "legacy.cdx.json",
+      "schema": "cyclonedx-1.7.schema.json",
+      "declaration_matched": true,
+      "errors": [],
+      "structural_passed": true
+    },
+    {
+      "file": "license.cdx.json",
+      "schema": "cyclonedx-1.7.schema.json",
+      "declaration_matched": true,
+      "errors": [],
+      "structural_passed": true
+    },
+    {
+      "file": "license.spdx.json",
+      "schema": "spdx-2.3.schema.json",
+      "declaration_matched": true,
+      "errors": [],
+      "structural_passed": true
+    },
+    {
+      "file": "lock.cdx.json",
+      "schema": "cyclonedx-1.7.schema.json",
+      "declaration_matched": true,
+      "errors": [],
+      "structural_passed": true
+    },
+    {
+      "file": "lock.spdx.json",
+      "schema": "spdx-2.3.schema.json",
+      "declaration_matched": true,
+      "errors": [],
+      "structural_passed": true
+    }
+  ],
+  "profile_ready": false,
+  "passed": false
+}

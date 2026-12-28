@@ -1,0 +1,35 @@
+# Handwritten parser fixture; not a Poetry resolver output.
+[[package]]
+name = "aegis-alpha"
+version = "1.0.0"
+description = "Own synthetic fixture"
+optional = false
+python-versions = ">=3.12"
+files = []
+
+[package.dependencies]
+aegis-beta = "1.0.0"
+
+[[package]]
+name = "aegis-beta"
+version = "1.0.0"
+description = "Own synthetic fixture"
+optional = false
+python-versions = ">=3.12"
+files = []
+
+[package.dependencies]
+aegis-gamma = "1.0.0"
+
+[[package]]
+name = "aegis-gamma"
+version = "1.0.0"
+description = "Own synthetic fixture"
+optional = false
+python-versions = ">=3.12"
+files = []
+
+[metadata]
+lock-version = "2.0"
+python-versions = ">=3.12"
+content-hash = "0000000000000000000000000000000000000000000000000000000000000000"

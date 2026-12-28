@@ -20,7 +20,7 @@ SHEETS=('総合・個別テスト計画','テスト項目・評価結果','技�
 def text(value):
     if isinstance(value,list):return '\n'.join(text(x) for x in value)
     if isinstance(value,dict):
-        labels={'id':'参照ID','url':'公式URL','section':'該当箇所','version':'対象バージョン','checked_at':'確認日','local':'保存資料','title':'資料名','sha256':'SHA-256','path':'証跡パス'}
+        labels={'id':'参照ID','url':'公式URL','section':'該当箇所','version':'対象バージョン','checked_at':'確認日','local':'保存資料','title':'資料名','sha256':'SHA-256','path':'証跡パス','finding':'確認範囲','os':'環境','available':'既存ツール','limitation':'制約','decision':'実施可否','approval':'必要な承認'}
         return '\n'.join(labels.get(k,k)+'：'+text(v) for k,v in value.items())
     return '' if value is None else str(value)
 
@@ -90,6 +90,61 @@ class VisibleEvaluations(HTMLParser):
         if getattr(self,'count_key',None):self.count_parts.append(data)
 
 
+class MarkedRecords(HTMLParser):
+    """分類集計と完了条件の役割を、HTMLの明示的な属性から照合する。"""
+    def __init__(self,record_attr,value_attr):
+        super().__init__();self.record_attr=record_attr;self.value_attr=value_attr;self.rows={};self.current=None;self.key=None
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if self.record_attr in a:
+            self.current=a[self.record_attr];self.record_tag=tag
+            if self.current in self.rows:raise ValueError('Duplicate marked HTML record')
+            self.rows[self.current]={}
+        if self.current and self.value_attr in a:self.key=a[self.value_attr];self.value_tag=tag;self.parts=[]
+    def handle_data(self,value):
+        if self.key:self.parts.append(value)
+    def handle_endtag(self,tag):
+        if self.key and tag==self.value_tag:self.rows[self.current][self.key]=''.join(self.parts);self.key=None
+        if self.current and tag==self.record_tag:self.current=None
+
+
+def check_marked(html,record_attr,value_attr,expected):
+    parser=MarkedRecords(record_attr,value_attr);parser.feed(html)
+    if parser.rows.keys()!=expected.keys():raise ValueError('Built marked record mismatch: '+record_attr)
+    for id,values in expected.items():
+        if parser.rows[id].keys()!=values.keys() or any(normalize(parser.rows[id][k])!=normalize(str(v)) for k,v in values.items()):raise ValueError('Built marked value mismatch: '+id)
+
+
+def check_workbook_presentation(path):
+    """主要列が見えること、判定文字と実セルの配色が対応することを検査。"""
+    colors={'合格':'FFE2F0D9','不合格':'FFFCE4D6','未検証':'FFFFF2CC','対象外':'FFE7E6E6'}
+    required={SHEETS[0]:['利用できる範囲','補助証拠ID','対応範囲','計画優先度'],SHEETS[1]:['評価対象','検証方法（計画）','利用可否・制約','準備計画','計画優先度'],SHEETS[2]:['優先度','状態','必要な承認']}
+    with zipfile.ZipFile(path) as z:
+        styles=ET.fromstring(z.read('xl/styles.xml'));fills=styles.find('s:fills',NS);xfs=styles.find('s:cellXfs',NS);fonts=styles.find('s:fonts',NS)
+        def color(cell):
+            xf=xfs[int(cell.get('s','0'))];fg=fills[int(xf.get('fillId','0'))].find('s:patternFill/s:fgColor',NS)
+            return fg.get('rgb') if fg is not None else None
+        def value(cell):return ''.join(cell.find('s:is',NS).itertext())
+        relations={r.get('Id'):r.get('Target') for r in ET.fromstring(z.read('xl/_rels/workbook.xml.rels'))}
+        for sheet in ET.fromstring(z.read('xl/workbook.xml')).findall('s:sheets/s:sheet',NS):
+            name=sheet.get('name');target=relations[sheet.get('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id')]
+            doc=ET.fromstring(z.read(posixpath.normpath('xl/'+target)));rows=doc.findall('s:sheetData/s:row',NS);header=[value(c) for c in rows[0]]
+            columns=doc.findall('s:cols/s:col',NS)
+            for field in required[name]:
+                number=header.index(field)+1
+                if any(c.get('hidden')=='1' for c in columns if int(c.get('min'))<=number<=int(c.get('max'))):raise ValueError('Required Excel column hidden: '+field)
+            for cell in rows[0]:
+                xf=xfs[int(cell.get('s','0'))];font=fonts[int(xf.get('fontId','0'))]
+                if color(cell)!='FF17365D' or font.find('s:color',NS).get('rgb')!='FFFFFFFF':raise ValueError('Excel heading color mismatch')
+            for row in rows[1:]:
+                for field,cell in zip(header,row):
+                    text_value=value(cell);expected=None
+                    if field=='最終判定':expected=colors.get(text_value)
+                    elif field=='状態':expected=colors.get(text_value) or ({'達成':colors['合格'],'未達':colors['不合格'],'評価中':colors['未検証']}.get(text_value)) or (colors['不合格'] if text_value.startswith(('未達','不合格')) else colors['合格'] if text_value.startswith(('解決','確認済み')) else colors['未検証'] if text_value.startswith(('未','候補','一部','承認','実機一部','計画承認')) else None)
+                    elif field in {'優先度','計画優先度'}:expected={'高':'FFF8CBAD','中':'FFFFF2CC','低':'FFE7E6E6','P0':'FFF8CBAD','P1':'FFFFF2CC','P2':'FFE7E6E6'}.get(text_value)
+                    if expected and color(cell)!=expected:raise ValueError('Excel status color mismatch: '+field)
+
+
 def normalize(s):return re.sub(r'\s+',' ',s.replace('`','')).strip()
 
 
@@ -102,6 +157,24 @@ def compare(actual,expected,label):
             if actual[id].get(col)!=text(values.get(col,'')):raise ValueError(f'{label} mismatch: {id} / {col}')
 
 
+def preparation_values(d,case_id,refs):
+    result={k:[] for k in ['準備計画','計画優先度','計画・対象版と公式資料','計画・期待結果','計画・検証手順','計画・ツールと入力','計画・開始条件']}
+    for prep in d.get('sprint_preparations',[]):
+        rows=[t for t in prep['targets'] if t['case_id']==case_id]
+        if not rows:continue
+        note='承認済み受入条件を現行改訂へ適用。過去期待値・履歴は保持。' if prep.get('expectations_adopted') else '受入条件はレビュー案。現行期待値は未変更。'
+        result['準備計画'].append(prep['sprint']+'：'+prep['status']+'。'+note)
+        result['計画優先度'].append(min(t['priority'] for t in rows))
+        for t in rows:
+            prefix=t['title']+'：'
+            result['計画・対象版と公式資料'].append(prefix+prep['versions']+'\n'+text([refs[id] for id in t['reference_ids']]))
+            result['計画・期待結果'].append(prefix+text(t['acceptance']))
+            result['計画・検証手順'].append(prefix+text(t['steps']))
+            result['計画・ツールと入力'].append(prefix+t['tools']+'\n'+text(t['input_ids']))
+            result['計画・開始条件'].append(prefix+t['start_condition'])
+    return {k:'\n'.join(v) for k,v in result.items()}
+
+
 def check(built=False):
     raw=(ROOT/'management/poc/achernar.json').read_bytes();d=json.loads(raw);digest=hashlib.sha256(raw).hexdigest()
     payload=json.loads((ROOT/'docs/.vitepress/components/evaluation-data.json').read_text())
@@ -110,11 +183,13 @@ def check(built=False):
     if len(source)!=len(d['cases']) or len(obs)!=len(d['observations']):raise ValueError('Duplicate source ID')
     wiki={r['id']:r for r in payload['rows']}
     if len(wiki)!=len(payload['rows']) or source.keys()!=wiki.keys():raise ValueError('Wiki case ID mismatch')
-    for key,source_key in [('plans','plans'),('issues','issues'),('tips','tips'),('references','references'),('gates','completion_gates'),('review_status','review_status')]:
+    if payload.get('preparations',[])!=d.get('sprint_preparations',[]):raise ValueError('Preparation metadata mismatch')
+    for key,source_key in [('plans','plans'),('issues','issues'),('tips','tips'),('references','references'),('gates','completion_gates'),('review_status','review_status'),('categories','evaluation_categories')]:
         if payload[key]!=d[source_key]:raise ValueError('Wiki metadata mismatch: '+key)
     sheets=read_sheets(ROOT/'public/downloads/achernar-tests.xlsx')
+    check_workbook_presentation(ROOT/'public/downloads/achernar-tests.xlsx')
     excel=records(sheets[SHEETS[1]],['項目ID']);expected_excel={};expected_actual={}
-    fields={'項目ID':'id','計画ID':'plan_id','大項目':'major_name','中項目':'middle_name','小項目':'minor','項目名':'title','検証目的':'purpose','期待結果':'expected','最終判定':'final_status','利用可否・制約':'availability','判定根拠':'final_reason','期待値根拠':'expectation_basis','公式文書・対象版':'reference_locator','前提条件':'preconditions','手順':'procedure','仕様差異':'spec_difference','備考・Tips':'notes','選択履歴':'selected_observation','実施Sprint':'executed_sprints','候補Sprint':'planned_sprints','期待値改訂':'revision'}
+    fields={'項目ID':'id','計画ID':'plan_id','評価対象':'evaluation_target','検証方法（計画）':'verification_method','大項目':'major_name','中項目':'middle_name','小項目':'minor','項目名':'title','検証目的':'purpose','期待結果':'expected','最終判定':'final_status','利用可否・制約':'availability','判定根拠':'final_reason','期待値根拠':'expectation_basis','公式文書・対象版':'reference_locator','前提条件':'preconditions','手順':'procedure','仕様差異':'spec_difference','備考・Tips':'notes','選択履歴':'selected_observation','実施Sprint':'executed_sprints','候補Sprint':'planned_sprints','期待値改訂':'revision'}
     refs={r['id']:r for r in d['references']}
     for id,c in source.items():
         selected=obs.get(c['selected_observation']);actual=selected['result'] if selected else ('評価対象の実行履歴が未選択です。' if c['observation_ids'] else '未実施。実機結果なし。');history=[obs[x] for x in c['observation_ids']]
@@ -125,8 +200,9 @@ def check(built=False):
         values['全履歴ID・過去判定']=[o['id']+': '+o['status']+' / 期待値改訂 '+o['expectation_revision'] for o in history]
         values['旧ID']=[m['old_id'] for m in d['legacy_mapping'] if m['case_id']==id]
         values['公式参照URL・版・該当箇所']=[refs[r] for r in c['reference_ids']]
+        values.update(preparation_values(d,id,refs))
         expected_excel[(id,)]=values
-        expected_actual[id]={'expected':c['expected'],'actual_result':actual,'final_status':c['final_status']}
+        expected_actual[id]={'expected':c['expected'],'actual_result':actual,'final_status':c['final_status'],'evaluation_target':c['evaluation_target'],'verification_method':c['verification_method']}
     compare(excel,expected_excel,'Excel evaluation')
     counts={'total':len(source),**{s:sum(c['final_status']==s for c in source.values()) for s in ['合格','不合格','未検証','対象外']}}
     if payload['counts']!=counts:raise ValueError('Wiki counts mismatch')
@@ -142,22 +218,59 @@ def check(built=False):
         expected_plans[('個別計画',p['id'])]=values
         summaries.append([p['id'],p['title'],len(cs),*[n[s] for s in ['合格','不合格','未検証','対象外']],p['review_status']])
         if f'plan-id="{p["id"]}"' not in (ROOT/f'docs/testing/plan-{p["id"][-1].lower()}.md').read_text():raise ValueError('Missing plan view')
+    for prep in d.get('sprint_preparations',[]):
+        expected_plans[('Sprint準備',prep['sprint'])]={'区分':'Sprint準備','計画ID':prep['sprint'],'名称':prep['theme'],'検証目的':prep['goal'],'対象技術':prep['versions'],'検証範囲':prep['scope']+'\n'+text([i['id']+'：'+i['design']+'\n独立正解：'+i['oracle']+'\n準備状況：'+i['readiness'] for i in prep['inputs']]),'評価基準':prep['expectation_policy'],'完了条件':prep['completion_criteria'],'状態':prep['status'],'評価要約':prep['preparation_checks'],'項目数':len(prep['case_ids']),'9評価軸':prep['evaluation_axes'],'利用できる範囲':prep['environment']['decision'],'残課題・制約':prep['environment'],'関連項目ID':prep['case_ids'],'補助証拠ID':prep['supporting_case_ids'],'対応範囲':prep['drive_application'],'準備手順':prep['command_templates'],'開始条件':prep['start_gates']}
+        if prep.get('goal_assessment'):
+            goal=prep['goal_assessment']
+            expected_plans[('Sprint Goal評価',prep['sprint'])]={'区分':'Sprint Goal評価','計画ID':prep['sprint'],'名称':'Sprint Goal（個別合否とは別評価）','検証目的':prep['goal'],'状態':goal['status'],'評価要約':goal['reason'],'残課題・制約':goal['owner_decision'],'関連項目ID':prep['case_ids']}
+        for t in prep['targets']:
+            key=prep['sprint']+'/'+t['topic']
+            expected_plans[('Sprint準備観点',key)]={'区分':'Sprint準備観点','計画ID':key,'名称':t['title'],'計画優先度':t['priority'],'対象技術':t['tools'],'検証範囲':t['input_ids'],'評価基準':t['acceptance'],'状態':t.get('assessment',{}).get('status',prep['status']),'評価要約':t.get('assessment',{}).get('result',''),'関連項目ID':[t['case_id']],'資料・版・出典':[refs[id] for id in t['reference_ids']],'準備手順':t['steps'],'開始条件':t['start_condition']}
     if payload['summary']!=summaries:raise ValueError('Summary mismatch')
-    for g in d['completion_gates']:expected_plans[('総合完了条件',g['id'])]={'区分':'総合完了条件','計画ID':g['id'],'名称':g['title'],'状態':g['decision'],'関連項目ID':g['case_ids']}
+    for g in d['completion_gates']:expected_plans[('総合完了条件',g['id'])]={'区分':'総合完了条件','計画ID':g['id'],'名称':g['title'],'状態':g['decision'],'関連項目ID':g['case_ids'],'補助証拠ID':g.get('supporting_case_ids',[]),'対応範囲':g.get('scope_note','')}
+    classifications={}
+    for plan in [None]+[p['id'] for p in d['plans']]:
+        rows=[]
+        for category in d['evaluation_categories']:
+            cs=[c for c in source.values() if (plan is None or c['plan_id']==plan) and (c['evaluation_target'],c['verification_method'])==(category['evaluation_target'],category['verification_method'])]
+            row={**category,'total':len(cs),**{s:sum(c['final_status']==s for c in cs) for s in ['合格','不合格','未検証','対象外']}};rows.append(row)
+            kind='評価区分' if plan is None else '計画別評価区分';key=category['id'] if plan is None else plan+'/'+category['id']
+            expected_plans[(kind,key)]={'区分':kind,'計画ID':key,'名称':row['title'],'評価対象':row['evaluation_target'],'検証方法（計画）':row['verification_method'],'項目数':row['total'],**{s:row[s] for s in ['合格','不合格','未検証','対象外']}}
+        if sum(r['total'] for r in rows)!=sum(plan is None or c['plan_id']==plan for c in source.values()):raise ValueError('Incomplete evaluation classification')
+        classifications[plan]=rows
+    if payload['category_summary']!=classifications[None] or payload['category_by_plan']!={k:v for k,v in classifications.items() if k is not None}:raise ValueError('Classification summary mismatch')
     for r in d['references']:expected_plans[('参照資料',r['id'])]={'区分':'参照資料','計画ID':r['id'],'名称':r['section'],'資料・版・出典':r}
     for p in d['drive_principles']:expected_plans[('DRIVE',p['letter'])]={'区分':'DRIVE','計画ID':p['letter'],'名称':p['name'],'検証目的':p['meaning'],'資料・版・出典':p['management']}
     expected_plans[('出典','DRIVE')]={'区分':'出典','計画ID':'DRIVE','資料・版・出典':d['drive_source']}
     compare(plans,expected_plans,'Excel plan')
     tips=records(sheets[SHEETS[2]],['区分','ID']);expected_tips={}
-    for r in d['issues']:expected_tips[('課題',r['id'])]={'区分':'課題','ID':r['id'],'名称':r['title'],'対象項目ID':r['case_ids'],'優先度':r['priority'],'状態':r['status'],'理由・原因':r['reason'],'開始条件':r['start_condition'],'必要証跡':r['required_evidence']}
+    for r in d['issues']:expected_tips[('課題',r['id'])]={'区分':'課題','ID':r['id'],'名称':r['title'],'対象項目ID':r['case_ids'],'優先度':r['priority'],'状態':r['status'],'理由・原因':r['reason'],'開始条件':r['start_condition'],'必要な承認':r['required_approval'],'必要証跡':r['required_evidence']}
     for r in d['tips']:expected_tips[('Tips',r['id'])]={'区分':'Tips','ID':r['id'],'名称':r['kind'],'対象項目ID':r['case_ids'],'理由・原因':r['cause'],'原因種別':r['cause_type'],'変更・対処':r['change'],'成功条件':r['success_condition'],'残課題・制約':r['limitation'],'証跡':r['evidence']}
     compare(tips,expected_tips,'Excel tips')
     db_ids=[m['case_id'] for m in d['legacy_mapping'] if m['old_id'] in ['S1-04-01-001','S1-04-01-002']]
     if len(db_ids)!=2 or db_ids[0]!=db_ids[1]:raise ValueError('DB retry counted twice')
     if built:
+        for prep in d.get('sprint_preparations',[]):
+            plan_page=VisibleEvaluations();plan_page.feed((ROOT/'site/docs/testing/plans.html').read_text());body=normalize(' '.join(plan_page.all_parts))
+            strings=[prep[k] for k in ['sprint','theme','goal','status','scope','versions','expectation_policy']]+list(prep['environment'].values())+prep['start_gates']+prep['completion_criteria']+prep['command_templates']+list(prep['evaluation_axes'].values())+list(prep['drive_application'].values())
+            for t in prep['targets']:strings += [t[k] for k in ['title','case_id','priority','tools','start_condition']]+t['steps']+t['acceptance']+t['reference_ids']
+            if prep.get('goal_assessment'):strings+=list(prep['goal_assessment'].values())
+            for t in prep['targets']:strings+=list(t.get('assessment',{}).values())
+            for r in prep['inputs']:strings+=list(r.values())
+            if any(normalize(value) not in body for value in strings):raise ValueError('Built preparation content mismatch')
+            if prep['sprint']=='Sprint 2':
+                sprint=VisibleEvaluations();sprint.feed((ROOT/'site/docs/sprints/sprint-02.html').read_text());sprint_body=normalize(' '.join(sprint.all_parts))
+                if any(normalize(prep[k]) not in sprint_body for k in ['theme','status','goal']):raise ValueError('Built sprint entry mismatch')
+            if prep.get('execution_report'):
+                report=VisibleEvaluations();report.feed((ROOT/'site/docs/verification/sprint2-report.html').read_text());report_body=normalize(' '.join(report.all_parts))
+                required=[prep['status'],prep['goal']]+prep['case_ids']+[r['heading'] for r in prep['execution_report']['sections']]
+                if prep.get('goal_assessment'):required+=list(prep['goal_assessment'].values())
+                if any(normalize(v) not in report_body for v in required):raise ValueError('Built Sprint report mismatch')
         found={}
         for p in d['plans']:
-            parser=VisibleEvaluations();parser.feed((ROOT/f'site/docs/testing/plan-{p["id"][-1].lower()}.html').read_text())
+            html=(ROOT/f'site/docs/testing/plan-{p["id"][-1].lower()}.html').read_text()
+            parser=VisibleEvaluations();parser.feed(html)
+            check_marked(html,'data-category','data-category-value',{r['id']:{k:r[k] for k in ['title','evaluation_target','verification_method','total','合格','不合格','未検証','対象外']} for r in classifications[p['id']]})
             body=normalize(' '.join(parser.all_parts))
             for field in ['title','research_question','purpose','scope','evaluation_criteria','completion','phase','boundary','result_summary','can_use','limitations']:
                 if normalize(p[field]) not in body:raise ValueError('Built plan metadata differs: '+p['id']+' / '+field)
@@ -169,10 +282,12 @@ def check(built=False):
         for id,values in expected_actual.items():
             if any(normalize(found[id].get(k,''))!=normalize(v) for k,v in values.items()):raise ValueError('Built HTML differs: '+id)
         for name in ['index.html','docs/testing/index.html']:
-            parser=VisibleEvaluations();parser.feed((ROOT/'site'/name).read_text())
+            html=(ROOT/'site'/name).read_text();parser=VisibleEvaluations();parser.feed(html)
             if parser.counts!={k:str(v) for k,v in counts.items()}:raise ValueError('Built overview count mismatch: '+name)
+            check_marked(html,'data-category','data-category-value',{r['id']:{k:r[k] for k in ['title','evaluation_target','verification_method','total','合格','不合格','未検証','対象外']} for r in classifications[None]})
+            check_marked(html,'data-gate','data-gate-value',{g['id']:{'case_ids':'、'.join(g['case_ids']),**({'supporting_case_ids':'、'.join(g['supporting_case_ids'])} if 'supporting_case_ids' in g else {}),**({'scope_note':g['scope_note']} if g.get('scope_note') else {}),'decision':g['decision']} for g in d['completion_gates']})
         tips_page=VisibleEvaluations();tips_page.feed((ROOT/'site/docs/testing/issues.html').read_text());tips_body=normalize(' '.join(tips_page.all_parts))
-        for record,fields in [(r,['title','reason','start_condition','required_evidence']) for r in d['issues']]+[(r,['kind','cause','change','success_condition','limitation']) for r in d['tips']]:
+        for record,fields in [(r,['title','reason','start_condition','required_approval','required_evidence']) for r in d['issues']]+[(r,['kind','cause','change','success_condition','limitation']) for r in d['tips']]:
             if any(normalize(record[k]) not in tips_body for k in fields):raise ValueError('Built tips/issues differ: '+record['id'])
         urls=[r['local'] for r in d['references'] if r.get('local')]+[t['evidence'] for t in d['tips']]
         for o in obs.values():
@@ -185,7 +300,7 @@ def check(built=False):
             target=ROOT/'site'/path.lstrip('/')
             if not target.is_file():raise ValueError('Collapsed reference missing: '+href)
             if u.fragment and path.endswith('.html') and unquote(u.fragment) not in set(re.findall(r'\bid="([^"<>]+)"',target.read_text())):raise ValueError('Collapsed anchor missing: '+href)
-    return {'sheets':list(SHEETS),'cases':len(source),'plans':len(d['plans']),'counts':counts,'db_retry_counted':1,'old_ids_preserved':len(d['legacy_mapping']),'metadata_and_tips_checked':True,'built_html_checked':built,'result':'passed'}
+    return {'sheets':list(SHEETS),'cases':len(source),'plans':len(d['plans']),'counts':counts,'preparations':[{'sprint':p['sprint'],'cases':len(p['case_ids']),'topics':len(p['targets']),'execution_authorized':p['execution_authorized']} for p in d.get('sprint_preparations',[])],'classifications':classifications[None],'gate_roles_checked':True,'excel_presentation_checked':True,'db_retry_counted':1,'old_ids_preserved':len(d['legacy_mapping']),'metadata_and_tips_checked':True,'built_html_checked':built,'result':'passed'}
 
 
 def main():

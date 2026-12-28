@@ -104,12 +104,12 @@ Trivy 0.77.0でCycloneDX 1.7の生成と、SBOMからの脆弱性23件（HIGH 8�
 2026-12-27に、既存原本を変更せず[Sprint 1のテスト計画・項目・結果を事後整理](docs/verification/sprint1-test-plan.md)した。今回は文書の体系化・計画レビューまでとし、追加実行はしていない。
 今後は[PoC検証標準](docs/guide/poc-verification.md)と[3文書のテンプレート](docs/guide/templates/index.md)を使用する。
 
-次回は[Sprint 2：CycloneDX・SPDX・依存関係管理の実機検証](docs/sprints/sprint-02.md)を予定（未着手）。実機検証は次回の依頼で開始する。
+Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](docs/verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。次Sprintは計画案のレビュー待ちで実作業は未着手です。
 Achernar全体の[完了条件](docs/architecture/research-roadmap.md#achernar-completion)、今後のPoC・方式比較の[共通評価軸と研究活動の役割分担](docs/architecture/project-identity.md#共通評価軸)を追記した。
 
 ## 実機検証の実施方法
 
-前提: 既存のPython 3.12・Trivy 0.77.0を使う。以下はプロジェクトルートで実行する。依存ライブラリのインストールは不要であり禁止。
+前提: 既存のPython 3.12・Trivy 0.77.0を使う。以下のSprint 1手順はプロジェクトルートで実行し、追加依存は不要です。Sprint 2の厳密Schema用依存は、名称・版・理由を提示して所有者承認後に専用venvへ導入します。
 
 ```bash
 # 初回・DB更新時（外部の公式DB配布先への通信が必要）
@@ -201,6 +201,12 @@ npm run docs:preview
 現在の技術評価は[Sprint非依存の総合PoCテスト管理](docs/testing/index.md)を使用します。旧Sprint 1の事後整理・証跡は履歴として保全し、現在の判定と実施Sprintを分けます。
 
 正式Excelは総合・個別テスト計画／テスト項目・評価結果／技術課題・制約・Tipsの3シートです。既存の`management/poc/achernar.json`を更新した後は`npm run poc:refresh`でWiki・正式Excelの生成、ビルド、全出力の突合まで実行します。別の管理台帳を作成せず、初期の参考Excel・原本証跡は保持します。
+
+2026-12-28の第三者レビュー対応では、評価対象・検証方法別の内訳、参照と限定判定の根拠、G1の必須条件と補助証拠、Excel主要列と判定色、将来の検証候補を同じ管理データから表示するよう改善しました。50項目の期待結果・判定と過去証跡は維持しています。[管理方式](docs/guide/test-management.md#gemini-management-update)と[対応記録](docs/guide/test-management-review.md#gemini-review-implementation)を参照してください。
+
+Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](docs/verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。次Sprintは計画案のレビュー待ちで実作業は未着手です。
+
+Sprint 2は所有者承認によりDoneです。限定条件、Product Backlog、Retrospectiveと次Sprintのレビュー待ち計画案は[検証報告](docs/verification/sprint2-report.md)を参照してください。
 
 ## 公開用Wikiについて
 

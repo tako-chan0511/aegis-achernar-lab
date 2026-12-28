@@ -4,8 +4,32 @@ import { repositoryAssets } from './repository-assets.mjs'
 // VitePress 1.6.4の追加拡張子指定。ExcelリンクをHTMLページに変換しない。
 process.env.VITE_EXTRA_EXTENSIONS = [process.env.VITE_EXTRA_EXTENSIONS, 'xlsx'].filter(Boolean).join(',')
 
-const evaluationPlans = JSON.parse(readFileSync(new URL('./components/evaluation-data.json', import.meta.url), 'utf8')).plans
+const evaluationData = JSON.parse(readFileSync(new URL('./components/evaluation-data.json', import.meta.url), 'utf8'))
+const evaluationPlans = evaluationData.plans
 const planMenu = evaluationPlans.map(p => ({ text: `計画${p.id.slice(-1)}：${p.title}`, link: `/docs/testing/plan-${p.id.slice(-1).toLowerCase()}` }))
+
+// VitePress 1.6.4の開発配信では.xlsxのContent-Typeが空になるため、既知の1ファイルだけを補う。
+const excelDownload = {
+  name: 'aegis-excel-download',
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      if (!['GET', 'HEAD'].includes(req.method)) return next()
+      let pathname
+      try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname) }
+      catch { return next() }
+      if (pathname !== `${server.config.base}downloads/achernar-tests.xlsx`) return next()
+      try {
+        const body = readFileSync(new URL('../../public/downloads/achernar-tests.xlsx', import.meta.url))
+        res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')
+        res.setHeader('Content-Disposition', 'attachment; filename="achernar-tests.xlsx"')
+        res.setHeader('Content-Length', body.length)
+        res.setHeader('X-Content-Type-Options', 'nosniff')
+        res.setHeader('Cache-Control', 'no-store')
+        res.end(req.method === 'HEAD' ? undefined : body)
+      } catch (error) { next(error) }
+    })
+  }
+}
 
 export default {
   lang: 'ja-JP',
@@ -34,7 +58,7 @@ export default {
     }
   },
   vite: {
-    plugins: [repositoryAssets()],
+    plugins: [repositoryAssets(), excelDownload],
     server: { strictPort: true, watch: { ignored: ['**/.cache/**'] } },
     preview: { strictPort: true }
   },
@@ -62,9 +86,10 @@ export default {
       { text: 'Sprint活動記録', collapsed: true, items: [
         { text: 'Sprint一覧', link: '/docs/sprints/' },
         { text: 'Sprint 1：SBOM・Trivy', link: '/docs/sprints/sprint-01' },
-        { text: 'Sprint 2：予定・未着手', link: '/docs/sprints/sprint-02' },
+        { text: 'Sprint 2：' + (evaluationData.preparations.find(p => p.sprint === 'Sprint 2')?.status || '予定・未着手'), link: '/docs/sprints/sprint-02' },
         { text: 'Sprintとテスト計画の対応', link: '/docs/testing/sprints' },
         { text: '実機検証・過去記録一覧', link: '/docs/verification/' },
+        { text: 'Sprint 2：実機結果・利用条件', link: '/docs/verification/sprint2-report' },
         { text: '原本証跡の読み方', link: '/results/README' }
       ] },
       { text: '開発環境・検証標準', collapsed: true, items: [

@@ -19,6 +19,8 @@
 .evaluation details[open] { padding: 10px; background: var(--vp-c-bg-soft); border-radius: 6px; }
 .evaluation article { border-top: 1px solid var(--vp-c-divider); padding-top: 12px; margin-top: 12px; }
 .evaluation .verdict { display: inline-block; border-radius: 4px; padding: 2px 8px; }
+.evaluation .verdict.fail { color: #8a2117; background: #fce4d6; }
+.dark .evaluation .verdict.fail { color: #ffd7ca; background: #602b26; }
 .evaluation .pass { color: var(--vp-c-green-1); background: var(--vp-c-green-soft); }
 .evaluation .pending { color: var(--vp-c-text-1); background: var(--vp-c-default-soft); }
 .evaluation-filters { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; }

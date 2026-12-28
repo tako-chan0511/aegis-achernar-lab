@@ -1,0 +1,76 @@
+{
+  "libraries": {
+    "aegis-alpha": {
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-alpha@1.0.0",
+      "licenses": [],
+      "raw_license": {
+        "licenseDeclared": "NOASSERTION",
+        "licenseConcluded": "NOASSERTION"
+      }
+    },
+    "aegis-beta": {
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-beta@1.0.0",
+      "licenses": [],
+      "raw_license": {
+        "licenseDeclared": "NOASSERTION",
+        "licenseConcluded": "NOASSERTION"
+      }
+    },
+    "aegis-gamma": {
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-gamma@1.0.0",
+      "licenses": [],
+      "raw_license": {
+        "licenseDeclared": "NOASSERTION",
+        "licenseConcluded": "NOASSERTION"
+      }
+    }
+  },
+  "edges": [
+    [
+      "aegis-alpha",
+      "aegis-beta"
+    ],
+    [
+      "aegis-beta",
+      "aegis-gamma"
+    ]
+  ],
+  "excluded_nodes": [
+    {
+      "id": "SPDXRef-Application-2a715429fbdbac2b",
+      "name": "poetry.lock",
+      "reason": "root/file or non-Python package",
+      "purls": []
+    },
+    {
+      "id": "SPDXRef-Filesystem-90d7cf716b49b05",
+      "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/lock",
+      "reason": "root/file or non-Python package",
+      "purls": []
+    }
+  ],
+  "other_relationships": [
+    {
+      "from": "SPDXRef-Application-2a715429fbdbac2b",
+      "to": "SPDXRef-Package-5feab546f1f262f8",
+      "kind": "CONTAINS",
+      "reason": "wrapper edge or non-dependency relationship"
+    },
+    {
+      "from": "SPDXRef-DOCUMENT",
+      "to": "SPDXRef-Filesystem-90d7cf716b49b05",
+      "kind": "DESCRIBES",
+      "reason": "wrapper edge or non-dependency relationship"
+    },
+    {
+      "from": "SPDXRef-Filesystem-90d7cf716b49b05",
+      "to": "SPDXRef-Application-2a715429fbdbac2b",
+      "kind": "CONTAINS",
+      "reason": "wrapper edge or non-dependency relationship"
+    }
+  ],
+  "errors": []
+}

@@ -35,15 +35,15 @@ Sprint 1ではSBOM生成と脆弱性検出を実機で確認しました。残�
 
 ## 次回Sprint
 
-[Sprint 2：CycloneDX・SPDX・依存関係管理の実機検証](../sprints/sprint-02.md)を予定します。状態は未着手です。
-今回は研究方針の文書更新のみとし、実機検証は次回の依頼で開始します。
+Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](../verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。次Sprintは計画案のレビュー待ちで実作業は未着手です。
+実機検証は未着手で、計画レビューと明示的な実行指示の後に開始します。Achernar全体の完了条件と他計画の対象範囲は変更していません。
 
 ## 技術調査テーマ
 
 | STEP | 調査テーマ | 小さな実機検証・評価の候補 | 状態 |
 | --- | --- | --- | --- |
 | 01 | SBOM・Trivyの基礎理解と実機検証 | 依存関係情報→CycloneDX→SBOMスキャン、再実行 | Sprint 1対象 |
-| 02 | CycloneDX・SPDX・依存関係管理 | 同一入力の出力比較、欠落項目・依存辺・固定版の確認 | Sprint 2予定・未着手 |
+| 02 | CycloneDX・SPDX・依存関係管理 | 同一入力の出力比較、欠落項目・依存辺・固定版の確認 | Sprint 2 Done（所有者承認済み） |
 | 03 | CVE・CVSS・VEX・脆弱性管理 | 採点元と影響判断、VEX適用前後の差分 | 用語調査のみ |
 | 04 | Python＋FastAPIによるAPI化 | タイムアウト、入力制限、ジョブと証跡のAPI設計 | 未着手 |
 | 05 | ローカルLLM・SLM・MoE・ONNX | CPU・約8GBでのメモリ、応答時間、品質測定 | 未着手 |
@@ -63,3 +63,5 @@ Sprint 1ではSBOM生成と脆弱性検出を実機で確認しました。残�
 
 今後のPoCと方式比較には、研究方針で定めた[共通評価軸](./project-identity.md#共通評価軸)を使用する。検証対象外の評価軸と未検証項目は明記する。
 導入済みでない製品の評価は、公式資料の確認と、承認された範囲での実機検証を分ける。
+
+Sprint 2は所有者承認によりDoneです。限定条件、Product Backlog、Retrospectiveと次Sprintのレビュー待ち計画案は[検証報告](../verification/sprint2-report.md)を参照してください。

@@ -1,0 +1,133 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:2d09f429-aa76-4c1e-8e2d-1caaf9f404ac",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-28T03:58:32+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.77.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "76c4089d-2dcb-4947-91f7-1fb002b3b2bc",
+      "type": "application",
+      "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/lock",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "c3621884-e76d-432c-8648-c7ee7245a437",
+      "type": "application",
+      "name": "poetry.lock",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "poetry"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aegis-alpha@1.0.0",
+      "type": "library",
+      "name": "aegis-alpha",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-alpha@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "aegis-alpha@1.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "poetry"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aegis-beta@1.0.0",
+      "type": "library",
+      "name": "aegis-beta",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-beta@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "aegis-beta@1.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "poetry"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aegis-gamma@1.0.0",
+      "type": "library",
+      "name": "aegis-gamma",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-gamma@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "aegis-gamma@1.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "poetry"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "76c4089d-2dcb-4947-91f7-1fb002b3b2bc",
+      "dependsOn": [
+        "c3621884-e76d-432c-8648-c7ee7245a437"
+      ]
+    },
+    {
+      "ref": "c3621884-e76d-432c-8648-c7ee7245a437",
+      "dependsOn": [
+        "pkg:pypi/aegis-alpha@1.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/aegis-alpha@1.0.0",
+      "dependsOn": [
+        "pkg:pypi/aegis-beta@1.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/aegis-beta@1.0.0",
+      "dependsOn": [
+        "pkg:pypi/aegis-gamma@1.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/aegis-gamma@1.0.0",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

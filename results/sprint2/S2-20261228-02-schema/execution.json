@@ -1,0 +1,46 @@
+{
+  "run_id": "S2-20261228-02-schema",
+  "started_at": "2026-12-28T06:01:33.380888+00:00",
+  "finished_at": "2026-12-28T06:01:33.650239+00:00",
+  "argv": [
+    "${HOME}/projects/Project AEGIS-poc/.cache/sprint2-execution/schema-venv/bin/python",
+    "scripts/recheck_sprint2_schema.py"
+  ],
+  "exit_code": 0,
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "prefix": "${HOME}/projects/Project AEGIS-poc/.cache/sprint2-execution/schema-venv",
+  "packages": {
+    "jsonschema": "4.10.3",
+    "rfc3339-validator": "0.1.4",
+    "six": "1.16.0",
+    "pyrsistent": "0.20.0",
+    "rfc3987": "1.3.8",
+    "attrs": "23.2.0"
+  },
+  "source_inputs": [
+    {
+      "path": "results/sprint2/S2-20261228-01/legacy.cdx.json",
+      "sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad"
+    },
+    {
+      "path": "results/sprint2/S2-20261228-01/lock.cdx.json",
+      "sha256": "48f520a18c23f86082d576d7fc386cd6cea5c4d1aeb386ff9d7c3e1c749af5b3"
+    },
+    {
+      "path": "results/sprint2/S2-20261228-01/license.cdx.json",
+      "sha256": "6bd91235a2537dbd8e79dc89d43c9d3bc29dd1459010059e61594eb6dd60e66a"
+    },
+    {
+      "path": "results/sprint2/S2-20261228-01/lock.spdx.json",
+      "sha256": "fe3bf54a0ee94f0aeb5f7f021186e5c7769b8740b5e9c341839f03ae3e2e2829"
+    },
+    {
+      "path": "results/sprint2/S2-20261228-01/license.spdx.json",
+      "sha256": "b33fd758c9556a5419300ef3ce233a08f73c4cbc76a85299b08136109b16ccb9"
+    }
+  ],
+  "freeze_sha256": "934f87d424e556abc68292f59ee9982e079211f69a2f146db477b20560cc8479",
+  "runner_sha256": "8cc8e5d225bb04516e74420bab34cb165b04f2d70080f2cd3570329006335f4e",
+  "validator_source_sha256": "d50be331ee3f417143d620c8e3d15f23d66e2d517a9b7bd8d944f6bd57b55441",
+  "scope": "保存出力のSchema再検証のみ。Trivy・DB・入力・期待値は変更しない。"
+}

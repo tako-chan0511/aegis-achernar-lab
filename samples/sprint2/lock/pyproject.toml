@@ -1,0 +1,10 @@
+# Own synthetic fixture. No packages are installed or executed.
+[tool.poetry]
+name = "aegis-fixture"
+version = "1.0.0"
+description = "Synthetic dependency graph"
+authors = []
+
+[tool.poetry.dependencies]
+python = ">=3.12"
+aegis-alpha = "1.0.0"

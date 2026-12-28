@@ -38,6 +38,39 @@ class ManagementTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(self.data)
 
+    def test_unknown_classification_and_gate_role_overlap_are_rejected(self):
+        for kind in ['classification','gate']:
+            with self.subTest(kind=kind):
+                data=copy.deepcopy(self.data)
+                if kind=='classification':data['cases'][0]['verification_method']='unknown method'
+                else:data['completion_gates'][0]['supporting_case_ids'].append(data['completion_gates'][0]['case_ids'][0])
+                with self.assertRaises(ValueError):validate(data)
+
+    def test_reference_locator_requires_matching_structured_ids(self):
+        case=next(c for c in self.data['cases'] if c['id']=='TP-D-04-04-001')
+        case['reference_ids']=['REF-PENDING']
+        with self.assertRaisesRegex(ValueError,'locator/ID mismatch'):validate(self.data)
+
+    def test_unit_and_cli_results_are_counted_separately(self):
+        from scripts.manage_poc import category_summary
+        rows={r['id']:r for r in category_summary(self.data)}
+        self.assertEqual((rows['unit']['total'],rows['unit']['合格']),(10,7))
+        self.assertEqual((rows['integration']['total'],rows['integration']['合格']),(4,1))
+        self.assertEqual(sum(r['total'] for r in rows.values()),len(self.data['cases']))
+
+    def test_status_cells_have_distinct_colors_and_keep_verdict_text(self):
+        ns={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+        verdicts=['合格','不合格','未検証','対象外']
+        with zipfile.ZipFile(io.BytesIO(workbook([('test',[['最終判定']]+[[s] for s in verdicts])]))) as z:
+            styles=ET.fromstring(z.read('xl/styles.xml'));fills=styles.find('s:fills',ns);xfs=styles.find('s:cellXfs',ns)
+            rows=ET.fromstring(z.read('xl/worksheets/sheet1.xml')).findall('s:sheetData/s:row',ns)
+            actual=[]
+            for row in rows[1:]:
+                cell=row[0];self.assertEqual(cell.get('t'),'inlineStr')
+                actual.append(fills[int(xfs[int(cell.get('s'))].get('fillId'))].find('s:patternFill/s:fgColor',ns).get('rgb'))
+            self.assertEqual(actual,['FFE2F0D9','FFFCE4D6','FFFFF2CC','FFE7E6E6'])
+            self.assertEqual([''.join(row[0].itertext()) for row in rows[1:]],verdicts)
+
     def test_outputs_are_deterministic_and_workbook_matches_source(self):
         a = outputs(self.data, 'test-digest')
         self.assertEqual(a, outputs(self.data, 'test-digest'))
@@ -72,9 +105,30 @@ class ManagementTests(unittest.TestCase):
                 self.assertTrue(all(c.get('hidden') is None for c in columns[:len(priority)]))
                 self.assertTrue(all(c.get('hidden')=='1' and c.get('outlineLevel')=='1' for c in columns[len(priority):-1]))
                 self.assertEqual(columns[-1].get('collapsed'),'1')
-        reference_text=next(row[-1] for row in tables[0][1][1:] if row[0]=='参照資料')
+        headers=tables[0][1][0]
+        reference_text=next(row[headers.index('資料・版・出典')] for row in tables[0][1][1:] if row[headers.index('区分')]=='参照資料')
         self.assertIn('公式URL：',reference_text)
         self.assertNotIn('{',reference_text)
+
+    def test_preparation_review_is_not_execution_approval(self):
+        self.data['sprint_preparations'][0]['status']='計画レビュー待ち'
+        self.data['sprint_preparations'][0]['execution_authorized']=True
+        with self.assertRaisesRegex(ValueError,'not execution approval'):validate(self.data)
+
+    def test_preparation_topics_share_existing_case_ids_without_extra_cases(self):
+        from scripts.manage_poc import excel_tables
+        prep=self.data['sprint_preparations'][0];self.assertEqual(len(prep['targets']),5);self.assertEqual(len({t['case_id'] for t in prep['targets']}),3)
+        before=copy.deepcopy(self.data);generated=outputs(self.data,'test-digest');self.assertEqual(before,self.data)
+        rows=excel_tables(self.data,'test-digest')[0][1];header=rows[0]
+        row=next(r for r in rows[1:] if r[header.index('区分')]=='Sprint準備')
+        self.assertEqual(row[header.index('項目数')],'3');self.assertEqual(len(self.data['cases']),50)
+        self.assertIn('docs/sprints/sprint-02.md',generated)
+
+    def test_preparation_requires_known_inputs_and_references(self):
+        for field,value in [('input_ids',['unknown']),('reference_ids',['REF-UNKNOWN'])]:
+            with self.subTest(field=field):
+                data=copy.deepcopy(self.data);data['sprint_preparations'][0]['targets'][0][field]=value
+                with self.assertRaises(ValueError):validate(data)
 
 
 class CrossViewConsistencyTests(unittest.TestCase):
@@ -109,6 +163,55 @@ class CrossViewConsistencyTests(unittest.TestCase):
         p.write_text(json.dumps(data))
         with self.assertRaisesRegex(ValueError,'evaluation mismatch'):
             self.checker.check()
+
+    def test_classification_summary_drift_is_rejected(self):
+        import json
+        p=self.root/'docs/.vitepress/components/evaluation-data.json'
+        data=json.loads(p.read_text());data['category_by_plan']['TP-A'][1]['合格']=19
+        p.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError,'Classification summary mismatch'):self.checker.check()
+
+    def test_preparation_draft_drift_is_rejected(self):
+        import json
+        p=self.root/'docs/.vitepress/components/evaluation-data.json';data=json.loads(p.read_text())
+        data['preparations'][0]['targets'][0]['acceptance']=['changed draft']
+        p.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError,'Preparation metadata mismatch'):self.checker.check()
+
+    def test_preparation_excel_acceptance_drift_is_rejected(self):
+        path=self.root/'public/downloads/achernar-tests.xlsx';ns={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+        with zipfile.ZipFile(path) as z:contents={name:z.read(name) for name in z.namelist()}
+        name='xl/worksheets/sheet1.xml';sheet=ET.fromstring(contents[name]);rows=sheet.findall('s:sheetData/s:row',ns);headers=[''.join(c.itertext()) for c in rows[0]]
+        target=next(row for row in rows[1:] if ''.join(row[headers.index('区分')].itertext())=='Sprint準備観点')
+        target[headers.index('評価基準')].find('s:is/s:t',ns).text='unexpected acceptance'
+        contents[name]=ET.tostring(sheet)
+        with zipfile.ZipFile(path,'w') as z:
+            for filename,content in contents.items():z.writestr(filename,content)
+        with self.assertRaisesRegex(ValueError,'Excel plan mismatch'):self.checker.check()
+
+    def test_gate_support_role_drift_is_rejected(self):
+        import json
+        p=self.root/'docs/.vitepress/components/evaluation-data.json'
+        data=json.loads(p.read_text());data['gates'][0]['case_ids']+=data['gates'][0]['supporting_case_ids']
+        p.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError,'metadata mismatch'):self.checker.check()
+
+    def test_hidden_priority_or_wrong_status_color_is_rejected(self):
+        path=self.root/'public/downloads/achernar-tests.xlsx'
+        original=path.read_bytes();ns={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+        for kind in ['hidden','color']:
+            with self.subTest(kind=kind):
+                with zipfile.ZipFile(io.BytesIO(original)) as z:contents={n:z.read(n) for n in z.namelist()}
+                name='xl/worksheets/sheet3.xml';sheet=ET.fromstring(contents[name]);rows=sheet.findall('s:sheetData/s:row',ns);headers=[''.join(c.itertext()) for c in rows[0]]
+                if kind=='hidden':
+                    number=headers.index('優先度')+1
+                    column=next(c for c in sheet.findall('s:cols/s:col',ns) if int(c.get('min'))<=number<=int(c.get('max')))
+                    column.set('hidden','1')
+                else:rows[1][headers.index('状態')].set('s','0')
+                contents[name]=ET.tostring(sheet)
+                with zipfile.ZipFile(path,'w') as z:
+                    for n,content in contents.items():z.writestr(n,content)
+                with self.assertRaisesRegex(ValueError,'hidden|color mismatch'):self.checker.check()
 
     def test_excel_result_drift_is_rejected(self):
         path=self.root/'public/downloads/achernar-tests.xlsx'
@@ -168,14 +271,16 @@ class ExecutionLifecycleTests(unittest.TestCase):
 
     def test_new_failure_can_replace_current_pass_without_changing_legacy(self):
         import json
+        before_failures=sum(c['final_status']=='不合格' for c in self.data['cases'])
+        before_passes=sum(c['final_status']=='合格' for c in self.data['cases'])
         c,o=self.append_trial(self.data,'TP-A-04-01-001')
         o.update(status='不合格',cause='自作試験での環境要因',success_conditions='')
         c['final_status']='不合格'
         validate(self.data)
         generated=outputs(self.data,'test-digest')
         payload=json.loads(generated['docs/.vitepress/components/evaluation-data.json'])
-        self.assertEqual(payload['counts']['不合格'],1)
-        self.assertEqual(payload['counts']['合格'],18)
+        self.assertEqual(payload['counts']['不合格'],before_failures+1)
+        self.assertEqual(payload['counts']['合格'],before_passes-1)
         self.assertIn('DB初回取得の現在の判定は不合格',generated['docs/testing/summary.md'].decode())
         current=next(r for r in payload['rows'] if r['id']==c['id'])
         self.assertEqual([h['status'] for h in current['history']],['不合格','合格','不合格'])
@@ -197,7 +302,7 @@ class ExecutionLifecycleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'impersonate'):validate(self.data)
 
     def test_load_checks_evidence_content(self):
-        import tempfile,json,hashlib
+        import tempfile,json,hashlib,shutil
         from pathlib import Path
         from unittest.mock import patch
         import scripts.manage_poc as manage
@@ -206,6 +311,9 @@ class ExecutionLifecycleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             root=Path(name);source=root/'management/poc/achernar.json';source.parent.mkdir(parents=True)
             target=root/'docs/verification/sprint1-test-cases.md';target.parent.mkdir(parents=True);target.write_bytes((original_root/'docs/verification/sprint1-test-cases.md').read_bytes())
+            paths={e['path'] for row in self.data['observations'] for e in row.get('evidence_files',[]) if row['id']!=o['id']}
+            for path in paths:
+                destination=root/path;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(original_root/path,destination)
             evidence=root/o['evidence_files'][0]['path'];evidence.parent.mkdir(parents=True);evidence.write_bytes(b'dummy evidence')
             source.write_text(json.dumps(self.data))
             with patch.object(manage,'ROOT',root),patch.object(manage,'SOURCE',source):
