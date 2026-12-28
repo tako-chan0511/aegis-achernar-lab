@@ -37,7 +37,7 @@ try {
         if (!pathname.startsWith(base)) throw Error('Local reference escapes base')
         let path = resolve(dist, pathname.slice(base.length))
         if (pathname.endsWith('/')) path = resolve(path, 'index.html')
-        else if (!extname(path)) path += '.html'
+        else if (!extname(path) && !files.has(path)) path += '.html'
         if (!files.has(path)) throw Error(`Missing local target in ${relative(dist, file)}`)
         if (target.hash && pages.has(path) && !pages.get(path).ids.has(decodeURIComponent(target.hash.slice(1)))) {
           throw Error(`Missing anchor in ${relative(dist, file)}`)

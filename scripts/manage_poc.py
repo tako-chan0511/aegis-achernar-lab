@@ -11,6 +11,7 @@ import io
 import json
 from pathlib import Path
 import re
+import shlex
 import zipfile
 from xml.sax.saxutils import escape
 
@@ -39,7 +40,33 @@ def load(path=None):
                 target=ROOT/evidence['path']
                 if any(parent.is_symlink() for parent in [target,*target.parents]) or not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest()!=evidence['sha256']:
                     raise ValueError('Execution evidence file mismatch')
+    for plan in data['plans']:
+        if plan.get('learning'):learning_commands(plan)
     return data
+
+
+def evidence_bytes(path):
+    target=ROOT/path
+    if any(p.is_symlink() for p in [target,*target.parents]) or not target.is_file():raise ValueError('Invalid learning evidence path')
+    return target.read_bytes()
+
+
+def learning_commands(plan):
+    result=[]
+    for ref in plan.get('learning',{}).get('command_sources',[]):
+        raw=evidence_bytes(ref['record'])
+        if hashlib.sha256(raw).hexdigest()!=ref['sha256']:raise ValueError('Learning command evidence hash mismatch')
+        source=json.loads(raw)
+        commands=source if isinstance(source,list) else source.get('commands',[])
+        record=source if ref.get('root_record') else commands[ref['index']]
+        command=record.get('command')
+        if command is None:command=shlex.join(record['argv'])
+        if not isinstance(command,str) or not command:raise ValueError('Missing recorded command')
+        for name in ref['inputs']+ref['outputs']+ref['logs']:evidence_bytes(name)
+        result.append({**ref,'pointer':('' if ref.get('root_record') else '/'+str(ref['index']) if isinstance(source,list) else '/commands/'+str(ref['index'])),'command':command,'exit_code':record['exit_code'],'started_at':record['started_at'],
+                       'environment_recorded':'virtual_env_override' in record,'virtual_env_override':record.get('virtual_env_override'),
+                       'run_exit_code':source.get('exit_code') if isinstance(source,dict) else None})
+    return result
 
 
 def validate(d):
@@ -117,6 +144,8 @@ def validate(d):
     for key in ['issues','tips','completion_gates']:
         for r in d[key]:
             if set(r['case_ids'])-cases.keys(): raise ValueError('Unknown linked case: '+key)
+    for tip in d['tips']:
+        if set(tip.get('related_tip_ids',[]))-{t['id'] for t in d['tips']} or tip['id'] in tip.get('related_tip_ids',[]):raise ValueError('Invalid related Tips reference')
     for g in d['completion_gates']:
         support=g.get('supporting_case_ids',[])
         if not isinstance(support,list) or set(support)-cases.keys():raise ValueError('Unknown supporting case')
@@ -152,6 +181,18 @@ def validate(d):
         if s['plan_id'] not in plans: raise ValueError('Unknown sprint plan')
     issue_ids={i['id'] for i in d['issues']}
     for p in plans.values():
+        learning=p.get('learning')
+        if learning:
+            ids=[t['id'] for t in learning['glossary']]
+            if len(ids)!=len(set(ids)) or any(not re.fullmatch('[a-z][a-z0-9-]*',id) for id in ids):raise ValueError('Invalid glossary ID')
+            for t in learning['glossary']:
+                if not t.get('label') or not t.get('aliases') or not t.get('explanation'):raise ValueError('Incomplete glossary term')
+            for ref in learning['command_sources']:
+                if not re.fullmatch('[a-f0-9]{64}',ref.get('sha256','')):raise ValueError('Missing learning evidence digest')
+                if not ref['record'].startswith('results/') or not ref['record'].endswith('.json') or not isinstance(ref['index'],int) or ref['index']<0:raise ValueError('Invalid command source')
+                if set(ref['case_ids'])-cases.keys() or any(cases[id]['plan_id']!=p['id'] for id in ref['case_ids']):raise ValueError('Invalid command case link')
+                for path in [ref['record'],*ref['inputs'],*ref['outputs'],*ref['logs']]:
+                    if not path.startswith(('results/','samples/')) or any(part in {'..','.cache','.exchange','.git'} for part in path.split('/')):raise ValueError('Private learning link')
         e=p.get('executive')
         if not e:continue
         if any(not e.get(k) for k in ['decision','headline','confirmed','business_value','limitations','conditions','features','issue_impacts','next_checks']):raise ValueError('Incomplete executive summary')
@@ -269,6 +310,7 @@ def evaluation_rows(d):
 
 def evaluation_payload(d,digest):
     return {'source_sha256':digest,'plans':d['plans'],'rows':evaluation_rows(d),
+            'learning_commands':{p['id']:learning_commands(p) for p in d['plans'] if p.get('learning')},
             'preparations':d.get('sprint_preparations',[]),
             'categories':d['evaluation_categories'],'category_summary':category_summary(d),
             'category_by_plan':{p['id']:category_summary(d,p['id']) for p in d['plans']},
@@ -307,6 +349,16 @@ def executive_records(plan):
     return rows
 
 
+def learning_records(plan):
+    learning=plan.get('learning')
+    if not learning:return []
+    rows=[('技術用語',{'計画ID':plan['id']+'/'+t['id'],'名称':t['label'],'評価要約':t['explanation'],'状態':'解説（評価判定ではない）'}) for t in learning['glossary']]
+    for c in learning_commands(plan):
+        env=('VIRTUAL_ENV='+(str(c['virtual_env_override']) if c['virtual_env_override'] is not None else 'null（記録上の上書きなし）')) if c['environment_recorded'] else '環境変数の上書きは記録なし'
+        rows.append(('保存コマンド',{'計画ID':plan['id']+'/'+c['id'],'名称':c['title'],'対象技術':c['sprint'],'評価要約':'CLI終了コード '+str(c['exit_code'])+'／run全体 '+(str(c['run_exit_code']) if c['run_exit_code'] is not None else '未記録')+'／'+env+'／記録開始日時 '+c['started_at']+('／'+c['record_note'] if c.get('record_note') else ''),'状態':'保存証跡から取得','準備手順':c['command'],'資料・版・出典':c['record']+'#'+c['pointer']+'\nSHA-256: '+c['sha256'],'検証範囲':{'入力':c['inputs'],'出力':c['outputs'],'ログ':c['logs']},'関連項目ID':c['case_ids']}))
+    return rows
+
+
 def excel_tables(d,digest):
     counts=Counter(c['final_status'] for c in d['cases']);sums={r[0]:r for r in summary(d)}
     headers=['区分']+[h for h,k in PLAN_COLUMNS]+['評価対象','検証方法（計画）','項目数','合格','不合格','未検証','対象外','関連項目ID','補助証拠ID','対応範囲','資料・版・出典','計画優先度','準備手順','開始条件','業務上の活用価値','関連課題ID']
@@ -316,6 +368,7 @@ def excel_tables(d,digest):
         row={h:p[k] for h,k in PLAN_COLUMNS};row.update(dict(zip(['項目数','合格','不合格','未検証','対象外'],sums[p['id']][2:7])))
         plans.append(plan_record('個別計画',row))
         for kind,values in executive_records(p):plans.append(plan_record(kind,values))
+        for kind,values in learning_records(p):plans.append(plan_record(kind,values))
     refs={r['id']:r for r in d['references']}
     for prep in d.get('sprint_preparations',[]):
         plans.append(plan_record('Sprint準備',{'計画ID':prep['sprint'],'名称':prep['theme'],'検証目的':prep['goal'],'対象技術':prep['versions'],'検証範囲':prep['scope']+'\n'+excel_text([i['id']+'：'+i['design']+'\n独立正解：'+i['oracle']+'\n準備状況：'+i['readiness'] for i in prep['inputs']]),'評価基準':prep['expectation_policy'],'完了条件':prep['completion_criteria'],'状態':prep['status'],'評価要約':prep['preparation_checks'],'項目数':len(prep['case_ids']),'9評価軸':prep['evaluation_axes'],'利用できる範囲':prep['environment']['decision'],'残課題・制約':prep['environment'],'関連項目ID':prep['case_ids'],'補助証拠ID':prep['supporting_case_ids'],'対応範囲':prep['drive_application'],'準備手順':prep['command_templates'],'開始条件':prep['start_gates']}))
@@ -341,7 +394,7 @@ def excel_tables(d,digest):
     headers3=['区分','ID','名称','対象項目ID','優先度','状態','理由・原因','原因種別','変更・対処','成功条件','残課題・制約','開始条件','必要な承認','必要証跡','証跡']
     tips=[headers3]
     for r in d['issues']:tips.append(['課題',r['id'],r['title'],excel_text(r['case_ids']),r['priority'],r['status'],r['reason'],'','','','',r['start_condition'],r['required_approval'],r['required_evidence'],''])
-    for t in d['tips']:tips.append(['Tips',t['id'],t['kind'],excel_text(t['case_ids']),'','',t['cause'],t['cause_type'],t['change'],t['success_condition'],t['limitation'],'','','',t['evidence']])
+    for t in d['tips']:tips.append(['Tips',t['id'],t['kind'],excel_text(t['case_ids']),'','',t['cause'],t['cause_type'],t['change'],t['success_condition'],t['limitation']+(' 関連Tips：'+ '、'.join(t['related_tip_ids']) if t.get('related_tip_ids') else ''),'','','',t['evidence']])
     tables=[]
     for name,rows,priority in zip(SHEET_NAMES,[plans,cases,tips],EXCEL_PRIORITY):
         order=[rows[0].index(h) for h in priority]+[i for i,h in enumerate(rows[0]) if h not in priority]
@@ -452,7 +505,7 @@ def outputs(d,digest):
         body+='\n'
     page('items','大中小分類・テスト項目と実行履歴',body)
     page('migration','旧41項目と新IDの対応', '旧版の文書・判定・証跡は変更しません。DB初回失敗と再試行成功だけを同じ目的へ統合し、他の項目を削除していません。\n\n'+table(['旧ID','新項目ID','履歴ID','旧判定','原本'],[[m['old_id'],m['case_id'],m['observation_id'],m['old_status'],f"[旧項目]({m['source']})"] for m in d['legacy_mapping']]))
-    page('issues','検証課題・技術Tips', '## 検証課題\n\n候補登録と実行承認は別です。期待値改訂・実機履歴・選択証跡に基づく現在判定を管理し、過去の期待値と証跡を保持します。\n\n'+table(['課題ID','課題・理由','対象ID','優先度・状態','開始条件','必要な承認','必要証跡'],[[i['id'],i['title']+'：'+i['reason'],i['case_ids'],i['priority']+'・'+i['status'],i['start_condition'],i['required_approval'],i['required_evidence']] for i in d['issues']])+'\n## 技術Tips\n\n'+table(['Tips ID','対象ID','原因種別・原因','変更','成功条件','制約・証跡'],[[t['id'],t['case_ids'],t['kind']+'／'+t['cause_type']+'：'+t['cause'],t['change'],t['success_condition'],t['limitation']+f" [証跡]({t['evidence']})"] for t in d['tips']]))
+    page('issues','検証課題・技術Tips', '## 検証課題\n\n候補登録と実行承認は別です。期待値改訂・実機履歴・選択証跡に基づく現在判定を管理し、過去の期待値と証跡を保持します。\n\n'+table(['課題ID','課題・理由','対象ID','優先度・状態','開始条件','必要な承認','必要証跡'],[[i['id'],i['title']+'：'+i['reason'],i['case_ids'],i['priority']+'・'+i['status'],i['start_condition'],i['required_approval'],i['required_evidence']] for i in d['issues']])+'\n## 技術Tips\n\n'+table(['Tips ID','対象ID','原因種別・原因','変更','成功条件','制約・証跡'],[[f"<span id=\"{t['id'].lower()}\">{t['id']}</span>",t['case_ids'],t['kind']+'／'+t['cause_type']+'：'+t['cause'],t['change'],t['success_condition'],t['limitation']+f" [証跡]({t['evidence']})"+(' 関連Tips：'+'、'.join(f'[{id}](#'+id.lower()+')' for id in t['related_tip_ids']) if t.get('related_tip_ids') else '')] for t in d['tips']]))
     page('sprints','Sprintとテスト計画の対応',table(['Sprint','計画ID','関係','状態'],[[s['sprint'],s['plan_id'],s['relation'],s['status']] for s in d['sprint_links']])+'\nSprint 1のA/B/C/Dへの関連は、旧対象外項目の整理を含みます。B/C/Dの新規実行を意味しません。項目ごとの実施Sprintは実行履歴、候補Sprintは別欄で管理します。未割当は着手の許可ではありません。\n')
     result['public/downloads/achernar-tests.xlsx']=workbook(excel_tables(d,digest))
     payload=evaluation_payload(d,digest)
@@ -468,9 +521,13 @@ def outputs(d,digest):
     page('index','総合テスト計画・評価','<EvaluationOverview />\n')
     for p in d['plans']:
         slug='plan-'+p['id'][-1].lower()
-        page(slug,'テスト計画'+p['id'][-1]+'：'+p['title'],f'<PlanEvaluation plan-id="{p["id"]}" />\n')
+        heading='テスト計画'+p['id'][-1]+'：'+p['title']
+        if p.get('learning'):
+            aliases={alias:t['id'] for t in p['learning']['glossary'] for alias in t['aliases']}
+            heading=re.sub('|'.join(re.escape(a) for a in sorted(aliases,key=len,reverse=True)),lambda m:'['+m[0]+'](#term-'+aliases[m[0]]+')',heading)
+        page(slug,heading,f'<PlanEvaluation plan-id="{p["id"]}" />\n')
         key=f'docs/testing/{slug}.md'
-        result[key]=('---\naside: false\n---\n'+result[key].decode()).encode()
+        result[key]=('---\naside: false\ntitle: '+json.dumps('テスト計画'+p['id'][-1]+'：'+p['title'],ensure_ascii=False)+'\n---\n'+result[key].decode()).encode()
 
     for key in ['docs/testing/index.md']+[f'docs/testing/plan-{p["id"][-1].lower()}.md' for p in d['plans']]:
         result[key]=result[key].replace(banner.encode(),b'')

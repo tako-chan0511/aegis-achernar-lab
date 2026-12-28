@@ -39,3 +39,26 @@ class PreviewTests(unittest.TestCase):
                 server.shutdown()
                 server.server_close()
                 worker.join()
+
+    def test_extensionless_evidence_and_page_routes_are_distinct(self):
+        with tempfile.TemporaryDirectory() as directory:
+            site = Path(directory)
+            (site / 'METADATA').write_text('Metadata-Version: 2.1\nName: dummy\n')
+            (site / 'guide.html').write_text('<p>guide</p>')
+            server = ThreadingHTTPServer(('127.0.0.1', 0), make_handler(site, '/wiki/'))
+            worker = threading.Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            origin = f'http://127.0.0.1:{server.server_port}'
+            try:
+                for name, mime, body in [('METADATA', 'text/plain', b'Metadata-Version: 2.1\nName: dummy\n'), ('guide', 'text/html', b'<p>guide</p>')]:
+                    with self.subTest(name=name), urlopen(origin + '/wiki/' + name) as response:
+                        self.assertEqual(response.status, 200)
+                        self.assertEqual(response.headers['Content-Type'], mime)
+                        self.assertEqual(response.read(), body)
+                with self.assertRaises(HTTPError) as error:
+                    urlopen(origin + '/wiki/missing')
+                self.assertEqual(error.exception.code, 404)
+            finally:
+                server.shutdown()
+                server.server_close()
+                worker.join()

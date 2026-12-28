@@ -22,6 +22,28 @@ class ManagementTests(unittest.TestCase):
         self.assertEqual(len(case['observation_ids']), 2)
         self.assertEqual(len({m['case_id'] for m in mappings}), 40)
 
+    def test_recorded_commands_and_environment_come_from_evidence(self):
+        import json,shlex
+        from scripts.manage_poc import learning_commands,ROOT
+        plan=next(p for p in self.data['plans'] if p['id']=='TP-A')
+        commands=learning_commands(plan)
+        generated=[c for c in commands if c['id'].startswith('s2-') and not c.get('root_record')]
+        self.assertEqual(len(generated),4)
+        self.assertEqual([c['exit_code'] for c in generated],[0]*4)
+        self.assertEqual([c['run_exit_code'] for c in generated],[1]*4)
+        self.assertEqual([bool(c['virtual_env_override']) for c in generated],[False,False,True,True])
+        source=json.loads((ROOT/generated[0]['record']).read_text())
+        for c,record in zip(generated,source['commands']):self.assertEqual(shlex.split(c['command']),record['argv'])
+        self.assertEqual(next(c for c in commands if c.get('root_record'))['exit_code'],0)
+
+    def test_command_digest_and_private_paths_are_rejected(self):
+        from scripts.manage_poc import learning_commands
+        plan=next(p for p in self.data['plans'] if p['id']=='TP-A')
+        plan['learning']['command_sources'][0]['sha256']='0'*64
+        with self.assertRaisesRegex(ValueError,'hash mismatch'):learning_commands(plan)
+        plan['learning']['command_sources'][0]['record']='.exchange/private.json'
+        with self.assertRaises(ValueError):validate(self.data)
+
     def test_revised_expectation_cannot_inherit_old_pass(self):
         data = copy.deepcopy(self.data)
         next(c for c in data['cases'] if c['final_status'] == '合格')['revision'] = '2'
@@ -161,6 +183,11 @@ class CrossViewConsistencyTests(unittest.TestCase):
         self.root=Path(self.temp.name)
         data=load()
         self.data=data
+        from scripts.manage_poc import ROOT
+        import shutil
+        for plan in data['plans']:
+            for ref in plan.get('learning',{}).get('command_sources',[]):
+                path=self.root/ref['record'];path.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/ref['record'],path)
         (self.root/'management/poc').mkdir(parents=True)
         import json, hashlib
         raw=json.dumps(data,ensure_ascii=False).encode()
@@ -172,6 +199,13 @@ class CrossViewConsistencyTests(unittest.TestCase):
 
     def test_source_excel_and_wiki_values_agree(self):
         self.assertEqual(self.checker.check()['cases'],50)
+
+    def test_recorded_command_payload_drift_is_rejected(self):
+        import json
+        p=self.root/'docs/.vitepress/components/evaluation-data.json';data=json.loads(p.read_text())
+        data['learning_commands']['TP-A'][0]['command']='invented command'
+        p.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError,'Recorded command payload mismatch'):self.checker.check()
 
     def test_executive_excel_value_drift_is_rejected(self):
         path=self.root/'public/downloads/achernar-tests.xlsx'
@@ -346,6 +380,9 @@ class ExecutionLifecycleTests(unittest.TestCase):
             root=Path(name);source=root/'management/poc/achernar.json';source.parent.mkdir(parents=True)
             target=root/'docs/verification/sprint1-test-cases.md';target.parent.mkdir(parents=True);target.write_bytes((original_root/'docs/verification/sprint1-test-cases.md').read_bytes())
             paths={e['path'] for row in self.data['observations'] for e in row.get('evidence_files',[]) if row['id']!=o['id']}
+            for plan in self.data['plans']:
+                for ref in plan.get('learning',{}).get('command_sources',[]):
+                    paths.update([ref['record'],*ref['inputs'],*ref['outputs'],*ref['logs']])
             for path in paths:
                 destination=root/path;destination.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(original_root/path,destination)
             evidence=root/o['evidence_files'][0]['path'];evidence.parent.mkdir(parents=True);evidence.write_bytes(b'dummy evidence')

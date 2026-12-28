@@ -103,3 +103,10 @@ python3 scripts/check-docs-browser.py
 [構築時のバージョン選定・実機検証記録](../verification/vitepress-setup.md)
 
 現在の技術評価は[Sprint非依存の総合PoCテスト管理](./test-management.md)を使用します。旧Sprint 1の事後整理・証跡は履歴として保全し、現在の判定と実施Sprintを分けます。
+
+
+## 計画Aの初心者向け解説・証跡導線（ローカルレビュー）
+
+総合結論と評価を維持し、計画の`learning`設定から図解・用語・簡略例・保存コマンドを表示します。保存コマンドはmanagement JSONへコピーせず、results配下のJSONパス・位置・SHA-256を結び付け、生成時に実際の文字列／引数配列を読んで再掲します。引数配列の表示はシェル引用で整形し、記録されていないオプション・環境変数は補完しません。CLI終了コードとrun全体の終了コードを区別しています。簡略コマンド例は説明用の未実行例です。
+
+入力リンクのため、既存拡張子に加えて自作fixtureの`samples/sprint2/lock/pyproject.toml`、`poetry.lock`と4つの`aegis_*.dist-info/METADATA`だけをファイル名で固定してローカル証跡配信へ追加しました。実venv・DB・キャッシュ・秘密情報を配信範囲へ追加していません。拡張子のないMETADATAも実在ファイルを優先してリンク検査します。今後の公開候補生成では同じ個別ソースを公開用Allowlistへ審査登録し、匿名化後の実行記録に対してコマンド参照ハッシュを再計算します。今回公開候補の生成・Git操作・Pages更新は実施しません。

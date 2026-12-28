@@ -382,6 +382,649 @@
           "scope": "確認済み／残課題の比較、対象技術20項目の独立表示、9機能一覧と詳細展開、Excel・導線・PC/モバイル確認。",
           "sprint3_execution_authorized": false
         }
+      },
+      "learning": {
+        "scope_note": "Sprint 1とSprint 2は別入力・別runの検証です。図は役割と確認範囲を整理したもので、一つの連続したE2E実行を示すものではありません。",
+        "glossary": [
+          {
+            "id": "sbom",
+            "label": "SBOM",
+            "aliases": [
+              "SBOM"
+            ],
+            "explanation": "ソフトウェアに含まれる部品の一覧表。食品の原材料表示のように、部品名・版・依存関係などを記録します。これだけで安全性が保証されるわけではありません。"
+          },
+          {
+            "id": "trivy",
+            "label": "Trivy",
+            "aliases": [
+              "Trivy",
+              "trivy"
+            ],
+            "explanation": "ファイルから部品情報を調べたり、部品を脆弱性情報と照合したりするツール。今回は0.77.0を使用しました。"
+          },
+          {
+            "id": "cyclonedx",
+            "label": "CycloneDX",
+            "aliases": [
+              "CycloneDX"
+            ],
+            "explanation": "SBOMを機械で受け渡すための決まった書式の一つ。今回は1.7のJSON形式を確認しました。"
+          },
+          {
+            "id": "spdx",
+            "label": "SPDX",
+            "aliases": [
+              "SPDX"
+            ],
+            "explanation": "SBOMやライセンス情報を受け渡すための書式の一つ。今回はSPDX 2.3のJSON出力を確認しました。"
+          },
+          {
+            "id": "schema",
+            "label": "JSON Schema",
+            "aliases": [
+              "JSON Schema",
+              "Schema"
+            ],
+            "explanation": "JSONに必要な項目や値の型を定めた設計図。形式の検査であり、部品の記載漏れがないことの証明とは別です。"
+          },
+          {
+            "id": "transitive",
+            "label": "推移的依存関係",
+            "aliases": [
+              "推移的依存関係",
+              "推移依存"
+            ],
+            "explanation": "アプリが使う部品が、さらに別の部品を使う関係。A→B→Cなら、Aから見たCが間接的な依存です。"
+          },
+          {
+            "id": "metadata",
+            "label": "METADATA",
+            "aliases": [
+              "METADATA",
+              "metadata"
+            ],
+            "explanation": "Pythonパッケージの名前・版・ライセンスなどを記した情報ファイル。今回は実パッケージを導入せず、自作の隔離データを読み取りました。"
+          },
+          {
+            "id": "venv",
+            "label": "VIRTUAL_ENV",
+            "aliases": [
+              "VIRTUAL_ENV"
+            ],
+            "explanation": "仮想環境の場所を示す環境変数。今回のライセンス試験では、Trivyの子プロセスだけに自作METADATAの場所を指定しました。"
+          },
+          {
+            "id": "cve",
+            "label": "CVE",
+            "aliases": [
+              "CVE"
+            ],
+            "explanation": "公表された脆弱性を区別する識別番号。同じ脆弱性を別の資料でも追跡するための目印です。"
+          },
+          {
+            "id": "cvss",
+            "label": "CVSS",
+            "aliases": [
+              "CVSS"
+            ],
+            "explanation": "脆弱性の深刻さを一定の観点で数値化する方式。採点元や版が異なる場合があり、業務での対応順を単独で決めるものではありません。"
+          },
+          {
+            "id": "db",
+            "label": "脆弱性DB",
+            "aliases": [
+              "脆弱性DB"
+            ],
+            "explanation": "既知の脆弱性と対象となる部品・版などを集めた照合用データ。更新によって検出結果が変わることがあります。"
+          },
+          {
+            "id": "sha256",
+            "label": "SHA-256",
+            "aliases": [
+              "SHA-256"
+            ],
+            "explanation": "ファイルの内容から計算する照合用の値。値を比較して内容の変更を調べますが、配布元の真正性や電子署名の検証を代替しません。"
+          },
+          {
+            "id": "json",
+            "label": "JSON",
+            "aliases": [
+              "JSON"
+            ],
+            "explanation": "項目名と値を組み合わせてデータを保存する、人にも機械にも読めるテキスト形式です。"
+          },
+          {
+            "id": "purl",
+            "label": "purl（Package URL）",
+            "aliases": [
+              "purl",
+              "PURL"
+            ],
+            "explanation": "部品の種類・名前・版などを共通の書式で表した識別子。例はpkg:pypi/aegis-mit@1.0.0です。識別子が存在することと、その内容・一意性が正しいことは別に確認します。"
+          },
+          {
+            "id": "uri",
+            "label": "URI／IRI",
+            "aliases": [
+              "URI",
+              "IRI"
+            ],
+            "explanation": "URIは参照先などを識別する文字列で、WebのURLもその一種です。IRIは日本語なども扱える拡張です。今回のformat検査では不正な文字列を拒否する対照も用意しました。"
+          },
+          {
+            "id": "vex",
+            "label": "VEX（脆弱性の影響に関する説明）",
+            "aliases": [
+              "VEX"
+            ],
+            "explanation": "Vulnerability Exploitability eXchange。ある製品が、知られている脆弱性の影響を受けるか、その判断と理由を伝える情報です。CVEが見つかったことと、実際に影響を受けることを分けます。計画AではVEXの生成・適用・真正性を未検証です。"
+          },
+          {
+            "id": "aibom",
+            "label": "AIBOM（AIの構成情報）",
+            "aliases": [
+              "AIBOM"
+            ],
+            "explanation": "AI Bill of Materials。AIシステムに使うモデル、データ、ソフトウェアなどの構成や出所を整理するための情報です。記載があるだけでAIの安全性や品質を保証するものではありません。本研究での生成・網羅性は未検証です。"
+          },
+          {
+            "id": "false-positive",
+            "label": "偽陽性（誤って検出すること）",
+            "aliases": [
+              "偽陽性"
+            ],
+            "explanation": "本来は検出対象ではないものを、問題ありと報告することです。たとえば、実際には影響を受けない部品を脆弱と扱う場合です。検出件数だけでは評価できず、正解データとの比較が必要です。今回、任意の入力に対する偽陽性率は測定していません。"
+          },
+          {
+            "id": "false-negative",
+            "label": "偽陰性（見逃すこと）",
+            "aliases": [
+              "偽陰性"
+            ],
+            "explanation": "本来は見つけるべき問題を検出しないことです。たとえば、脆弱な部品があるのに報告に現れない場合です。検出ゼロだけで安全とは言えません。今回、任意の入力に対する偽陰性率は測定していません。"
+          }
+        ],
+        "flows": [
+          {
+            "id": "s1",
+            "title": "Sprint 1：生成と脆弱性照合を実施",
+            "steps": [
+              {
+                "title": "requirements.txt",
+                "note": "保存した3ライブラリの入力",
+                "state": "実施済み"
+              },
+              {
+                "title": "trivy fs",
+                "note": "CycloneDX 1.7を生成",
+                "state": "実施済み"
+              },
+              {
+                "title": "CycloneDXのSBOM",
+                "note": "構成情報をJSONで保存",
+                "state": "実施済み"
+              },
+              {
+                "title": "trivy sbom ＋ 脆弱性DB",
+                "note": "保存DBと照合し23件を検出",
+                "state": "実施済み"
+              },
+              {
+                "title": "結果・証跡を保存",
+                "note": "scan.json・ログ・DB情報・ハッシュ",
+                "state": "実施済み"
+              }
+            ],
+            "note": "Sprint 1当時は正式Schema検証を未実施。保存CDXのうち参照用1件（B実行）をSprint 2で再検証しました。Sprint 1の全runの出力を正式Schema検証したという意味ではありません。"
+          },
+          {
+            "id": "s2",
+            "title": "Sprint 2：2入力×2形式の4出力と構造・内容を検証",
+            "steps": [
+              {
+                "title": "poetry.lock／requirements.txt",
+                "note": "固定グラフ、または隔離METADATA付き入力",
+                "state": "実施済み"
+              },
+              {
+                "title": "trivy fs",
+                "note": "同じ入力から2形式ずつ生成",
+                "state": "実施済み"
+              },
+              {
+                "title": "CycloneDX／SPDX",
+                "note": "入力2種×出力2形式の4ファイル",
+                "state": "実施済み"
+              },
+              {
+                "title": "Schema・依存関係・ライセンス",
+                "note": "形式検査と独立正解の内容照合を分離",
+                "state": "実施済み"
+              },
+              {
+                "title": "結果・証跡を保存",
+                "note": "生JSON、比較、正負対照、実行ログ、SHA-256",
+                "state": "実施済み"
+              }
+            ],
+            "note": "厳密format検査は初回の検証器不足を解消後、保存CDX3件・SPDX2件へ再実施。SBOMを再生成せず検証しました。"
+          }
+        ],
+        "unexecuted": "Sprint 2で新規生成した4つのSBOMに対するtrivy sbomの脆弱性照合は未実施です。物理的な通信遮断、任意入力の完全性、実務での工数削減効果も未検証です。",
+        "roles": [
+          {
+            "term": "trivy fs",
+            "description": "入力ディレクトリ内のrequirements.txtやpoetry.lockなどを読み、部品を調べます。--format cyclonedx／spdx-jsonでSBOMを書き出します。"
+          },
+          {
+            "term": "trivy sbom",
+            "description": "既に作成済みのSBOMを読み、脆弱性DBと照合します。SBOMの作成とは別の工程です。Sprint 1で実施し、Sprint 2の新規4出力では実施していません。"
+          }
+        ],
+        "simple_examples": [
+          {
+            "title": "CycloneDX形式で生成する簡略例",
+            "code": "trivy fs --format cyclonedx --output bom.cdx.json ./input"
+          },
+          {
+            "title": "SPDX JSON形式で生成する簡略例",
+            "code": "trivy fs --format spdx-json --output bom.spdx.json ./input"
+          },
+          {
+            "title": "保存SBOMを脆弱性DBと照合する簡略例",
+            "code": "trivy sbom --scanners vuln --format json --output scan.json bom.cdx.json"
+          }
+        ],
+        "example_note": "簡略例は役割説明用・未実行です。検証時の完全なオプションではなく、環境によってDB取得などの通信が発生し得ます。今回この例を実行していません。再現時は下の保存コマンドと実行条件を確認してください。",
+        "metadata_note": "I-LOCKは手書きの固定依存グラフで、Poetryによる依存解決を実行したものではありません。I-LICENSEはrequirements.txtに一致する自作METADATAを隔離配置し、Trivyの子プロセスのVIRTUAL_ENVだけへ指定しました。METADATAを置いただけでパッケージ本体をインストール・実行したわけではありません。Poetry lock単独のライセンス取得非対応と区別します。 記録のnullは空値です。VIRTUAL_ENV=nullという文字列を環境変数へ設定したという意味ではありません。 ライセンス試験の自作METADATA領域と、Schema検証器を導入した専用venvは別の用途・場所です。",
+        "command_sources": [
+          {
+            "id": "s1-initial-generate",
+            "sprint": "Sprint 1",
+            "record": "results/sprint1/20261226T080703.289610Z/commands.json",
+            "index": 1,
+            "title": "初回のCycloneDX生成（license指定あり）",
+            "inputs": [
+              "samples/python/requirements.txt"
+            ],
+            "outputs": [
+              "results/sprint1/20261226T080703.289610Z/sbom.cdx.json"
+            ],
+            "logs": [
+              "results/sprint1/20261226T080703.289610Z/generate.stdout.log",
+              "results/sprint1/20261226T080703.289610Z/generate.stderr.log"
+            ],
+            "case_ids": [
+              "TP-A-02-01-001"
+            ],
+            "sha256": "ad9c14d09080a404a66df3ab0dce7184149e9e00aa9d6a9e78a0c7abcc1ae945"
+          },
+          {
+            "id": "s1-initial-db",
+            "sprint": "Sprint 1",
+            "record": "results/sprint1/20261226T080703.289610Z/commands.json",
+            "index": 2,
+            "title": "初回DB取得（環境制約による失敗）",
+            "inputs": [],
+            "outputs": [],
+            "logs": [
+              "results/sprint1/20261226T080703.289610Z/download-db.stdout.log",
+              "results/sprint1/20261226T080703.289610Z/download-db.stderr.log"
+            ],
+            "case_ids": [
+              "TP-A-04-01-001"
+            ],
+            "sha256": "ad9c14d09080a404a66df3ab0dce7184149e9e00aa9d6a9e78a0c7abcc1ae945"
+          },
+          {
+            "id": "s1-generate",
+            "sprint": "Sprint 1",
+            "record": "results/sprint1/20261226T080728.845966Z/commands.json",
+            "index": 1,
+            "title": "CycloneDX生成",
+            "inputs": [
+              "samples/python/requirements.txt"
+            ],
+            "outputs": [
+              "results/sprint1/20261226T080728.845966Z/sbom.cdx.json"
+            ],
+            "logs": [
+              "results/sprint1/20261226T080728.845966Z/generate.stdout.log",
+              "results/sprint1/20261226T080728.845966Z/generate.stderr.log"
+            ],
+            "case_ids": [
+              "TP-A-02-01-001",
+              "TP-A-02-01-002",
+              "TP-A-02-02-001",
+              "TP-A-03-01-002"
+            ],
+            "sha256": "671a9e4ccc5987462396e525018fe7d9f4a723ef19666046ceb538f436d5af25"
+          },
+          {
+            "id": "s1-db",
+            "sprint": "Sprint 1",
+            "record": "results/sprint1/20261226T080728.845966Z/commands.json",
+            "index": 2,
+            "title": "照合用DBの取得",
+            "inputs": [],
+            "outputs": [
+              "results/sprint1/20261226T080728.845966Z/db-metadata.json"
+            ],
+            "logs": [
+              "results/sprint1/20261226T080728.845966Z/download-db.stdout.log",
+              "results/sprint1/20261226T080728.845966Z/download-db.stderr.log"
+            ],
+            "case_ids": [
+              "TP-A-04-01-001"
+            ],
+            "sha256": "671a9e4ccc5987462396e525018fe7d9f4a723ef19666046ceb538f436d5af25"
+          },
+          {
+            "id": "s1-scan",
+            "sprint": "Sprint 1",
+            "record": "results/sprint1/20261226T080728.845966Z/commands.json",
+            "index": 3,
+            "title": "保存SBOMとDBの脆弱性照合",
+            "inputs": [
+              "results/sprint1/20261226T080728.845966Z/sbom.cdx.json"
+            ],
+            "outputs": [
+              "results/sprint1/20261226T080728.845966Z/scan.json"
+            ],
+            "logs": [
+              "results/sprint1/20261226T080728.845966Z/scan.stdout.log",
+              "results/sprint1/20261226T080728.845966Z/scan.stderr.log"
+            ],
+            "case_ids": [
+              "TP-A-03-01-001",
+              "TP-A-03-01-002",
+              "TP-A-03-02-001"
+            ],
+            "sha256": "671a9e4ccc5987462396e525018fe7d9f4a723ef19666046ceb538f436d5af25"
+          },
+          {
+            "id": "s1-replay-generate",
+            "sprint": "Sprint 1",
+            "record": "results/sprint1/20261226T080916.554433Z/commands.json",
+            "index": 1,
+            "title": "保存DBでの再実行：生成",
+            "inputs": [
+              "samples/python/requirements.txt"
+            ],
+            "outputs": [
+              "results/sprint1/20261226T080916.554433Z/sbom.cdx.json"
+            ],
+            "logs": [
+              "results/sprint1/20261226T080916.554433Z/generate.stdout.log",
+              "results/sprint1/20261226T080916.554433Z/generate.stderr.log"
+            ],
+            "case_ids": [
+              "TP-A-04-02-001"
+            ],
+            "sha256": "83701b95383b0e199ac22734a8392349c1e7449b7dde8ed9b7e12c52dd0205e7",
+            "record_note": "再実行Cの記録配列は生成[1]→照合[2]で、実行スクリプトも逐次実行です。ただしstarted_atは生成08:09:16.644079、照合08:09:16.259929（2026-12-26 UTC）と0.384150秒逆転しています。原因は保存証跡から確定できません。日時は原本のまま表示し、配列順を工程順として参照します。この日時差から処理時間を算出しません。"
+          },
+          {
+            "id": "s1-replay-scan",
+            "sprint": "Sprint 1",
+            "record": "results/sprint1/20261226T080916.554433Z/commands.json",
+            "index": 2,
+            "title": "保存DBでの再実行：照合",
+            "inputs": [
+              "results/sprint1/20261226T080916.554433Z/sbom.cdx.json"
+            ],
+            "outputs": [
+              "results/sprint1/20261226T080916.554433Z/scan.json"
+            ],
+            "logs": [
+              "results/sprint1/20261226T080916.554433Z/scan.stdout.log",
+              "results/sprint1/20261226T080916.554433Z/scan.stderr.log"
+            ],
+            "case_ids": [
+              "TP-A-04-02-001"
+            ],
+            "sha256": "83701b95383b0e199ac22734a8392349c1e7449b7dde8ed9b7e12c52dd0205e7",
+            "record_note": "再実行Cの記録配列は生成[1]→照合[2]で、実行スクリプトも逐次実行です。ただしstarted_atは生成08:09:16.644079、照合08:09:16.259929（2026-12-26 UTC）と0.384150秒逆転しています。原因は保存証跡から確定できません。日時は原本のまま表示し、配列順を工程順として参照します。この日時差から処理時間を算出しません。"
+          },
+          {
+            "id": "s1-generate-only",
+            "sprint": "Sprint 1",
+            "record": "results/sprint1/20261226T081049.248896Z/commands.json",
+            "index": 1,
+            "title": "自作ツールのgenerateモード：SBOM生成のみ",
+            "inputs": [
+              "samples/python/requirements.txt"
+            ],
+            "outputs": [
+              "results/sprint1/20261226T081049.248896Z/sbom.cdx.json"
+            ],
+            "logs": [
+              "results/sprint1/20261226T081049.248896Z/generate.stdout.log",
+              "results/sprint1/20261226T081049.248896Z/generate.stderr.log"
+            ],
+            "case_ids": [
+              "TP-A-05-01-001"
+            ],
+            "sha256": "3f3bb4f2fe5f9a88c7b48332dd7e91115d9d11b55daf86b5397fef8a8c27e902"
+          },
+          {
+            "id": "s2-lock-cdx",
+            "sprint": "Sprint 2",
+            "record": "results/sprint2/S2-20261228-01/execution.json",
+            "index": 0,
+            "title": "固定グラフ → CycloneDX",
+            "inputs": [
+              "samples/sprint2/lock/pyproject.toml",
+              "samples/sprint2/lock/poetry.lock"
+            ],
+            "outputs": [
+              "results/sprint2/S2-20261228-01/lock.cdx.json"
+            ],
+            "logs": [
+              "results/sprint2/S2-20261228-01/lock.cdx.stdout.log",
+              "results/sprint2/S2-20261228-01/lock.cdx.stderr.log"
+            ],
+            "case_ids": [
+              "TP-A-02-02-002",
+              "TP-A-06-03-001"
+            ],
+            "sha256": "e9f153be52aee072b01b436755add7d74a6b8ab6917c074669549684b630ffd0"
+          },
+          {
+            "id": "s2-lock-spdx",
+            "sprint": "Sprint 2",
+            "record": "results/sprint2/S2-20261228-01/execution.json",
+            "index": 1,
+            "title": "固定グラフ → SPDX",
+            "inputs": [
+              "samples/sprint2/lock/pyproject.toml",
+              "samples/sprint2/lock/poetry.lock"
+            ],
+            "outputs": [
+              "results/sprint2/S2-20261228-01/lock.spdx.json"
+            ],
+            "logs": [
+              "results/sprint2/S2-20261228-01/lock.spdx.stdout.log",
+              "results/sprint2/S2-20261228-01/lock.spdx.stderr.log"
+            ],
+            "case_ids": [
+              "TP-A-02-02-002",
+              "TP-A-06-03-001"
+            ],
+            "sha256": "e9f153be52aee072b01b436755add7d74a6b8ab6917c074669549684b630ffd0"
+          },
+          {
+            "id": "s2-license-cdx",
+            "sprint": "Sprint 2",
+            "record": "results/sprint2/S2-20261228-01/execution.json",
+            "index": 2,
+            "title": "隔離ライセンス入力 → CycloneDX",
+            "inputs": [
+              "samples/sprint2/license/requirements.txt",
+              "samples/sprint2/license-metadata/lib/python3.12/site-packages/aegis_apache-1.0.0.dist-info/METADATA",
+              "samples/sprint2/license-metadata/lib/python3.12/site-packages/aegis_bsd-1.0.0.dist-info/METADATA",
+              "samples/sprint2/license-metadata/lib/python3.12/site-packages/aegis_mit-1.0.0.dist-info/METADATA",
+              "samples/sprint2/license-metadata/lib/python3.12/site-packages/aegis_unknown-1.0.0.dist-info/METADATA"
+            ],
+            "outputs": [
+              "results/sprint2/S2-20261228-01/license.cdx.json"
+            ],
+            "logs": [
+              "results/sprint2/S2-20261228-01/license.cdx.stdout.log",
+              "results/sprint2/S2-20261228-01/license.cdx.stderr.log"
+            ],
+            "case_ids": [
+              "TP-A-02-02-002",
+              "TP-A-06-03-001"
+            ],
+            "sha256": "e9f153be52aee072b01b436755add7d74a6b8ab6917c074669549684b630ffd0"
+          },
+          {
+            "id": "s2-license-spdx",
+            "sprint": "Sprint 2",
+            "record": "results/sprint2/S2-20261228-01/execution.json",
+            "index": 3,
+            "title": "隔離ライセンス入力 → SPDX",
+            "inputs": [
+              "samples/sprint2/license/requirements.txt",
+              "samples/sprint2/license-metadata/lib/python3.12/site-packages/aegis_apache-1.0.0.dist-info/METADATA",
+              "samples/sprint2/license-metadata/lib/python3.12/site-packages/aegis_bsd-1.0.0.dist-info/METADATA",
+              "samples/sprint2/license-metadata/lib/python3.12/site-packages/aegis_mit-1.0.0.dist-info/METADATA",
+              "samples/sprint2/license-metadata/lib/python3.12/site-packages/aegis_unknown-1.0.0.dist-info/METADATA"
+            ],
+            "outputs": [
+              "results/sprint2/S2-20261228-01/license.spdx.json"
+            ],
+            "logs": [
+              "results/sprint2/S2-20261228-01/license.spdx.stdout.log",
+              "results/sprint2/S2-20261228-01/license.spdx.stderr.log"
+            ],
+            "case_ids": [
+              "TP-A-02-02-002",
+              "TP-A-06-03-001"
+            ],
+            "sha256": "e9f153be52aee072b01b436755add7d74a6b8ab6917c074669549684b630ffd0"
+          },
+          {
+            "id": "s2-schema-recheck",
+            "sprint": "Sprint 2",
+            "record": "results/sprint2/S2-20261228-02-schema/execution.json",
+            "index": 0,
+            "root_record": true,
+            "title": "専用venvでの正式Schema再検証（生成し直さず保存出力を検査）",
+            "inputs": [
+              "results/sprint2/S2-20261228-02-schema/legacy.cdx.json",
+              "results/sprint2/S2-20261228-02-schema/lock.cdx.json",
+              "results/sprint2/S2-20261228-02-schema/lock.spdx.json",
+              "results/sprint2/S2-20261228-02-schema/license.cdx.json",
+              "results/sprint2/S2-20261228-02-schema/license.spdx.json"
+            ],
+            "outputs": [
+              "results/sprint2/S2-20261228-02-schema/schema-validation.json",
+              "results/sprint2/S2-20261228-02-schema/format-error-details.json"
+            ],
+            "logs": [
+              "results/sprint2/S2-20261228-02-schema/recheck.stdout.log",
+              "results/sprint2/S2-20261228-02-schema/recheck.stderr.log"
+            ],
+            "case_ids": [
+              "TP-A-02-03-001"
+            ],
+            "sha256": "914e5c2572eebbded59765e60efec7f1c8d98564a567d54bcfeb0cd6b2e20cfd"
+          }
+        ],
+        "options": [
+          {
+            "flag": "--config",
+            "description": "設定ファイル指定。空文字で既存設定ファイルの影響を避ける。"
+          },
+          {
+            "flag": "--cache-dir",
+            "description": "使用するDBや解析キャッシュの保存先。実行記録の専用領域を使用。"
+          },
+          {
+            "flag": "--timeout",
+            "description": "処理を待つ上限。今回5m（5分）を指定。"
+          },
+          {
+            "flag": "--disable-telemetry",
+            "description": "テレメトリー送信を抑止する指定。物理遮断の証明ではない。"
+          },
+          {
+            "flag": "--skip-version-check",
+            "description": "新しいTrivy版の確認を省略。対象版を固定して実行するため。"
+          },
+          {
+            "flag": "--offline-scan",
+            "description": "依存関係解析時の外部アクセスを抑止する指定。すべての通信を物理遮断したという意味ではない。"
+          },
+          {
+            "flag": "--skip-db-update",
+            "description": "保存DBの更新を省略し、比較条件を固定する。"
+          },
+          {
+            "flag": "--skip-java-db-update",
+            "description": "Java DBの更新を省略。今回の入力はPythonの自作・既存データ。"
+          },
+          {
+            "flag": "--pkg-types",
+            "description": "調べるパッケージ種別。Sprint 2はlibraryに限定。"
+          },
+          {
+            "flag": "--scanners",
+            "description": "実行する検査の種類。Sprint 2はlicense、Sprint 1のsbom照合はvuln。"
+          },
+          {
+            "flag": "--format",
+            "description": "出力形式。cyclonedx、spdx-json、脆弱性照合結果のjsonを区別。"
+          },
+          {
+            "flag": "--output",
+            "description": "生成ファイルの保存先。stdoutに結果が空でも、指定先のJSONを確認する。"
+          },
+          {
+            "flag": "--download-db-only",
+            "description": "脆弱性DBの取得だけを行う。Sprint 1の取得工程で使用。"
+          },
+          {
+            "flag": "--no-progress",
+            "description": "DB取得中の進捗表示を抑える。ログ保存時の表示を簡潔にする指定。"
+          },
+          {
+            "flag": "--ignorefile",
+            "description": "除外設定ファイルの指定。保存scanコマンドでは空文字を明示。"
+          },
+          {
+            "flag": "--exit-code",
+            "description": "検出があった際の終了コード。Sprint 1は0を指定しているため、CLI 0だけで脆弱性なし・安全とは判断しない。"
+          }
+        ],
+        "review_state": "所有者レビュー済み・2026-12-28公開承認",
+        "generation_title": "Sprint 2の4種類のSBOM",
+        "generation_ids": [
+          "s2-lock-cdx",
+          "s2-lock-spdx",
+          "s2-license-cdx",
+          "s2-license-spdx"
+        ],
+        "diagram_description": "Sprint 1はCycloneDX生成から脆弱性DB照合。Sprint 2は2入力4出力の形式と内容の検証。Sprint 2の新規4出力の脆弱性照合は未実施。",
+        "command_note": "保存JSONの指定位置から取得したコマンドです。引数配列は読みやすい文字列へ整形し、保存されていない引数は補完していません。実行用の提案ではありません。Sprint 2の生成CLIは各0ですが、初回run全体はSchema検証器不足で1でした。後続の厳密Schema再検証は別runで成功しています。 Sprint 1の初回DB取得は終了1で、許可後の取得は0です。再試行時のlicense指定などの条件差は元コマンドをそのまま確認できます。ここでは解説に必要な生成・取得・照合を再掲し、version等の全コマンド一覧は元JSONへ結び付けています。 一覧はrunごとの記録配列順です。Sprint 1再実行Cには開始日時の逆転があるため、該当コマンドに原本日時と注意書きを併記します。",
+        "verification_links": [
+          {
+            "label": "厳密Schema再検証の版・コマンド",
+            "path": "results/sprint2/S2-20261228-02-schema/execution.json"
+          },
+          {
+            "label": "正式Schemaと正常／異常対照の結果",
+            "path": "results/sprint2/S2-20261228-02-schema/schema-validation.json"
+          },
+          {
+            "label": "日時・URI等のエラー内容",
+            "path": "results/sprint2/S2-20261228-02-schema/format-error-details.json"
+          }
+        ],
+        "roles_title": "trivy fs と trivy sbom の違い"
       }
     },
     {
@@ -4534,7 +5177,10 @@
       "change": "改善・再検証は未実行。必要な公開・自作正解データを別計画で用意する。",
       "success_condition": "未確認。成功Tipsとして扱わない。",
       "limitation": "完全なライセンス・依存台帳としては利用未判断。",
-      "evidence": "../verification/sprint1-trivy.md#sbomのjson構造"
+      "evidence": "../verification/sprint1-trivy.md#sbomのjson構造",
+      "related_tip_ids": [
+        "TIP-05"
+      ]
     },
     {
       "id": "TIP-04",

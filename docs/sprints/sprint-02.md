@@ -1,6 +1,6 @@
 # Sprint 2：CycloneDX・SPDX・依存関係管理の比較検証
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `a030e2831d2923959c6d3dbc0e965325d780e2a9bc5dce4ff954e2b9c5b94bb1`。Sprint 2は所有者承認によりDone。限定合格の条件を維持。次Sprintは計画案のレビュー待ち・実行未承認。。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `a43d307c24dfdd05bdb8b0cb71f6e3377a9ebfa35e8718853a4f9c08383ce36c`。Sprint 2は所有者承認によりDone。限定合格の条件を維持。次Sprintは計画案のレビュー待ち・実行未承認。。生成処理はPoCを実行しません。
 
 状態: **Done（所有者承認済み）**。開発世代: v0.1 Achernar。
 

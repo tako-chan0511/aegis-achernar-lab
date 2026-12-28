@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import posixpath
 import re
+import shlex
 import xml.etree.ElementTree as ET
 import zipfile
 from urllib.parse import urljoin, urlsplit, unquote
@@ -175,6 +176,23 @@ def preparation_values(d,case_id,refs):
     return {k:'\n'.join(v) for k,v in result.items()}
 
 
+def expected_learning_commands(plan):
+    result=[]
+    for ref in plan.get('learning',{}).get('command_sources',[]):
+        raw=(ROOT/ref['record']).read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=ref['sha256']:raise ValueError('Learning evidence hash mismatch')
+        data=json.loads(raw)
+        entries=data if isinstance(data,list) else data.get('commands',[])
+        record=data if ref.get('root_record') else entries[ref['index']]
+        command=record.get('command')
+        if command is None:command=shlex.join(record['argv'])
+        result.append({**ref,'pointer':('' if ref.get('root_record') else '/'+str(ref['index']) if isinstance(data,list) else '/commands/'+str(ref['index'])),
+                       'command':command,'exit_code':record['exit_code'],'started_at':record['started_at'],
+                       'environment_recorded':'virtual_env_override' in record,'virtual_env_override':record.get('virtual_env_override'),
+                       'run_exit_code':data.get('exit_code') if isinstance(data,dict) else None})
+    return result
+
+
 def check(built=False):
     raw=(ROOT/'management/poc/achernar.json').read_bytes();d=json.loads(raw);digest=hashlib.sha256(raw).hexdigest()
     payload=json.loads((ROOT/'docs/.vitepress/components/evaluation-data.json').read_text())
@@ -186,6 +204,8 @@ def check(built=False):
     if payload.get('preparations',[])!=d.get('sprint_preparations',[]):raise ValueError('Preparation metadata mismatch')
     for key,source_key in [('plans','plans'),('issues','issues'),('tips','tips'),('references','references'),('gates','completion_gates'),('review_status','review_status'),('categories','evaluation_categories')]:
         if payload[key]!=d[source_key]:raise ValueError('Wiki metadata mismatch: '+key)
+    learning={p['id']:expected_learning_commands(p) for p in d['plans'] if p.get('learning')}
+    if payload.get('learning_commands',{})!=learning:raise ValueError('Recorded command payload mismatch')
     sheets=read_sheets(ROOT/'public/downloads/achernar-tests.xlsx')
     check_workbook_presentation(ROOT/'public/downloads/achernar-tests.xlsx')
     excel=records(sheets[SHEETS[1]],['項目ID']);expected_excel={};expected_actual={}
@@ -228,6 +248,15 @@ def check(built=False):
         for n in e['next_checks']:
             key=plan['id']+'/'+n['id']
             expected_plans[('推奨検証',key)]={'区分':'推奨検証','計画ID':key,'名称':n['title'],'状態':n['status'],'評価要約':n['reason'],'関連課題ID':n['issue_ids']}
+    for plan in d['plans']:
+        lesson=plan.get('learning')
+        if not lesson:continue
+        for t in lesson['glossary']:
+            key=plan['id']+'/'+t['id']
+            expected_plans[('技術用語',key)]={'区分':'技術用語','計画ID':key,'名称':t['label'],'評価要約':t['explanation'],'状態':'解説（評価判定ではない）'}
+        for c in learning[plan['id']]:
+            key=plan['id']+'/'+c['id'];env=('VIRTUAL_ENV='+(str(c['virtual_env_override']) if c['virtual_env_override'] is not None else 'null（記録上の上書きなし）')) if c['environment_recorded'] else '環境変数の上書きは記録なし'
+            expected_plans[('保存コマンド',key)]={'区分':'保存コマンド','計画ID':key,'名称':c['title'],'対象技術':c['sprint'],'評価要約':'CLI終了コード '+str(c['exit_code'])+'／run全体 '+(str(c['run_exit_code']) if c['run_exit_code'] is not None else '未記録')+'／'+env+'／記録開始日時 '+c['started_at']+('／'+c['record_note'] if c.get('record_note') else ''),'状態':'保存証跡から取得','準備手順':c['command'],'資料・版・出典':c['record']+'#'+c['pointer']+'\nSHA-256: '+c['sha256'],'検証範囲':{'入力':c['inputs'],'出力':c['outputs'],'ログ':c['logs']},'関連項目ID':c['case_ids']}
     for prep in d.get('sprint_preparations',[]):
         expected_plans[('Sprint準備',prep['sprint'])]={'区分':'Sprint準備','計画ID':prep['sprint'],'名称':prep['theme'],'検証目的':prep['goal'],'対象技術':prep['versions'],'検証範囲':prep['scope']+'\n'+text([i['id']+'：'+i['design']+'\n独立正解：'+i['oracle']+'\n準備状況：'+i['readiness'] for i in prep['inputs']]),'評価基準':prep['expectation_policy'],'完了条件':prep['completion_criteria'],'状態':prep['status'],'評価要約':prep['preparation_checks'],'項目数':len(prep['case_ids']),'9評価軸':prep['evaluation_axes'],'利用できる範囲':prep['environment']['decision'],'残課題・制約':prep['environment'],'関連項目ID':prep['case_ids'],'補助証拠ID':prep['supporting_case_ids'],'対応範囲':prep['drive_application'],'準備手順':prep['command_templates'],'開始条件':prep['start_gates']}
         if prep.get('goal_assessment'):
@@ -255,7 +284,7 @@ def check(built=False):
     compare(plans,expected_plans,'Excel plan')
     tips=records(sheets[SHEETS[2]],['区分','ID']);expected_tips={}
     for r in d['issues']:expected_tips[('課題',r['id'])]={'区分':'課題','ID':r['id'],'名称':r['title'],'対象項目ID':r['case_ids'],'優先度':r['priority'],'状態':r['status'],'理由・原因':r['reason'],'開始条件':r['start_condition'],'必要な承認':r['required_approval'],'必要証跡':r['required_evidence']}
-    for r in d['tips']:expected_tips[('Tips',r['id'])]={'区分':'Tips','ID':r['id'],'名称':r['kind'],'対象項目ID':r['case_ids'],'理由・原因':r['cause'],'原因種別':r['cause_type'],'変更・対処':r['change'],'成功条件':r['success_condition'],'残課題・制約':r['limitation'],'証跡':r['evidence']}
+    for r in d['tips']:expected_tips[('Tips',r['id'])]={'区分':'Tips','ID':r['id'],'名称':r['kind'],'対象項目ID':r['case_ids'],'理由・原因':r['cause'],'原因種別':r['cause_type'],'変更・対処':r['change'],'成功条件':r['success_condition'],'残課題・制約':r['limitation']+(' 関連Tips：'+'、'.join(r['related_tip_ids']) if r.get('related_tip_ids') else ''),'証跡':r['evidence']}
     compare(tips,expected_tips,'Excel tips')
     db_ids=[m['case_id'] for m in d['legacy_mapping'] if m['old_id'] in ['S1-04-01-001','S1-04-01-002']]
     if len(db_ids)!=2 or db_ids[0]!=db_ids[1]:raise ValueError('DB retry counted twice')
@@ -282,10 +311,13 @@ def check(built=False):
             parser=VisibleEvaluations();parser.feed(html)
             check_marked(html,'data-category','data-category-value',{r['id']:{k:r[k] for k in ['title','evaluation_target','verification_method','total','合格','不合格','未検証','対象外']} for r in classifications[p['id']]})
             body=normalize(' '.join(parser.all_parts))
+            if p.get('learning'):
+                check_marked(html,'data-command-id','data-command-value',{c['id']:{'command':c['command']} for c in learning[p['id']]})
+                for term in p['learning']['glossary']:
+                    if normalize(term['explanation']) not in body:raise ValueError('Built glossary mismatch')
             if p.get('executive'):
                 check_marked(html,'data-feature','data-feature-value',{f['id']:{k:f[k] for k in ['title','availability','result','business_value','conditions']} for f in p['executive']['features']})
-                for field in ['decision','headline','confirmed','business_value','limitations','conditions']:
-                    if normalize(p['executive'][field]) not in normalize(' '.join(parser.all_parts)):raise ValueError('Built executive summary differs: '+field)
+                check_marked(html,'data-executive','data-executive-value',{p['id']:{k:p['executive'][k] for k in ['decision','headline','confirmed','business_value','limitations','conditions']}})
             for field in ['title','research_question','purpose','scope','evaluation_criteria','completion','phase','boundary','result_summary','can_use','limitations']:
                 if normalize(p[field]) not in body:raise ValueError('Built plan metadata differs: '+p['id']+' / '+field)
             for value in [*p['technologies'],*p['evaluation_axes'].values()]:

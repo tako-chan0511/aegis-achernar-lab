@@ -35,7 +35,7 @@ try {
         const url = new URL(href, pageUrl)
         let target = resolve(dist, decodeURIComponent(url.pathname).slice(base.length))
         if (url.pathname.endsWith('/')) target = resolve(target, 'index.html')
-        else if (!extname(target)) target += '.html'
+        else if (!extname(target) && !files.has(target)) target += '.html'
         checked++
         if (!files.has(target)) {
           errors.push(`${relative(dist, file)}: 参照先なし ${href}`)

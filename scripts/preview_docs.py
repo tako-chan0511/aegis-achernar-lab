@@ -15,7 +15,10 @@ def make_handler(site, base):
     class Handler(SimpleHTTPRequestHandler):
         extensions_map = {**SimpleHTTPRequestHandler.extensions_map,
                           '.js': 'text/javascript', '.mjs': 'text/javascript',
-                          '.py': 'text/plain', '.log': 'text/plain'}
+                          '.py': 'text/plain', '.log': 'text/plain', '.toml': 'text/plain', '.lock': 'text/plain'}
+
+        def guess_type(self, path):
+            return 'text/plain' if Path(path).name == 'METADATA' else super().guess_type(path)
 
         def send_head(self):
             pathname = unquote(urlsplit(self.path).path)
@@ -29,7 +32,7 @@ def make_handler(site, base):
             target = site / relative
             if pathname.endswith('/'):
                 target = target / 'index.html'
-            elif not target.suffix:
+            elif not target.suffix and not target.is_file():
                 target = target.with_suffix('.html')
             if not target.resolve().is_relative_to(site) or not target.is_file():
                 self.send_error(404)

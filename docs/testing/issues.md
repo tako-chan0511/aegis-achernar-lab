@@ -2,7 +2,7 @@
 
 > 過去判定は履歴です。現在の機能評価は[総合評価](./index.md)・各計画ページを参照してください。DB初回取得の現在の判定は合格です。再試験を含め同一目的の1項目として集計します。
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `a030e2831d2923959c6d3dbc0e965325d780e2a9bc5dce4ff954e2b9c5b94bb1`。Sprint 2は所有者承認によりDone。限定合格の条件を維持。次Sprintは計画案のレビュー待ち・実行未承認。。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `a43d307c24dfdd05bdb8b0cb71f6e3377a9ebfa35e8718853a4f9c08383ce36c`。Sprint 2は所有者承認によりDone。限定合格の条件を維持。次Sprintは計画案のレビュー待ち・実行未承認。。生成処理はPoCを実行しません。
 
 ## 検証課題
 
@@ -26,8 +26,8 @@
 
 | Tips ID | 対象ID | 原因種別・原因 | 変更 | 成功条件 | 制約・証跡 |
 | --- | --- | --- | --- | --- | --- |
-| TIP-01 | TP-A-04-01-001 | 実機で確認した履歴／環境制約：DNSソケット制限により初回DB取得失敗。技術非対応の証明ではない。 | 通信許可後に再試行。生成時license指定も省略されたため、全条件同一とは記載しない。 | BのDB取得CLI0と後続scan、DB情報の保存。 | 外部通信可能な同条件に限定。完全遮断試験やDB搬入復元を代替しない。 [証跡](../verification/sprint1-test-plan.md#evidence-map) |
-| TIP-02 | TP-A-04-02-001 | 限定した観測／比較条件：UUID・時刻が変わりJSON全体は同一にならない。 | 5フィールドの組とDBハッシュを比較。 | B/Cの23組とDBハッシュ一致。 | CVSS全項目、精度、物理的通信遮断の保証ではない。 [証跡](../../results/replay-comparison.json) |
-| TIP-03 | TP-A-02-02-002 | 実機制約の観察／入力・環境条件：site-packagesがなくライセンス検出skip。推移的依存の正解もない。 | 改善・再検証は未実行。必要な公開・自作正解データを別計画で用意する。 | 未確認。成功Tipsとして扱わない。 | 完全なライセンス・依存台帳としては利用未判断。 [証跡](../verification/sprint1-trivy.md#sbomのjson構造) |
-| TIP-04 | TP-A-02-03-001 | 初回未達から改善・再検証成功／検証器の環境不足：jsonschema 4.10.3のFormatCheckerは未登録formatを検査せず通過する。初回環境はdate-time/uri/iri-referenceが欠落し、負例2件を拒否できなかった。 | 所有者承認後に指定6依存を専用venvへ導入しpip check成功。同一freeze・期待値で再検証。 | 専用venvの承認済み固定6依存とpip check成功。5種類のformat登録、正常1・異常5のSchema対照、各formatの正常／異常対照が全成功。保存CDX3件・SPDX2件の正式Schemaエラー0。初回と同一freeze・期待値改訂2、Trivy生成の再実行なし。 | Schemaと検証器の対応範囲に限定。電子署名の真正性、任意入力の完全性や物理遮断の証明ではない。 [証跡](../../results/sprint2/S2-20261228-02-schema/schema-validation.json) |
-| TIP-05 | TP-A-02-02-002 | 実機で確認した利用条件／入力方式とmetadata：requirements単独ではlicense metadataがない。Poetryの推移依存対応とlicense取得対応は異なる。 | 自作pip入力と一致する隔離METADATAを用意し、VIRTUAL_ENVをTrivy子プロセスだけへ設定。Poetryのグラフ検証とは入力を分離。 | CDX/SPDX双方で4部品と既知3licenseが正解と一致し、欠落1件を空欄/NOASSERTIONとして区別。Poetryは3部品2辺を確認。 | 自作パッケージはインストールしていない。任意環境・依存解決器の正しさ・法的な利用権へ一般化しない。 [証跡](../../results/sprint2/S2-20261228-01/comparison.json) |
+| <span id="tip-01">TIP-01</span> | TP-A-04-01-001 | 実機で確認した履歴／環境制約：DNSソケット制限により初回DB取得失敗。技術非対応の証明ではない。 | 通信許可後に再試行。生成時license指定も省略されたため、全条件同一とは記載しない。 | BのDB取得CLI0と後続scan、DB情報の保存。 | 外部通信可能な同条件に限定。完全遮断試験やDB搬入復元を代替しない。 [証跡](../verification/sprint1-test-plan.md#evidence-map) |
+| <span id="tip-02">TIP-02</span> | TP-A-04-02-001 | 限定した観測／比較条件：UUID・時刻が変わりJSON全体は同一にならない。 | 5フィールドの組とDBハッシュを比較。 | B/Cの23組とDBハッシュ一致。 | CVSS全項目、精度、物理的通信遮断の保証ではない。 [証跡](../../results/replay-comparison.json) |
+| <span id="tip-03">TIP-03</span> | TP-A-02-02-002 | 実機制約の観察／入力・環境条件：site-packagesがなくライセンス検出skip。推移的依存の正解もない。 | 改善・再検証は未実行。必要な公開・自作正解データを別計画で用意する。 | 未確認。成功Tipsとして扱わない。 | 完全なライセンス・依存台帳としては利用未判断。 [証跡](../verification/sprint1-trivy.md#sbomのjson構造) 関連Tips：[TIP-05](#tip-05) |
+| <span id="tip-04">TIP-04</span> | TP-A-02-03-001 | 初回未達から改善・再検証成功／検証器の環境不足：jsonschema 4.10.3のFormatCheckerは未登録formatを検査せず通過する。初回環境はdate-time/uri/iri-referenceが欠落し、負例2件を拒否できなかった。 | 所有者承認後に指定6依存を専用venvへ導入しpip check成功。同一freeze・期待値で再検証。 | 専用venvの承認済み固定6依存とpip check成功。5種類のformat登録、正常1・異常5のSchema対照、各formatの正常／異常対照が全成功。保存CDX3件・SPDX2件の正式Schemaエラー0。初回と同一freeze・期待値改訂2、Trivy生成の再実行なし。 | Schemaと検証器の対応範囲に限定。電子署名の真正性、任意入力の完全性や物理遮断の証明ではない。 [証跡](../../results/sprint2/S2-20261228-02-schema/schema-validation.json) |
+| <span id="tip-05">TIP-05</span> | TP-A-02-02-002 | 実機で確認した利用条件／入力方式とmetadata：requirements単独ではlicense metadataがない。Poetryの推移依存対応とlicense取得対応は異なる。 | 自作pip入力と一致する隔離METADATAを用意し、VIRTUAL_ENVをTrivy子プロセスだけへ設定。Poetryのグラフ検証とは入力を分離。 | CDX/SPDX双方で4部品と既知3licenseが正解と一致し、欠落1件を空欄/NOASSERTIONとして区別。Poetryは3部品2辺を確認。 | 自作パッケージはインストールしていない。任意環境・依存解決器の正しさ・法的な利用権へ一般化しない。 [証跡](../../results/sprint2/S2-20261228-01/comparison.json) |

@@ -1,8 +1,9 @@
 <script setup>
 import { computed, ref } from 'vue'
+import GlossaryText from './GlossaryText.vue'
 import { withBase } from 'vitepress'
 const props=defineProps({plan:Object,rows:Array,categories:Array,allIssues:Array})
-const emit=defineEmits(['inspect-case','open-results'])
+const emit=defineEmits(['inspect-case','open-results','term'])
 const expanded=ref({})
 const technology=computed(()=>props.categories.find(c=>c.evaluation_target==='対象技術'))
 const e=computed(()=>props.plan.executive)
@@ -17,15 +18,15 @@ const availabilityClass=f=>f.availability==='条件付き利用可'?'available':
 
 <template>
   <div class="plan-executive" aria-label="業務への適用判断と根拠">
-    <section class="executive-lead" aria-labelledby="executive-conclusion">
+    <section :data-executive="plan.id" class="executive-lead" aria-labelledby="executive-conclusion">
       <p class="executive-eyebrow">総合結論・業務への適用見通し</p>
-      <h2 id="executive-conclusion">{{ e.headline }}</h2>
-      <p class="executive-decision"><span class="judgement hold">{{ e.decision }}</span></p>
+      <h2 id="executive-conclusion" data-executive-value="headline"><GlossaryText :text="e.headline" :terms="plan.learning?.glossary || []" @term="emit('term',$event)" /></h2>
+      <p class="executive-decision"><span class="judgement hold" data-executive-value="decision">{{ e.decision }}</span></p>
       <div class="executive-comparison">
-        <div class="confirmed-panel"><b>確認できたこと</b><p>{{ e.confirmed }}</p></div>
-        <div class="remaining-panel"><b>未確認・残課題</b><p>{{ e.limitations }}</p></div>
+        <div class="confirmed-panel"><b>確認できたこと</b><p data-executive-value="confirmed"><GlossaryText :text="e.confirmed" :terms="plan.learning?.glossary || []" @term="emit('term',$event)" /></p></div>
+        <div class="remaining-panel"><b>未確認・残課題</b><p data-executive-value="limitations"><GlossaryText :text="e.limitations" :terms="plan.learning?.glossary || []" @term="emit('term',$event)" /></p></div>
       </div>
-      <details class="executive-context"><summary>業務上の活用価値・適用条件</summary><p>{{ e.business_value }}</p><p>{{ e.conditions }}</p></details>
+      <details class="executive-context"><summary>業務上の活用価値・適用条件</summary><p data-executive-value="business_value"><GlossaryText :text="e.business_value" :terms="plan.learning?.glossary || []" @term="emit('term',$event)" /></p><p data-executive-value="conditions"><GlossaryText :text="e.conditions" :terms="plan.learning?.glossary || []" @term="emit('term',$event)" /></p></details>
     </section>
     <nav class="executive-nav" aria-label="評価結果の目次"><a href="#executive-counts">結果集計</a><a href="#executive-features">機能別評価</a><a href="#executive-issues">重要課題</a><a href="#executive-next">次の検証</a><a href="#executive-details">詳細・Excel</a></nav>
 
@@ -50,11 +51,11 @@ const availabilityClass=f=>f.availability==='条件付き利用可'?'available':
       <div class="evaluation-scroll feature-overview" tabindex="0" role="region" :aria-label="e.features.length+'機能の利用可否一覧'">
         <table><thead><tr><th>機能</th><th>利用判断</th><th>テスト判定</th><th>根拠</th></tr></thead>
         <tbody v-for="f in e.features" :key="f.id" :data-feature="f.id">
-          <tr><th scope="row" data-feature-value="title">{{ f.title }}</th><td><span :class="['judgement',availabilityClass(f)]" data-feature-value="availability">{{ f.availability }}</span></td><td><span :class="['judgement',f.case_ids.some(id=>row(id).final_status==='不合格')?'failed':f.availability==='条件付き利用可'?'available':'hold']">{{ featureStatus(f) }}</span></td><td><button type="button" class="feature-toggle" :data-feature-toggle="f.id" :aria-expanded="!!expanded[f.id]" :aria-controls="'feature-proof-'+f.id" @click="expanded[f.id]=!expanded[f.id]">{{ expanded[f.id]?'閉じる':'詳細' }}</button></td></tr>
+          <tr><th scope="row" data-feature-value="title"><GlossaryText :text="f.title" :terms="plan.learning?.glossary || []" @term="emit('term',$event)" /></th><td><span :class="['judgement',availabilityClass(f)]" data-feature-value="availability">{{ f.availability }}</span></td><td><span :class="['judgement',f.case_ids.some(id=>row(id).final_status==='不合格')?'failed':f.availability==='条件付き利用可'?'available':'hold']">{{ featureStatus(f) }}</span></td><td><button type="button" class="feature-toggle" :data-feature-toggle="f.id" :aria-expanded="!!expanded[f.id]" :aria-controls="'feature-proof-'+f.id" @click="expanded[f.id]=!expanded[f.id]">{{ expanded[f.id]?'閉じる':'詳細' }}</button></td></tr>
           <tr class="feature-expanded" :hidden="!expanded[f.id]"><td colspan="4"><div :id="'feature-proof-'+f.id">
-            <p><b>検証結果：</b><span data-feature-value="result">{{ f.result }}</span></p>
-            <p><b>活用価値・見通し：</b><span data-feature-value="business_value">{{ f.business_value }}</span></p>
-            <p><b>利用条件：</b><span data-feature-value="conditions">{{ f.conditions }}</span></p>
+            <p><b>検証結果：</b><span data-feature-value="result"><GlossaryText :text="f.result" :terms="plan.learning?.glossary || []" @term="emit('term',$event)" /></span></p>
+            <p><b>活用価値・見通し：</b><span data-feature-value="business_value"><GlossaryText :text="f.business_value" :terms="plan.learning?.glossary || []" @term="emit('term',$event)" /></span></p>
+            <p><b>利用条件：</b><span data-feature-value="conditions"><GlossaryText :text="f.conditions" :terms="plan.learning?.glossary || []" @term="emit('term',$event)" /></span></p>
             <ul class="feature-evidence"><li v-for="id in f.case_ids" :key="id"><button type="button" :data-inspect-case="id" @click="emit('inspect-case',id)">{{ id }}：{{ row(id).title }}</button><span> {{ row(id).final_status }}（項目の期待条件内）</span></li></ul>
             <p>各IDから期待結果・実機結果・判定・利用条件・実行履歴へ移動できます。</p>
             <p>関連課題：<template v-if="f.issue_ids.length"><a v-for="id in f.issue_ids" :key="id" :href="'#issue-'+id">{{ id }} {{ issue(id).title }}　</a></template><span v-else>個別テストの未検証事項として管理</span></p>
