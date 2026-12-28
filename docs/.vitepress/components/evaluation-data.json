@@ -1,0 +1,3218 @@
+{
+  "source_sha256": "7f73fd4a156c940935baf44ba9e47c6a88c850f5392749d4071b5af01d10f844",
+  "plans": [
+    {
+      "id": "TP-A",
+      "title": "SBOM・サプライチェーン管理",
+      "research_question": "台帳と脆弱性評価を分離し、入力・DBを固定して比較と優先度整理を再現できるか。",
+      "purpose": "台帳と脆弱性評価を分離し、入力・DBを固定して比較と優先度整理を再現できるか。",
+      "technologies": [
+        "CycloneDX",
+        "SPDX",
+        "Trivy",
+        "CVE・CVSS・VEX",
+        "AIBOM"
+      ],
+      "scope": "SBOM自動生成・形式比較・依存関係・脆弱性・DB搬入更新復元。モデル由来の台帳もAで主管。",
+      "evaluation_criteria": "部品・版・purl・依存辺を正解と照合し欠落を記録。脆弱性は独立正解と採点元を示す。DB復元・更新差分をハッシュで追跡。",
+      "completion": "v0.1必須条件G1〜G4の対応項目に証跡・差異・利用制約・未達理由をそろえ、所有者が達成判断。VEX/AIBOMは探索項目で別判断。",
+      "phase": "v0.1中心",
+      "boundary": "DB搬入はA、物理遮断条件・証跡規約はD。LLM品質・エージェント制御はB/Cに委譲。",
+      "review_status": "設計レビュー待ち",
+      "evaluation_axes": {
+        "機能性": "台帳・形式・DB照合を正解と確認",
+        "精度": "欠落・FP/FNを独立正解で比較。未検証",
+        "性能": "入力規模・DB固定の反復時間。閾値未定",
+        "リソース": "CPU・ピークメモリ未測定。GPUは対象外",
+        "セキュリティ": "採点元・影響根拠・優先度。認可はD主管",
+        "閉域網適合性": "DB搬入更新復元はA、遮断条件はDを参照",
+        "拡張性": "形式相互運用はA、API方式はCを参照",
+        "運用性": "DB切替・監査証跡・保守条件。費用比較はD",
+        "再現性": "入力・DB・版・5フィールド比較。実行時コード固定は今後"
+      },
+      "result_summary": "固定入力でのSBOM生成・脆弱性検出・同一DB再現を確認。DB初回取得も再試験後の機能評価は合格。",
+      "can_use": "確認した3ライブラリの構成列挙・当時DBによる静的照合。",
+      "limitations": "正式Schema、SPDX比較、精度・優先度、DB搬入復元と更新は未検証。"
+    },
+    {
+      "id": "TP-B",
+      "title": "ローカルLLM・SLM",
+      "research_question": "制限資源・閉域条件で、対象用途に必要な回答品質と推論性能を実現できるか。",
+      "purpose": "制限資源・閉域条件で、対象用途に必要な回答品質と推論性能を実現できるか。",
+      "technologies": [
+        "ローカルLLM・SLM",
+        "MoE",
+        "ONNX Runtime",
+        "CPU・GPU推論"
+      ],
+      "scope": "モデル・推論方式比較、品質、性能、資源、モデル資材と利用条件。",
+      "evaluation_criteria": "自作正解・禁止入力条件を固定して品質指標を測定。時間・スループット・ピーク資源・モデル版を記録。数値閾値は用途選定後にレビューする。",
+      "completion": "選定用途の必須項目を合格とし、9評価軸の未測定・対象外と利用条件を報告。用途・閾値未選定の現在は完了不可。",
+      "phase": "探索・v0.1必須外の提案",
+      "boundary": "モデルの由来・ライセンス台帳はA、推論品質はB。エージェントのタスク成否はC。",
+      "review_status": "設計レビュー待ち",
+      "evaluation_axes": {
+        "機能性": "用途別の推論機能。対象モデル未選定",
+        "精度": "自作正解と回答・棄却指標。閾値未定",
+        "性能": "応答時間・スループット・反復条件未定",
+        "リソース": "CPU/GPU/ピークメモリと量子化版を固定。未検証",
+        "セキュリティ": "モデル由来はA、入力保護・権限規範はD",
+        "閉域網適合性": "モデル資材搬入・依存・再ロードをD隔離条件で評価",
+        "拡張性": "推論APIとC連携の互換性。未検証",
+        "運用性": "モデル更新・ライセンス・費用。比較基準未定",
+        "再現性": "モデルハッシュ・シード・推論設定と許容差。未検証"
+      },
+      "result_summary": "設計・探索段階。推論の実機評価は未実施。",
+      "can_use": "現時点で実機確認済みの推論機能はない。",
+      "limitations": "モデル・版・用途・正解データ・閾値の選定が必要。"
+    },
+    {
+      "id": "TP-C",
+      "title": "AIエージェント・連携基盤",
+      "research_question": "権限境界と証跡を維持し、CLIの検証能力をAPI・ツールから再利用できるか。",
+      "purpose": "権限境界と証跡を維持し、CLIの検証能力をAPI・ツールから再利用できるか。",
+      "technologies": [
+        "Python・FastAPI",
+        "API",
+        "MCP",
+        "AIエージェント・ワークフロー"
+      ],
+      "scope": "v0.1はAPI化方式の整理。エージェント実行、MCP、ジョブ・タイムアウト・障害制御は段階的な探索。",
+      "evaluation_criteria": "入力制限・同期非同期・ジョブ・証跡参照・権限境界・失敗時制御の方式と代替案を比較。実装の合格には別の結合証跡が必要。",
+      "completion": "G6のAPI化方式に設計根拠・制約・未検証をそろえる。方式整理の完了とAPI実装・エージェント実行の完了を別に判断。",
+      "phase": "v0.1は方式整理／実装は探索",
+      "boundary": "ポリシーの規範はD、API/MCPへの適用・ツール動作はC。SBOM検出結果をCで重複集計しない。",
+      "review_status": "設計レビュー待ち",
+      "evaluation_axes": {
+        "機能性": "API方式設計をv0.1対象。実装・MCPは探索",
+        "精度": "タスク正解・ツール選択・誤実行率。未検証",
+        "性能": "API/ジョブ時間・並列度と待ち時間。閾値未定",
+        "リソース": "プロセス・ツール別資源。GPU推論自体はB",
+        "セキュリティ": "Dの認可規範に基づく許可拒否・承認・入力制限",
+        "閉域網適合性": "依存ツール資材と外部照会をD条件で評価",
+        "拡張性": "API/MCP仕様版・タイムアウト・互換性",
+        "運用性": "中断・再開・リトライ・ジョブ監査。未検証",
+        "再現性": "同じシナリオと実行履歴・期待値改訂を保存"
+      },
+      "result_summary": "API化方式と連携の設計段階。API・エージェントの実機評価は未実施。",
+      "can_use": "v0.1の対象はAPI化方式の整理。実装の合格とは区別する。",
+      "limitations": "API/MCP・エージェント実装、入力制限・認可・障害制御は未検証。"
+    },
+    {
+      "id": "TP-D",
+      "title": "ガバナンス・信頼性・共通検証基盤",
+      "research_question": "証跡・権限・閉域条件を管理し、限定した結果から再現可能な利用判断を行えるか。",
+      "purpose": "証跡・権限・閉域条件を管理し、限定した結果から再現可能な利用判断を行えるか。",
+      "technologies": [
+        "再現性・監査",
+        "物理遮断試験",
+        "ポリシー・OPA（候補）",
+        "情報保護・認証認可",
+        "方式比較"
+      ],
+      "scope": "共通の実行証跡・判定・再検証、完全閉域の確認方法、権限・監査・費用比較。",
+      "evaluation_criteria": "遮断条件と通信観測を分離し、規則・期待値・証跡の対応を評価。環境起因と仕様上の制約、真正性と完全性を分ける。",
+      "completion": "G5の完全閉域想定の再現性に必要な証跡を確保し所有者が判断。他のガバナンス実装は探索項目として別の実行指示後に評価。",
+      "phase": "v0.1は閉域再現性／他は探索",
+      "boundary": "A/B/Cを横断する基準の主管。各技術の実行結果は主管計画の項目を参照し複製しない。",
+      "review_status": "設計レビュー待ち",
+      "evaluation_axes": {
+        "機能性": "規則・監査・遮断条件の実現。未検証",
+        "精度": "正負の自作規則例の一致、誤許可・誤拒否",
+        "性能": "制御・監査処理の付加時間。閾値未定",
+        "リソース": "共通制御のCPU・メモリ。GPU直接評価はB",
+        "セキュリティ": "認可・人間承認・情報保護・真正性。未検証",
+        "閉域網適合性": "物理遮断・観測条件はD主管。DB試験はA参照",
+        "拡張性": "ポリシー適用はCとの境界・互換性を確認",
+        "運用性": "更新・監査・保守・費用の共通比較基準を固定",
+        "再現性": "実行ID・時刻・コード入力資材ハッシュ・比較規約を評価"
+      },
+      "result_summary": "共通規範・閉域・信頼性の設計段階。各制御の実機評価は未実施。",
+      "can_use": "証跡・比較・再検証の管理方式を設計。制御機能の実機合格はない。",
+      "limitations": "物理遮断・認証認可・ガバナンス制御・費用比較は未検証。"
+    }
+  ],
+  "rows": [
+    {
+      "id": "TP-A-01-01-001",
+      "plan_id": "TP-A",
+      "major": "01",
+      "major_name": "環境・入力",
+      "middle": "01",
+      "middle_name": "正常・記録",
+      "minor": "001",
+      "title": "環境・対象版の記録",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0001"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0001",
+      "purpose": "結果を対象版に結び付ける。再現性。",
+      "reference_locator": "T-CLI（Trivy 0.77.0、2026-12-26の保存済みヘルプ）；E-ENV",
+      "preconditions": "当時のUbuntu 24.04系WSL2、Python・Trivy導入済み。DB情報は専用キャッシュの記録を使う。",
+      "procedure": "当時の`python3 --version`・`trivy --version`と各runのversionログを参照する。",
+      "expected": "使用したOS・ランタイム・ツール版を特定できる。",
+      "spec_difference": "保存CLIヘルプとの相違を示す記録なし。ただし版固定Web本文は未確認のため、公式仕様への完全適合は未判定。",
+      "availability": "当該環境に限り条件付き利用可。別OS・別版との互換性は未判断。",
+      "notes": "[環境JSON](../../results/environment.json)；[オンラインversion出力](../../results/sprint1/20261226T080728.845966Z/version.stdout.log)。端末の識別子を機能要件にはしない。",
+      "actual_result": "Python 3.12.3、Trivy 0.77.0。環境確認と各version CLIは終了コード0。",
+      "history": [
+        {
+          "id": "OBS-0001",
+          "case_id": "TP-A-01-01-001",
+          "legacy_id": "S1-01-01-001",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "Python 3.12.3、Trivy 0.77.0。環境確認と各version CLIは終了コード0。",
+          "evidence": "[環境JSON](../../results/environment.json)；[オンラインversion出力](../../results/sprint1/20261226T080728.845966Z/version.stdout.log)。端末の識別子を機能要件にはしない。",
+          "run_ids": [
+            "20261226T080728.845966Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-01-02-001",
+      "plan_id": "TP-A",
+      "major": "01",
+      "major_name": "環境・入力",
+      "middle": "02",
+      "middle_name": "品質・比較",
+      "minor": "001",
+      "title": "固定入力の保存",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0002"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0002",
+      "purpose": "解析入力と実行結果の対応を保つ。再現性。",
+      "reference_locator": "L-CODE；T-PY（当時latest、2026-12-26、実機0.77.0）",
+      "preconditions": "`requests==2.19.1`、`urllib3==1.24.1`、`Jinja2==2.10.1`を列挙した解析専用テキスト。実体をインストール・実行しない。",
+      "procedure": "当時の各モードは入力を`requirements.input.txt`へコピーして生成に使用した。元入力と保存コピー・ハッシュを参照する。",
+      "expected": "入力3種の版と保存コピーが識別できる。入力は完全な依存環境と扱わない。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "固定テキストの解析に利用可。入力から未記載の依存を補完したとは言えない。",
+      "notes": "[元入力](../../samples/python/requirements.txt)；[保存入力](../../results/sprint1/20261226T080728.845966Z/requirements.input.txt)；[チェックサム](../../results/sprint1/20261226T080728.845966Z/sha256sums.txt)。インストールを行う工程は保存コマンド・実装にないが、環境全体の操作監査を証明する項目ではない。",
+      "actual_result": "成功3runに入力コピーとチェックサムが存在。初回失敗runにも入力コピーが残る。コピー操作単独の終了コードは記録なし。",
+      "history": [
+        {
+          "id": "OBS-0002",
+          "case_id": "TP-A-01-02-001",
+          "legacy_id": "S1-01-02-001",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "成功3runに入力コピーとチェックサムが存在。初回失敗runにも入力コピーが残る。コピー操作単独の終了コードは記録なし。",
+          "evidence": "[元入力](../../samples/python/requirements.txt)；[保存入力](../../results/sprint1/20261226T080728.845966Z/requirements.input.txt)；[チェックサム](../../results/sprint1/20261226T080728.845966Z/sha256sums.txt)。インストールを行う工程は保存コマンド・実装にないが、環境全体の操作監査を証明する項目ではない。",
+          "run_ids": [
+            "20261226T080728.845966Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-02-01-001",
+      "plan_id": "TP-A",
+      "major": "02",
+      "major_name": "SBOM生成・構造",
+      "middle": "01",
+      "middle_name": "出力・部品",
+      "minor": "001",
+      "title": "CycloneDX生成とJSON読取",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI",
+        "REF-CDX",
+        "REF-PY"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0003"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0003",
+      "purpose": "依存テキストからSBOMを得る。機能性。",
+      "reference_locator": "T-SBOM・T-PY（当時のlatest参照、2026-12-26）；実機Trivy 0.77.0／CycloneDX 1.7；T-CLI",
+      "preconditions": "固定入力3種。DBを更新せず、`--format cyclonedx`、脆弱性スキャナーを有効化しない。",
+      "procedure": "当時のonline runで`generate`を実行し、PythonのJSON読取・`inspect()`で確認した。全引数はBのcommands参照。",
+      "expected": "生成CLIが0、生成JSONが読め、`bomFormat`がCycloneDX、`specVersion`を持つ。1.7は観測値であり事前固定の合格条件ではない。",
+      "spec_difference": "当時のWeb資料の概要に反する事象は記録されていない。0.77.0の版固定仕様・CycloneDX 1.7正式Schemaへの適合は未判定。",
+      "availability": "当該入力での生成は利用可。正式Schema適合を保証しない。",
+      "notes": "[B commands](../../results/sprint1/20261226T080728.845966Z/commands.json)；[SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[summary](../../results/sprint1/20261226T080728.845966Z/summary.json)。`$schema`は宣言であり実際の検証記録ではない。",
+      "actual_result": "B・C・Dでgenerate CLIは0、`bomFormat=CycloneDX`、`specVersion=1.7`。",
+      "history": [
+        {
+          "id": "OBS-0003",
+          "case_id": "TP-A-02-01-001",
+          "legacy_id": "S1-02-01-001",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "B・C・Dでgenerate CLIは0、`bomFormat=CycloneDX`、`specVersion=1.7`。",
+          "evidence": "[B commands](../../results/sprint1/20261226T080728.845966Z/commands.json)；[SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[summary](../../results/sprint1/20261226T080728.845966Z/summary.json)。`$schema`は宣言であり実際の検証記録ではない。",
+          "run_ids": [
+            "20261226T080728.845966Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-02-01-002",
+      "plan_id": "TP-A",
+      "major": "02",
+      "major_name": "SBOM生成・構造",
+      "middle": "01",
+      "middle_name": "出力・部品",
+      "minor": "002",
+      "title": "ライブラリ名・版・purlの保持",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI",
+        "REF-CDX",
+        "REF-PY"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0004"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0004",
+      "purpose": "入力部品の識別情報を確認する。機能性・再現性。",
+      "reference_locator": "T-SBOM・T-PY（当時のlatest参照、2026-12-26）；実機Trivy 0.77.0／CycloneDX 1.7；L-CODE",
+      "preconditions": "BのSBOMと固定入力。`components`と`metadata.component`を区別する。",
+      "procedure": "当時の基本検査とSBOM観察に対応。`components[].name/version/purl`を入力と照合する。",
+      "expected": "入力3ライブラリの名前・版・purlを確認できる。",
+      "spec_difference": "当時のWeb資料の概要に反する事象は記録されていない。0.77.0の版固定仕様・CycloneDX 1.7正式Schemaへの適合は未判定。",
+      "availability": "確認した3部品の識別に利用可。`inspect()`はpurlの存在のみ検査し、内容の正しさや一意性を一般に検証する実装ではない。",
+      "notes": "[SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[部品集計](../../results/sprint1/20261226T080728.845966Z/summary.json)；[実装](../../scripts/run_sprint1.py)。JSON内の実値の保持と自動検査の保証範囲は別。",
+      "actual_result": "componentsは依存ファイル1＋library3の4件。purlは`pkg:pypi/jinja2@2.10.1`、`pkg:pypi/requests@2.19.1`、`pkg:pypi/urllib3@1.24.1`。summary生成済み。専用の観察コマンドの終了コードは記録なし。",
+      "history": [
+        {
+          "id": "OBS-0004",
+          "case_id": "TP-A-02-01-002",
+          "legacy_id": "S1-02-01-002",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "componentsは依存ファイル1＋library3の4件。purlは`pkg:pypi/jinja2@2.10.1`、`pkg:pypi/requests@2.19.1`、`pkg:pypi/urllib3@1.24.1`。summary生成済み。専用の観察コマンドの終了コードは記録なし。",
+          "evidence": "[SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[部品集計](../../results/sprint1/20261226T080728.845966Z/summary.json)；[実装](../../scripts/run_sprint1.py)。JSON内の実値の保持と自動検査の保証範囲は別。",
+          "run_ids": [
+            "20261226T080728.845966Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-02-02-001",
+      "plan_id": "TP-A",
+      "major": "02",
+      "major_name": "SBOM生成・構造",
+      "middle": "02",
+      "middle_name": "依存・網羅性",
+      "minor": "001",
+      "title": "依存参照の基本整合",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI",
+        "REF-CDX",
+        "REF-PY"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0005"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0005",
+      "purpose": "未定義参照がないことと出力された辺を確認する。機能性。",
+      "reference_locator": "T-SBOM・T-PY（当時のlatest参照、2026-12-26）；実機Trivy 0.77.0／CycloneDX 1.7；L-CODE",
+      "preconditions": "B・C・DのSBOM、rootの`bom-ref`とcomponents。",
+      "procedure": "当時の`inspect()`で重複・参照先存在を検査し、`dependencies`のroot→依存ファイル→3libraryを観察した。",
+      "expected": "出力に未定義参照がなく、観察した入力への経路がある。",
+      "spec_difference": "当時のWeb資料の概要に反する事象は記録されていない。0.77.0の版固定仕様・CycloneDX 1.7正式Schemaへの適合は未判定。",
+      "availability": "出力済み辺の基本確認に利用可。完全な推移的依存グラフの正しさは保証しない。",
+      "notes": "[dependencies](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[summary](../../results/sprint1/20261226T080728.845966Z/summary.json)；[inspect](../../scripts/run_sprint1.py)。参照検査の成功と依存網羅性を混同しない。",
+      "actual_result": "root→requirements.txt→3libraryの辺があり、libraryのdependsOnは空。成功runのsummaryあり。独立したSchema検査の終了コードはない。",
+      "history": [
+        {
+          "id": "OBS-0005",
+          "case_id": "TP-A-02-02-001",
+          "legacy_id": "S1-02-02-001",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "root→requirements.txt→3libraryの辺があり、libraryのdependsOnは空。成功runのsummaryあり。独立したSchema検査の終了コードはない。",
+          "evidence": "[dependencies](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[summary](../../results/sprint1/20261226T080728.845966Z/summary.json)；[inspect](../../scripts/run_sprint1.py)。参照検査の成功と依存網羅性を混同しない。",
+          "run_ids": [
+            "20261226T080728.845966Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-02-02-002",
+      "plan_id": "TP-A",
+      "major": "02",
+      "major_name": "SBOM生成・構造",
+      "middle": "02",
+      "middle_name": "依存・網羅性",
+      "minor": "002",
+      "title": "推移的依存・ライセンスの網羅性",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI",
+        "REF-CDX",
+        "REF-PY"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0006"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0006",
+      "purpose": "台帳の完全性を判断できるか確認する。精度。",
+      "reference_locator": "T-SBOM・T-PY（当時のlatest参照、2026-12-26）；実機Trivy 0.77.0／CycloneDX 1.7",
+      "preconditions": "現入力には推移的依存の正解一覧・導入済みsite-packagesがない。",
+      "procedure": "提案（未実行）: 公開・自作の完全性を定義したロックデータを準備し、依存辺・ライセンス期待値と出力を比較する。",
+      "expected": "正解データに対する欠落と理由を特定できる。現入力だけでは完全性を合格判定しない。",
+      "spec_difference": "T-PYで記録された入力制約と整合する観察。ライセンス欠落をTrivyの仕様違反と判定する根拠はない。",
+      "availability": "完全な台帳としての利用は未判断。記載済み部品の列挙に用途を限定する。",
+      "notes": "[既存SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[生成警告](../../results/sprint1/20261226T081049.248896Z/generate.stderr.log)。追加候補F-01。",
+      "actual_result": "既存SBOMにライセンス情報なし、library間の辺は空。Dのstderrにsite-packages未発見とlicense検出skip。網羅性の比較試験は未実行・終了コードなし。",
+      "history": [
+        {
+          "id": "OBS-0006",
+          "case_id": "TP-A-02-02-002",
+          "legacy_id": "S1-02-02-002",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "既存SBOMにライセンス情報なし、library間の辺は空。Dのstderrにsite-packages未発見とlicense検出skip。網羅性の比較試験は未実行・終了コードなし。",
+          "evidence": "[既存SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[生成警告](../../results/sprint1/20261226T081049.248896Z/generate.stderr.log)。追加候補F-01。",
+          "run_ids": [
+            "20261226T080728.845966Z",
+            "20261226T081049.248896Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-02-03-001",
+      "plan_id": "TP-A",
+      "major": "02",
+      "major_name": "SBOM生成・構造",
+      "middle": "03",
+      "middle_name": "正式Schema",
+      "minor": "001",
+      "title": "正式JSON Schema適合",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI",
+        "REF-CDX",
+        "REF-PY"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0007"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0007",
+      "purpose": "宣言された形式への適合を独立に検証する。機能性・精度。",
+      "reference_locator": "C-SCHEMA（CycloneDX 1.7、宣言URLのみ保存）；L-CODE",
+      "preconditions": "既存SBOMの`$schema`は1.7を指す。Schema本体・参照先一式・検証器・検証器版は未固定。",
+      "procedure": "提案（未実行）: 対象Schema・参照を固定し、選定済み検証器で有効／無効な自作データと保存SBOMを検証する。追加導入は事前相談。",
+      "expected": "対象版の正式Schemaに対する成功／失敗とエラー位置を記録できる。",
+      "spec_difference": "正式Schemaとの差異は未判定。`$schema`宣言と`inspect()`の成功は適合証明ではない。",
+      "availability": "正式適合を前提とする相互運用は未判断。",
+      "notes": "[Schema宣言](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[検査範囲](../../results/sprint1/20261226T080728.845966Z/summary.json)。追加候補F-01。",
+      "actual_result": "JSON読取・独自の基本検査のみ実施。正式Schema検証のログ・終了コードはない。",
+      "history": [
+        {
+          "id": "OBS-0007",
+          "case_id": "TP-A-02-03-001",
+          "legacy_id": "S1-02-03-001",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "JSON読取・独自の基本検査のみ実施。正式Schema検証のログ・終了コードはない。",
+          "evidence": "[Schema宣言](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[検査範囲](../../results/sprint1/20261226T080728.845966Z/summary.json)。追加候補F-01。",
+          "run_ids": [
+            "20261226T080728.845966Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-03-01-001",
+      "plan_id": "TP-A",
+      "major": "03",
+      "major_name": "脆弱性照合・判断",
+      "middle": "01",
+      "middle_name": "検出機能",
+      "minor": "001",
+      "title": "SBOMからの脆弱性検出",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0008"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0008",
+      "purpose": "構成情報とDBを照合できるか確認する。機能性・セキュリティ。",
+      "reference_locator": "T-SBOM・T-PY（当時のlatest参照、2026-12-26）；実機Trivy 0.77.0／CycloneDX 1.7；T-CLI",
+      "preconditions": "BのSBOMと取得済みSchema2 DB。`--scanners vuln --exit-code 0`。secret・misconfigは対象外。",
+      "procedure": "当時のBのscanコマンドでSBOMを入力し、`Results[].Vulnerabilities[]`を集計した。",
+      "expected": "scan CLIが成功し、入力名・版に対応する検出が1件以上ある。23件は当時の観測値であり将来の固定期待値としない。",
+      "spec_difference": "保存CLIヘルプとの相違を示す記録なし。ただし版固定Web本文は未確認のため、公式仕様への完全適合は未判定。",
+      "availability": "当時の入力・DBに対する静的照合は利用可。検出精度・到達可能性・安全性の認定には使わない。",
+      "notes": "[scan](../../results/sprint1/20261226T080728.845966Z/scan.json)；[集計](../../results/sprint1/20261226T080728.845966Z/summary.json)；[commands](../../results/sprint1/20261226T080728.845966Z/commands.json)。`--exit-code 0`と検出なしは同義ではない。",
+      "actual_result": "scan CLIは0。23レコード・一意ID23、HIGH8・MEDIUM15、Jinja2 5・requests5・urllib3 13。",
+      "history": [
+        {
+          "id": "OBS-0008",
+          "case_id": "TP-A-03-01-001",
+          "legacy_id": "S1-03-01-001",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "scan CLIは0。23レコード・一意ID23、HIGH8・MEDIUM15、Jinja2 5・requests5・urllib3 13。",
+          "evidence": "[scan](../../results/sprint1/20261226T080728.845966Z/scan.json)；[集計](../../results/sprint1/20261226T080728.845966Z/summary.json)；[commands](../../results/sprint1/20261226T080728.845966Z/commands.json)。`--exit-code 0`と検出なしは同義ではない。",
+          "run_ids": [
+            "20261226T080728.845966Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-03-01-002",
+      "plan_id": "TP-A",
+      "major": "03",
+      "major_name": "脆弱性照合・判断",
+      "middle": "01",
+      "middle_name": "検出機能",
+      "minor": "002",
+      "title": "SBOM内の脆弱性項目と別スキャンの区別",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0009"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0009",
+      "purpose": "空の脆弱性配列を安全性へ読み替えない。機能性・セキュリティ。",
+      "reference_locator": "T-SBOM・T-PY（当時のlatest参照、2026-12-26）；実機Trivy 0.77.0／CycloneDX 1.7",
+      "preconditions": "脆弱性スキャン無効で生成したBのSBOMと、同じSBOMのscan JSON。",
+      "procedure": "当時の生成→scanの2段階に対応し、SBOMの`vulnerabilities`とscanの検出を区別する。",
+      "expected": "構成台帳の脆弱性項目が空でも、別DB照合の結果を別に評価する。",
+      "spec_difference": "当時のWeb資料の概要に反する事象は記録されていない。0.77.0の版固定仕様・CycloneDX 1.7正式Schemaへの適合は未判定。",
+      "availability": "台帳と評価結果を分けて保存する方式は条件付き利用可。SBOM形式自体が脆弱性を格納できないという意味ではない。",
+      "notes": "[SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[scan](../../results/sprint1/20261226T080728.845966Z/scan.json)；[生成ログ](../../results/sprint1/20261226T080728.845966Z/generate.stderr.log)。安全性の独立評価ではない。",
+      "actual_result": "SBOMのvulnerabilitiesは空配列、別scanは23件。generate・scan CLIとも0。",
+      "history": [
+        {
+          "id": "OBS-0009",
+          "case_id": "TP-A-03-01-002",
+          "legacy_id": "S1-03-01-002",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "SBOMのvulnerabilitiesは空配列、別scanは23件。generate・scan CLIとも0。",
+          "evidence": "[SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[scan](../../results/sprint1/20261226T080728.845966Z/scan.json)；[生成ログ](../../results/sprint1/20261226T080728.845966Z/generate.stderr.log)。安全性の独立評価ではない。",
+          "run_ids": [
+            "20261226T080728.845966Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-03-02-001",
+      "plan_id": "TP-A",
+      "major": "03",
+      "major_name": "脆弱性照合・判断",
+      "middle": "02",
+      "middle_name": "精度・影響判断",
+      "minor": "001",
+      "title": "採点元・CVSS版・修正版情報の記録",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI",
+        "REF-CVSS"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0010"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0010",
+      "purpose": "優先度判断の材料の出所を追跡する。セキュリティ・運用性。",
+      "reference_locator": "T-SBOM；R5（CVSS v4.0、当時確認2026-12-26）；実機Trivy 0.77.0のDB照合",
+      "preconditions": "Bのscan JSON。個別アドバイザリーの独立再評価はしていない。",
+      "procedure": "当時のscanからSeveritySource、DataSource、CVSS、FixedVersionを読み取る。",
+      "expected": "採点元とCVSS版を区別して保持し、修正版情報を当該IDに限定して読める。",
+      "spec_difference": "CVSS採点計算自体は検証していない。採点元の異なる値を仕様違反とは判定しない。対象版仕様への適合は未判定。",
+      "availability": "出所の追跡に利用可。単一CVSS値や修正版1件から全体の対応優先度・推奨版を確定しない。",
+      "notes": "[CVSS・FixedVersion](../../results/sprint1/20261226T080728.845966Z/scan.json)の`CVSS.ghsa.V3Score`・`CVSS.ghsa.V40Score`・`CVSS.redhat.V3Score`；[当時の考察](../verification/sprint1-trivy.md#脆弱性検出)。追加の個別影響調査はF-05。",
+      "actual_result": "23件のSeveritySourceはghsa。CVE-2020-28493にGHSA v3.1=5.3・v4.0=6.9、Red Hat v3.1=7.5が併存。CVE-2018-18074のFixedVersionは2.20.0。scan CLIは0、観察専用コマンドの終了コードは記録なし。",
+      "history": [
+        {
+          "id": "OBS-0010",
+          "case_id": "TP-A-03-02-001",
+          "legacy_id": "S1-03-02-001",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "23件のSeveritySourceはghsa。CVE-2020-28493にGHSA v3.1=5.3・v4.0=6.9、Red Hat v3.1=7.5が併存。CVE-2018-18074のFixedVersionは2.20.0。scan CLIは0、観察専用コマンドの終了コードは記録なし。",
+          "evidence": "[CVSS・FixedVersion](../../results/sprint1/20261226T080728.845966Z/scan.json)の`CVSS.ghsa.V3Score`・`CVSS.ghsa.V40Score`・`CVSS.redhat.V3Score`；[当時の考察](../verification/sprint1-trivy.md#脆弱性検出)。追加の個別影響調査はF-05。",
+          "run_ids": [
+            "20261226T080728.845966Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-03-02-002",
+      "plan_id": "TP-A",
+      "major": "03",
+      "major_name": "脆弱性照合・判断",
+      "middle": "02",
+      "middle_name": "精度・影響判断",
+      "minor": "002",
+      "title": "検出精度（偽陽性・偽陰性）",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0011"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0011",
+      "purpose": "検出件数から精度を推定しない。精度。",
+      "reference_locator": "T-SBOM・T-PY（当時latest、2026-12-26）；Trivy 0.77.0、正解データ版は未定",
+      "preconditions": "独立した正解データ・陰性例・影響判定がない。",
+      "procedure": "提案（未実行）: 判定根拠を確認した公開・自作の陽性／陰性データで照合し、FP・FNと分母を記録する。実体のインストールや悪用実証は行わない。",
+      "expected": "独立した正解との対応と精度指標・適用範囲が説明できる。",
+      "spec_difference": "公式仕様との精度差は未判定。件数一致は精度保証ではない。",
+      "availability": "精度を条件とする自動判断への利用可否は未判断。",
+      "notes": "[観測した検出](../../results/sprint1/20261226T080728.845966Z/scan.json)。正解データ・指標の設計が先行条件。F-05。",
+      "actual_result": "23件検出と保存のみ。再現一致はあるが、精度評価の実行ID・終了コード・正解表はない。",
+      "history": [
+        {
+          "id": "OBS-0011",
+          "case_id": "TP-A-03-02-002",
+          "legacy_id": "S1-03-02-002",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "23件検出と保存のみ。再現一致はあるが、精度評価の実行ID・終了コード・正解表はない。",
+          "evidence": "[観測した検出](../../results/sprint1/20261226T080728.845966Z/scan.json)。正解データ・指標の設計が先行条件。F-05。",
+          "run_ids": [
+            "20261226T080728.845966Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-03-02-003",
+      "plan_id": "TP-A",
+      "major": "03",
+      "major_name": "脆弱性照合・判断",
+      "middle": "02",
+      "middle_name": "精度・影響判断",
+      "minor": "003",
+      "title": "対応優先度と修正版の解消・互換性",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0012"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0012",
+      "purpose": "検出結果を対処方針へ結び付ける。セキュリティ・運用性。",
+      "reference_locator": "R5・T-SBOM（当時参照）；対象ライブラリは入力3種、更新候補版は未選定",
+      "preconditions": "利用状況・到達性・影響度・互換性の独立評価なし。脆弱な検証用実体は導入・実行しない。",
+      "procedure": "提案（未実行）: 採点元・影響条件・修正版候補を文書で確認し、優先度基準と、安全な別計画での解消・互換性確認を定義する。",
+      "expected": "各判断の根拠・適用範囲・未確認事項を残せる。導入試験は別途許可された範囲だけ。",
+      "spec_difference": "DBのFixedVersionは観測値。安全な推奨版や環境別の修正保証との差異は未判定。",
+      "availability": "自動修正・本番への適用判断は未判断。",
+      "notes": "[修正版情報](../../results/sprint1/20261226T080728.845966Z/scan.json)；[残課題](../verification/sprint1-report.md#_7-問題点・制約事項・残課題)。F-05。",
+      "actual_result": "HIGH/MEDIUMの整理まで。環境別優先順位・修正版導入・解消・互換性の試験記録なし。",
+      "history": [
+        {
+          "id": "OBS-0012",
+          "case_id": "TP-A-03-02-003",
+          "legacy_id": "S1-03-02-003",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "HIGH/MEDIUMの整理まで。環境別優先順位・修正版導入・解消・互換性の試験記録なし。",
+          "evidence": "[修正版情報](../../results/sprint1/20261226T080728.845966Z/scan.json)；[残課題](../verification/sprint1-report.md#_7-問題点・制約事項・残課題)。F-05。",
+          "run_ids": [
+            "20261226T080728.845966Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-04-01-001",
+      "plan_id": "TP-A",
+      "major": "04",
+      "major_name": "DB・閉域網",
+      "middle": "01",
+      "middle_name": "DB取得",
+      "minor": "001",
+      "title": "初回DB取得・版情報の記録（失敗と再試行）",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI",
+        "REF-AIR"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0013",
+        "OBS-0014"
+      ],
+      "final_status": "合格",
+      "final_reason": "初回は環境起因で失敗。許可後のB実行で同じDB取得目的を達成。旧2項目は履歴として保持し最終評価は1件。",
+      "selected_observation": "OBS-0014",
+      "purpose": "初回DB取得の可否と、取得したDBの版・更新時刻・ハッシュを確認する。失敗・改善・再試行を同じ目的として追跡する。",
+      "reference_locator": "T-CLI（Trivy 0.77.0、2026-12-26の保存済みヘルプ）；T-AIR（当時latest、2026-12-26）",
+      "preconditions": "A: DB未取得、DNSソケット制限下。B: 外部通信を許可した専用キャッシュ環境。Trivy 0.77.0。生成時license指定の省略も変更点として保存。",
+      "procedure": "当時のAでDB取得が失敗した後、許可されたBで同じDB取得コマンドを再実行し、DB情報を記録してscanへ進んだ。今回は再実行しない。",
+      "expected": "同一のDB取得目的について、CLI終了コード0とDBスキーマ・更新日時・ハッシュを記録し後続scanへ進める。事後整理した基準。",
+      "spec_difference": "環境制約による正常系未達。Trivyの仕様違反や、計画済み通信遮断試験の成功とは扱わない。",
+      "availability": "通信許可・専用キャッシュというBの条件では取得可能。AのDNS制限下では取得不可。閉域搬入・復元・異世代更新・真正性は別項目で未検証。",
+      "notes": "[A commands](../../results/sprint1/20261226T080703.289610Z/commands.json)；[失敗stderr](../../results/sprint1/20261226T080703.289610Z/download-db.stderr.log)。上位スクリプト自身の終了コードはcommands.jsonには格納されていない。失敗の観察と自動エラー処理の網羅試験は別。；再試行のDB情報・ログは対応履歴一覧と旧ID対応表を参照。",
+      "actual_result": "取得CLI0。配布ログはmirror.gcr.io/aquasec/trivy-db:2、Schema2。UpdatedAt=2026-12-26T01:21:17.553551056Z、DownloadedAt=2026-12-26T08:08:10.091715294Z。",
+      "history": [
+        {
+          "id": "OBS-0013",
+          "case_id": "TP-A-04-01-001",
+          "legacy_id": "S1-04-01-001",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "不合格",
+          "result": "version・generate CLIは0、download-db CLIは1。stderrにDNSソケットのoperation not permitted。summary・scan・最終チェックサムなし。",
+          "evidence": "[A commands](../../results/sprint1/20261226T080703.289610Z/commands.json)；[失敗stderr](../../results/sprint1/20261226T080703.289610Z/download-db.stderr.log)。上位スクリプト自身の終了コードはcommands.jsonには格納されていない。失敗の観察と自動エラー処理の網羅試験は別。",
+          "run_ids": [
+            "20261226T080703.289610Z"
+          ],
+          "cause_type": "環境制約",
+          "cause": "DNSソケット制限でDB取得失敗",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        },
+        {
+          "id": "OBS-0014",
+          "case_id": "TP-A-04-01-001",
+          "legacy_id": "S1-04-01-002",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "取得CLI0。配布ログはmirror.gcr.io/aquasec/trivy-db:2、Schema2。UpdatedAt=2026-12-26T01:21:17.553551056Z、DownloadedAt=2026-12-26T08:08:10.091715294Z。",
+          "evidence": "[取得stderr](../../results/sprint1/20261226T080728.845966Z/download-db.stderr.log)；[metadata](../../results/sprint1/20261226T080728.845966Z/db-metadata.json)；[DB SHA-256](../../results/sprint1/20261226T080728.845966Z/summary.json)。DB本体はGit管理・公開対象外。",
+          "run_ids": [
+            "20261226T080728.845966Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "通信許可。生成時のlicense指定も省略。DB取得の目的・期待値は維持。",
+          "success_conditions": "許可された通信と専用キャッシュ、同じCLI版・取得コマンド",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-04-02-001",
+      "plan_id": "TP-A",
+      "major": "04",
+      "major_name": "DB・閉域網",
+      "middle": "02",
+      "middle_name": "更新抑止再現",
+      "minor": "001",
+      "title": "同一DB・入力での更新抑止再実行",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI",
+        "REF-AIR"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0015"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0015",
+      "purpose": "限定した比較条件での再現性を確認する。再現性・閉域網適合性。",
+      "reference_locator": "T-CLI（Trivy 0.77.0、2026-12-26の保存済みヘルプ）；T-AIR；L-CODE",
+      "preconditions": "Bの取得済みDB、同じ入力、Cのoffline指定。物理的な通信遮断はしていない。",
+      "procedure": "当時のCで生成・scan。B/Cの5フィールドをソートして比較し、DBのSHA-256も比較した。",
+      "expected": "DBハッシュとPkgName・InstalledVersion・VulnerabilityID・Severity・FixedVersionの組が一致する。",
+      "spec_difference": "保存CLIヘルプとの相違を示す記録なし。ただし版固定Web本文は未確認のため、公式仕様への完全適合は未判定。",
+      "availability": "既存DBでの限定再現は条件付き利用可。全JSONのバイト一致、CVSS全項目一致、通信ゼロは未確認。",
+      "notes": "[C commands](../../results/sprint1/20261226T080916.554433Z/commands.json)；[C summary](../../results/sprint1/20261226T080916.554433Z/summary.json)；[B scan](../../results/sprint1/20261226T080728.845966Z/scan.json)；[C scan](../../results/sprint1/20261226T080916.554433Z/scan.json)；[比較](../../results/replay-comparison.json)。UUID・生成日時を比較から除いた事後基準である。",
+      "actual_result": "Cの全CLIは0。比較JSONにfindings_equal=true、database_sha256_equal=true、finding_count=23。DB SHA-256は`2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5`。比較コマンド自体の詳細ログはない。",
+      "history": [
+        {
+          "id": "OBS-0015",
+          "case_id": "TP-A-04-02-001",
+          "legacy_id": "S1-04-02-001",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "Cの全CLIは0。比較JSONにfindings_equal=true、database_sha256_equal=true、finding_count=23。DB SHA-256は`2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5`。比較コマンド自体の詳細ログはない。",
+          "evidence": "[C commands](../../results/sprint1/20261226T080916.554433Z/commands.json)；[C summary](../../results/sprint1/20261226T080916.554433Z/summary.json)；[B scan](../../results/sprint1/20261226T080728.845966Z/scan.json)；[C scan](../../results/sprint1/20261226T080916.554433Z/scan.json)；[比較](../../results/replay-comparison.json)。UUID・生成日時を比較から除いた事後基準である。",
+          "run_ids": [
+            "20261226T080728.845966Z",
+            "20261226T080916.554433Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-04-03-001",
+      "plan_id": "TP-A",
+      "major": "04",
+      "major_name": "DB・閉域網",
+      "middle": "03",
+      "middle_name": "搬入・更新・復帰",
+      "minor": "001",
+      "title": "別環境へのDB搬入・復元",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI",
+        "REF-AIR"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0016"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0016",
+      "purpose": "搬入資材だけで同一照合が可能か確認する。閉域網適合性・再現性。",
+      "reference_locator": "T-AIR（当時latest、2026-12-26）；実機候補Trivy 0.77.0／DB Schema2",
+      "preconditions": "別環境、互換版DB一式・ツール・入力・スクリプトとハッシュが必要。現状はtar手順案のみ。",
+      "procedure": "提案（未実行）: 別キャッシュまたは搬入先へ資材を復元し、入力・DBハッシュと正規化した検出を比較する。",
+      "expected": "搬入・復元のコマンド、ハッシュ、検出差分、終了コードを記録できる。",
+      "spec_difference": "当時の公式概要と搬入案の版固定互換性は未判定。",
+      "availability": "閉域網の搬入・復元方式としての利用可否は未判断。",
+      "notes": "[搬入手順案](../verification/sprint1-trivy.md#db取得・更新と閉域網)；[当時DB情報](../../results/sprint1/20261226T080728.845966Z/db-metadata.json)。ハッシュだけで真正性は保証しない。F-03。",
+      "actual_result": "実行ID・復元ログなし。既存DBの同一キャッシュでの再実行は代替しない。",
+      "history": [
+        {
+          "id": "OBS-0016",
+          "case_id": "TP-A-04-03-001",
+          "legacy_id": "S1-04-03-001",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "実行ID・復元ログなし。既存DBの同一キャッシュでの再実行は代替しない。",
+          "evidence": "[搬入手順案](../verification/sprint1-trivy.md#db取得・更新と閉域網)；[当時DB情報](../../results/sprint1/20261226T080728.845966Z/db-metadata.json)。ハッシュだけで真正性は保証しない。F-03。",
+          "run_ids": [
+            "20261226T080728.845966Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-04-03-002",
+      "plan_id": "TP-A",
+      "major": "04",
+      "major_name": "DB・閉域網",
+      "middle": "03",
+      "middle_name": "搬入・更新・復帰",
+      "minor": "002",
+      "title": "DB更新による差分管理",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI",
+        "REF-AIR"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0017"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0017",
+      "purpose": "旧DBから新DBへの更新影響を確認する。運用性。",
+      "reference_locator": "T-AIR・T-CLI；実機旧DB Schema2、新DB版・更新日時は未選定",
+      "preconditions": "異なる更新世代のDBが必要。Sprint 1で保存された比較は同一DBのみ。",
+      "procedure": "提案（未実行）: 旧・新DBを別キャッシュで固定し、同一入力の検出とDB情報の差分を記録する。DB取得は別途指示後。",
+      "expected": "更新による増減と再評価理由を追跡でき、旧DBの結果を保持する。",
+      "spec_difference": "NextUpdateやdownload-db-onlyの存在は更新試験の実施証明ではない。",
+      "availability": "継続更新方式の利用可否は未判断。",
+      "notes": "[同一DB比較](../../results/replay-comparison.json)。F-03。",
+      "actual_result": "初回取得と更新抑止再実行のみ。異なるDB世代の更新試験はない。",
+      "history": [
+        {
+          "id": "OBS-0017",
+          "case_id": "TP-A-04-03-002",
+          "legacy_id": "S1-04-03-002",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "初回取得と更新抑止再実行のみ。異なるDB世代の更新試験はない。",
+          "evidence": "[同一DB比較](../../results/replay-comparison.json)。F-03。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-04-03-003",
+      "plan_id": "TP-A",
+      "major": "04",
+      "major_name": "DB・閉域網",
+      "middle": "03",
+      "middle_name": "搬入・更新・復帰",
+      "minor": "003",
+      "title": "DB旧版へのロールバック",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI",
+        "REF-AIR"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0018"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0018",
+      "purpose": "更新前の結果を復元できるか確認する。運用性・再現性。",
+      "reference_locator": "T-AIR；Trivy 0.77.0／旧DB Schema2、切替手順未確定",
+      "preconditions": "旧DB保全、検証用新DBと切替・失敗時復帰手順が必要。",
+      "procedure": "提案（未実行）: 検証用キャッシュで新DBから旧DBへ戻し、旧DBハッシュと旧結果の再現を確認する。",
+      "expected": "旧版復帰の成否と、入力・DBハッシュ・検出比較を保存できる。",
+      "spec_difference": "ロールバック仕様・互換性の版固定確認も未実施。",
+      "availability": "ロールバック方式の利用可否は未判断。",
+      "notes": "[既存の運用上の課題](../verification/sprint1-trivy.md#db取得・更新と閉域網)。F-03。",
+      "actual_result": "切替・復帰のコマンド、実行ID、終了コードなし。",
+      "history": [
+        {
+          "id": "OBS-0018",
+          "case_id": "TP-A-04-03-003",
+          "legacy_id": "S1-04-03-003",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "切替・復帰のコマンド、実行ID、終了コードなし。",
+          "evidence": "[既存の運用上の課題](../verification/sprint1-trivy.md#db取得・更新と閉域網)。F-03。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-D-04-04-001",
+      "plan_id": "TP-D",
+      "major": "04",
+      "major_name": "DB・閉域網",
+      "middle": "04",
+      "middle_name": "物理遮断",
+      "minor": "001",
+      "title": "物理的な通信遮断での実行",
+      "revision": "1",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "related_plan_ids": [],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0019"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0019",
+      "purpose": "完全閉域想定を更新抑止オプションと区別する。閉域網適合性。",
+      "reference_locator": "T-AIR・T-CLI（当時参照）；実機Trivy 0.77.0、遮断条件未定",
+      "preconditions": "DB等の事前搬入と、許可された隔離環境・遮断確認手段が必要。既存環境の設定変更を行わない。",
+      "procedure": "提案（未実行）: 独立した試験計画で遮断を確認し、準備済み資材で生成・scanを実行、通信観測と終了コードを保存する。",
+      "expected": "遮断条件・観測範囲が明確で、外部通信なしに必要機能が完了する。",
+      "spec_difference": "`--offline-scan`単体やskip系オプションを完全閉域保証と解釈しない。",
+      "availability": "完全閉域環境での利用可否は未判断。",
+      "notes": "[更新抑止引数](../../results/sprint1/20261226T080916.554433Z/commands.json)；[既存の制約](../verification/sprint1-trivy.md#db取得・更新と閉域網)。F-04。",
+      "actual_result": "Cは更新抑止オプションのみ。通信キャプチャ・遮断証跡なし。AのDNS失敗は完全遮断試験ではない。",
+      "history": [
+        {
+          "id": "OBS-0019",
+          "case_id": "TP-D-04-04-001",
+          "legacy_id": "S1-04-04-001",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "Cは更新抑止オプションのみ。通信キャプチャ・遮断証跡なし。AのDNS失敗は完全遮断試験ではない。",
+          "evidence": "[更新抑止引数](../../results/sprint1/20261226T080916.554433Z/commands.json)；[既存の制約](../verification/sprint1-trivy.md#db取得・更新と閉域網)。F-04。",
+          "run_ids": [
+            "20261226T080916.554433Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-05-01-001",
+      "plan_id": "TP-A",
+      "major": "05",
+      "major_name": "自作判定処理",
+      "middle": "01",
+      "middle_name": "実機モード",
+      "minor": "001",
+      "title": "generateモードの実機実行",
+      "revision": "1",
+      "reference_ids": [
+        "REF-LOCAL"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0020"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0020",
+      "purpose": "生成だけの経路を確認し、0件をスキャン成功と扱わない。機能性。",
+      "reference_locator": "L-CODE；T-CLI（Trivy 0.77.0、2026-12-26の保存済みヘルプ）",
+      "preconditions": "D実行。解析専用入力、`--mode generate`。",
+      "procedure": "当時の`python3 scripts/run_sprint1.py --mode generate`はversion・generateのみ実行し、summaryを保存した。",
+      "expected": "生成が成功し、scanコマンドを実行せず生成のみと識別できる。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "生成のみの用途で利用可。scan未実施なので脆弱性なしとは判定しない。",
+      "notes": "[D commands](../../results/sprint1/20261226T081049.248896Z/commands.json)；[D summary](../../results/sprint1/20261226T081049.248896Z/summary.json)；[D checksums](../../results/sprint1/20261226T081049.248896Z/sha256sums.txt)。単体のgenerate検査とはS1-05-02-002で区別。",
+      "actual_result": "DのCLI2件は0。summary.mode=generate、finding_count=0、database項目なし、scanコマンド・scan.jsonなし。",
+      "history": [
+        {
+          "id": "OBS-0020",
+          "case_id": "TP-A-05-01-001",
+          "legacy_id": "S1-05-01-001",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "DのCLI2件は0。summary.mode=generate、finding_count=0、database項目なし、scanコマンド・scan.jsonなし。",
+          "evidence": "[D commands](../../results/sprint1/20261226T081049.248896Z/commands.json)；[D summary](../../results/sprint1/20261226T081049.248896Z/summary.json)；[D checksums](../../results/sprint1/20261226T081049.248896Z/sha256sums.txt)。単体のgenerate検査とはS1-05-02-002で区別。",
+          "run_ids": [
+            "20261226T081049.248896Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-05-02-001",
+      "plan_id": "TP-A",
+      "major": "05",
+      "major_name": "自作判定処理",
+      "middle": "02",
+      "middle_name": "正常系単体",
+      "minor": "001",
+      "title": "レコード件数・一意ID・深刻度の集計",
+      "revision": "1",
+      "reference_ids": [
+        "REF-LOCAL"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0021"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0021",
+      "purpose": "自作の判定処理の動作を限定確認する。機能性・再現性。",
+      "reference_locator": "L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3）",
+      "preconditions": "同一の自作ID TEST-001を2部品に割り当てたscan。 Python 3.12.3、Trivyやネットワーク不要の自作データ。",
+      "procedure": "当時の`python3 -m unittest discover -s tests -v`内で`VerificationTests.test_findings_and_severity_are_counted`を実行。今回の再実行はしない。",
+      "expected": "レコード2、一意ID1、HIGH2と集計する。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "集計処理に限定して条件付き利用可。すべての深刻度・重複パターンを網羅しない。",
+      "notes": "[テスト関数](../../tests/test_sprint1.py)の`test_findings_and_severity_are_counted`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+      "actual_result": "戻り値に対する3assertがok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
+      "history": [
+        {
+          "id": "OBS-0021",
+          "case_id": "TP-A-05-02-001",
+          "legacy_id": "S1-05-02-001",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "戻り値に対する3assertがok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
+          "evidence": "[テスト関数](../../tests/test_sprint1.py)の`test_findings_and_severity_are_counted`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-05-02-002",
+      "plan_id": "TP-A",
+      "major": "05",
+      "major_name": "自作判定処理",
+      "middle": "02",
+      "middle_name": "正常系単体",
+      "minor": "002",
+      "title": "scan省略時の生成のみ検査",
+      "revision": "1",
+      "reference_ids": [
+        "REF-LOCAL"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0022"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0022",
+      "purpose": "自作の判定処理の動作を限定確認する。機能性・再現性。",
+      "reference_locator": "L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3）",
+      "preconditions": "自作SBOM、scan引数なし。 Python 3.12.3、Trivyやネットワーク不要の自作データ。",
+      "procedure": "当時の`python3 -m unittest discover -s tests -v`内で`VerificationTests.test_generation_alone_is_allowed`を実行。今回の再実行はしない。",
+      "expected": "例外なくfinding_count=0となる。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "scan省略を許容する単体処理に利用可。CLIモード実行とは別。",
+      "notes": "[テスト関数](../../tests/test_sprint1.py)の`test_generation_alone_is_allowed`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+      "actual_result": "戻り値のfinding_countのassertがok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
+      "history": [
+        {
+          "id": "OBS-0022",
+          "case_id": "TP-A-05-02-002",
+          "legacy_id": "S1-05-02-002",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "戻り値のfinding_countのassertがok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
+          "evidence": "[テスト関数](../../tests/test_sprint1.py)の`test_generation_alone_is_allowed`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-05-03-001",
+      "plan_id": "TP-A",
+      "major": "05",
+      "major_name": "自作判定処理",
+      "middle": "03",
+      "middle_name": "拒否系単体",
+      "minor": "001",
+      "title": "空のscanの拒否",
+      "revision": "1",
+      "reference_ids": [
+        "REF-LOCAL"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0023"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0023",
+      "purpose": "自作の判定処理の動作を限定確認する。機能性・再現性。",
+      "reference_locator": "L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3）",
+      "preconditions": "自作SBOM、scan={'Results': []}。 Python 3.12.3、Trivyやネットワーク不要の自作データ。",
+      "procedure": "当時の`python3 -m unittest discover -s tests -v`内で`VerificationTests.test_empty_scan_does_not_meet_detection_goal`を実行。今回の再実行はしない。",
+      "expected": "ValueErrorとなり検出成功扱いしない。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "この空配列形の拒否は利用可。すべての空・欠損形式を網羅しない。",
+      "notes": "[テスト関数](../../tests/test_sprint1.py)の`test_empty_scan_does_not_meet_detection_goal`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+      "actual_result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
+      "history": [
+        {
+          "id": "OBS-0023",
+          "case_id": "TP-A-05-03-001",
+          "legacy_id": "S1-05-03-001",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
+          "evidence": "[テスト関数](../../tests/test_sprint1.py)の`test_empty_scan_does_not_meet_detection_goal`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-05-03-002",
+      "plan_id": "TP-A",
+      "major": "05",
+      "major_name": "自作判定処理",
+      "middle": "03",
+      "middle_name": "拒否系単体",
+      "minor": "002",
+      "title": "無関係な版の検出だけのscanを拒否",
+      "revision": "1",
+      "reference_ids": [
+        "REF-LOCAL"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0024"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0024",
+      "purpose": "自作の判定処理の動作を限定確認する。機能性・再現性。",
+      "reference_locator": "L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3）",
+      "preconditions": "自作scanのInstalledVersionを0.0.0へ変更。 Python 3.12.3、Trivyやネットワーク不要の自作データ。",
+      "procedure": "当時の`python3 -m unittest discover -s tests -v`内で`VerificationTests.test_unrelated_findings_do_not_meet_detection_goal`を実行。今回の再実行はしない。",
+      "expected": "入力対象の版に一致する検出がなくValueErrorとなる。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "全件不一致の拒否は利用可。一部一致と無関係なレコードが混在するときの厳密な全件整合性は保証しない。",
+      "notes": "[テスト関数](../../tests/test_sprint1.py)の`test_unrelated_findings_do_not_meet_detection_goal`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+      "actual_result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
+      "history": [
+        {
+          "id": "OBS-0024",
+          "case_id": "TP-A-05-03-002",
+          "legacy_id": "S1-05-03-002",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
+          "evidence": "[テスト関数](../../tests/test_sprint1.py)の`test_unrelated_findings_do_not_meet_detection_goal`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-05-03-003",
+      "plan_id": "TP-A",
+      "major": "05",
+      "major_name": "自作判定処理",
+      "middle": "03",
+      "middle_name": "拒否系単体",
+      "minor": "003",
+      "title": "入力ライブラリ欠落の拒否",
+      "revision": "1",
+      "reference_ids": [
+        "REF-LOCAL"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0025"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0025",
+      "purpose": "自作の判定処理の動作を限定確認する。機能性・再現性。",
+      "reference_locator": "L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3）",
+      "preconditions": "自作SBOMのcomponentsから1件削除。 Python 3.12.3、Trivyやネットワーク不要の自作データ。",
+      "procedure": "当時の`python3 -m unittest discover -s tests -v`内で`VerificationTests.test_missing_input_component_is_rejected`を実行。今回の再実行はしない。",
+      "expected": "ValueErrorとなる。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "この部品欠落の検出は利用可。全必須フィールドや全欠落パターンを網羅しない。",
+      "notes": "[テスト関数](../../tests/test_sprint1.py)の`test_missing_input_component_is_rejected`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+      "actual_result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
+      "history": [
+        {
+          "id": "OBS-0025",
+          "case_id": "TP-A-05-03-003",
+          "legacy_id": "S1-05-03-003",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
+          "evidence": "[テスト関数](../../tests/test_sprint1.py)の`test_missing_input_component_is_rejected`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-05-03-004",
+      "plan_id": "TP-A",
+      "major": "05",
+      "major_name": "自作判定処理",
+      "middle": "03",
+      "middle_name": "拒否系単体",
+      "minor": "004",
+      "title": "未定義の依存参照の拒否",
+      "revision": "1",
+      "reference_ids": [
+        "REF-LOCAL"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0026"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0026",
+      "purpose": "自作の判定処理の動作を限定確認する。機能性・再現性。",
+      "reference_locator": "L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3）",
+      "preconditions": "自作SBOMのdependsOnにmissing-componentを指定。 Python 3.12.3、Trivyやネットワーク不要の自作データ。",
+      "procedure": "当時の`python3 -m unittest discover -s tests -v`内で`VerificationTests.test_dangling_dependency_is_rejected`を実行。今回の再実行はしない。",
+      "expected": "ValueErrorとなる。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "この未定義参照の拒否は利用可。依存グラフ全体の意味的完全性を保証しない。",
+      "notes": "[テスト関数](../../tests/test_sprint1.py)の`test_dangling_dependency_is_rejected`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+      "actual_result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
+      "history": [
+        {
+          "id": "OBS-0026",
+          "case_id": "TP-A-05-03-004",
+          "legacy_id": "S1-05-03-004",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
+          "evidence": "[テスト関数](../../tests/test_sprint1.py)の`test_dangling_dependency_is_rejected`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-05-03-005",
+      "plan_id": "TP-A",
+      "major": "05",
+      "major_name": "自作判定処理",
+      "middle": "03",
+      "middle_name": "拒否系単体",
+      "minor": "005",
+      "title": "非CycloneDX形式の拒否",
+      "revision": "1",
+      "reference_ids": [
+        "REF-LOCAL"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0027"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0027",
+      "purpose": "自作の判定処理の動作を限定確認する。機能性・再現性。",
+      "reference_locator": "L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3）",
+      "preconditions": "自作SBOMのbomFormatをSPDXへ変更。 Python 3.12.3、Trivyやネットワーク不要の自作データ。",
+      "procedure": "当時の`python3 -m unittest discover -s tests -v`内で`VerificationTests.test_wrong_format_is_rejected`を実行。今回の再実行はしない。",
+      "expected": "ValueErrorとなる。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "自作inspectの入力制限に利用可。Trivy自体がSPDX非対応という結論にはならない。",
+      "notes": "[テスト関数](../../tests/test_sprint1.py)の`test_wrong_format_is_rejected`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+      "actual_result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
+      "history": [
+        {
+          "id": "OBS-0027",
+          "case_id": "TP-A-05-03-005",
+          "legacy_id": "S1-05-03-005",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "assertRaises(ValueError)がok。 保存ログでは7テスト全体が終了コード0。関数単独のプロセス終了コードではない。",
+          "evidence": "[テスト関数](../../tests/test_sprint1.py)の`test_wrong_format_is_rejected`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-05-03-006",
+      "plan_id": "TP-A",
+      "major": "05",
+      "major_name": "自作判定処理",
+      "middle": "03",
+      "middle_name": "拒否系単体",
+      "minor": "006",
+      "title": "重複bom-refの拒否",
+      "revision": "1",
+      "reference_ids": [
+        "REF-LOCAL"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0028"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0028",
+      "purpose": "実装の存在だけで負の試験済みとしない。機能性。",
+      "reference_locator": "L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3）",
+      "preconditions": "自作SBOMのlibraryまたはrootのbom-refを重複させる。",
+      "procedure": "提案（未実行）: 独立した自作データでinspectを呼び出し、期待例外をassertするテストを追加して実行する。",
+      "expected": "ValueErrorとなり重複箇所を識別できる。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。",
+      "notes": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。",
+      "actual_result": "`len(set(refs)) != len(refs)`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。",
+      "history": [
+        {
+          "id": "OBS-0028",
+          "case_id": "TP-A-05-03-006",
+          "legacy_id": "S1-05-03-006",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "`len(set(refs)) != len(refs)`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。",
+          "evidence": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-05-03-007",
+      "plan_id": "TP-A",
+      "major": "05",
+      "major_name": "自作判定処理",
+      "middle": "03",
+      "middle_name": "拒否系単体",
+      "minor": "007",
+      "title": "purl欠落の拒否",
+      "revision": "1",
+      "reference_ids": [
+        "REF-LOCAL"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0029"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0029",
+      "purpose": "実装の存在だけで負の試験済みとしない。機能性。",
+      "reference_locator": "L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3）",
+      "preconditions": "対象libraryからpurlを削除する。",
+      "procedure": "提案（未実行）: 独立した自作データでinspectを呼び出し、期待例外をassertするテストを追加して実行する。",
+      "expected": "ValueErrorとなる。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。",
+      "notes": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。",
+      "actual_result": "対象名の`not c.get(\"purl\")`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。",
+      "history": [
+        {
+          "id": "OBS-0029",
+          "case_id": "TP-A-05-03-007",
+          "legacy_id": "S1-05-03-007",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "対象名の`not c.get(\"purl\")`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。",
+          "evidence": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-05-03-008",
+      "plan_id": "TP-A",
+      "major": "05",
+      "major_name": "自作判定処理",
+      "middle": "03",
+      "middle_name": "拒否系単体",
+      "minor": "008",
+      "title": "specVersion欠落の拒否",
+      "revision": "1",
+      "reference_ids": [
+        "REF-LOCAL"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0030"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0030",
+      "purpose": "実装の存在だけで負の試験済みとしない。機能性。",
+      "reference_locator": "L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3）",
+      "preconditions": "自作SBOMのspecVersionを削除または空にする。",
+      "procedure": "提案（未実行）: 独立した自作データでinspectを呼び出し、期待例外をassertするテストを追加して実行する。",
+      "expected": "ValueErrorとなる。版値の正当性検査とは区別する。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。",
+      "notes": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。",
+      "actual_result": "`not sbom.get(\"specVersion\")`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。",
+      "history": [
+        {
+          "id": "OBS-0030",
+          "case_id": "TP-A-05-03-008",
+          "legacy_id": "S1-05-03-008",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "`not sbom.get(\"specVersion\")`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。",
+          "evidence": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-05-04-001",
+      "plan_id": "TP-A",
+      "major": "05",
+      "major_name": "自作判定処理",
+      "middle": "04",
+      "middle_name": "CLI例外経路",
+      "minor": "001",
+      "title": "DB未配置時のoffline失敗・自動取得抑止",
+      "revision": "1",
+      "reference_ids": [
+        "REF-LOCAL"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0031"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0031",
+      "purpose": "DBなしでのCLI・スクリプトの挙動を確認する。運用性・閉域網適合性。",
+      "reference_locator": "L-CODE；T-CLI・T-AIR（Trivy 0.77.0、当時参照）",
+      "preconditions": "本番キャッシュを変更しない独立したDB未配置領域と通信観測手段が必要。",
+      "procedure": "提案（未実行）: 独立キャッシュでoffline経路を実行し、失敗理由・外部取得有無・ログを記録する。",
+      "expected": "DB未配置が明確な失敗となり、自動取得せず、途中の証跡が保存される。",
+      "spec_difference": "コード確認に限る。対象CLI版での実際の失敗挙動・通信との差異は未判定。",
+      "availability": "DB未配置時の運用制御は未判断。",
+      "notes": "[実装](../../scripts/run_sprint1.py)；[DBありC](../../results/sprint1/20261226T080916.554433Z/commands.json)。F-02。",
+      "actual_result": "コードはofflineでdownload-dbを呼ばずskip系を指定。CはDBありなので、DBなしの失敗と通信抑止の実機証跡にはならない。",
+      "history": [
+        {
+          "id": "OBS-0031",
+          "case_id": "TP-A-05-04-001",
+          "legacy_id": "S1-05-04-001",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "コードはofflineでdownload-dbを呼ばずskip系を指定。CはDBありなので、DBなしの失敗と通信抑止の実機証跡にはならない。",
+          "evidence": "[実装](../../scripts/run_sprint1.py)；[DBありC](../../results/sprint1/20261226T080916.554433Z/commands.json)。F-02。",
+          "run_ids": [
+            "20261226T080916.554433Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-05-04-002",
+      "plan_id": "TP-A",
+      "major": "05",
+      "major_name": "自作判定処理",
+      "middle": "04",
+      "middle_name": "CLI例外経路",
+      "minor": "002",
+      "title": "CLIタイムアウト時の中断・証跡保存",
+      "revision": "1",
+      "reference_ids": [
+        "REF-LOCAL"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0032"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0032",
+      "purpose": "失敗時の監査記録の限界を確認する。運用性。",
+      "reference_locator": "L-CODE（Python 3.12.3）；T-CLI（Trivy 0.77.0）",
+      "preconditions": "スクリプトのsubprocess timeout=360秒、CLI timeout=5m。安全な模擬プロセス・独立作業領域を使う計画が必要。",
+      "procedure": "提案（未実行）: 許可された模擬でタイムアウトを発生させ、上位終了・commandsのerror・stdout/stderrの保存有無を確認する。",
+      "expected": "異常中断と残った証跡、記録できない出力・終了コードを明確にする。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "タイムアウト時の完全なログ保存は未判断。コード上の制約を踏まえ、無条件の証跡保存保証はしない。",
+      "notes": "[run関数](../../scripts/run_sprint1.py)；[既存ケース](../../tests/test_sprint1.py)。今回は実装修正しない。F-02。",
+      "actual_result": "例外処理はコード上にある。実タイムアウトの実行IDなし。コードではTimeoutExpired時にerrorを保存するが、通常時と同じstdout/stderr保存やexit_codeが保証される形ではない。",
+      "history": [
+        {
+          "id": "OBS-0032",
+          "case_id": "TP-A-05-04-002",
+          "legacy_id": "S1-05-04-002",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "例外処理はコード上にある。実タイムアウトの実行IDなし。コードではTimeoutExpired時にerrorを保存するが、通常時と同じstdout/stderr保存やexit_codeが保証される形ではない。",
+          "evidence": "[run関数](../../scripts/run_sprint1.py)；[既存ケース](../../tests/test_sprint1.py)。今回は実装修正しない。F-02。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-05-04-003",
+      "plan_id": "TP-A",
+      "major": "05",
+      "major_name": "自作判定処理",
+      "middle": "04",
+      "middle_name": "CLI例外経路",
+      "minor": "003",
+      "title": "壊れたJSONの読み取り失敗",
+      "revision": "1",
+      "reference_ids": [
+        "REF-LOCAL"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0033"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0033",
+      "purpose": "パーサー失敗を期待どおり扱えるか確認する。機能性・運用性。",
+      "reference_locator": "L-CODE（Python 3.12.3）；CycloneDX 1.7は正常出力の観測版",
+      "preconditions": "安全な自作の構文不正JSONと独立した作業領域。",
+      "procedure": "提案（未実行）: read_json／呼出経路に構文不正データを与え、例外・上位終了・途中ログを確認する。",
+      "expected": "構文不正を成功扱いせず、エラーと証跡の不足が明示される。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "不正JSONのエラー処理の実行保証は未判断。",
+      "notes": "[read_json・main](../../scripts/run_sprint1.py)；[辞書ベースの単体試験](../../tests/test_sprint1.py)。F-02。",
+      "actual_result": "保存SBOMは正常JSONであり、7単体テストも辞書入力のみ。壊れたJSON読取の実行記録なし。",
+      "history": [
+        {
+          "id": "OBS-0033",
+          "case_id": "TP-A-05-04-003",
+          "legacy_id": "S1-05-04-003",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "保存SBOMは正常JSONであり、7単体テストも辞書入力のみ。壊れたJSON読取の実行記録なし。",
+          "evidence": "[read_json・main](../../scripts/run_sprint1.py)；[辞書ベースの単体試験](../../tests/test_sprint1.py)。F-02。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-06-01-001",
+      "plan_id": "TP-A",
+      "major": "06",
+      "major_name": "証跡・非機能・連携",
+      "middle": "01",
+      "middle_name": "証跡",
+      "minor": "001",
+      "title": "成功runの証跡・チェックサム",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [
+        "Sprint 1"
+      ],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0034"
+      ],
+      "final_status": "合格",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0034",
+      "purpose": "入力から結果・コマンドへ追跡できることを確認する。再現性・運用性。",
+      "reference_locator": "L-CODE；E-QUALITY（2026-12-26の保存品質記録）",
+      "preconditions": "成功B/C/Dの保存ファイルとsha256sums。DB本体はGit管理外。",
+      "procedure": "当時のスクリプトが各runの最終チェックサムを保存。品質確認でSHA-256とJSON・リンク等を検査した。",
+      "expected": "成功runの入力・コマンド・結果・ログのハッシュと関連が保存される。失敗runの未生成物も明記する。",
+      "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
+      "availability": "保存対象37ファイルの完全性の確認に利用可。DB本体の配布・真正性や失敗Aの完全な証跡を保証しない。",
+      "notes": "[当時品質記録](../../results/quality-checks.txt)；[B sums](../../results/sprint1/20261226T080728.845966Z/sha256sums.txt)；[C sums](../../results/sprint1/20261226T080916.554433Z/sha256sums.txt)；[D sums](../../results/sprint1/20261226T081049.248896Z/sha256sums.txt)。今回の読取・保全確認は別の文書検査として報告する。",
+      "actual_result": "品質記録は37artifacts OK（B15、C13、D9）。JSON17、当時のローカルリンク31もOKと記載。品質検査の詳細な実行スクリプト・各工程の終了コードは残っていない。",
+      "history": [
+        {
+          "id": "OBS-0034",
+          "case_id": "TP-A-06-01-001",
+          "legacy_id": "S1-06-01-001",
+          "observed_at": "2026-12-26（元証跡の日付。単体ログの個別日時は未記録）",
+          "sprint": "Sprint 1",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "合格",
+          "result": "品質記録は37artifacts OK（B15、C13、D9）。JSON17、当時のローカルリンク31もOKと記載。品質検査の詳細な実行スクリプト・各工程の終了コードは残っていない。",
+          "evidence": "[当時品質記録](../../results/quality-checks.txt)；[B sums](../../results/sprint1/20261226T080728.845966Z/sha256sums.txt)；[C sums](../../results/sprint1/20261226T080916.554433Z/sha256sums.txt)；[D sums](../../results/sprint1/20261226T081049.248896Z/sha256sums.txt)。今回の読取・保全確認は別の文書検査として報告する。",
+          "run_ids": [
+            "20261226T080728.845966Z",
+            "20261226T080916.554433Z",
+            "20261226T081049.248896Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-06-02-001",
+      "plan_id": "TP-A",
+      "major": "06",
+      "major_name": "証跡・非機能・連携",
+      "middle": "02",
+      "middle_name": "性能・資源",
+      "minor": "001",
+      "title": "処理時間・スループット",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0035"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0035",
+      "purpose": "測定条件を定めて性能を評価する。性能。",
+      "reference_locator": "L-CODE；実機Trivy 0.77.0、性能要求値・反復条件未定",
+      "preconditions": "入力規模・DB・キャッシュ状態、開始終了点、反復回数と許容値の定義が必要。",
+      "procedure": "提案（未実行）: 準備済み資材で処理時間・スループットを反復測定し、DB取得時間を分けて報告する。",
+      "expected": "比較条件・分母・ばらつきと測定値が記録される。",
+      "spec_difference": "性能に関する版固定仕様や受入閾値との比較は未判定。",
+      "availability": "性能要件を前提とする利用可否は未判断。",
+      "notes": "[時刻記録](../../results/sprint1/20261226T080728.845966Z/commands.json)；[完了時刻](../../results/sprint1/20261226T080728.845966Z/summary.json)。時刻差を正式なベンチマーク値へ読み替えない。F-06。",
+      "actual_result": "commandsにstarted_at、summaryにcompleted_atはあるが、段階別の終了日時・反復負荷・スループット測定はない。",
+      "history": [
+        {
+          "id": "OBS-0035",
+          "case_id": "TP-A-06-02-001",
+          "legacy_id": "S1-06-02-001",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "commandsにstarted_at、summaryにcompleted_atはあるが、段階別の終了日時・反復負荷・スループット測定はない。",
+          "evidence": "[時刻記録](../../results/sprint1/20261226T080728.845966Z/commands.json)；[完了時刻](../../results/sprint1/20261226T080728.845966Z/summary.json)。時刻差を正式なベンチマーク値へ読み替えない。F-06。",
+          "run_ids": [
+            "20261226T080728.845966Z"
+          ],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-06-02-002",
+      "plan_id": "TP-A",
+      "major": "06",
+      "major_name": "証跡・非機能・連携",
+      "middle": "02",
+      "middle_name": "性能・資源",
+      "minor": "002",
+      "title": "CPU・メモリ使用量",
+      "revision": "1",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0036"
+      ],
+      "final_status": "未検証",
+      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
+      "selected_observation": "OBS-0036",
+      "purpose": "実行時の資源負荷を確認する。リソース。",
+      "reference_locator": "E-ENV；Trivy 0.77.0／Python 3.12.3、資源計測手段・閾値未定",
+      "preconditions": "入力・DB・並列度と資源計測方法の定義が必要。GPUは今回の対象外。",
+      "procedure": "提案（未実行）: 対象プロセスのCPU・ピークメモリ等を同一条件で測定し、背景負荷を区別する。",
+      "expected": "実行処理に対応した資源測定値と再現条件を記録できる。",
+      "spec_difference": "版固定仕様・受入閾値との比較は未判定。",
+      "availability": "資源上限のある環境への適合は未判断。",
+      "notes": "[当時環境](../../results/environment.json)。メモリ搭載量を処理の使用量と扱わない。F-06。",
+      "actual_result": "環境記録のfree -hは環境全体のスナップショット。Trivy/PythonのCPU・ピークメモリ測定はない。",
+      "history": [
+        {
+          "id": "OBS-0036",
+          "case_id": "TP-A-06-02-002",
+          "legacy_id": "S1-06-02-002",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "未検証",
+          "result": "環境記録のfree -hは環境全体のスナップショット。Trivy/PythonのCPU・ピークメモリ測定はない。",
+          "evidence": "[当時環境](../../results/environment.json)。メモリ搭載量を処理の使用量と扱わない。F-06。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-06-03-001",
+      "plan_id": "TP-A",
+      "major": "06",
+      "major_name": "証跡・非機能・連携",
+      "middle": "03",
+      "middle_name": "将来の評価領域",
+      "minor": "001",
+      "title": "SPDX比較",
+      "revision": "1",
+      "reference_ids": [
+        "REF-SPDX"
+      ],
+      "related_plan_ids": [
+        "TP-D"
+      ],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0037"
+      ],
+      "final_status": "未検証",
+      "final_reason": "旧Sprint対象外から技術計画の今後の対象へ移行。未実行のため未検証。",
+      "selected_observation": "OBS-0037",
+      "purpose": "形式間比較の境界を明示する。拡張性・機能性。",
+      "reference_locator": "R2（SPDX仕様一覧、当時確認2026-12-26）；実機出力対象版は未選定",
+      "preconditions": "Sprint 1の実機対象はCycloneDXのみ。Sprint 2は予定・未着手。",
+      "procedure": "対象外。将来の別計画で同一入力のCycloneDX/SPDX比較・対象版選定を行う。今回実行しない。",
+      "expected": "Sprint 1では判定しない。将来は保持情報・依存辺・変換差分を比較する。",
+      "spec_difference": "SPDXとの形式差異は未判定。",
+      "availability": "SPDXを扱う利用可否は未判断。",
+      "notes": "[Sprint 2予定](../sprints/sprint-02.md)；[当時調査](../research/01-sbom-basics.md#公式資料)。Sprint 2開始指示後にF-01と計画を調整する。",
+      "actual_result": "SPDX出力・比較の実行ID・終了コードなし。",
+      "history": [
+        {
+          "id": "OBS-0037",
+          "case_id": "TP-A-06-03-001",
+          "legacy_id": "S1-06-03-001",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "対象外",
+          "result": "SPDX出力・比較の実行ID・終了コードなし。",
+          "evidence": "[Sprint 2予定](../sprints/sprint-02.md)；[当時調査](../research/01-sbom-basics.md#公式資料)。Sprint 2開始指示後にF-01と計画を調整する。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-C-06-03-002",
+      "plan_id": "TP-C",
+      "major": "06",
+      "major_name": "証跡・非機能・連携",
+      "middle": "03",
+      "middle_name": "将来の評価領域",
+      "minor": "002",
+      "title": "API・MCP・エージェント連携",
+      "revision": "1",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "related_plan_ids": [],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0038"
+      ],
+      "final_status": "未検証",
+      "final_reason": "旧Sprint対象外から技術計画の今後の対象へ移行。未実行のため未検証。",
+      "selected_observation": "OBS-0038",
+      "purpose": "将来構想を実装済みと扱わない。拡張性。",
+      "reference_locator": "研究ロードマップ（2026-12-27）；API・MCP実装版・対象仕様未選定",
+      "preconditions": "Sprint 1はCLI・自作PythonのPoC。API/MCPサービスは未実装。",
+      "procedure": "対象外。将来の実行指示後にAPI方式と入力制限・権限・監査の計画を作成する。",
+      "expected": "Sprint 1ではAPI/MCPの利用可否を判定しない。",
+      "spec_difference": "対象API・MCP仕様との差異は未判定。",
+      "availability": "API/MCP経由の機能利用は未判断。",
+      "notes": "[ロードマップ](../architecture/research-roadmap.md)。再評価はAPI方式整理の着手時。",
+      "actual_result": "連携実行の証跡なし。",
+      "history": [
+        {
+          "id": "OBS-0038",
+          "case_id": "TP-C-06-03-002",
+          "legacy_id": "S1-06-03-002",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "対象外",
+          "result": "連携実行の証跡なし。",
+          "evidence": "[ロードマップ](../architecture/research-roadmap.md)。再評価はAPI方式整理の着手時。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-B-06-03-003",
+      "plan_id": "TP-B",
+      "major": "06",
+      "major_name": "証跡・非機能・連携",
+      "middle": "03",
+      "middle_name": "将来の評価領域",
+      "minor": "003",
+      "title": "GPU負荷の評価",
+      "revision": "1",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "related_plan_ids": [],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0039"
+      ],
+      "final_status": "未検証",
+      "final_reason": "旧Sprint対象外から技術計画の今後の対象へ移行。未実行のため未検証。",
+      "selected_observation": "OBS-0039",
+      "purpose": "共通評価軸の対象外範囲を明示する。リソース。",
+      "reference_locator": "研究方針の共通評価軸；対象GPU・ドライバー・計測手段の版は未選定",
+      "preconditions": "Sprint 1はGPUを使用する計画・処理を持たない。",
+      "procedure": "対象外。GPUを対象とする将来PoCで対象版・測定条件・閾値を定義する。",
+      "expected": "Sprint 1ではGPU使用量の合否を判定しない。",
+      "spec_difference": "GPUに関する受入仕様がなく、仕様差異は未判定。",
+      "availability": "GPU環境での適合は未判断。",
+      "notes": "[共通評価軸](../architecture/project-identity.md#共通評価軸)；[当時の環境条件](../../README.md)。見直しはGPUを対象とする計画の作成時。",
+      "actual_result": "GPU負荷測定は未検証。実行ID・測定ログなし。",
+      "history": [
+        {
+          "id": "OBS-0039",
+          "case_id": "TP-B-06-03-003",
+          "legacy_id": "S1-06-03-003",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "対象外",
+          "result": "GPU負荷測定は未検証。実行ID・測定ログなし。",
+          "evidence": "[共通評価軸](../architecture/project-identity.md#共通評価軸)；[当時の環境条件](../../README.md)。見直しはGPUを対象とする計画の作成時。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-D-06-03-004",
+      "plan_id": "TP-D",
+      "major": "06",
+      "major_name": "証跡・非機能・連携",
+      "middle": "03",
+      "middle_name": "将来の評価領域",
+      "minor": "004",
+      "title": "認証認可・情報保護",
+      "revision": "1",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "related_plan_ids": [],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0040"
+      ],
+      "final_status": "未検証",
+      "final_reason": "旧Sprint対象外から技術計画の今後の対象へ移行。未実行のため未検証。",
+      "selected_observation": "OBS-0040",
+      "purpose": "セキュリティ評価の対象外範囲を明示する。セキュリティ。",
+      "reference_locator": "研究方針の共通評価軸；対象サービス・認可製品・仕様の版は未選定",
+      "preconditions": "Sprint 1にサービスの認証認可・情報保護の試験計画はない。",
+      "procedure": "対象外。サービス化等の別計画で権限・情報保護・監査の要求とテストを定義する。",
+      "expected": "脆弱性照合の成功をアクセス制御・情報保護全般の合格へ拡張しない。",
+      "spec_difference": "対象機能の公式仕様・受入仕様が未選定であり、差異は未判定。",
+      "availability": "サービスとしての安全な運用は未判断。",
+      "notes": "[共通評価軸](../architecture/project-identity.md#共通評価軸)；[Sprint 1の対象範囲](../verification/sprint1-trivy.md#前提・入力)。見直しはAPI化・権限設計の着手時。",
+      "actual_result": "認証認可・秘密情報保護の試験は未検証。該当ログなし。",
+      "history": [
+        {
+          "id": "OBS-0040",
+          "case_id": "TP-D-06-03-004",
+          "legacy_id": "S1-06-03-004",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "対象外",
+          "result": "認証認可・秘密情報保護の試験は未検証。該当ログなし。",
+          "evidence": "[共通評価軸](../architecture/project-identity.md#共通評価軸)；[Sprint 1の対象範囲](../verification/sprint1-trivy.md#前提・入力)。見直しはAPI化・権限設計の着手時。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-D-06-03-005",
+      "plan_id": "TP-D",
+      "major": "06",
+      "major_name": "証跡・非機能・連携",
+      "middle": "03",
+      "middle_name": "将来の評価領域",
+      "minor": "005",
+      "title": "保守・費用の比較",
+      "revision": "1",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "related_plan_ids": [],
+      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "scope": "移行項目",
+      "observation_ids": [
+        "OBS-0041"
+      ],
+      "final_status": "未検証",
+      "final_reason": "旧Sprint対象外から技術計画の今後の対象へ移行。未実行のため未検証。",
+      "selected_observation": "OBS-0041",
+      "purpose": "運用評価の対象外範囲を明示する。運用性。",
+      "reference_locator": "研究方針の共通評価軸；比較方式・費用基準・保守期間は未選定",
+      "preconditions": "Sprint 1に複数方式の保守・費用比較条件はない。",
+      "procedure": "対象外。別の方式比較計画で導入・保守・監査工数と費用の測定基準を定義する。",
+      "expected": "Sprint 1で保守容易性や費用優位を判定しない。",
+      "spec_difference": "比較対象・基準が未選定であり、差異は未判定。",
+      "availability": "費用上の適合や他方式に対する優位性は未判断。",
+      "notes": "[共通評価軸](../architecture/project-identity.md#共通評価軸)；[方式比較の計画](../comparison/index.md)。見直しは方式比較の実行指示後。",
+      "actual_result": "保守・費用比較は未検証。比較実行・集計記録なし。",
+      "history": [
+        {
+          "id": "OBS-0041",
+          "case_id": "TP-D-06-03-005",
+          "legacy_id": "S1-06-03-005",
+          "observed_at": "未実行。既存資料の不足・対象外を事後整理。",
+          "sprint": "未実施",
+          "kind": "過去証跡の事後整理（新規実行なし）",
+          "status": "対象外",
+          "result": "保守・費用比較は未検証。比較実行・集計記録なし。",
+          "evidence": "[共通評価軸](../architecture/project-identity.md#共通評価軸)；[方式比較の計画](../comparison/index.md)。見直しは方式比較の実行指示後。",
+          "run_ids": [],
+          "cause_type": "該当なし／未判定",
+          "cause": "",
+          "change": "",
+          "success_conditions": "",
+          "expectation_revision": "1",
+          "organized_in": "Sprint 1の2026-12-27事後整理"
+        }
+      ]
+    },
+    {
+      "id": "TP-A-10-01-001",
+      "plan_id": "TP-A",
+      "major": "10",
+      "major_name": "新規設計の研究課題",
+      "middle": "01",
+      "middle_name": "方式・用途評価",
+      "minor": "001",
+      "title": "VEX適用と根拠",
+      "revision": "1",
+      "purpose": "VEX適用前後でID・影響根拠・適用期限を追跡する。",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "reference_locator": "公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。",
+      "related_plan_ids": [
+        "TP-B",
+        "TP-C",
+        "TP-D"
+      ],
+      "expectation_basis": "研究上の受入基準案。公式版・用途・閾値未確定につき実行前レビュー必須。",
+      "preconditions": "公開・自作入力、対象版・環境・指標の選定、所有者の実行指示。追加導入・設定変更は事前相談。",
+      "procedure": "提案・未実行。VEX仕様版と自作影響データを固定して差分確認。",
+      "expected": "VEX適用前後でID・影響根拠・適用期限を追跡する。",
+      "scope": "設計追加・未実行",
+      "spec_difference": "未判定（版固定公式資料・実機結果なし）",
+      "availability": "未判断。構想を実装済み・採用済みと扱わない。",
+      "notes": "実行指示前。数値閾値未定の項目は実行可能な計画として完了扱いしない。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "observation_ids": [],
+      "final_status": "未検証",
+      "selected_observation": null,
+      "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "actual_result": "未実施。実機結果なし。",
+      "history": []
+    },
+    {
+      "id": "TP-A-10-01-002",
+      "plan_id": "TP-A",
+      "major": "10",
+      "major_name": "新規設計の研究課題",
+      "middle": "01",
+      "middle_name": "方式・用途評価",
+      "minor": "002",
+      "title": "AIBOM・モデル由来台帳",
+      "revision": "1",
+      "purpose": "モデル・データの由来、権利、版とSBOMの関連を記録する。",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "reference_locator": "公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。",
+      "related_plan_ids": [
+        "TP-B",
+        "TP-C",
+        "TP-D"
+      ],
+      "expectation_basis": "研究上の受入基準案。公式版・用途・閾値未確定につき実行前レビュー必須。",
+      "preconditions": "公開・自作入力、対象版・環境・指標の選定、所有者の実行指示。追加導入・設定変更は事前相談。",
+      "procedure": "提案・未実行。AI/ML-BOMまたはSPDX AI Profileの対象版と自作台帳を選定。",
+      "expected": "モデル・データの由来、権利、版とSBOMの関連を記録する。",
+      "scope": "設計追加・未実行",
+      "spec_difference": "未判定（版固定公式資料・実機結果なし）",
+      "availability": "未判断。構想を実装済み・採用済みと扱わない。",
+      "notes": "実行指示前。数値閾値未定の項目は実行可能な計画として完了扱いしない。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "observation_ids": [],
+      "final_status": "未検証",
+      "selected_observation": null,
+      "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "actual_result": "未実施。実機結果なし。",
+      "history": []
+    },
+    {
+      "id": "TP-B-10-01-003",
+      "plan_id": "TP-B",
+      "major": "10",
+      "major_name": "新規設計の研究課題",
+      "middle": "01",
+      "middle_name": "方式・用途評価",
+      "minor": "003",
+      "title": "モデル品質と用途適合",
+      "revision": "1",
+      "purpose": "自作正解で回答品質と不適切回答・棄却条件を評価する。",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "reference_locator": "公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。",
+      "related_plan_ids": [
+        "TP-A",
+        "TP-C",
+        "TP-D"
+      ],
+      "expectation_basis": "研究上の受入基準案。公式版・用途・閾値未確定につき実行前レビュー必須。",
+      "preconditions": "公開・自作入力、対象版・環境・指標の選定、所有者の実行指示。追加導入・設定変更は事前相談。",
+      "procedure": "提案・未実行。モデル・量子化・プロンプト・正解・指標・閾値を実行前に固定。",
+      "expected": "自作正解で回答品質と不適切回答・棄却条件を評価する。",
+      "scope": "設計追加・未実行",
+      "spec_difference": "未判定（版固定公式資料・実機結果なし）",
+      "availability": "未判断。構想を実装済み・採用済みと扱わない。",
+      "notes": "実行指示前。数値閾値未定の項目は実行可能な計画として完了扱いしない。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "observation_ids": [],
+      "final_status": "未検証",
+      "selected_observation": null,
+      "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "actual_result": "未実施。実機結果なし。",
+      "history": []
+    },
+    {
+      "id": "TP-B-10-01-004",
+      "plan_id": "TP-B",
+      "major": "10",
+      "major_name": "新規設計の研究課題",
+      "middle": "01",
+      "middle_name": "方式・用途評価",
+      "minor": "004",
+      "title": "推論方式とCPU資源・性能比較",
+      "revision": "1",
+      "purpose": "同一用途でCPU・メモリ・時間・スループットの条件と差分を記録する。",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "reference_locator": "公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。",
+      "related_plan_ids": [
+        "TP-A",
+        "TP-C",
+        "TP-D"
+      ],
+      "expectation_basis": "研究上の受入基準案。公式版・用途・閾値未確定につき実行前レビュー必須。",
+      "preconditions": "公開・自作入力、対象版・環境・指標の選定、所有者の実行指示。追加導入・設定変更は事前相談。",
+      "procedure": "提案・未実行。MoE・SLM・ONNXは候補。対象版と反復条件を選定後に計画。",
+      "expected": "同一用途でCPU・メモリ・時間・スループットの条件と差分を記録する。",
+      "scope": "設計追加・未実行",
+      "spec_difference": "未判定（版固定公式資料・実機結果なし）",
+      "availability": "未判断。構想を実装済み・採用済みと扱わない。",
+      "notes": "実行指示前。数値閾値未定の項目は実行可能な計画として完了扱いしない。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "observation_ids": [],
+      "final_status": "未検証",
+      "selected_observation": null,
+      "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "actual_result": "未実施。実機結果なし。",
+      "history": []
+    },
+    {
+      "id": "TP-B-10-01-005",
+      "plan_id": "TP-B",
+      "major": "10",
+      "major_name": "新規設計の研究課題",
+      "middle": "01",
+      "middle_name": "方式・用途評価",
+      "minor": "005",
+      "title": "モデル資材の閉域搬入",
+      "revision": "1",
+      "purpose": "モデル・ランタイムの真正性・互換性・権利を確認して隔離環境で復元する。",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "reference_locator": "公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。",
+      "related_plan_ids": [
+        "TP-A",
+        "TP-C",
+        "TP-D"
+      ],
+      "expectation_basis": "研究上の受入基準案。公式版・用途・閾値未確定につき実行前レビュー必須。",
+      "preconditions": "公開・自作入力、対象版・環境・指標の選定、所有者の実行指示。追加導入・設定変更は事前相談。",
+      "procedure": "提案・未実行。Aの台帳とDの隔離条件を参照し、DB搬入試験を代用しない。",
+      "expected": "モデル・ランタイムの真正性・互換性・権利を確認して隔離環境で復元する。",
+      "scope": "設計追加・未実行",
+      "spec_difference": "未判定（版固定公式資料・実機結果なし）",
+      "availability": "未判断。構想を実装済み・採用済みと扱わない。",
+      "notes": "実行指示前。数値閾値未定の項目は実行可能な計画として完了扱いしない。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "observation_ids": [],
+      "final_status": "未検証",
+      "selected_observation": null,
+      "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "actual_result": "未実施。実機結果なし。",
+      "history": []
+    },
+    {
+      "id": "TP-C-10-01-006",
+      "plan_id": "TP-C",
+      "major": "10",
+      "major_name": "新規設計の研究課題",
+      "middle": "01",
+      "middle_name": "方式・用途評価",
+      "minor": "006",
+      "title": "API化方式の比較・設計",
+      "revision": "1",
+      "purpose": "同期非同期・ジョブ・入力制限・証跡API・認可境界の方式と制約を比較し設計根拠を残す。",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "reference_locator": "公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。",
+      "related_plan_ids": [
+        "TP-A",
+        "TP-B",
+        "TP-D"
+      ],
+      "expectation_basis": "研究上の受入基準案。公式版・用途・閾値未確定につき実行前レビュー必須。",
+      "preconditions": "公開・自作入力、対象版・環境・指標の選定、所有者の実行指示。追加導入・設定変更は事前相談。",
+      "procedure": "提案・未実行。FastAPI等は候補。公式対象版・方式比較資料を選定。実装試験とは分離。",
+      "expected": "同期非同期・ジョブ・入力制限・証跡API・認可境界の方式と制約を比較し設計根拠を残す。",
+      "scope": "設計追加・未実行",
+      "spec_difference": "未判定（版固定公式資料・実機結果なし）",
+      "availability": "未判断。構想を実装済み・採用済みと扱わない。",
+      "notes": "実行指示前。数値閾値未定の項目は実行可能な計画として完了扱いしない。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "observation_ids": [],
+      "final_status": "未検証",
+      "selected_observation": null,
+      "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "actual_result": "未実施。実機結果なし。",
+      "history": []
+    },
+    {
+      "id": "TP-C-10-01-007",
+      "plan_id": "TP-C",
+      "major": "10",
+      "major_name": "新規設計の研究課題",
+      "middle": "01",
+      "middle_name": "方式・用途評価",
+      "minor": "007",
+      "title": "エージェント・MCPのタスク実行",
+      "revision": "1",
+      "purpose": "自作シナリオの達成率とツール権限・失敗・再開履歴を確認する。",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "reference_locator": "公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。",
+      "related_plan_ids": [
+        "TP-A",
+        "TP-B",
+        "TP-D"
+      ],
+      "expectation_basis": "研究上の受入基準案。公式版・用途・閾値未確定につき実行前レビュー必須。",
+      "preconditions": "公開・自作入力、対象版・環境・指標の選定、所有者の実行指示。追加導入・設定変更は事前相談。",
+      "procedure": "提案・未実行。基盤版・MCP仕様・シナリオ・Dのポリシーを固定。",
+      "expected": "自作シナリオの達成率とツール権限・失敗・再開履歴を確認する。",
+      "scope": "設計追加・未実行",
+      "spec_difference": "未判定（版固定公式資料・実機結果なし）",
+      "availability": "未判断。構想を実装済み・採用済みと扱わない。",
+      "notes": "実行指示前。数値閾値未定の項目は実行可能な計画として完了扱いしない。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "observation_ids": [],
+      "final_status": "未検証",
+      "selected_observation": null,
+      "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "actual_result": "未実施。実機結果なし。",
+      "history": []
+    },
+    {
+      "id": "TP-D-10-01-008",
+      "plan_id": "TP-D",
+      "major": "10",
+      "major_name": "新規設計の研究課題",
+      "middle": "01",
+      "middle_name": "方式・用途評価",
+      "minor": "008",
+      "title": "ポリシー・承認・監査の評価",
+      "revision": "1",
+      "purpose": "許可と拒否が規則と一致し、人間承認・監査証跡が追跡できる。",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "reference_locator": "公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。",
+      "related_plan_ids": [
+        "TP-A",
+        "TP-B",
+        "TP-C"
+      ],
+      "expectation_basis": "研究上の受入基準案。公式版・用途・閾値未確定につき実行前レビュー必須。",
+      "preconditions": "公開・自作入力、対象版・環境・指標の選定、所有者の実行指示。追加導入・設定変更は事前相談。",
+      "procedure": "提案・未実行。OPAは候補で未導入。規則と対象版・自作正負例を固定。",
+      "expected": "許可と拒否が規則と一致し、人間承認・監査証跡が追跡できる。",
+      "scope": "設計追加・未実行",
+      "spec_difference": "未判定（版固定公式資料・実機結果なし）",
+      "availability": "未判断。構想を実装済み・採用済みと扱わない。",
+      "notes": "実行指示前。数値閾値未定の項目は実行可能な計画として完了扱いしない。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "observation_ids": [],
+      "final_status": "未検証",
+      "selected_observation": null,
+      "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "actual_result": "未実施。実機結果なし。",
+      "history": []
+    },
+    {
+      "id": "TP-D-10-01-009",
+      "plan_id": "TP-D",
+      "major": "10",
+      "major_name": "新規設計の研究課題",
+      "middle": "01",
+      "middle_name": "方式・用途評価",
+      "minor": "009",
+      "title": "共通再現性・証跡と真正性",
+      "revision": "1",
+      "purpose": "実行時の入力・コード・DB・モデル版、時刻・終了コード・比較条件と信頼できる搬入元を記録する。",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "reference_locator": "公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。",
+      "related_plan_ids": [
+        "TP-A",
+        "TP-B",
+        "TP-C"
+      ],
+      "expectation_basis": "研究上の受入基準案。公式版・用途・閾値未確定につき実行前レビュー必須。",
+      "preconditions": "公開・自作入力、対象版・環境・指標の選定、所有者の実行指示。追加導入・設定変更は事前相談。",
+      "procedure": "提案・未実行。ハッシュは完全性、署名・信頼経路は真正性として別記録。",
+      "expected": "実行時の入力・コード・DB・モデル版、時刻・終了コード・比較条件と信頼できる搬入元を記録する。",
+      "scope": "設計追加・未実行",
+      "spec_difference": "未判定（版固定公式資料・実機結果なし）",
+      "availability": "未判断。構想を実装済み・採用済みと扱わない。",
+      "notes": "実行指示前。数値閾値未定の項目は実行可能な計画として完了扱いしない。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "observation_ids": [],
+      "final_status": "未検証",
+      "selected_observation": null,
+      "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "actual_result": "未実施。実機結果なし。",
+      "history": []
+    },
+    {
+      "id": "TP-D-10-01-010",
+      "plan_id": "TP-D",
+      "major": "10",
+      "major_name": "新規設計の研究課題",
+      "middle": "01",
+      "middle_name": "方式・用途評価",
+      "minor": "010",
+      "title": "方式比較の共通条件・判断",
+      "revision": "1",
+      "purpose": "9評価軸で同一用途・同一条件を比較し対象外とコストを含む利用判断を残す。",
+      "reference_ids": [
+        "REF-PENDING"
+      ],
+      "reference_locator": "公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。",
+      "related_plan_ids": [
+        "TP-A",
+        "TP-B",
+        "TP-C"
+      ],
+      "expectation_basis": "研究上の受入基準案。公式版・用途・閾値未確定につき実行前レビュー必須。",
+      "preconditions": "公開・自作入力、対象版・環境・指標の選定、所有者の実行指示。追加導入・設定変更は事前相談。",
+      "procedure": "提案・未実行。既存製品・汎用基盤・自作方式は研究対象。未導入製品を評価済みとしない。",
+      "expected": "9評価軸で同一用途・同一条件を比較し対象外とコストを含む利用判断を残す。",
+      "scope": "設計追加・未実行",
+      "spec_difference": "未判定（版固定公式資料・実機結果なし）",
+      "availability": "未判断。構想を実装済み・採用済みと扱わない。",
+      "notes": "実行指示前。数値閾値未定の項目は実行可能な計画として完了扱いしない。",
+      "executed_sprints": [],
+      "planned_sprints": [],
+      "observation_ids": [],
+      "final_status": "未検証",
+      "selected_observation": null,
+      "final_reason": "新規の計画設計のみ。実行・測定なし。",
+      "actual_result": "未実施。実機結果なし。",
+      "history": []
+    }
+  ],
+  "summary": [
+    [
+      "TP-A",
+      "SBOM・サプライチェーン管理",
+      37,
+      19,
+      0,
+      18,
+      0,
+      "設計レビュー待ち"
+    ],
+    [
+      "TP-B",
+      "ローカルLLM・SLM",
+      4,
+      0,
+      0,
+      4,
+      0,
+      "設計レビュー待ち"
+    ],
+    [
+      "TP-C",
+      "AIエージェント・連携基盤",
+      3,
+      0,
+      0,
+      3,
+      0,
+      "設計レビュー待ち"
+    ],
+    [
+      "TP-D",
+      "ガバナンス・信頼性・共通検証基盤",
+      6,
+      0,
+      0,
+      6,
+      0,
+      "設計レビュー待ち"
+    ]
+  ],
+  "issues": [
+    {
+      "id": "ISS-01",
+      "title": "正式Schema・完全性・形式比較",
+      "case_ids": [
+        "TP-A-02-02-002",
+        "TP-A-02-03-001",
+        "TP-A-06-03-001"
+      ],
+      "priority": "高",
+      "status": "未解決",
+      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
+      "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
+      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。"
+    },
+    {
+      "id": "ISS-02",
+      "title": "未実行の拒否・CLI例外系",
+      "case_ids": [
+        "TP-A-05-03-006",
+        "TP-A-05-03-007",
+        "TP-A-05-03-008",
+        "TP-A-05-04-001",
+        "TP-A-05-04-002",
+        "TP-A-05-04-003"
+      ],
+      "priority": "高",
+      "status": "未解決",
+      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
+      "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
+      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。"
+    },
+    {
+      "id": "ISS-03",
+      "title": "DB搬入・更新・復帰",
+      "case_ids": [
+        "TP-A-04-03-001",
+        "TP-A-04-03-002",
+        "TP-A-04-03-003"
+      ],
+      "priority": "高",
+      "status": "未解決",
+      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
+      "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
+      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。"
+    },
+    {
+      "id": "ISS-04",
+      "title": "物理遮断条件と観測",
+      "case_ids": [
+        "TP-D-04-04-001"
+      ],
+      "priority": "高",
+      "status": "未解決",
+      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
+      "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
+      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。"
+    },
+    {
+      "id": "ISS-05",
+      "title": "独立正解・優先度",
+      "case_ids": [
+        "TP-A-03-02-002",
+        "TP-A-03-02-003"
+      ],
+      "priority": "中",
+      "status": "未解決",
+      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
+      "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
+      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。"
+    },
+    {
+      "id": "ISS-06",
+      "title": "性能・資源測定",
+      "case_ids": [
+        "TP-A-06-02-001",
+        "TP-A-06-02-002"
+      ],
+      "priority": "中",
+      "status": "未解決",
+      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
+      "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
+      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。"
+    },
+    {
+      "id": "ISS-07",
+      "title": "版固定資料・実行時コード等の証跡不足",
+      "case_ids": [
+        "TP-D-10-01-009"
+      ],
+      "priority": "高",
+      "status": "未解決",
+      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
+      "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
+      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。"
+    },
+    {
+      "id": "ISS-08",
+      "title": "DRIVE正式定義の確認",
+      "case_ids": [],
+      "priority": "高",
+      "status": "解決（定義確認済み）",
+      "reason": "所有者指定の公開ページから正式名称・実践サイクル・V/Eの区別を確認。",
+      "start_condition": "追加実行不要。設計の適用内容は所有者レビュー待ち。",
+      "required_evidence": "参照URL・確認日・該当節・確認時HTMLのSHA-256をdrive_sourceへ保存。"
+    }
+  ],
+  "tips": [
+    {
+      "id": "TIP-01",
+      "case_ids": [
+        "TP-A-04-01-001"
+      ],
+      "kind": "実機で確認した履歴",
+      "cause_type": "環境制約",
+      "cause": "DNSソケット制限により初回DB取得失敗。技術非対応の証明ではない。",
+      "change": "通信許可後に再試行。生成時license指定も省略されたため、全条件同一とは記載しない。",
+      "success_condition": "BのDB取得CLI0と後続scan、DB情報の保存。",
+      "limitation": "外部通信可能な同条件に限定。完全遮断試験やDB搬入復元を代替しない。",
+      "evidence": "../verification/sprint1-test-plan.md#evidence-map"
+    },
+    {
+      "id": "TIP-02",
+      "case_ids": [
+        "TP-A-04-02-001"
+      ],
+      "kind": "限定した観測",
+      "cause_type": "比較条件",
+      "cause": "UUID・時刻が変わりJSON全体は同一にならない。",
+      "change": "5フィールドの組とDBハッシュを比較。",
+      "success_condition": "B/Cの23組とDBハッシュ一致。",
+      "limitation": "CVSS全項目、精度、物理的通信遮断の保証ではない。",
+      "evidence": "../../results/replay-comparison.json"
+    },
+    {
+      "id": "TIP-03",
+      "case_ids": [
+        "TP-A-02-02-002"
+      ],
+      "kind": "実機制約の観察",
+      "cause_type": "入力・環境条件",
+      "cause": "site-packagesがなくライセンス検出skip。推移的依存の正解もない。",
+      "change": "改善・再検証は未実行。必要な公開・自作正解データを別計画で用意する。",
+      "success_condition": "未確認。成功Tipsとして扱わない。",
+      "limitation": "完全なライセンス・依存台帳としては利用未判断。",
+      "evidence": "../verification/sprint1-trivy.md#sbomのjson構造"
+    }
+  ],
+  "references": [
+    {
+      "id": "REF-TRIVY",
+      "url": "https://trivy.dev/docs/latest/supply-chain/sbom/",
+      "section": "生成・SBOMスキャン（既存調査R3）",
+      "version": "当時latest。実機0.77.0の固定本文未確認",
+      "checked_at": "2026-12-26",
+      "local": "../research/01-sbom-basics.md#公式資料"
+    },
+    {
+      "id": "REF-PY",
+      "url": "https://trivy.dev/docs/latest/coverage/language/python/",
+      "section": "requirements固定版と推移的依存（R9）",
+      "version": "当時latest、実機0.77.0",
+      "checked_at": "2026-12-26",
+      "local": "../research/01-sbom-basics.md#公式資料"
+    },
+    {
+      "id": "REF-AIR",
+      "url": "https://trivy.dev/docs/latest/advanced/air-gap/",
+      "section": "DB・資材と通信要件（R10）",
+      "version": "当時latest、DB Schema2",
+      "checked_at": "2026-12-26",
+      "local": "../research/01-sbom-basics.md#公式資料"
+    },
+    {
+      "id": "REF-CLI",
+      "url": "",
+      "section": "fs/sbomの保存CLIヘルプ",
+      "version": "Trivy 0.77.0",
+      "checked_at": "2026-12-26",
+      "local": "../../results/trivy-sbom-help.txt"
+    },
+    {
+      "id": "REF-CDX",
+      "url": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+      "section": "$schema宣言。本文・参照一式・正式検証は未確認",
+      "version": "CycloneDX 1.7",
+      "checked_at": "2026-12-26（出力観察のみ）",
+      "local": "../verification/sprint1-test-plan.md#reference-sources"
+    },
+    {
+      "id": "REF-CVSS",
+      "url": "https://www.first.org/cvss/v4.0/specification-document",
+      "section": "指標・スコアの意味（R5）。採点再計算なし",
+      "version": "CVSS v4.0",
+      "checked_at": "2026-12-26",
+      "local": "../research/01-sbom-basics.md#公式資料"
+    },
+    {
+      "id": "REF-SPDX",
+      "url": "https://spdx.dev/use/specifications/",
+      "section": "仕様一覧（R2）。実機版未選定",
+      "version": "出力対象版未選定",
+      "checked_at": "2026-12-26",
+      "local": "../research/01-sbom-basics.md#公式資料"
+    },
+    {
+      "id": "REF-LOCAL",
+      "url": "",
+      "section": "自作inspect・7単体テスト。公式仕様ではない",
+      "version": "既存研究原本。実行時ソースハッシュ未確保",
+      "checked_at": "2026-12-27（文書整理）",
+      "local": "../../scripts/run_sprint1.py"
+    },
+    {
+      "id": "REF-PENDING",
+      "url": "",
+      "section": "公式URL・該当箇所・対象版の選定が実行前条件",
+      "version": "未選定",
+      "checked_at": "未確認",
+      "local": ""
+    },
+    {
+      "id": "REF-DRIVE",
+      "url": "https://tako-chan0511.github.io/vive-with-gemini/drive.html",
+      "section": "DRIVEを構成する5つの力／DRIVE実践サイクル／VとEをどう使い分けるか",
+      "version": "公開ページ、版番号なし。思想・行動原則の一次資料。技術製品の仕様とは区別",
+      "checked_at": "2026-12-27",
+      "local": "../guide/test-management.md"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "title": "SBOMの自動生成",
+      "case_ids": [
+        "TP-A-02-01-001"
+      ],
+      "decision": "未判断（設計レビュー待ち）"
+    },
+    {
+      "id": "G2",
+      "title": "CycloneDXとSPDXの実機比較",
+      "case_ids": [
+        "TP-A-02-03-001",
+        "TP-A-06-03-001"
+      ],
+      "decision": "未判断（設計レビュー待ち）"
+    },
+    {
+      "id": "G3",
+      "title": "脆弱性の検出と対応優先度",
+      "case_ids": [
+        "TP-A-03-01-001",
+        "TP-A-03-02-002",
+        "TP-A-03-02-003"
+      ],
+      "decision": "未判断（設計レビュー待ち）"
+    },
+    {
+      "id": "G4",
+      "title": "脆弱性DBの搬入・更新・復元",
+      "case_ids": [
+        "TP-A-04-03-001",
+        "TP-A-04-03-002",
+        "TP-A-04-03-003"
+      ],
+      "decision": "未判断（設計レビュー待ち）"
+    },
+    {
+      "id": "G5",
+      "title": "完全閉域想定の再現性",
+      "case_ids": [
+        "TP-A-04-02-001",
+        "TP-D-04-04-001",
+        "TP-D-10-01-009"
+      ],
+      "decision": "未判断（設計レビュー待ち）"
+    },
+    {
+      "id": "G6",
+      "title": "AIエージェント連携に向けたAPI化方式",
+      "case_ids": [
+        "TP-C-10-01-006"
+      ],
+      "decision": "未判断（設計レビュー待ち）"
+    }
+  ],
+  "review_status": "設計レビュー待ち・実行許可なし",
+  "counts": {
+    "total": 50,
+    "合格": 19,
+    "不合格": 0,
+    "未検証": 31,
+    "対象外": 0
+  },
+  "migration": {
+    "old": 41,
+    "migrated": 40,
+    "added": 10
+  }
+}

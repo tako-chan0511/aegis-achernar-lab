@@ -3,8 +3,11 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import io
+import zipfile
 
-from scripts.verify_public import checked_file, normalized_text, safe_relative, scan_text, source_inventory, verify_site
+from scripts.verify_public import checked_file, normalized_text, safe_relative, scan_file, scan_text, source_inventory, verify_site
+from scripts.manage_poc import workbook, SHEET_NAMES
 
 
 class PublicBoundaryTests(unittest.TestCase):
@@ -18,9 +21,33 @@ class PublicBoundaryTests(unittest.TestCase):
                 safe_relative(name)
 
     def test_private_directory_rejected(self):
-        for path in ['.aws/credentials', '.git/config']:
+        for path in ['.aws/credentials', '.git/config', '.exchange/chatgpt/review.md', 'assets/.exchange/review.txt', '.cache/private.json']:
             with self.subTest(path=path), self.assertRaises(ValueError):
                 safe_relative(path)
+
+    def test_compressed_excel_all_cells_are_scanned(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'test.xlsx'
+            path.write_bytes(workbook([(name, [['value'], ['/' + 'home/' + 'dummy/private']]) for name in SHEET_NAMES]))
+            self.assertIn('machine_path', scan_file(path))
+
+    def test_excel_extra_metadata_and_formula_are_rejected(self):
+        blob = workbook([(name, [['value'], ['dummy']]) for name in SHEET_NAMES])
+        for kind in ['metadata', 'formula', 'external']:
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / 'test.xlsx'
+                with zipfile.ZipFile(io.BytesIO(blob)) as source, zipfile.ZipFile(path, 'w') as target:
+                    for name in source.namelist():
+                        value = source.read(name)
+                        if kind == 'formula' and name == 'xl/worksheets/sheet1.xml':
+                            value = value.replace(b'<is>', b'<f>1+1</f><is>', 1)
+                        if kind == 'external' and name == '_rels/.rels':
+                            value = value.replace(b'<Relationship Id=', b'<Relationship TargetMode="External" Id=', 1)
+                        target.writestr(name, value)
+                    if kind == 'metadata':
+                        target.writestr('docProps/core.xml', '<private/>')
+                with self.assertRaises(ValueError):
+                    scan_file(path)
 
     def test_wildcard_is_not_an_allowlist_entry(self):
         with self.assertRaises(ValueError):

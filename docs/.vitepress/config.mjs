@@ -1,5 +1,11 @@
+import { readFileSync } from 'node:fs'
 import { repositoryAssets } from './repository-assets.mjs'
 
+// VitePress 1.6.4の追加拡張子指定。ExcelリンクをHTMLページに変換しない。
+process.env.VITE_EXTRA_EXTENSIONS = [process.env.VITE_EXTRA_EXTENSIONS, 'xlsx'].filter(Boolean).join(',')
+
+const evaluationPlans = JSON.parse(readFileSync(new URL('./components/evaluation-data.json', import.meta.url), 'utf8')).plans
+const planMenu = evaluationPlans.map(p => ({ text: `計画${p.id.slice(-1)}：${p.title}`, link: `/docs/testing/plan-${p.id.slice(-1).toLowerCase()}` }))
 
 export default {
   lang: 'ja-JP',
@@ -9,7 +15,7 @@ export default {
   srcDir: '..',
   base: '/aegis-achernar-lab/',
   outDir: '../site',
-  srcExclude: ['**/node_modules/**', '**/.*/**', 'results/sprint1/**', 'site/**'],
+  srcExclude: ['.exchange/**', '**/node_modules/**', '**/.*/**', 'results/sprint1/**', 'site/**'],
   ignoreDeadLinks: false,
   cleanUrls: false,
   markdown: {
@@ -35,47 +41,48 @@ export default {
   themeConfig: {
     nav: [
       { text: 'ホーム', link: '/' },
-      { text: '技術調査', link: '/docs/research/' },
-      { text: '実機検証', link: '/docs/verification/' },
-      { text: '設計・計画', items: [
-        { text: 'アーキテクチャ', link: '/docs/architecture/' },
-        { text: 'ロードマップ', link: '/docs/architecture/research-roadmap' },
-        { text: '方式比較', link: '/docs/comparison/' }
-      ] },
-      { text: 'Sprint', link: '/docs/sprints/' },
-      { text: '公開方針', link: '/docs/publication' }
+      { text: '総合テスト計画・評価', link: '/docs/testing/' },
+      { text: '技術調査資料', link: '/docs/research/' },
+      { text: 'Sprint活動記録', link: '/docs/sprints/' },
+      { text: '開発環境・検証標準', link: '/docs/guide/' },
+      { text: 'プロジェクト情報', link: '/docs/architecture/' }
     ],
     sidebar: [
-      { text: 'はじめに', items: [
-        { text: 'Wikiトップ', link: '/' },
-        { text: 'プロジェクト概要', link: '/README' },
-        { text: 'プロジェクト方針・名称', link: '/docs/architecture/project-identity' },
-        { text: '共同作業ルール', link: '/AGENTS' },
-        { text: '資料の管理・更新', link: '/docs/guide/documentation' },
-        { text: '公開方針', link: '/docs/publication' },
-        { text: '第三者通知', link: '/docs/third-party-notices' }
+      { text: 'ホーム', link: '/' },
+      { text: '総合テスト計画・評価', link: '/docs/testing/', items: [
+        ...planMenu,
+        { text: '全課題・技術Tips', link: '/docs/testing/issues' },
+        { text: '旧ID・過去判定との対応', link: '/docs/testing/migration' }
       ] },
-      { text: '技術調査', items: [
+      { text: '技術調査資料', collapsed: true, items: [
         { text: '調査資料一覧', link: '/docs/research/' },
-        { text: 'SBOM関連技術の基礎', link: '/docs/research/01-sbom-basics' }
+        { text: 'SBOM関連技術の基礎', link: '/docs/research/01-sbom-basics' },
+        { text: '方式比較の構想', link: '/docs/comparison/' }
       ] },
-      { text: '実機検証', items: [
-        { text: '検証資料一覧', link: '/docs/verification/' },
-        { text: 'Sprint 1：Trivy検証', link: '/docs/verification/sprint1-trivy' },
-        { text: 'Sprint 1：完了報告', link: '/docs/verification/sprint1-report' },
-        { text: 'Wiki構築・検証記録', link: '/docs/verification/vitepress-setup' },
-        { text: 'Project AEGISへの名称変更', link: '/docs/verification/project-aegis-renaming' },
-        { text: '実行証跡の読み方', link: '/results/README' }
-      ] },
-      { text: '設計・計画', items: [
-        { text: 'アーキテクチャ', link: '/docs/architecture/' },
-        { text: '技術調査ロードマップ', link: '/docs/architecture/research-roadmap' },
-        { text: '方式比較', link: '/docs/comparison/' }
-      ] },
-      { text: 'Sprint別の記録', items: [
+      { text: 'Sprint活動記録', collapsed: true, items: [
         { text: 'Sprint一覧', link: '/docs/sprints/' },
         { text: 'Sprint 1：SBOM・Trivy', link: '/docs/sprints/sprint-01' },
-        { text: 'Sprint 2：予定・未着手', link: '/docs/sprints/sprint-02' }
+        { text: 'Sprint 2：予定・未着手', link: '/docs/sprints/sprint-02' },
+        { text: 'Sprintとテスト計画の対応', link: '/docs/testing/sprints' },
+        { text: '実機検証・過去記録一覧', link: '/docs/verification/' },
+        { text: '原本証跡の読み方', link: '/results/README' }
+      ] },
+      { text: '開発環境・検証標準', collapsed: true, items: [
+        { text: 'ガイド一覧', link: '/docs/guide/' },
+        { text: '開発環境・環境記録', link: '/docs/guide/environment-baseline' },
+        { text: 'PoC検証標準', link: '/docs/guide/poc-verification' },
+        { text: 'Excel・Wiki共通管理', link: '/docs/guide/test-management' },
+        { text: '検証テンプレート', link: '/docs/guide/templates/' },
+        { text: 'Wikiの起動・更新', link: '/docs/guide/documentation' },
+        { text: '情報設計・整合検査・導線レビュー', link: '/docs/guide/wiki-usability-review' }
+      ] },
+      { text: 'プロジェクト情報', collapsed: true, items: [
+        { text: 'プロジェクト概要', link: '/README' },
+        { text: '研究方針・正式名称', link: '/docs/architecture/project-identity' },
+        { text: 'ロードマップ', link: '/docs/architecture/research-roadmap' },
+        { text: '設計・計画一覧', link: '/docs/architecture/' },
+        { text: '共同作業ルール', link: '/AGENTS' },
+        { text: '従来のホーム案内（履歴）', link: '/docs/guide/wiki-home-history' }
       ] }
     ],
     search: {

@@ -7,6 +7,7 @@ Project AEGISの研究資料を管理するWikiです。現在の初期PoCはAch
 
 確認済み環境はNode.js 20.20.0、npm 11.8.0、VitePress 1.6.4です。
 このプロジェクトのNode.js要件は`package.json`に定義し、依存関係は`package-lock.json`で固定します。
+OS・ツール版等の保存記録の読み方は[環境記録（Environment Baseline）](./environment-baseline.md)を参照してください。Sprint 1の環境原本と、Wiki構築時のNode.js・npmの別記録を区別します。
 既知脆弱性への対応として、Viteは`overrides`で6.4.6へ固定しています。この組合せの実機確認と理由は[構築記録](../verification/vitepress-setup.md)を参照してください。
 
 プロジェクトルートで実行します。
@@ -44,6 +45,8 @@ npm run docs:preview
 資料本文では相対リンクと`.md`を使い、GitHub等のMarkdown閲覧との整合を保ちます。
 
 ## 資料とSprintの追加
+
+PoC検証を計画するときは[PoC検証標準](./poc-verification.md)に従い、[計画書・項目一覧・結果報告書のテンプレート](./templates/index.md)を使用します。[Sprint 1の事後整理](../verification/sprint1-test-plan.md)を記入例とし、事前計画と事後整理を区別してください。
 
 1. `docs/research/`、`docs/verification/`、`docs/architecture/`、`docs/comparison/`の適切な場所にMarkdownを追加する。
 2. 検証資料には目的、仮説、環境、手順・コマンド、終了コード、実行結果、考察、残課題を記録する。
@@ -98,3 +101,5 @@ python3 scripts/check-docs-browser.py
 ブラウザー検査等で証跡を更新した場合、最後に`npm run docs:build`を再実行し、サイトの配信内容を最新の元ファイルへそろえます。
 
 [構築時のバージョン選定・実機検証記録](../verification/vitepress-setup.md)
+
+現在の技術評価は[Sprint非依存の総合PoCテスト管理](./test-management.md)を使用します。旧Sprint 1の事後整理・証跡は履歴として保全し、現在の判定と実施Sprintを分けます。

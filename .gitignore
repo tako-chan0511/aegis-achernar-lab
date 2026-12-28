@@ -9,6 +9,7 @@
 *.key
 # キャッシュ・依存環境
 .cache/
+/.exchange/
 .venv/
 venv/
 __pycache__/

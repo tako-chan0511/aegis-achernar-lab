@@ -9,9 +9,10 @@
     "npm": ">=10"
   },
   "scripts": {
-    "docs:dev": "vitepress dev docs --host 127.0.0.1",
-    "docs:build": "vitepress build docs && npm run docs:check && python3 scripts/verify_public.py --seal-site",
-    "docs:check": "node scripts/check-links.mjs",
+    "docs:dev": "python3 -B scripts/manage_poc.py --check && vitepress dev docs --host 127.0.0.1",
+    "docs:build": "python3 -B scripts/manage_poc.py --check && vitepress build docs && npm run docs:check && python3 -B scripts/verify_public.py --seal-site",
+    "docs:check": "node scripts/check-links.mjs && python3 -B scripts/check_poc_consistency.py --built",
+    "poc:refresh": "python3 -B scripts/manage_poc.py --refresh",
     "docs:preview": "python3 -B scripts/preview_docs.py",
     "test": "python3 -B -m unittest discover -s tests -v",
     "public:check": "python3 -B scripts/verify_public.py"

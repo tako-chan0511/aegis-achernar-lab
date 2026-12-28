@@ -6,10 +6,12 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import sys
+import zipfile
+import xml.etree.ElementTree as ET
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-BLOCKED_PARTS = {'.git', '.aws', '.ssh', '.codex', '.agents', 'private', 'reviews'}
+BLOCKED_PARTS = {'.git', '.aws', '.ssh', '.codex', '.agents', '.exchange', '.cache', 'private', 'reviews'}
 TEXT_EXTENSIONS = {'.md', '.json', '.py', '.mjs', '.js', '.css', '.html', '.txt', '.xml'}
 SECRET_PATTERNS = {
     'cloud_access_key': r'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b',
@@ -60,6 +62,28 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def scan_file(path):
+    if path.suffix != '.xlsx':
+        return scan_text(path.read_text())
+    # 圧縮バイト列だけでは判定しない。非表示列を含む全セル・全XMLを検査する。
+    expected = {'[Content_Types].xml', '_rels/.rels', 'xl/_rels/workbook.xml.rels',
+                'xl/workbook.xml', 'xl/styles.xml',
+                *{f'xl/worksheets/sheet{i}.xml' for i in range(1, 4)}}
+    findings = []
+    with zipfile.ZipFile(path) as archive:
+        if set(archive.namelist()) != expected or len(archive.infolist()) != len(expected):
+            raise ValueError('Unexpected workbook member or metadata')
+        for member in archive.infolist():
+            if member.file_size > 10_000_000:
+                raise ValueError('Oversized workbook member')
+            text = archive.read(member).decode('utf-8')
+            findings.extend(scan_text(text))
+            for element in ET.fromstring(text).iter():
+                if element.tag.rsplit('}', 1)[-1] in {'f', 'externalLink', 'hyperlink'} or element.get('TargetMode') == 'External':
+                    raise ValueError('Active or external workbook content')
+    return sorted(set(findings))
+
+
 def source_inventory(root):
     text = checked_file(root, 'PUBLIC_FILES.json').read_text()
     if scan_text(text):
@@ -74,7 +98,7 @@ def source_inventory(root):
         file = checked_file(root, name)
         if digest(file) != entry['sha256']:
             raise ValueError('Allowlist content mismatch')
-        if scan_text(file.read_text()):
+        if scan_file(file):
             raise ValueError('Sensitive text found in source')
     actual = set()
     for file in root.rglob('*'):
@@ -118,7 +142,7 @@ def verify_site(root, inventory):
             raise ValueError('Unexpected site asset')
         if name in static and digest(file) != static[name]:
             raise ValueError('Static asset differs from approved source')
-        if scan_text(file.read_text()):
+        if scan_file(file):
             raise ValueError('Sensitive text found in built asset')
         hashes['site/' + name] = digest(file)
         count += 1

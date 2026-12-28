@@ -44,6 +44,14 @@ AI×アジャイルで小さな検証を反復する。公式文書・公式GitH
 
 追加ツール導入・システム設定変更は事前相談。Sprint 1ではDocker、Dify、Ollama、vLLM、ONNX Runtime、OPA、OpenShift AI、GPU環境を導入しない。
 
+### 環境記録（Environment Baseline）について
+
+環境記録は「どのOS・ツール版・資源条件で試した結果なのか」を後から説明し、再現や比較の基準にする記録です。結果と一緒に残すことで、ローカル環境と閉域網環境の違い、設定や版の違いによる影響を切り分けやすくなります。
+
+既存の[環境JSON](results/environment.json)には、2026-12-26 17:10:48 JSTの記録日時と、9件のコマンド・終了コード・出力が残っています。Sprint 1の構築後の再確認であり、個別の作成者や専用の生成プログラムは原本に記録されていません。研究原本と、識別情報を加工した公開用コピーは別の記録として扱います。
+
+[環境記録の詳しい読み方・来歴・比較方法・今後の収集方式案](docs/guide/environment-baseline.md)を参照してください。再利用可能な専用収集器は検索範囲では見つからず、今回は新規スクリプトの設計を提案するまでとしています。
+
 ## ディレクトリ構成
 
 ```text
@@ -92,6 +100,9 @@ Project AEGIS-poc/
 Sprint 1: 基本構成と共同作業ルールを整備し、8用語を[公式資料に基づき整理](docs/research/01-sbom-basics.md)。
 Trivy 0.77.0でCycloneDX 1.7の生成と、SBOMからの脆弱性23件（HIGH 8、MEDIUM 15）の検出に成功した。
 詳細、完了条件、再実行結果は[実機検証記録](docs/verification/sprint1-trivy.md)、[完了報告](docs/verification/sprint1-report.md)を参照。
+
+2026-12-27に、既存原本を変更せず[Sprint 1のテスト計画・項目・結果を事後整理](docs/verification/sprint1-test-plan.md)した。今回は文書の体系化・計画レビューまでとし、追加実行はしていない。
+今後は[PoC検証標準](docs/guide/poc-verification.md)と[3文書のテンプレート](docs/guide/templates/index.md)を使用する。
 
 次回は[Sprint 2：CycloneDX・SPDX・依存関係管理の実機検証](docs/sprints/sprint-02.md)を予定（未着手）。実機検証は次回の依頼で開始する。
 Achernar全体の[完了条件](docs/architecture/research-roadmap.md#achernar-completion)、今後のPoC・方式比較の[共通評価軸と研究活動の役割分担](docs/architecture/project-identity.md#共通評価軸)を追記した。
@@ -152,6 +163,15 @@ npm run docs:preview
 詳しい[起動・資料管理・Sprint追加手順](docs/guide/documentation.md)と[Wiki構築・検証記録](docs/verification/vitepress-setup.md)を参照。
 公開用Wikiは、研究環境から許可したファイルだけを別ディレクトリへ生成し、GitHub Pagesへ配信する。研究環境の公開は行わない。
 
+## AI間の資料受け渡し
+
+`.exchange/`は参考資料・レビューの受け渡し専用です。`chatgpt/`はChatGPTとの設計・Excel、`gemini/`は第三者レビュー、`notebooklm/`は公式資料の調査・分析に使います。運用詳細はローカルの`.exchange/README.md`を参照してください。各AIサービスとの自動同期機能はありません。
+
+- Windowsエクスプローラーでは、WSLのプロジェクトルートで `wslpath -w "$PWD/.exchange"` が表示するパスをアドレス欄へ貼り付けます。WSLからは `explorer.exe .exchange` でも開けます。
+- VSCodeでは`.exchange/`を展開し、Codexには`.exchange/chatgpt/ファイル名.xlsx`等の相対パスを指定します。
+- 受領ファイルは参考資料として保持します。正式な計画・項目・結果・判定・Tipsは既存の`management/poc/achernar.json`だけへ、依頼された範囲で反映し、Wiki・正式Excelを再生成・検査します。AIごとに独立した台帳を作りません。
+- `.exchange/`はGit管理・Wiki・GitHub Pagesの対象外です。強制追加、Allowlistへの収録、公開ディレクトリへのコピー・リンクを行いません。初期設計Excelは旧`.cache/chatgpt-review/`から`.exchange/chatgpt/`へ内容を変えず移行しました。
+
 ## 公開WikiとSprint完了時の更新
 
 - 公開Wiki：https://tako-chan0511.github.io/aegis-achernar-lab/
@@ -177,6 +197,10 @@ npm run docs:preview
 公開用環境のbaseは`/aegis-achernar-lab/`。公開用ローカルプレビューは`http://127.0.0.1:4173/aegis-achernar-lab/`、開発サーバーは`http://127.0.0.1:5173/aegis-achernar-lab/`を使う。
 
 自作コードはMIT、独自技術資料・検証データはCC BY 4.0、権利者表示はtako-chan0511。第三者資材は既存条件を維持し、適用範囲と条文は公開用環境のRIGHTS.mdとLICENSE.mdに記載する。
+
+現在の技術評価は[Sprint非依存の総合PoCテスト管理](docs/testing/index.md)を使用します。旧Sprint 1の事後整理・証跡は履歴として保全し、現在の判定と実施Sprintを分けます。
+
+正式Excelは総合・個別テスト計画／テスト項目・評価結果／技術課題・制約・Tipsの3シートです。既存の`management/poc/achernar.json`を更新した後は`npm run poc:refresh`でWiki・正式Excelの生成、ビルド、全出力の突合まで実行します。別の管理台帳を作成せず、初期の参考Excel・原本証跡は保持します。
 
 ## 公開用Wikiについて
 
