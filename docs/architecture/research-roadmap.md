@@ -30,13 +30,13 @@
 - 完全閉域環境を想定した再現性の確認
 - AIエージェント連携に向けたAPI化方式の整理
 
-Sprint 1ではSBOM生成と脆弱性検出を実機で確認しました。残る比較・優先度整理・DB運用・完全閉域での再現性・API化方式は未検証です。
+Sprint 1ではSBOM生成と脆弱性検出を実機で確認しました。その後Sprint 2で形式比較、Sprint 3で同一WSL2専用キャッシュのDB運用8ケースを限定確認しました。優先度判断・別端末・完全閉域・API化方式は未検証です。
 更新抑止オプションを使った再実行と、ネットワークを物理的に遮断した検証は区別します。既存の結果は[Sprint 1](../sprints/sprint-01.md)を参照してください。
 
 ## 次回Sprint
 
-Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](../verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。次Sprintは計画案のレビュー待ちで実作業は未着手です。
-実機検証は未着手で、計画レビューと明示的な実行指示の後に開始します。Achernar全体の完了条件と他計画の対象範囲は変更していません。
+Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](../verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。実際のSprint 3はG4・ISS-03として正常系3・異常系5を実測済みで、所有者承認により正式Done（G4限定達成・ISS-03限定解決）です。次Sprintには未着手です。
+Sprint 3の限定検証結果と、Achernar全体・完全閉域の完了は区別します。追加実行・次Sprint・公開は未承認です。
 
 ## 技術調査テーマ
 
@@ -64,4 +64,6 @@ Sprint 2は、承認された固定6依存を専用venvへ導入し、pip check�
 今後のPoCと方式比較には、研究方針で定めた[共通評価軸](./project-identity.md#共通評価軸)を使用する。検証対象外の評価軸と未検証項目は明記する。
 導入済みでない製品の評価は、公式資料の確認と、承認された範囲での実機検証を分ける。
 
-Sprint 2は所有者承認によりDoneです。限定条件、Product Backlog、Retrospectiveと次Sprintのレビュー待ち計画案は[検証報告](../verification/sprint2-report.md)を参照してください。
+Sprint 2は所有者承認によりDoneです。限定条件、Product Backlog、Retrospectiveと当時の次Sprint参考案（現行Sprint 3には未採用）は[検証報告](../verification/sprint2-report.md)を参照してください。
+
+Sprint 3はG4・ISS-03の正常系3・異常系5を実測し、[検証報告書](../verification/sprint3-report.md)へ反映しました。同一WSL2専用キャッシュでの限定達成を所有者が承認し、正式Doneです。未検証事項はProduct Backlogへ引継ぎます。

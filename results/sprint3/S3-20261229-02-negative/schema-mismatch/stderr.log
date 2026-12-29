@@ -1,0 +1,2 @@
+2026-12-29T12:32:17+09:00	ERROR	The local DB has an old schema version which is not supported by the current version of Trivy CLI. DB needs to be updated.
+2026-12-29T12:32:17+09:00	FATAL	Fatal error	run error: init error: DB error: database error: validate error: --skip-db-update cannot be specified with the old DB schema. Local DB: 1, Expected: 2

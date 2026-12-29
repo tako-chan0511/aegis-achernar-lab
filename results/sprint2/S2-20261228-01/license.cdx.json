@@ -22,7 +22,7 @@
     "component": {
       "bom-ref": "c03f3d99-db5c-4fa7-a706-91f6d7da8c8c",
       "type": "application",
-      "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/license",
+      "name": "${PROJECT_ROOT}/samples/sprint2/license",
       "properties": [
         {
           "name": "aquasecurity:trivy:SchemaVersion",

@@ -1,0 +1,436 @@
+{
+  "sprint": "Sprint 3",
+  "plan_id": "TP-A",
+  "theme": "G4・ISS-03：脆弱性DBの搬入・更新・復元",
+  "prepared_at": "2026-12-28",
+  "status": "実行準備中（正常系3＋異常系5＝計8ケースの条件確定・未実行）",
+  "execution_authorized": false,
+  "expectations_adopted": false,
+  "goal": "Trivy 0.77.0とSprint 1の保存SBOMを固定し、専用キャッシュにおけるDB搬入の完全性と照合、異なる世代への更新差分、旧DBと更新前結果への復元、欠落・破損資材の拒否を証跡で説明できる状態を目指す。G4の達成判断は検証と所有者レビュー後に行う。",
+  "case_ids": [
+    "TP-A-04-03-001",
+    "TP-A-04-03-002",
+    "TP-A-04-03-003"
+  ],
+  "supporting_case_ids": [],
+  "expectation_policy": "所有者の訂正に基づき、正常系A1・B・A2の3ケースと、TP-A-04-03-001の異常系5ケースを準備計画として確定する。8ケースは既存3テストID内のシナリオであり、新規テストIDや判定件数を追加しない。既存の期待値本文・改訂1・未検証判定・選択観察・実行履歴は維持し、今回の反映を実行承認としない。",
+  "scope": "G4・ISS-03の対象3 ID。保存済みの旧DB A・新DB Bを基準資材とし、同一WSL2内の専用作業キャッシュでA1→B→A2を照合する計画。資材のコピー・取得成功と、脆弱性照合・更新・復元の合格を区別する。今回は保存記録の計画反映のみ。実機照合・追加調査・DB再取得・異常資材作成・環境変更・公開は行わない。物理遮断・別端末・署名真正性・SBOM再生成・任意入力精度は対象外。",
+  "versions": "Trivy 0.77.0（既存確認済み版）、Sprint 1保存CycloneDX 1.7 SBOM、旧DB Aと新DB Bはmetadata Version 2。DBパス・SHA-256・metadataは資材表で固定。Schema番号の一致だけでTrivyの読取り互換性・照合成功を確認済みとしない。",
+  "environment": {
+    "checked_at": "2026-12-29（保存済み準備記録の反映。今回の環境再検証なし）",
+    "finding": "旧DBコピーと元DBハッシュ一致、新DBのmirror取得成功は既存準備記録で確認。GHCRでの5分タイムアウトと15分指定時のPROTOCOL_ERRORは失敗履歴として保全。今回、Trivy照合は実行しない。",
+    "os": "WSL2（既存研究環境を想定。搬入先は専用キャッシュで模擬）",
+    "available": "Trivy 0.77.0の既存確認記録と保存SBOMを使用。新旧DB実体は専用キャッシュに準備済み。",
+    "limitation": "新旧DBをTrivyが読み取れるか、A→B→Aの照合差分・復元一致、異常系拒否は未検証。",
+    "decision": "DB資材と正常系3・異常系5の条件は計画固定済み。照合・拒否動作・読取り互換性は未検証。",
+    "approval": "旧DBコピー・新DB取得は個別承認済み。今回の指示は計画への反映のみ。照合・異常系実行・追加導入・環境設定変更・公開は未承認。"
+  },
+  "inputs": [
+    {
+      "id": "S3-SBOM",
+      "title": "Sprint 1の保存SBOM（読取り専用）",
+      "design": "results/sprint1/20261226T080728.845966Z/sbom.cdx.json を固定入力とする。計画作成時SHA-256: fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad。原本を上書きせず実行用コピーを用いる。",
+      "oracle": "全工程で同一SBOMハッシュを維持。更新前の旧DB照合結果を復元時の独立した比較基準として保全する。Sprint 1の23件を別世代DBの期待件数として固定しない。",
+      "readiness": "既存ファイルを指定し指紋を記録。実行用コピー作成・PoC実行は未実施。"
+    },
+    {
+      "id": "S3-OLD",
+      "title": "旧DBの搬入資材と更新前ベースライン",
+      "design": "A：固定済み資材表のDB本体とmetadataを一組で使用する。基準キャッシュは読取り専用で保全し、実行承認後に専用作業キャッシュへコピーする。",
+      "oracle": "読取り専用の旧DB資材マニフェストと、そのDBによる固定SBOM照合生JSON／正規化結果を正解とする。DB実体がない場合は開始不可とし、未保全DBを推測で再構成しない。",
+      "readiness": "専用資材のパス・DB SHA-256・metadata SHA-256・metadata内容を保存記録から固定。新たな照合・互換性確認は未実行。"
+    },
+    {
+      "id": "S3-NEW",
+      "title": "異なる更新世代の新DB",
+      "design": "B：固定済み資材表のDB本体とmetadataを一組で使用する。基準キャッシュは読取り専用で保全し、実行承認後に専用作業キャッシュへコピーする。",
+      "oracle": "同じSBOM・同じTrivy・同じ照合条件で旧／新DBを比較する。差分が0でも、DB世代が異なることと比較の完全性を確認できれば更新差分確認として成立する。",
+      "readiness": "専用資材のパス・DB SHA-256・metadata SHA-256・metadata内容を保存記録から固定。新たな照合・互換性確認は未実行。"
+    },
+    {
+      "id": "S3-NEG",
+      "title": "専用コピーによる異常系5ケース",
+      "design": "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。 5条件は異常系ケース表に固定。今回はコピー・欠落・改変の作成を行わない。",
+      "oracle": "所有者指定の拒否層で採点する。DB本体欠落・metadata欠落・不正JSON・Schema不一致はTrivyエラー、DB本体破損はSHA-256検査で拒否しTrivy未起動。補助検査の拒否とCLIエラーを混同しない。",
+      "readiness": "5ケースの入力条件・拒否層は確定。資材作成・実機検証は未実施。"
+    }
+  ],
+  "command_templates": [
+    "以下は未実行の固定照合条件。基準資材A=old-cache、B=download-cacheは読取り専用。同じ専用active-cacheだけをA1→B→A2に切替え、各段階のRUN_DIRは別にする。既存 .cache/trivy とSprint 1原本は変更しない。",
+    "照合コマンド（未実行）：trivy --config '' --cache-dir \"$SPRINT3_CACHE\" --timeout 5m sbom --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --scanners vuln --ignorefile '' --exit-code 0 --format json --output \"$RUN_DIR/scan.json\" \"$FIXED_SBOM\"",
+    "新DBの取得は準備段階で完了。保存引数：trivy --config '' --cache-dir \"$DOWNLOAD_CACHE\" --timeout 15m image --disable-telemetry --skip-version-check --db-repository mirror.gcr.io/aquasec/trivy-db:2 --download-db-only。これは照合の実績ではない。今回は再取得しない。",
+    "比較キーはTarget・Class・Typeと、各脆弱性のVulnerabilityID・PkgName・InstalledVersion・FixedVersion・Status・Severity・SeveritySource・CVSS・VendorSeverity。キーの欠落と空値を区別し、部品／脆弱性を安定ソートする。実行日時・出力先等の実行固有値だけを比較除外一覧へ明示し、生JSONは省略せず保存する。正規化規則と版を実行前に固定する。",
+    "比較規則の固定：対象ResultsをTarget・Class・Typeで区分し、VulnerabilityID・PkgName・InstalledVersionで安定ソートする。前項の比較対象フィールドは全て保持し、欠落／null／空文字／空配列を区別する。実行固有のレポート生成日時・metadataのTimestampだけを比較対象外にし、除外値一覧と生JSONは保存する。対象外フィールドは別一覧に残し、未定義の差異を自動的に無視しない。DB情報は照合結果とは別に全フィールドを比較する。検証用比較器・規則の実装版とハッシュを実行前に固定する。",
+    "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。",
+    "異常系5ケースは全てTP-A-04-03-001のシナリオ。正常系3ケースと合わせて計8であり、8件の新規テストIDは発行しない。"
+  ],
+  "start_gates": [
+    "資材A/Bと固定SBOMは保存記録から計画に登録済み。実行直前に実体・全ハッシュ・Trivy 0.77.0を確認し、差があれば停止する。",
+    "正常系A1→B→A2の固定コマンド・同一作業キャッシュ・比較規則・段階別証跡保存と、異常系5ケースの入力・拒否層を確定済み条件に照らしてレビューする。",
+    "正常／異常の資材作成・比較器の実装版を固定し、所有者の明示的な照合実行指示を得る。既存参照に版固定本文未確認があれば公式適合は未判定とする。今回の追加調査は行わない。",
+    "基準資材・既存キャッシュの不変、専用作業域の境界、失敗時停止と安全な復元手順を確認する。追加導入・設定変更・公開は別途指示が必要。"
+  ],
+  "completion_criteria": [
+    "対象3テストIDに属する正常系3ケースと、TP-A-04-03-001の異常系5ケース（計8）を個別に記録・評価する。シナリオ件数と既存50テストの項目数を混同せず、未達・証拠不足は保持する。",
+    "搬入先DBの完全一致と照合成功、新旧DBと照合差分、旧DB復元後のDBハッシュと更新前の正規化照合結果の一致を確認する。",
+    "異常系の前4ケースはTrivy CLIの非ゼロエラー、DB本体破損はSHA-256検査の非ゼロ拒否とTrivy未起動を証跡化する。全ケースで専用コピーを使用し、DB自動更新・取得禁止と元資材の不変を確認する。補助検査とCLI拒否を相互に読み替えない。",
+    "results/sprint3/<RUN_ID>/へ版・資材一覧・入出力ハッシュ・実行コマンド／cwd／子プロセス環境・開始／終了日時・工程／全体終了コード・stdout／stderr・DB metadata・生JSON・比較規則・差分・原因分析を保存する。",
+    "正本・Wiki・既存3シートExcelへ同じIDで結果と履歴を反映する。個別合否とSprint Goal／G4の所有者判断を分離し、未検証のG5・真正性・任意入力へ一般化しない。"
+  ],
+  "drive_application": {
+    "D": "G4・ISS-03と3 IDを固定し、旧DB→搬入→更新→復元・拒否という仮説と比較条件を定める。",
+    "I": "承認後にハッシュ・コマンド記録・安定ソート比較を専用領域で自動化する計画。今回は実装しない。",
+    "V": "将来の実行で搬入一致・新旧差分・復元一致・異常拒否の観測値を別々に保存する。",
+    "E": "差異をDB世代・入力／条件・互換性・環境・比較器の不備に分け、事実と原因推定を区別する。",
+    "R": "未達時は原因・変更・成功条件を明記し、承認された範囲で同一期待条件の履歴を追記する。期待値を結果に合わせて無断変更しない。"
+  },
+  "evaluation_axes": {
+    "機能性": "搬入001、更新002、復元003と各異常系を評価する計画。",
+    "精度": "固定SBOMに対する新旧差分と復元一致を評価。一般的な偽陽性／偽陰性率は対象外。",
+    "性能": "対象外：性能閾値・ベンチマークを定めない。日時は来歴として保存し、必要になった段階で別計画とする。",
+    "リソース": "対象外：CPU／メモリ／GPUの負荷測定は含めない。開始前の空き容量は運用条件として確認する。",
+    "セキュリティ": "欠落・破損資材の拒否、原本保全、秘密情報非混入を対象とする。SHA-256は完全性確認で、電子署名による真正性は対象外。",
+    "閉域網適合性": "専用キャッシュと更新抑止条件を評価。物理的通信遮断・別端末は対象外でG5達成に流用しない。",
+    "拡張性": "DB世代の互換条件を記録。異なるTrivy版・DB Schema・全入力への一般化は対象外。",
+    "運用性": "資材の固定・安全な切替・失敗時停止・ロールバックを対象とする。",
+    "再現性": "001／003のDBと固定SBOMのハッシュ、更新前後と復元後の生JSON／正規化結果・比較器の版を保存する。"
+  },
+  "preparation_checks": "2026-12-29：旧DB Aは専用コピーと元DBの一致を保存記録で確認、新DB Bはmirror.gcr.ioからtimeout 15mの1回取得成功（CLI 0）。新旧のDB本体SHA-256・metadata SHA-256・metadata内容を資材表へ固定した。GHCRの失敗2回は準備記録として保持。今回実行したのは管理データ更新と生成物整合性確認だけで、DB照合・異常系・追加調査・再取得・公開は行っていない。所有者の訂正に基づき、A1→B→A2の正常系3とTP-A-04-03-001の異常系5（計8）の入力・拒否層・専用コピー・DB自動更新禁止を確定した。個別3項目・G4・Sprint Goalは未判定のまま。",
+  "targets": [
+    {
+      "topic": "db-import",
+      "title": "DB搬入：ハッシュ一致・照合・異常拒否",
+      "case_id": "TP-A-04-03-001",
+      "priority": "P0",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI",
+        "REF-AIR"
+      ],
+      "input_ids": [
+        "S3-SBOM",
+        "S3-OLD",
+        "S3-NEG"
+      ],
+      "tools": "Trivy 0.77.0、既存Python標準ライブラリの補助処理（未実装）。固定SBOM、DB本体／metadata／マニフェスト、実行ログ。",
+      "steps": [
+        "基準資材Aと固定SBOMのハッシュを確認する。原本・準備用old-cache・download-cacheは変更しない。",
+        "空の専用active-cache/dbへAのDB本体とmetadataをコピーし、両SHA-256一致を確認して固定コマンドで照合する。",
+        "A1の生JSON・終了コード・ログ・DB情報・正規化結果とそのハッシュを保存し、A2の比較基準として保全する。",
+        "正常系A1とは別の専用コピーで異常系5ケースを実施する計画。前4ケースはTrivyエラー、DB本体破損はSHA-256検査による拒否を確認する。",
+        "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。",
+        "trivy.db欠落：専用コピー内のdb/trivy.dbだけを除去し、正常なmetadata.jsonは保持する。 Trivy CLIを起動し、欠落DBに対する非ゼロ終了とエラーを保存する。",
+        "metadata.json欠落：専用コピー内のdb/metadata.jsonだけを除去し、正常なtrivy.dbは保持する。 Trivy CLIを起動し、metadata欠落に対する非ゼロ終了とエラーを保存する。",
+        "metadata.json不正JSON：専用コピー内のmetadata.jsonを単一の開き波括弧「{」のみの不正JSONへ置き換える。DB本体は正常なまま保持する。 Trivy CLIを起動し、JSON読取りに対する非ゼロ終了とエラーを保存する。",
+        "DBスキーマ不一致：専用コピー内のmetadata.jsonのVersionだけを正常値2から1へ変更する。他のmetadataフィールドとDB本体は保持する。 Trivy CLIを起動し、対象Schemaと異なるVersionに対する非ゼロ終了とエラーを保存する。",
+        "trivy.db破損：専用コピー内のtrivy.dbの先頭1バイトだけを反転する。metadata.jsonは正常なまま保持する。 正常資材AのDB本体SHA-256と比較し、不一致をSHA-256検査で非ゼロ拒否する。Trivy CLIは起動しない。"
+      ],
+      "acceptance": [
+        "資材AのDB本体・metadataのSHA-256一致、照合CLI終了0、正規化処理が成功。",
+        "A1は今回新たに測定する基準。Sprint 1の件数23を一般的な正解件数とせず、CLI 0を脆弱性なしと判断しない。",
+        "正常系A1と異常系5ケースを各々独立に確認する。期待するエラーを確認した負のテストは合格になり得るが、終了コード0や別工程の拒否を期待達成にしない。",
+        "trivy.db欠落：Trivyエラー。Trivy CLIを起動し、欠落DBに対する非ゼロ終了とエラーを保存する。",
+        "metadata.json欠落：Trivyエラー。Trivy CLIを起動し、metadata欠落に対する非ゼロ終了とエラーを保存する。",
+        "metadata.json不正JSON：Trivyエラー。Trivy CLIを起動し、JSON読取りに対する非ゼロ終了とエラーを保存する。",
+        "DBスキーマ不一致：Trivyエラー。Trivy CLIを起動し、対象Schemaと異なるVersionに対する非ゼロ終了とエラーを保存する。",
+        "trivy.db破損：SHA-256検査で拒否。正常資材AのDB本体SHA-256と比較し、不一致をSHA-256検査で非ゼロ拒否する。Trivy CLIは起動しない。"
+      ],
+      "start_condition": "正常系3・異常系5の計8ケースの条件は登録済み。資材表・専用コピー・比較器の実装版を実行前に固定し、所有者の明示実行指示後に開始する。今回、DB再取得・資材変更・照合は行わない。"
+    },
+    {
+      "topic": "db-update",
+      "title": "DB更新：新旧照合差分",
+      "case_id": "TP-A-04-03-002",
+      "priority": "P0",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI",
+        "REF-AIR"
+      ],
+      "input_ids": [
+        "S3-SBOM",
+        "S3-OLD",
+        "S3-NEW"
+      ],
+      "tools": "Trivy 0.77.0、既存Python標準ライブラリの補助処理（未実装）。固定SBOM、DB本体／metadata／マニフェスト、実行ログ。",
+      "steps": [
+        "A1の生JSON・正規化結果と、基準資材Aを保全する。",
+        "Bの存在・両ファイルのハッシュ・metadata Versionを検査してから、停止中の同じactive-cache/dbだけをB一式に置き換える。旧DBを混在させない。",
+        "同一Trivy・同一SBOM・同一オプションで照合し、A1→Bの追加・削除・属性変更・件数とDB世代差を保存する。",
+        "この項目の採点対象は正常系工程。異常系5ケースはTP-A-04-03-001へ関連付け、重複集計しない。"
+      ],
+      "acceptance": [
+        "BのDB本体・metadata SHA-256一致、照合CLI終了0。DB世代と本体ハッシュがAと異なることを確認する。",
+        "新旧の照合差分0も有効な観測。差分が必ず発生することは合格条件にしない。差分理由の不明点は未確定とする。"
+      ],
+      "start_condition": "正常系3・異常系5の計8ケースの条件は登録済み。資材表・専用コピー・比較器の実装版を実行前に固定し、所有者の明示実行指示後に開始する。今回、DB再取得・資材変更・照合は行わない。"
+    },
+    {
+      "topic": "db-restore",
+      "title": "旧DB復元：ハッシュ・更新前照合一致",
+      "case_id": "TP-A-04-03-003",
+      "priority": "P0",
+      "reference_ids": [
+        "REF-TRIVY",
+        "REF-CLI",
+        "REF-AIR"
+      ],
+      "input_ids": [
+        "S3-SBOM",
+        "S3-OLD",
+        "S3-NEW"
+      ],
+      "tools": "Trivy 0.77.0、既存Python標準ライブラリの補助処理（未実装）。固定SBOM、DB本体／metadata／マニフェスト、実行ログ。",
+      "steps": [
+        "Bの生JSON・正規化結果と基準資材Aを保全する。",
+        "停止中の同じactive-cache/dbからB一式を除去し、基準資材AのDB本体とmetadataを再配置する。新旧を混在させない。",
+        "A2のDB本体・metadataと固定SBOMのハッシュを確認し、同一条件で照合する。",
+        "A1とA2の正規化結果ハッシュ・全比較対象を照合し、差分0を確認する。",
+        "この項目の採点対象は正常系工程。異常系5ケースはTP-A-04-03-001へ関連付け、重複集計しない。"
+      ],
+      "acceptance": [
+        "旧DB本体・metadata・SBOMのハッシュがA1と一致し、照合CLI終了0。",
+        "A1=A2の正規化結果完全一致。生JSONの実行固有値によるバイト差と検出内容の一致は分けて保存する。"
+      ],
+      "start_condition": "正常系3・異常系5の計8ケースの条件は登録済み。資材表・専用コピー・比較器の実装版を実行前に固定し、所有者の明示実行指示後に開始する。今回、DB再取得・資材変更・照合は行わない。"
+    }
+  ],
+  "database_assets": [
+    {
+      "id": "A",
+      "title": "旧DB",
+      "input_id": "S3-OLD",
+      "cache_path": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/old-cache",
+      "db_path": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/old-cache/db/trivy.db",
+      "db_sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+      "db_bytes": 1996828672,
+      "metadata_path": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/old-cache/db/metadata.json",
+      "metadata_sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+      "metadata": {
+        "Version": 2,
+        "NextUpdate": "2026-12-27T01:21:17.553550786Z",
+        "UpdatedAt": "2026-12-26T01:21:17.553551056Z",
+        "DownloadedAt": "2026-12-26T08:08:10.091715294Z"
+      },
+      "recorded_at": "2026-12-28T23:57:09.262607+00:00",
+      "source_record": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/verification.json",
+      "source_record_sha256": "a97ec0fcfd7b03530f4f722e5018a14d97107a5c091db7664ef94c67375eafe7",
+      "provenance": "Sprint 1保存DBの専用コピー（元DBとの一致は準備記録で確認）",
+      "status": "準備記録に基づき計画固定。照合・互換性検証は未実行。"
+    },
+    {
+      "id": "B",
+      "title": "新DB",
+      "input_id": "S3-NEW",
+      "cache_path": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache",
+      "db_path": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache/db/trivy.db",
+      "db_sha256": "36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431",
+      "db_bytes": 1995264000,
+      "metadata_path": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache/db/metadata.json",
+      "metadata_sha256": "54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d",
+      "metadata": {
+        "Version": 2,
+        "NextUpdate": "2026-12-29T19:13:12.21406611Z",
+        "UpdatedAt": "2026-12-28T19:13:12.21406638Z",
+        "DownloadedAt": "2026-12-29T00:49:49.300304893Z"
+      },
+      "recorded_at": "2026-12-29T00:49:51.312374+00:00",
+      "source_record": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-mirror-1-result.json",
+      "source_record_sha256": "016da9dc7d9593c4e14a3b32628a6f95bdb9c08ce76077a8e9f9e9b4d034bbd8",
+      "provenance": "mirror.gcr.io/aquasec/trivy-db:2／timeout 15m／1回の取得成功",
+      "status": "準備記録に基づき計画固定。照合・互換性検証は未実行。"
+    }
+  ],
+  "updated_at": "2026-12-29",
+  "comparison_sequence": [
+    {
+      "phase": "A1",
+      "db_asset_id": "A",
+      "title": "更新前：旧DBの搬入・基準照合",
+      "case_ids": [
+        "TP-A-04-03-001"
+      ],
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/active-cache",
+      "steps": [
+        "基準資材Aと固定SBOMのハッシュを確認する。原本・準備用old-cache・download-cacheは変更しない。",
+        "空の専用active-cache/dbへAのDB本体とmetadataをコピーし、両SHA-256一致を確認して固定コマンドで照合する。",
+        "A1の生JSON・終了コード・ログ・DB情報・正規化結果とそのハッシュを保存し、A2の比較基準として保全する。"
+      ],
+      "acceptance": [
+        "資材AのDB本体・metadataのSHA-256一致、照合CLI終了0、正規化処理が成功。",
+        "A1は今回新たに測定する基準。Sprint 1の件数23を一般的な正解件数とせず、CLI 0を脆弱性なしと判断しない。"
+      ],
+      "status": "未実行"
+    },
+    {
+      "phase": "B",
+      "db_asset_id": "B",
+      "title": "更新後：新DBの差分照合",
+      "case_ids": [
+        "TP-A-04-03-002"
+      ],
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/active-cache",
+      "steps": [
+        "A1の生JSON・正規化結果と、基準資材Aを保全する。",
+        "Bの存在・両ファイルのハッシュ・metadata Versionを検査してから、停止中の同じactive-cache/dbだけをB一式に置き換える。旧DBを混在させない。",
+        "同一Trivy・同一SBOM・同一オプションで照合し、A1→Bの追加・削除・属性変更・件数とDB世代差を保存する。"
+      ],
+      "acceptance": [
+        "BのDB本体・metadata SHA-256一致、照合CLI終了0。DB世代と本体ハッシュがAと異なることを確認する。",
+        "新旧の照合差分0も有効な観測。差分が必ず発生することは合格条件にしない。差分理由の不明点は未確定とする。"
+      ],
+      "status": "未実行"
+    },
+    {
+      "phase": "A2",
+      "db_asset_id": "A",
+      "title": "復元後：旧DBへの復帰・一致確認",
+      "case_ids": [
+        "TP-A-04-03-003"
+      ],
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/active-cache",
+      "steps": [
+        "Bの生JSON・正規化結果と基準資材Aを保全する。",
+        "停止中の同じactive-cache/dbからB一式を除去し、基準資材AのDB本体とmetadataを再配置する。新旧を混在させない。",
+        "A2のDB本体・metadataと固定SBOMのハッシュを確認し、同一条件で照合する。",
+        "A1とA2の正規化結果ハッシュ・全比較対象を照合し、差分0を確認する。"
+      ],
+      "acceptance": [
+        "旧DB本体・metadata・SBOMのハッシュがA1と一致し、照合CLI終了0。",
+        "A1=A2の正規化結果完全一致。生JSONの実行固有値によるバイト差と検出内容の一致は分けて保存する。"
+      ],
+      "status": "未実行"
+    }
+  ],
+  "negative_case_review": {
+    "status": "条件確定（全ケース未実行）",
+    "normal_case_count": 3,
+    "negative_case_count": 5,
+    "total_case_count": 8,
+    "source": "2026-12-29の所有者訂正・指定条件。正常系3＋異常系5＝計8。",
+    "decision": "異常系5ケースは全てTP-A-04-03-001。前4ケースはTrivy CLIのエラー、DB本体破損はSHA-256検査の拒否を期待する。専用コピーのみを使用し、DB自動更新は禁止。",
+    "execution_authorized": false
+  },
+  "negative_cases": [
+    {
+      "scenario": "db-missing",
+      "title": "trivy.db欠落",
+      "case_id": "TP-A-04-03-001",
+      "input_id": "S3-NEG",
+      "db_asset_id": "A",
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/db-missing-cache",
+      "mutation": "専用コピー内のdb/trivy.dbだけを除去し、正常なmetadata.jsonは保持する。",
+      "rejection_layer": "Trivyエラー",
+      "steps": [
+        "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+        "専用コピー内のdb/trivy.dbだけを除去し、正常なmetadata.jsonは保持する。",
+        "Trivy CLIを起動し、欠落DBに対する非ゼロ終了とエラーを保存する。",
+        "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+      ],
+      "acceptance": [
+        "Trivy CLIを起動し、欠落DBに対する非ゼロ終了とエラーを保存する。",
+        "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+        "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+        "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+      ],
+      "trivy_invoked_in_plan": true,
+      "status": "未実行"
+    },
+    {
+      "scenario": "metadata-missing",
+      "title": "metadata.json欠落",
+      "case_id": "TP-A-04-03-001",
+      "input_id": "S3-NEG",
+      "db_asset_id": "A",
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/metadata-missing-cache",
+      "mutation": "専用コピー内のdb/metadata.jsonだけを除去し、正常なtrivy.dbは保持する。",
+      "rejection_layer": "Trivyエラー",
+      "steps": [
+        "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+        "専用コピー内のdb/metadata.jsonだけを除去し、正常なtrivy.dbは保持する。",
+        "Trivy CLIを起動し、metadata欠落に対する非ゼロ終了とエラーを保存する。",
+        "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+      ],
+      "acceptance": [
+        "Trivy CLIを起動し、metadata欠落に対する非ゼロ終了とエラーを保存する。",
+        "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+        "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+        "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+      ],
+      "trivy_invoked_in_plan": true,
+      "status": "未実行"
+    },
+    {
+      "scenario": "metadata-invalid-json",
+      "title": "metadata.json不正JSON",
+      "case_id": "TP-A-04-03-001",
+      "input_id": "S3-NEG",
+      "db_asset_id": "A",
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/metadata-invalid-json-cache",
+      "mutation": "専用コピー内のmetadata.jsonを単一の開き波括弧「{」のみの不正JSONへ置き換える。DB本体は正常なまま保持する。",
+      "rejection_layer": "Trivyエラー",
+      "steps": [
+        "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+        "専用コピー内のmetadata.jsonを単一の開き波括弧「{」のみの不正JSONへ置き換える。DB本体は正常なまま保持する。",
+        "Trivy CLIを起動し、JSON読取りに対する非ゼロ終了とエラーを保存する。",
+        "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+      ],
+      "acceptance": [
+        "Trivy CLIを起動し、JSON読取りに対する非ゼロ終了とエラーを保存する。",
+        "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+        "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+        "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+      ],
+      "trivy_invoked_in_plan": true,
+      "status": "未実行"
+    },
+    {
+      "scenario": "schema-mismatch",
+      "title": "DBスキーマ不一致",
+      "case_id": "TP-A-04-03-001",
+      "input_id": "S3-NEG",
+      "db_asset_id": "A",
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/schema-mismatch-cache",
+      "mutation": "専用コピー内のmetadata.jsonのVersionだけを正常値2から1へ変更する。他のmetadataフィールドとDB本体は保持する。",
+      "rejection_layer": "Trivyエラー",
+      "steps": [
+        "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+        "専用コピー内のmetadata.jsonのVersionだけを正常値2から1へ変更する。他のmetadataフィールドとDB本体は保持する。",
+        "Trivy CLIを起動し、対象Schemaと異なるVersionに対する非ゼロ終了とエラーを保存する。",
+        "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+      ],
+      "acceptance": [
+        "Trivy CLIを起動し、対象Schemaと異なるVersionに対する非ゼロ終了とエラーを保存する。",
+        "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+        "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+        "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+      ],
+      "trivy_invoked_in_plan": true,
+      "status": "未実行"
+    },
+    {
+      "scenario": "db-corrupted",
+      "title": "trivy.db破損",
+      "case_id": "TP-A-04-03-001",
+      "input_id": "S3-NEG",
+      "db_asset_id": "A",
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/db-corrupted-cache",
+      "mutation": "専用コピー内のtrivy.dbの先頭1バイトだけを反転する。metadata.jsonは正常なまま保持する。",
+      "rejection_layer": "SHA-256検査で拒否",
+      "steps": [
+        "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+        "専用コピー内のtrivy.dbの先頭1バイトだけを反転する。metadata.jsonは正常なまま保持する。",
+        "正常資材AのDB本体SHA-256と比較し、不一致をSHA-256検査で非ゼロ拒否する。Trivy CLIは起動しない。",
+        "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+      ],
+      "acceptance": [
+        "正常資材AのDB本体SHA-256と比較し、不一致をSHA-256検査で非ゼロ拒否する。Trivy CLIは起動しない。",
+        "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+        "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+        "DB本体の不一致ハッシュ・期待ハッシュ・検査器非ゼロ終了と、Trivy未起動を保存する。"
+      ],
+      "trivy_invoked_in_plan": false,
+      "status": "未実行"
+    }
+  ]
+}

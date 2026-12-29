@@ -1,0 +1,22 @@
+{
+  "scenario": "db-corrupted",
+  "title": "trivy.db破損",
+  "case_id": "TP-A-04-03-001",
+  "expected_rejection_layer": "SHA-256検査で拒否",
+  "expected": [
+    "正常資材AのDB本体SHA-256と比較し、不一致をSHA-256検査で非ゼロ拒否する。Trivy CLIは起動しない。",
+    "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+    "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+    "DB本体の不一致ハッシュ・期待ハッシュ・検査器非ゼロ終了と、Trivy未起動を保存する。"
+  ],
+  "cache_path": "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-02-negative/negative/db-corrupted-cache",
+  "started_at": "2026-12-29T03:32:22.611925+00:00",
+  "status": "期待する異常拒否を確認",
+  "trivy_invoked": false,
+  "observed_exit_code": 1,
+  "observed_rejection_layer": "SHA-256検査",
+  "error_content": "SHA-256 mismatch: expected=2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5 actual=dc1496d59e0e45345dbeae4b74d78f342e5a9a9b80decc2150dc8150eb35dae7",
+  "completed_at": "2026-12-29T03:34:32.573236+00:00",
+  "sha256_check": "sha256-check.json",
+  "fixture_changed_during_execution": false
+}

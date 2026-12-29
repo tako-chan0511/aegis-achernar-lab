@@ -1,0 +1,177 @@
+{
+  "normalized_equal": false,
+  "added_count": 0,
+  "removed_count": 0,
+  "changed_identity_count": 1,
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "identity": [
+        {
+          "present": true,
+          "value": "requirements.txt"
+        },
+        {
+          "present": true,
+          "value": "lang-pkgs"
+        },
+        {
+          "present": true,
+          "value": "pip"
+        },
+        {
+          "present": true,
+          "value": "CVE-2026-44431"
+        },
+        {
+          "present": true,
+          "value": "urllib3"
+        },
+        {
+          "present": true,
+          "value": "1.24.1"
+        }
+      ],
+      "before": [
+        {
+          "VulnerabilityID": {
+            "present": true,
+            "value": "CVE-2026-44431"
+          },
+          "PkgName": {
+            "present": true,
+            "value": "urllib3"
+          },
+          "InstalledVersion": {
+            "present": true,
+            "value": "1.24.1"
+          },
+          "FixedVersion": {
+            "present": true,
+            "value": "2.7.0"
+          },
+          "Status": {
+            "present": true,
+            "value": "fixed"
+          },
+          "Severity": {
+            "present": true,
+            "value": "HIGH"
+          },
+          "SeveritySource": {
+            "present": true,
+            "value": "ghsa"
+          },
+          "CVSS": {
+            "present": true,
+            "value": {
+              "ghsa": {
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+                "V3Score": 5.3,
+                "V40Score": 8.2
+              },
+              "nvd": {
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                "V3Score": 5.3
+              },
+              "redhat": {
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                "V3Score": 5.9
+              }
+            }
+          },
+          "VendorSeverity": {
+            "present": true,
+            "value": {
+              "alma": 3,
+              "amazon": 2,
+              "azure": 3,
+              "ghsa": 3,
+              "nvd": 2,
+              "oracle-oval": 2,
+              "photon": 2,
+              "redhat": 2,
+              "rocky": 3,
+              "ubuntu": 2
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "VulnerabilityID": {
+            "present": true,
+            "value": "CVE-2026-44431"
+          },
+          "PkgName": {
+            "present": true,
+            "value": "urllib3"
+          },
+          "InstalledVersion": {
+            "present": true,
+            "value": "1.24.1"
+          },
+          "FixedVersion": {
+            "present": true,
+            "value": "2.7.0"
+          },
+          "Status": {
+            "present": true,
+            "value": "fixed"
+          },
+          "Severity": {
+            "present": true,
+            "value": "HIGH"
+          },
+          "SeveritySource": {
+            "present": true,
+            "value": "ghsa"
+          },
+          "CVSS": {
+            "present": true,
+            "value": {
+              "ghsa": {
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+                "V3Score": 5.3,
+                "V40Score": 8.2
+              },
+              "nvd": {
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                "V3Score": 5.3
+              },
+              "redhat": {
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                "V3Score": 5.9
+              }
+            }
+          },
+          "VendorSeverity": {
+            "present": true,
+            "value": {
+              "alma": 2,
+              "amazon": 2,
+              "azure": 3,
+              "ghsa": 3,
+              "nvd": 2,
+              "oracle-oval": 2,
+              "photon": 2,
+              "redhat": 2,
+              "rocky": 3,
+              "ubuntu": 2
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "all_selected_field_changes": [
+    {
+      "path": "/Results/0/Vulnerabilities/value/21/VendorSeverity/value/alma",
+      "before": 3,
+      "after": 2
+    }
+  ]
+}

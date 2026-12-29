@@ -1,0 +1,222 @@
+{
+  "run_id": "S3-20261229-01-normal",
+  "started_at": "2026-12-29T03:07:04.181387+00:00",
+  "status": "正常系3ケースの期待条件を充足",
+  "authorization": "所有者が正常系3ケースA→B→Aの実行を承認。期待不一致時停止。異常系・追加改善・公開は対象外。",
+  "management_sha256": "5d8d2e78b41bc3342803bfcc65241c0f15ae23d418360f8a076a58a39f3ed825",
+  "runner_sha256": "ad3d6c4480d4d2516b5b88955cafca303e19c8f5b3614731dda2f35517ca88e2",
+  "python_version": "3.12.3",
+  "comparison_policy_sha256": "3ec65b9f348bb48dcb822d288e0a45a73a96702cd72ae4b87ba73869f451107b",
+  "working_cache": "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-01-normal/active-cache",
+  "stages": [
+    {
+      "phase": "A1",
+      "case_ids": [
+        "TP-A-04-03-001"
+      ],
+      "asset": "A",
+      "status": "正常系の期待条件を充足",
+      "started_at": "2026-12-29T03:08:37.879749+00:00",
+      "expected": [
+        "資材AのDB本体・metadataのSHA-256一致、照合CLI終了0、正規化処理が成功。",
+        "A1は今回新たに測定する基準。Sprint 1の件数23を一般的な正解件数とせず、CLI 0を脆弱性なしと判断しない。"
+      ],
+      "cli_exit_code": 0,
+      "finding_count": 23,
+      "unique_vulnerability_ids": 23,
+      "severity_counts": {
+        "MEDIUM": 15,
+        "HIGH": 8
+      },
+      "db_sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+      "metadata_sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+      "sbom_sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad",
+      "normalized_sha256": "0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb",
+      "scan_sha256": "b4f85b02734334276327ff31e52cd6aea1cc8ffaeff7f97664fb40bfa95d5849",
+      "completed_at": "2026-12-29T03:09:18.345080+00:00"
+    },
+    {
+      "phase": "B",
+      "case_ids": [
+        "TP-A-04-03-002"
+      ],
+      "asset": "B",
+      "status": "正常系の期待条件を充足",
+      "started_at": "2026-12-29T03:09:18.685387+00:00",
+      "expected": [
+        "BのDB本体・metadata SHA-256一致、照合CLI終了0。DB世代と本体ハッシュがAと異なることを確認する。",
+        "新旧の照合差分0も有効な観測。差分が必ず発生することは合格条件にしない。差分理由の不明点は未確定とする。"
+      ],
+      "cli_exit_code": 0,
+      "finding_count": 23,
+      "unique_vulnerability_ids": 23,
+      "severity_counts": {
+        "MEDIUM": 15,
+        "HIGH": 8
+      },
+      "db_sha256": "36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431",
+      "metadata_sha256": "54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d",
+      "sbom_sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad",
+      "normalized_sha256": "0e8795411be65f773bcb9069ffa89eca2c021e2024437f1c86db5dd03c4335d6",
+      "scan_sha256": "1008c568512c8553f90c6659b718286a5c5a4c31d8a09d154f1a4ad2c3fa24f0",
+      "completed_at": "2026-12-29T03:09:55.009568+00:00"
+    },
+    {
+      "phase": "A2",
+      "case_ids": [
+        "TP-A-04-03-003"
+      ],
+      "asset": "A",
+      "status": "正常系の期待条件を充足",
+      "started_at": "2026-12-29T03:09:55.011018+00:00",
+      "expected": [
+        "旧DB本体・metadata・SBOMのハッシュがA1と一致し、照合CLI終了0。",
+        "A1=A2の正規化結果完全一致。生JSONの実行固有値によるバイト差と検出内容の一致は分けて保存する。"
+      ],
+      "cli_exit_code": 0,
+      "finding_count": 23,
+      "unique_vulnerability_ids": 23,
+      "severity_counts": {
+        "MEDIUM": 15,
+        "HIGH": 8
+      },
+      "db_sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+      "metadata_sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+      "sbom_sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad",
+      "normalized_sha256": "0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb",
+      "scan_sha256": "703b5f0897d5626d055c1fe1d61aeb77526632bbc08684b3665abfa663f353af",
+      "completed_at": "2026-12-29T03:12:11.042501+00:00"
+    }
+  ],
+  "commands": [
+    {
+      "kind": "version",
+      "argv": [
+        "trivy",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "A1",
+      "argv": [
+        "trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-01-normal/active-cache",
+        "--timeout",
+        "5m",
+        "sbom",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--scanners",
+        "vuln",
+        "--ignorefile",
+        "",
+        "--exit-code",
+        "0",
+        "--format",
+        "json",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint3/S3-20261229-01-normal/A1/scan.json",
+        "${PROJECT_ROOT}/results/sprint3/S3-20261229-01-normal/inputs/sbom.cdx.json"
+      ],
+      "cwd": "${PROJECT_ROOT}",
+      "environment_overrides": {},
+      "started_at": "2026-12-29T03:09:13.265326+00:00",
+      "exit_code": 0,
+      "completed_at": "2026-12-29T03:09:13.482172+00:00"
+    },
+    {
+      "phase": "B",
+      "argv": [
+        "trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-01-normal/active-cache",
+        "--timeout",
+        "5m",
+        "sbom",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--scanners",
+        "vuln",
+        "--ignorefile",
+        "",
+        "--exit-code",
+        "0",
+        "--format",
+        "json",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint3/S3-20261229-01-normal/B/scan.json",
+        "${PROJECT_ROOT}/results/sprint3/S3-20261229-01-normal/inputs/sbom.cdx.json"
+      ],
+      "cwd": "${PROJECT_ROOT}",
+      "environment_overrides": {},
+      "started_at": "2026-12-29T03:09:49.927522+00:00",
+      "exit_code": 0,
+      "completed_at": "2026-12-29T03:09:50.143560+00:00"
+    },
+    {
+      "phase": "A2",
+      "argv": [
+        "trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-01-normal/active-cache",
+        "--timeout",
+        "5m",
+        "sbom",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--scanners",
+        "vuln",
+        "--ignorefile",
+        "",
+        "--exit-code",
+        "0",
+        "--format",
+        "json",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint3/S3-20261229-01-normal/A2/scan.json",
+        "${PROJECT_ROOT}/results/sprint3/S3-20261229-01-normal/inputs/sbom.cdx.json"
+      ],
+      "cwd": "${PROJECT_ROOT}",
+      "environment_overrides": {},
+      "started_at": "2026-12-29T03:11:19.962314+00:00",
+      "exit_code": 0,
+      "completed_at": "2026-12-29T03:12:06.083315+00:00"
+    }
+  ],
+  "negative_cases_executed": false,
+  "retries": 0,
+  "update_difference": {
+    "normalized_equal": false,
+    "added_count": 0,
+    "removed_count": 0,
+    "changed_identity_count": 1
+  },
+  "restoration": {
+    "db_and_metadata_hashes_equal": true,
+    "normalized_results_equal": true,
+    "normalized_sha256_equal": true,
+    "unmapped_difference_count": 0,
+    "raw_reports_byte_equal": false,
+    "raw_difference_notes": "生JSONの日時・実行識別子は各値と差分を保存。正規化対象と分離。"
+  },
+  "source_integrity_unchanged": true,
+  "exit_code": 0,
+  "completed_at": "2026-12-29T03:12:31.062602+00:00"
+}

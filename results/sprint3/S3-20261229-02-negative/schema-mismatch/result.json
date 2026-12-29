@@ -1,0 +1,22 @@
+{
+  "scenario": "schema-mismatch",
+  "title": "DBスキーマ不一致",
+  "case_id": "TP-A-04-03-001",
+  "expected_rejection_layer": "Trivyエラー",
+  "expected": [
+    "Trivy CLIを起動し、対象Schemaと異なるVersionに対する非ゼロ終了とエラーを保存する。",
+    "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+    "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+    "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+  ],
+  "cache_path": "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-02-negative/negative/schema-mismatch-cache",
+  "started_at": "2026-12-29T03:31:27.961513+00:00",
+  "status": "期待する異常拒否を確認",
+  "trivy_invoked": true,
+  "observed_exit_code": 1,
+  "observed_rejection_layer": "Trivy",
+  "error_content": "2026-12-29T12:32:17+09:00\tERROR\tThe local DB has an old schema version which is not supported by the current version of Trivy CLI. DB needs to be updated.\n2026-12-29T12:32:17+09:00\tFATAL\tFatal error\trun error: init error: DB error: database error: validate error: --skip-db-update cannot be specified with the old DB schema. Local DB: 1, Expected: 2",
+  "completed_at": "2026-12-29T03:32:22.611049+00:00",
+  "sha256_check": "sha256-check.json",
+  "fixture_changed_during_execution": false
+}

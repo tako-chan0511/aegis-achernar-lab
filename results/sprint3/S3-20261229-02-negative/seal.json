@@ -1,0 +1,16 @@
+{
+  "sealed_at": "2026-12-29T03:36:12.650204+00:00",
+  "run_id": "S3-20261229-02-negative",
+  "cases_executed": 5,
+  "expected_rejections_confirmed": 5,
+  "trivy_calls": 4,
+  "sha256_gate_calls": 1,
+  "protected_files_unchanged": true,
+  "prior_case_copies_unchanged": true,
+  "canonical_management_unchanged": true,
+  "retries": 0,
+  "additional_research": false,
+  "improvements": false,
+  "publication": false,
+  "sprint_completion_decision": false
+}

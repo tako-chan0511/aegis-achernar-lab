@@ -5,6 +5,7 @@
 
 | 資料 | 内容 |
 | --- | --- |
+| [Sprint 3：実機検証結果・DRIVE分析](./sprint3-report.md) | DB運用の正常系3・異常系5、全期待結果と実測・直接証跡・コマンド解説。指摘反映済み・所有者承認待ち・正式完了未判定 |
 | [Sprint 2：実機検証結果・DRIVE分析](./sprint2-report.md) | 同一入力のCycloneDX/SPDX、依存グラフ、license取得、Schema対照と未達・利用条件 |
 | [Sprint 1：TrivyによるSBOM生成・スキャン](./sprint1-trivy.md) | コマンド、JSON構造、検出結果、再実行、閉域網の課題 |
 | [Sprint 1：完了報告](./sprint1-report.md) | 完了条件と成果・残課題 |

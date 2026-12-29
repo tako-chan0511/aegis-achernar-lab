@@ -3,12 +3,12 @@
   "started_at": "2026-12-28T06:01:33.380888+00:00",
   "finished_at": "2026-12-28T06:01:33.650239+00:00",
   "argv": [
-    "${HOME}/projects/Project AEGIS-poc/.cache/sprint2-execution/schema-venv/bin/python",
+    "${PROJECT_ROOT}/.cache/sprint2-execution/schema-venv/bin/python",
     "scripts/recheck_sprint2_schema.py"
   ],
   "exit_code": 0,
   "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
-  "prefix": "${HOME}/projects/Project AEGIS-poc/.cache/sprint2-execution/schema-venv",
+  "prefix": "${PROJECT_ROOT}/.cache/sprint2-execution/schema-venv",
   "packages": {
     "jsonschema": "4.10.3",
     "rfc3339-validator": "0.1.4",

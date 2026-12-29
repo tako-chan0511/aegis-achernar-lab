@@ -1,0 +1,78 @@
+{
+  "db-missing": {
+    "unchanged_after_case": true,
+    "inventory": {
+      "trivy.db": {
+        "exists": false
+      },
+      "metadata.json": {
+        "exists": true,
+        "sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+        "bytes": 153
+      },
+      "other_entries": []
+    }
+  },
+  "metadata-missing": {
+    "unchanged_after_case": true,
+    "inventory": {
+      "trivy.db": {
+        "exists": true,
+        "sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+        "bytes": 1996828672
+      },
+      "metadata.json": {
+        "exists": false
+      },
+      "other_entries": []
+    }
+  },
+  "metadata-invalid-json": {
+    "unchanged_after_case": true,
+    "inventory": {
+      "trivy.db": {
+        "exists": true,
+        "sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+        "bytes": 1996828672
+      },
+      "metadata.json": {
+        "exists": true,
+        "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96",
+        "bytes": 1
+      },
+      "other_entries": []
+    }
+  },
+  "schema-mismatch": {
+    "unchanged_after_case": true,
+    "inventory": {
+      "trivy.db": {
+        "exists": true,
+        "sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+        "bytes": 1996828672
+      },
+      "metadata.json": {
+        "exists": true,
+        "sha256": "7e51296ca6aa2f72a14ba4fa77db595a269b511fb0d67330e043016ca4efb5a7",
+        "bytes": 170
+      },
+      "other_entries": []
+    }
+  },
+  "db-corrupted": {
+    "unchanged_after_case": true,
+    "inventory": {
+      "trivy.db": {
+        "exists": true,
+        "sha256": "dc1496d59e0e45345dbeae4b74d78f342e5a9a9b80decc2150dc8150eb35dae7",
+        "bytes": 1996828672
+      },
+      "metadata.json": {
+        "exists": true,
+        "sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+        "bytes": 153
+      },
+      "other_entries": []
+    }
+  }
+}

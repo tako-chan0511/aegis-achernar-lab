@@ -84,7 +84,7 @@
   "package_name_consistent": true,
   "installed_locked_packages_matched": 129,
   "existing_dependency_versions_preserved": true,
-  "local_directory": "${HOME}/projects/Project AEGIS-poc",
+  "local_directory": "${PROJECT_ROOT}",
   "recorded_at": "2026-12-26T12:30:20.742083+00:00",
   "project_name": "Project AEGIS",
   "initial_poc": "Achernar",

@@ -49,7 +49,7 @@
           {
             "id": "76c4089d-2dcb-4947-91f7-1fb002b3b2bc",
             "type": "application",
-            "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/lock"
+            "name": "${PROJECT_ROOT}/samples/sprint2/lock"
           }
         ],
         "other_relationships": [
@@ -136,7 +136,7 @@
           },
           {
             "id": "SPDXRef-Filesystem-90d7cf716b49b05",
-            "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/lock",
+            "name": "${PROJECT_ROOT}/samples/sprint2/lock",
             "reason": "root/file wrapper",
             "purls": []
           }
@@ -243,7 +243,7 @@
           {
             "id": "c03f3d99-db5c-4fa7-a706-91f6d7da8c8c",
             "type": "application",
-            "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/license"
+            "name": "${PROJECT_ROOT}/samples/sprint2/license"
           }
         ],
         "other_relationships": [
@@ -354,7 +354,7 @@
           },
           {
             "id": "SPDXRef-Filesystem-c84b7cede053d535",
-            "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/license",
+            "name": "${PROJECT_ROOT}/samples/sprint2/license",
             "reason": "root/file wrapper",
             "purls": []
           }

@@ -5,7 +5,7 @@
   },
   "ReportID": "01a2b165-9d6f-71da-9606-56de5c341dea",
   "CreatedAt": "2026-12-26T17:09:16.39912546+09:00",
-  "ArtifactName": "${HOME}/projects/Project AEGIS-poc/results/sprint1/20261226T080916.554433Z/sbom.cdx.json",
+  "ArtifactName": "${PROJECT_ROOT}/results/sprint1/20261226T080916.554433Z/sbom.cdx.json",
   "ArtifactType": "cyclonedx",
   "Results": [
     {

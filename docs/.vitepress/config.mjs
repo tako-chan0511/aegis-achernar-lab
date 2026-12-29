@@ -86,10 +86,10 @@ export default {
       { text: 'Sprint活動記録', collapsed: true, items: [
         { text: 'Sprint一覧', link: '/docs/sprints/' },
         { text: 'Sprint 1：SBOM・Trivy', link: '/docs/sprints/sprint-01' },
-        { text: 'Sprint 2：' + (evaluationData.preparations.find(p => p.sprint === 'Sprint 2')?.status || '予定・未着手'), link: '/docs/sprints/sprint-02' },
+        ...evaluationData.preparations.map(p => ({ text: p.sprint + '：' + p.status, link: '/docs/sprints/sprint-' + p.sprint.split(' ').at(-1).padStart(2, '0') })),
         { text: 'Sprintとテスト計画の対応', link: '/docs/testing/sprints' },
         { text: '実機検証・過去記録一覧', link: '/docs/verification/' },
-        { text: 'Sprint 2：実機結果・利用条件', link: '/docs/verification/sprint2-report' },
+        ...evaluationData.preparations.filter(p => p.report_link).map(p => ({ text: p.sprint + '：実機結果・利用条件', link: p.report_link.replace('../', '/docs/').replace('.md', '') })),
         { text: '原本証跡の読み方', link: '/results/README' }
       ] },
       { text: '開発環境・検証標準', collapsed: true, items: [

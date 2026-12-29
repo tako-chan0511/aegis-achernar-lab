@@ -32,7 +32,7 @@ AI×アジャイルで小さな検証を反復する。公式文書・公式GitH
 
 | 項目 | 内容 |
 | --- | --- |
-| 作業場所 | `${HOME}/projects/Project AEGIS-poc` |
+| 作業場所 | `${PROJECT_ROOT}` |
 | OS | WSL2、Ubuntu 24.04.3 LTS（実機確認） |
 | Python / Git / Trivy | 3.12.3 / 2.43.0 / 0.77.0（実機確認） |
 | Git | 研究用はmain、開始時点でコミットなし。研究環境はコミット・pushしない |
@@ -104,7 +104,7 @@ Trivy 0.77.0でCycloneDX 1.7の生成と、SBOMからの脆弱性23件（HIGH 8�
 2026-12-27に、既存原本を変更せず[Sprint 1のテスト計画・項目・結果を事後整理](docs/verification/sprint1-test-plan.md)した。今回は文書の体系化・計画レビューまでとし、追加実行はしていない。
 今後は[PoC検証標準](docs/guide/poc-verification.md)と[3文書のテンプレート](docs/guide/templates/index.md)を使用する。
 
-Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](docs/verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。次Sprintは計画案のレビュー待ちで実作業は未着手です。
+Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](docs/verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。実際のSprint 3はG4・ISS-03として正常系3・異常系5を実測済みで、所有者承認により正式Done（G4限定達成・ISS-03限定解決）です。次Sprintには未着手です。
 Achernar全体の[完了条件](docs/architecture/research-roadmap.md#achernar-completion)、今後のPoC・方式比較の[共通評価軸と研究活動の役割分担](docs/architecture/project-identity.md#共通評価軸)を追記した。
 
 ## 実機検証の実施方法
@@ -204,9 +204,11 @@ npm run docs:preview
 
 2026-12-28の第三者レビュー対応では、評価対象・検証方法別の内訳、参照と限定判定の根拠、G1の必須条件と補助証拠、Excel主要列と判定色、将来の検証候補を同じ管理データから表示するよう改善しました。50項目の期待結果・判定と過去証跡は維持しています。[管理方式](docs/guide/test-management.md#gemini-management-update)と[対応記録](docs/guide/test-management-review.md#gemini-review-implementation)を参照してください。
 
-Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](docs/verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。次Sprintは計画案のレビュー待ちで実作業は未着手です。
+Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](docs/verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。実際のSprint 3はG4・ISS-03として正常系3・異常系5を実測済みで、所有者承認により正式Done（G4限定達成・ISS-03限定解決）です。次Sprintには未着手です。
 
-Sprint 2は所有者承認によりDoneです。限定条件、Product Backlog、Retrospectiveと次Sprintのレビュー待ち計画案は[検証報告](docs/verification/sprint2-report.md)を参照してください。
+Sprint 2は所有者承認によりDoneです。限定条件、Product Backlog、Retrospectiveと当時の次Sprint参考案（現行Sprint 3には未採用）は[検証報告](docs/verification/sprint2-report.md)を参照してください。
+
+Sprint 3はG4・ISS-03の正常系3・異常系5を実測し、[検証報告書](./docs/verification/sprint3-report.md)へ反映しました。同一WSL2専用キャッシュでの限定達成を所有者が承認し、正式Doneです。未検証事項はProduct Backlogへ引継ぎます。
 
 ## 公開用Wikiについて
 

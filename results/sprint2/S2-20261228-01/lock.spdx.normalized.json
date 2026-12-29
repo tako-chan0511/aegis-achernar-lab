@@ -47,7 +47,7 @@
     },
     {
       "id": "SPDXRef-Filesystem-90d7cf716b49b05",
-      "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/lock",
+      "name": "${PROJECT_ROOT}/samples/sprint2/lock",
       "reason": "root/file or non-Python package",
       "purls": []
     }

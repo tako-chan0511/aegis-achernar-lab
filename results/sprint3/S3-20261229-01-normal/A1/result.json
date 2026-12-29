@@ -1,0 +1,26 @@
+{
+  "phase": "A1",
+  "case_ids": [
+    "TP-A-04-03-001"
+  ],
+  "asset": "A",
+  "status": "正常系の期待条件を充足",
+  "started_at": "2026-12-29T03:08:37.879749+00:00",
+  "expected": [
+    "資材AのDB本体・metadataのSHA-256一致、照合CLI終了0、正規化処理が成功。",
+    "A1は今回新たに測定する基準。Sprint 1の件数23を一般的な正解件数とせず、CLI 0を脆弱性なしと判断しない。"
+  ],
+  "cli_exit_code": 0,
+  "finding_count": 23,
+  "unique_vulnerability_ids": 23,
+  "severity_counts": {
+    "MEDIUM": 15,
+    "HIGH": 8
+  },
+  "db_sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+  "metadata_sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+  "sbom_sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad",
+  "normalized_sha256": "0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb",
+  "scan_sha256": "b4f85b02734334276327ff31e52cd6aea1cc8ffaeff7f97664fb40bfa95d5849",
+  "completed_at": "2026-12-29T03:09:18.345080+00:00"
+}

@@ -65,9 +65,10 @@ def records(rows,keys):
 
 class VisibleEvaluations(HTMLParser):
     def __init__(self):
-        super().__init__(convert_charrefs=True);self.rows={};self.case=None;self.key=None;self.tag=None;self.details=0;self.parts=[];self.counts={};self.all_parts=[];self.ignored=0
+        super().__init__(convert_charrefs=True);self.rows={};self.case=None;self.key=None;self.tag=None;self.details=0;self.parts=[];self.counts={};self.all_parts=[];self.ignored=0;self.hrefs=[]
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
+        if tag=='a' and a.get('href'):self.hrefs.append(a['href'])
         if tag in ['script','style']:self.ignored+=1
         if tag=='tr' and a.get('data-case-id'):
             self.case=a['data-case-id']
@@ -193,6 +194,17 @@ def expected_learning_commands(plan):
     return result
 
 
+
+def expected_execution_commands(prep):
+    result=[]
+    for ref in prep.get('execution_command_refs',[]):
+        raw=(ROOT/ref['record']).read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=ref['sha256']:raise ValueError('Execution command source hash mismatch')
+        entry=json.loads(raw)
+        result.append({**ref,'command':shlex.join(entry['argv']),'exit_code':entry['exit_code'],'started_at':entry['started_at'],'completed_at':entry['completed_at']})
+    return result
+
+
 def check(built=False):
     raw=(ROOT/'management/poc/achernar.json').read_bytes();d=json.loads(raw);digest=hashlib.sha256(raw).hexdigest()
     payload=json.loads((ROOT/'docs/.vitepress/components/evaluation-data.json').read_text())
@@ -259,6 +271,28 @@ def check(built=False):
             expected_plans[('保存コマンド',key)]={'区分':'保存コマンド','計画ID':key,'名称':c['title'],'対象技術':c['sprint'],'評価要約':'CLI終了コード '+str(c['exit_code'])+'／run全体 '+(str(c['run_exit_code']) if c['run_exit_code'] is not None else '未記録')+'／'+env+'／記録開始日時 '+c['started_at']+('／'+c['record_note'] if c.get('record_note') else ''),'状態':'保存証跡から取得','準備手順':c['command'],'資料・版・出典':c['record']+'#'+c['pointer']+'\nSHA-256: '+c['sha256'],'検証範囲':{'入力':c['inputs'],'出力':c['outputs'],'ログ':c['logs']},'関連項目ID':c['case_ids']}
     for prep in d.get('sprint_preparations',[]):
         expected_plans[('Sprint準備',prep['sprint'])]={'区分':'Sprint準備','計画ID':prep['sprint'],'名称':prep['theme'],'検証目的':prep['goal'],'対象技術':prep['versions'],'検証範囲':prep['scope']+'\n'+text([i['id']+'：'+i['design']+'\n独立正解：'+i['oracle']+'\n準備状況：'+i['readiness'] for i in prep['inputs']]),'評価基準':prep['expectation_policy'],'完了条件':prep['completion_criteria'],'状態':prep['status'],'評価要約':prep['preparation_checks'],'項目数':len(prep['case_ids']),'9評価軸':prep['evaluation_axes'],'利用できる範囲':prep['environment']['decision'],'残課題・制約':prep['environment'],'関連項目ID':prep['case_ids'],'補助証拠ID':prep['supporting_case_ids'],'対応範囲':prep['drive_application'],'準備手順':prep['command_templates'],'開始条件':prep['start_gates']}
+        for asset in prep.get('database_assets',[]):
+            expected_plans[('SprintDB資材',prep['sprint']+'/'+asset['id'])]={'区分':'SprintDB資材','計画ID':prep['sprint']+'/'+asset['id'],'名称':asset['title'],'状態':asset['status'],'検証範囲':{k:asset[k] for k in ['cache_path','db_path','db_sha256','db_bytes','metadata_path','metadata_sha256']},'評価要約':asset['metadata'],'資料・版・出典':{k:asset[k] for k in ['recorded_at','provenance','source_record','source_record_sha256']},'関連項目ID':prep['case_ids']}
+        for stage in prep.get('comparison_sequence',[]):
+            expected_plans[('Sprint照合工程',prep['sprint']+'/'+stage['phase'])]={'区分':'Sprint照合工程','計画ID':prep['sprint']+'/'+stage['phase'],'名称':stage['title'],'対象技術':stage['db_asset_id'],'検証範囲':stage['cache_path'],'準備手順':stage['steps'],'評価基準':stage['acceptance'],'状態':stage['status'],'関連項目ID':stage['case_ids']}
+        for n in prep.get('negative_cases',[]):
+            expected_plans[('Sprint異常系ケース',prep['sprint']+'/'+n['scenario'])]={'区分':'Sprint異常系ケース','計画ID':prep['sprint']+'/'+n['scenario'],'名称':n['title'],'状態':n['status'],'対象技術':n['rejection_layer'],'検証範囲':{'専用コピー':n['cache_path'],'異常入力':n['mutation'],'Trivy起動予定':n['trivy_invoked_in_plan']},'準備手順':n['steps'],'評価基準':n['acceptance'],'関連項目ID':[n['case_id']]}
+        if prep.get('negative_case_review'):
+            expected_plans[('Sprint異常系対応',prep['sprint']+'/negative-cases')]={'区分':'Sprint異常系対応','計画ID':prep['sprint']+'/negative-cases','名称':'正常系・異常系の条件と件数','状態':prep['negative_case_review']['status'],'評価要約':prep['negative_case_review'],'関連項目ID':prep['case_ids']}
+        for r in prep.get('scenario_results',[]):
+            raw=(ROOT/r['record']).read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=r['record_sha256']:raise ValueError('Scenario source digest mismatch')
+            source_record=json.loads(raw)[r['record_collection']][r['record_index']]
+            if source_record!=r['observed_values'] or source_record['expected']!=r['expected']:raise ValueError('Scenario source value mismatch')
+            observed_code=source_record['cli_exit_code'] if r['kind']=='正常系' else source_record['observed_exit_code']
+            if observed_code!=r['exit_code']:raise ValueError('Scenario exit code mismatch')
+            expected_plans[('Sprint実行ケース',prep['sprint']+'/'+r['id'])]={'区分':'Sprint実行ケース','計画ID':prep['sprint']+'/'+r['id'],'名称':r['title'],'状態':r['verdict'],'評価基準':r['expected'],'評価要約':r['measured'],'対象技術':r['rejection_layer'],'残課題・制約':r['judgment_scope'],'関連項目ID':[r['case_id']],'資料・版・出典':r['evidence']}
+        for c in expected_execution_commands(prep):
+            expected_plans[('Sprint実行コマンド',prep['sprint']+'/'+c['id'])]={'区分':'Sprint実行コマンド','計画ID':prep['sprint']+'/'+c['id'],'名称':c['title'],'状態':'保存証跡から取得','評価要約':'終了コード '+str(c['exit_code'])+'／'+c['started_at']+' ～ '+c['completed_at'],'準備手順':c['command'],'検証目的':c['role'],'資料・版・出典':{'path':c['record'],'sha256':c['sha256']},'関連項目ID':[c['case_id']]}
+        for index,o in enumerate(prep.get('execution_options',[])):
+            expected_plans[('Sprintコマンド解説',prep['sprint']+'/'+str(index+1))]={'区分':'Sprintコマンド解説','計画ID':prep['sprint']+'/'+str(index+1),'名称':o['option'],'評価要約':o['description'],'状態':'実行済み条件の解説'}
+        for index,section in enumerate(prep.get('execution_report',{}).get('sections',[])):
+            expected_plans[('Sprint検証報告',prep['sprint']+'/'+str(index+1))]={'区分':'Sprint検証報告','計画ID':prep['sprint']+'/'+str(index+1),'名称':section['heading'],'評価要約':section['body'],'状態':prep['status'],'関連項目ID':prep['case_ids']}
         if prep.get('goal_assessment'):
             goal=prep['goal_assessment']
             expected_plans[('Sprint Goal評価',prep['sprint'])]={'区分':'Sprint Goal評価','計画ID':prep['sprint'],'名称':'Sprint Goal（個別合否とは別評価）','検証目的':prep['goal'],'状態':goal['status'],'評価要約':goal['reason'],'残課題・制約':goal['owner_decision'],'関連項目ID':prep['case_ids']}
@@ -284,7 +318,7 @@ def check(built=False):
     compare(plans,expected_plans,'Excel plan')
     tips=records(sheets[SHEETS[2]],['区分','ID']);expected_tips={}
     for r in d['issues']:expected_tips[('課題',r['id'])]={'区分':'課題','ID':r['id'],'名称':r['title'],'対象項目ID':r['case_ids'],'優先度':r['priority'],'状態':r['status'],'理由・原因':r['reason'],'開始条件':r['start_condition'],'必要な承認':r['required_approval'],'必要証跡':r['required_evidence']}
-    for r in d['tips']:expected_tips[('Tips',r['id'])]={'区分':'Tips','ID':r['id'],'名称':r['kind'],'対象項目ID':r['case_ids'],'理由・原因':r['cause'],'原因種別':r['cause_type'],'変更・対処':r['change'],'成功条件':r['success_condition'],'残課題・制約':r['limitation']+(' 関連Tips：'+'、'.join(r['related_tip_ids']) if r.get('related_tip_ids') else ''),'証跡':r['evidence']}
+    for r in d['tips']:expected_tips[('Tips',r['id'])]={'区分':'Tips','ID':r['id'],'名称':r['kind'],'対象項目ID':r['case_ids'],'理由・原因':r['cause'],'原因種別':r['cause_type'],'変更・対処':r['change'],'成功条件':r['success_condition'],'残課題・制約':r['limitation']+(' 関連Tips：'+'、'.join(r['related_tip_ids']) if r.get('related_tip_ids') else '')+('\n公式参照：'+'／'.join(id+'：'+(refs[id]['url'] or refs[id]['local'])+'；'+refs[id]['version']+'；'+refs[id]['checked_at'] for id in r['reference_ids']) if r.get('reference_ids') else ''),'証跡':r['evidence']}
     compare(tips,expected_tips,'Excel tips')
     db_ids=[m['case_id'] for m in d['legacy_mapping'] if m['old_id'] in ['S1-04-01-001','S1-04-01-002']]
     if len(db_ids)!=2 or db_ids[0]!=db_ids[1]:raise ValueError('DB retry counted twice')
@@ -296,15 +330,33 @@ def check(built=False):
             if prep.get('goal_assessment'):strings+=list(prep['goal_assessment'].values())
             for t in prep['targets']:strings+=list(t.get('assessment',{}).values())
             for r in prep['inputs']:strings+=list(r.values())
-            if any(normalize(value) not in body for value in strings):raise ValueError('Built preparation content mismatch')
-            if prep['sprint']=='Sprint 2':
-                sprint=VisibleEvaluations();sprint.feed((ROOT/'site/docs/sprints/sprint-02.html').read_text());sprint_body=normalize(' '.join(sprint.all_parts))
-                if any(normalize(prep[k]) not in sprint_body for k in ['theme','status','goal']):raise ValueError('Built sprint entry mismatch')
+            for asset in prep.get('database_assets',[]):
+                strings += [asset[k] for k in ['cache_path','db_path','db_sha256','metadata_path','metadata_sha256','recorded_at','provenance','source_record','source_record_sha256','status']]
+                if normalize(json.dumps(asset['metadata'],ensure_ascii=False,indent=2)) not in normalize(''.join(plan_page.all_parts)):raise ValueError('Built preparation DB metadata mismatch: '+asset['id'])
+            for stage in prep.get('comparison_sequence',[]):
+                strings += [stage[k] for k in ['phase','title','db_asset_id','cache_path','status']]+stage['steps']+stage['acceptance']
+            for n in prep.get('negative_cases',[]):
+                strings += [n[k] for k in ['title','case_id','cache_path','mutation','rejection_layer','status']]+n['steps']+n['acceptance']
+            if prep.get('negative_case_review'):strings += [str(v) for v in prep['negative_case_review'].values()]
+            missing=next((value for value in strings if normalize(value) not in body),None)
+            if missing is not None:raise ValueError('Built preparation content mismatch: '+prep['sprint']+' / '+str(missing)[:300])
+            number=int(prep['sprint'].split()[-1])
+            sprint=VisibleEvaluations();sprint.feed((ROOT/f'site/docs/sprints/sprint-{number:02d}.html').read_text());sprint_body=normalize(' '.join(sprint.all_parts))
+            if any(normalize(prep[k]) not in sprint_body for k in ['theme','status','goal']):raise ValueError('Built sprint entry mismatch')
             if prep.get('execution_report'):
-                report=VisibleEvaluations();report.feed((ROOT/'site/docs/verification/sprint2-report.html').read_text());report_body=normalize(' '.join(report.all_parts))
+                report_html=(ROOT/f'site/docs/verification/sprint{number}-report.html').read_text()
+                report=VisibleEvaluations();report.feed(report_html);report_body=normalize(' '.join(report.all_parts))
                 required=[prep['status'],prep['goal']]+prep['case_ids']+[r['heading'] for r in prep['execution_report']['sections']]
                 if prep.get('goal_assessment'):required+=list(prep['goal_assessment'].values())
-                if any(normalize(v) not in report_body for v in required):raise ValueError('Built Sprint report mismatch')
+                for r in prep.get('scenario_results',[]):required+=[r['title'],r['measured'],r['verdict'],r['judgment_scope'],r['rejection_layer']]+r['expected']
+                for o in prep.get('execution_options',[]):required += [o['option'],o['description']]
+                if any(normalize(v) not in report_body for v in required):raise ValueError('Built Sprint report mismatch: '+prep['sprint'])
+                if prep.get('execution_command_refs'):
+                    check_marked(report_html,'data-execution-command','data-execution-command-value',{c['id']:{'command':c['command']} for c in expected_execution_commands(prep)})
+                hrefs={urljoin('https://local/docs/verification/sprint'+str(number)+'-report.html',href) for href in report.hrefs}
+                for r in prep.get('scenario_results',[]):
+                    for evidence in r['evidence']:
+                        if 'https://local/'+evidence['path'] not in hrefs:raise ValueError('Missing direct scenario evidence link: '+r['id'])
         found={}
         for p in d['plans']:
             html=(ROOT/f'site/docs/testing/plan-{p["id"][-1].lower()}.html').read_text()

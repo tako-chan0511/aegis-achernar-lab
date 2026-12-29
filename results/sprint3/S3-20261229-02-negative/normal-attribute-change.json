@@ -1,0 +1,13 @@
+{
+  "source": "results/sprint3/S3-20261229-01-normal/A1-to-B-diff.json",
+  "source_sha256": "2617adab0329fc49604e836d421a27dabab53158adc3288ab4d2d23c927cc099",
+  "vulnerability_id": "CVE-2026-44431",
+  "package": "urllib3",
+  "installed_version": "1.24.1",
+  "attribute": "VendorSeverity.alma",
+  "before": 3,
+  "after": 2,
+  "overall_severity_before": "HIGH",
+  "overall_severity_after": "HIGH",
+  "basis": "保存済み正常系差分のみ。追加調査なし。"
+}

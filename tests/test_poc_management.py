@@ -188,6 +188,10 @@ class CrossViewConsistencyTests(unittest.TestCase):
         for plan in data['plans']:
             for ref in plan.get('learning',{}).get('command_sources',[]):
                 path=self.root/ref['record'];path.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/ref['record'],path)
+        extra={r['record'] for prep in data.get('sprint_preparations',[]) for r in prep.get('scenario_results',[])}
+        extra.update(r['record'] for prep in data.get('sprint_preparations',[]) for r in prep.get('execution_command_refs',[]))
+        for name in extra:
+            path=self.root/name;path.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,path)
         (self.root/'management/poc').mkdir(parents=True)
         import json, hashlib
         raw=json.dumps(data,ensure_ascii=False).encode()

@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "title": "Achernar総合PoCテスト管理",
-  "updated_at": "2026-12-28",
-  "review_status": "Sprint 2は所有者承認によりDone。限定合格の条件を維持。次Sprintは計画案のレビュー待ち・実行未承認。",
+  "updated_at": "2026-12-29T05:22:22.994098+00:00",
+  "review_status": "Sprint 2 Doneを維持。Sprint 3は同一WSL2専用キャッシュでの限定合格・第三者レビュー指摘反映済み・所有者承認済み（限定達成）。Sprint 3正式Done・公開承認済み。次Sprintには未着手",
   "drive_definition": "所有者指定のDRIVE公開ページで2026-12-27に確認。D: Drive、R: Rapid Iteration、I: Intelligent Automation、V: Verification、E: Evidence-Based Gap Analysis。",
   "principles": [
     "Evidence-Driven AI Engineering",
@@ -28,28 +28,28 @@
       "completion": "v0.1必須条件G1〜G4の対応項目に証跡・差異・利用制約・未達理由をそろえ、所有者が達成判断。VEX/AIBOMは探索項目で別判断。",
       "phase": "v0.1中心",
       "boundary": "DB搬入はA、物理遮断条件・証跡規約はD。LLM品質・エージェント制御はB/Cに委譲。",
-      "review_status": "設計レビュー待ち",
+      "review_status": "Sprint 2・3の限定実測結果を反映済み。Sprint 3は第三者レビュー指摘反映済み・所有者承認済み（限定達成）。計画全域の評価は未完了。Sprint 3は限定達成として正式Done。",
       "evaluation_axes": {
         "機能性": "台帳・形式・DB照合を正解と確認",
         "精度": "欠落・FP/FNを独立正解で比較。未検証",
         "性能": "入力規模・DB固定の反復時間。閾値未定",
         "リソース": "CPU・ピークメモリ未測定。GPUは対象外",
         "セキュリティ": "採点元・影響根拠・優先度。認可はD主管",
-        "閉域網適合性": "DB搬入更新復元はA、遮断条件はDを参照",
+        "閉域網適合性": "同一WSL2専用キャッシュのDB搬入・更新・復元と拒否層を限定確認。別端末・完全閉域は未検証。物理遮断はDを参照。",
         "拡張性": "形式相互運用はA、API方式はCを参照",
         "運用性": "DB切替・監査証跡・保守条件。費用比較はD",
-        "再現性": "入力・DB・版・5フィールド比較。実行時コード固定は今後"
+        "再現性": "Sprint 1の旧5フィールド同一DB比較と、Sprint 3の実行時コード・固定SBOM／DB・比較規則・ハッシュによるA→B→Aを区別して記録。"
       },
-      "result_summary": "Sprint 2対象3 IDは限定合格。CDX1.7正式Schema、SPDX2.3生成・比較、自作グラフ3部品2辺と既知3licenseを確認。",
-      "can_use": "既存3部品の列挙・当時DB照合。Trivy 0.77.0で固定Poetryグラフ3部品2辺、requirements＋隔離metadataで既知3license取得、ネイティブ形式比較。",
-      "limitations": "任意入力の完全性・一般的な精度、性能、DB搬入復元・更新、物理遮断は未検証。",
+      "result_summary": "Sprint 2の形式比較・Schema・依存・licenseと、Sprint 3の同一WSL2専用キャッシュによるDB運用8ケースを限定確認。DB更新は比較対象属性1件と、対象外References変更15 CVE（URL延べ追加41・削除20）。所有者承認済み（限定達成）。",
+      "can_use": "Trivy 0.77.0の検証済み固定入力に対するSBOM生成・形式比較・依存／licenseレビュー資料。固定SBOM・DB A/Bによる同一WSL2専用キャッシュの更新影響分析・受入拒否・復元手順設計。",
+      "limitations": "同一WSL2専用キャッシュでの限定合格。任意入力の完全性・検出精度、正式な性能評価、別端末のDB搬入復元、署名真正性・物理遮断は未検証。",
       "executive": {
         "decision": "確認範囲で条件付き利用可",
-        "headline": "構成台帳の作成・SBOM連携と、脆弱性対応の調査資料づくりに活用できる見通しを得ました。",
-        "confirmed": "SBOM生成・形式チェック、依存関係・ライセンス取得、保存DBによる脆弱性照合を確認。",
-        "business_value": "構成棚卸しとSBOM受け渡し、脆弱性の調査・レビューを支援する用途です。工数削減効果は未測定です。",
-        "limitations": "任意入力の完全性・検出精度・DB運用・物理遮断は未検証。本番適用の一括承認を示すものではありません。",
-        "conditions": "Trivy 0.77.0・検証済み入力・保存DB・版固定Schema／検証器に限定。形式適合と内容の網羅性は別評価。",
+        "headline": "構成台帳・SBOM連携、脆弱性調査とDB更新影響の比較・復元手順の業務設計に活用できる見通しを得ました。",
+        "confirmed": "SBOM生成・形式／依存／ライセンス確認、保存DB照合と同一WSL2専用キャッシュでのDB運用8ケースを確認。",
+        "business_value": "構成棚卸し、脆弱性調査、固定DBの更新影響レビューと復元手順の設計を支援します。工数削減効果は未測定です。",
+        "limitations": "別端末・完全閉域・署名真正性・任意入力の完全性と検出精度は未検証。Sprint 3は所有者承認済み（限定達成）です。",
+        "conditions": "Trivy 0.77.0・検証済み入力・固定DB A/B・同一WSL2専用キャッシュに限定。形式適合・内容の網羅性・完全閉域運用は別評価。",
         "features": [
           {
             "id": "sbom",
@@ -177,7 +177,7 @@
             "availability": "条件付き利用可",
             "result": "同一DB・入力で定義した検出情報の組とDBハッシュが一致。",
             "business_value": "比較条件をそろえた再評価とレビューの追跡を支援。",
-            "conditions": "保存DBの同一条件に限定。DB世代更新・全JSONのバイト一致・通信ゼロは未検証。",
+            "conditions": "この欄の根拠はSprint 1の同一条件比較。Sprint 3の新旧DB更新・復元はDB管理欄に示す。全JSONのバイト一致や物理遮断とは区別する。",
             "case_ids": [
               "TP-A-04-01-001",
               "TP-A-04-02-001"
@@ -229,11 +229,11 @@
           },
           {
             "id": "offline",
-            "title": "閉域網での継続運用",
-            "availability": "利用判断保留",
-            "result": "DBの別環境搬入・更新・旧版復帰は未検証。物理遮断も未検証。",
-            "business_value": "閉域運用の採用可否は追加検証後に判断。",
-            "conditions": "offline指定での成功と物理遮断を区別。物理遮断は関連計画Dの検証範囲。",
+            "title": "DB搬入・更新・復元（同一WSL2）",
+            "availability": "条件付き利用可",
+            "result": "正常系A→B→Aと異常系5件の全8ケースで期待条件を確認。比較対象属性1件、対象外References変更15 CVE（URL延べ追加41・削除20）。",
+            "business_value": "固定SBOMのDB更新影響分析・資材受入検査・復元手順の設計に活用できる。",
+            "conditions": "同一WSL2専用キャッシュ・Trivy 0.77.0・固定資材での限定合格。別端末・完全閉域・真正性は未検証。所有者承認済み（限定達成）。",
             "case_ids": [
               "TP-A-04-03-001",
               "TP-A-04-03-002",
@@ -247,18 +247,18 @@
             "evidence_basis": {
               "TP-A-04-03-001": {
                 "revision": "1",
-                "selected_observation": "OBS-0016",
-                "final_status": "未検証"
+                "selected_observation": "OBS-0046",
+                "final_status": "合格"
               },
               "TP-A-04-03-002": {
                 "revision": "1",
-                "selected_observation": "OBS-0017",
-                "final_status": "未検証"
+                "selected_observation": "OBS-0047",
+                "final_status": "合格"
               },
               "TP-A-04-03-003": {
                 "revision": "1",
-                "selected_observation": "OBS-0018",
-                "final_status": "未検証"
+                "selected_observation": "OBS-0048",
+                "final_status": "合格"
               }
             }
           },
@@ -266,9 +266,9 @@
             "id": "capacity",
             "title": "処理規模・必要資源の見積り",
             "availability": "利用判断保留",
-            "result": "処理時間・スループット、CPU・メモリ使用量は未検証。",
+            "result": "コマンドの実行時刻は記録済み。A2は46.121秒（原因未確定）。性能閾値・反復測定・スループット・CPU／メモリの評価は未検証。",
             "business_value": "業務規模と必要資源の見積りは追加検証後に判断。",
-            "conditions": "実行日時の保存を性能測定と扱わない。",
+            "conditions": "記録された経過時間を正式な性能測定・性能合格と扱わない。",
             "case_ids": [
               "TP-A-06-02-001",
               "TP-A-06-02-002"
@@ -322,7 +322,7 @@
           },
           {
             "issue_id": "ISS-03",
-            "impact": "閉域でDBを継続運用・復帰できるか未確認。"
+            "impact": "同一WSL2専用キャッシュの8ケースは限定合格。第三者レビュー指摘反映済みで所有者承認済み（限定達成）。別端末・本番運用への一般化は未完了。"
           },
           {
             "issue_id": "ISS-09",
@@ -349,7 +349,7 @@
           {
             "id": "coverage",
             "title": "台帳の適用範囲を広げる",
-            "reason": "代表入力・独立正解・採点規則を先にレビューする。既存の次Sprint案の候補。",
+            "reason": "代表入力・独立正解・採点規則の検討は未採用の参考候補で、現在のSprint 3とは区別する。次Sprintには未着手。",
             "issue_ids": [
               "ISS-11"
             ],
@@ -366,14 +366,14 @@
           },
           {
             "id": "offline",
-            "title": "閉域運用に使う",
-            "reason": "DB搬入・更新・復帰、真正性、物理遮断・観測を別途計画する。",
+            "title": "DB運用の限定結果を承認判断する",
+            "reason": "第三者レビュー指摘反映済み。別端末・真正性・物理遮断は未確認で、追加実行・次Sprintは別途指示後。",
             "issue_ids": [
               "ISS-03",
               "ISS-09",
               "ISS-04"
             ],
-            "status": "計画レビュー・明示実行指示待ち"
+            "status": "所有者承認済み（限定達成）・追加実行未承認"
           }
         ],
         "screen_review": {
@@ -658,7 +658,7 @@
             "case_ids": [
               "TP-A-02-01-001"
             ],
-            "sha256": "ad9c14d09080a404a66df3ab0dce7184149e9e00aa9d6a9e78a0c7abcc1ae945"
+            "sha256": "560cafe51039206e484ede21d0f610d5253c8194f0a4eaa2387054a6ddbea92d"
           },
           {
             "id": "s1-initial-db",
@@ -675,7 +675,7 @@
             "case_ids": [
               "TP-A-04-01-001"
             ],
-            "sha256": "ad9c14d09080a404a66df3ab0dce7184149e9e00aa9d6a9e78a0c7abcc1ae945"
+            "sha256": "560cafe51039206e484ede21d0f610d5253c8194f0a4eaa2387054a6ddbea92d"
           },
           {
             "id": "s1-generate",
@@ -699,7 +699,7 @@
               "TP-A-02-02-001",
               "TP-A-03-01-002"
             ],
-            "sha256": "671a9e4ccc5987462396e525018fe7d9f4a723ef19666046ceb538f436d5af25"
+            "sha256": "1cf2a1ad134973d99e10795a42dd5864d0e70a1b5cc7da11c44a0d7c0d08fc15"
           },
           {
             "id": "s1-db",
@@ -718,7 +718,7 @@
             "case_ids": [
               "TP-A-04-01-001"
             ],
-            "sha256": "671a9e4ccc5987462396e525018fe7d9f4a723ef19666046ceb538f436d5af25"
+            "sha256": "1cf2a1ad134973d99e10795a42dd5864d0e70a1b5cc7da11c44a0d7c0d08fc15"
           },
           {
             "id": "s1-scan",
@@ -741,7 +741,7 @@
               "TP-A-03-01-002",
               "TP-A-03-02-001"
             ],
-            "sha256": "671a9e4ccc5987462396e525018fe7d9f4a723ef19666046ceb538f436d5af25"
+            "sha256": "1cf2a1ad134973d99e10795a42dd5864d0e70a1b5cc7da11c44a0d7c0d08fc15"
           },
           {
             "id": "s1-replay-generate",
@@ -762,7 +762,7 @@
             "case_ids": [
               "TP-A-04-02-001"
             ],
-            "sha256": "83701b95383b0e199ac22734a8392349c1e7449b7dde8ed9b7e12c52dd0205e7",
+            "sha256": "d4980a26a2d7c834d8d49d58bc085886b3f1fca1c9ce4c979a74bb74834f6365",
             "record_note": "再実行Cの記録配列は生成[1]→照合[2]で、実行スクリプトも逐次実行です。ただしstarted_atは生成08:09:16.644079、照合08:09:16.259929（2026-12-26 UTC）と0.384150秒逆転しています。原因は保存証跡から確定できません。日時は原本のまま表示し、配列順を工程順として参照します。この日時差から処理時間を算出しません。"
           },
           {
@@ -784,7 +784,7 @@
             "case_ids": [
               "TP-A-04-02-001"
             ],
-            "sha256": "83701b95383b0e199ac22734a8392349c1e7449b7dde8ed9b7e12c52dd0205e7",
+            "sha256": "d4980a26a2d7c834d8d49d58bc085886b3f1fca1c9ce4c979a74bb74834f6365",
             "record_note": "再実行Cの記録配列は生成[1]→照合[2]で、実行スクリプトも逐次実行です。ただしstarted_atは生成08:09:16.644079、照合08:09:16.259929（2026-12-26 UTC）と0.384150秒逆転しています。原因は保存証跡から確定できません。日時は原本のまま表示し、配列順を工程順として参照します。この日時差から処理時間を算出しません。"
           },
           {
@@ -806,7 +806,7 @@
             "case_ids": [
               "TP-A-05-01-001"
             ],
-            "sha256": "3f3bb4f2fe5f9a88c7b48332dd7e91115d9d11b55daf86b5397fef8a8c27e902"
+            "sha256": "dc5e538fbb676c4144dfc59075c00053942744b234955acaea9a3a5f4a00365c"
           },
           {
             "id": "s2-lock-cdx",
@@ -829,7 +829,7 @@
               "TP-A-02-02-002",
               "TP-A-06-03-001"
             ],
-            "sha256": "e9f153be52aee072b01b436755add7d74a6b8ab6917c074669549684b630ffd0"
+            "sha256": "f7e0e124d4b423075d7a40d69a0409f7d202d69648f9cd05f9069cf78ad84ca6"
           },
           {
             "id": "s2-lock-spdx",
@@ -852,7 +852,7 @@
               "TP-A-02-02-002",
               "TP-A-06-03-001"
             ],
-            "sha256": "e9f153be52aee072b01b436755add7d74a6b8ab6917c074669549684b630ffd0"
+            "sha256": "f7e0e124d4b423075d7a40d69a0409f7d202d69648f9cd05f9069cf78ad84ca6"
           },
           {
             "id": "s2-license-cdx",
@@ -878,7 +878,7 @@
               "TP-A-02-02-002",
               "TP-A-06-03-001"
             ],
-            "sha256": "e9f153be52aee072b01b436755add7d74a6b8ab6917c074669549684b630ffd0"
+            "sha256": "f7e0e124d4b423075d7a40d69a0409f7d202d69648f9cd05f9069cf78ad84ca6"
           },
           {
             "id": "s2-license-spdx",
@@ -904,7 +904,7 @@
               "TP-A-02-02-002",
               "TP-A-06-03-001"
             ],
-            "sha256": "e9f153be52aee072b01b436755add7d74a6b8ab6917c074669549684b630ffd0"
+            "sha256": "f7e0e124d4b423075d7a40d69a0409f7d202d69648f9cd05f9069cf78ad84ca6"
           },
           {
             "id": "s2-schema-recheck",
@@ -931,7 +931,7 @@
             "case_ids": [
               "TP-A-02-03-001"
             ],
-            "sha256": "914e5c2572eebbded59765e60efec7f1c8d98564a567d54bcfeb0cd6b2e20cfd"
+            "sha256": "1fd5cf43fe21c8bfb7e897dffd6d26da9e5ff8bf531b9eca73454cf7e7490369"
           }
         ],
         "options": [
@@ -1311,6 +1311,22 @@
       "checked_at": "2026-12-28（公式版固定本文を確認）",
       "local": "",
       "sha256": "100080d1bd421b014e49dc2e6bfea7d56bc8d112065f2586b54b7f4b373ebe08"
+    },
+    {
+      "id": "REF-T077-AIR",
+      "url": "https://trivy.dev/docs/v0.77/guide/advanced/air-gap/",
+      "version": "Trivy v0.77公式参照先／実機0.77.0。本文未再確認。",
+      "checked_at": "2026-12-29（参照先登録のみ。今回の再取得・本文調査なし）",
+      "section": "閉域向けDB資材・更新抑止の参照先。実測の根拠は保存CLIヘルプとSprint 3証跡。",
+      "local": "../../results/trivy-sbom-help.txt"
+    },
+    {
+      "id": "REF-T077-TIMEOUT",
+      "url": "https://trivy.dev/docs/v0.77/guide/references/troubleshooting#timeout",
+      "version": "Trivy v0.77公式参照先／実機0.77.0。本文未再確認。",
+      "checked_at": "2026-12-29（保存ログ中の公式URLを登録。今回の再取得なし）",
+      "section": "取得失敗ログに記録されたタイムアウト参照先。A2の46.121秒の原因を説明する根拠とはしない。",
+      "local": ""
     }
   ],
   "cases": [
@@ -1937,29 +1953,36 @@
       "reference_ids": [
         "REF-TRIVY",
         "REF-CLI",
-        "REF-AIR"
+        "REF-AIR",
+        "REF-T077-AIR",
+        "REF-T077-SBOM"
       ],
       "related_plan_ids": [
         "TP-D"
       ],
-      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
+      "expectation_basis": "期待値本文・改訂1を維持。Sprint 3の正常系3・異常系5の条件は実行前に確定・freeze済み。今回はその条件と保存証跡の対応を登録した。",
+      "executed_sprints": [
+        "Sprint 3"
+      ],
+      "planned_sprints": [
+        "Sprint 3"
+      ],
       "scope": "移行項目",
       "observation_ids": [
-        "OBS-0016"
+        "OBS-0016",
+        "OBS-0046"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0016",
+      "final_status": "合格",
+      "final_reason": "OBS-0046：正常系A1の搬入ハッシュ一致・照合CLI 0／23件と、専用コピーによる異常系5件を確認。欠落2・不正JSON・Schema不一致はTrivyが各終了1で拒否。DB破損はSHA-256ゲート終了1で拒否しTrivy未起動。 固定条件での限定判定・所有者承認済み（限定達成）。 同一WSL2専用キャッシュでの限定合格。",
+      "selected_observation": "OBS-0046",
       "purpose": "搬入資材だけで同一照合が可能か確認する。閉域網適合性・再現性。",
-      "reference_locator": "T-AIR（当時latest、2026-12-26）；実機候補Trivy 0.77.0／DB Schema2",
-      "preconditions": "別環境、互換版DB一式・ツール・入力・スクリプトとハッシュが必要。現状はtar手順案のみ。",
-      "procedure": "提案（未実行）: 別キャッシュまたは搬入先へ資材を復元し、入力・DBハッシュと正規化した検出を比較する。",
+      "reference_locator": "実機Trivy 0.77.0／DB Schema 2。 REF-CLI の保存CLIヘルプ、 REF-T077-AIR ・ REF-T077-SBOM の公式参照先。今回の公式本文再確認は行わず、旧 REF-TRIVY ・ REF-AIR の当時latest参照は履歴として区別する。",
+      "preconditions": "Trivy 0.77.0、固定Sprint 1 SBOM、準備記録と一致するSchema 2のDB A/B。専用キャッシュと正常／異常の独立コピーを使用。",
+      "procedure": "Sprint 3の事前確定条件に従い実行済み。詳細手順・実引数・期待結果・実測・各拒否層は[Sprint 3検証報告](../verification/sprint3-report.md)と保存証跡を参照。",
       "expected": "搬入・復元のコマンド、ハッシュ、検出差分、終了コードを記録できる。",
-      "spec_difference": "当時の公式概要と搬入案の版固定互換性は未判定。",
-      "availability": "閉域網の搬入・復元方式としての利用可否は未判断。",
-      "notes": "[搬入手順案](../verification/sprint1-trivy.md#db取得・更新と閉域網)；[当時DB情報](../../results/sprint1/20261226T080728.845966Z/db-metadata.json)。ハッシュだけで真正性は保証しない。F-03。",
+      "spec_difference": "今回の固定資材と実行条件で期待結果を確認。既存REF-TRIVY／REF-AIRの版固定本文未確認の範囲について公式仕様への全面適合は未判定。",
+      "availability": "同一WSL2の専用キャッシュ、Trivy 0.77.0、固定SBOMとDB A/Bでの限定合格・条件付き利用可。所有者承認済み（限定達成）。別端末・完全閉域・署名真正性・任意入力への一般化は未検証。",
+      "notes": "[搬入手順案](../verification/sprint1-trivy.md#db取得・更新と閉域網)；[当時DB情報](../../results/sprint1/20261226T080728.845966Z/db-metadata.json)。ハッシュだけで真正性は保証しない。F-03。 [Sprint 3の全8ケースと限定条件](../verification/sprint3-report.md)。所有者承認済み（限定達成）。",
       "evaluation_target": "対象技術",
       "verification_method": "実機・設計評価"
     },
@@ -1976,29 +1999,36 @@
       "reference_ids": [
         "REF-TRIVY",
         "REF-CLI",
-        "REF-AIR"
+        "REF-AIR",
+        "REF-T077-AIR",
+        "REF-T077-SBOM"
       ],
       "related_plan_ids": [
         "TP-D"
       ],
-      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
+      "expectation_basis": "期待値本文・改訂1を維持。Sprint 3の正常系3・異常系5の条件は実行前に確定・freeze済み。今回はその条件と保存証跡の対応を登録した。",
+      "executed_sprints": [
+        "Sprint 3"
+      ],
+      "planned_sprints": [
+        "Sprint 3"
+      ],
       "scope": "移行項目",
       "observation_ids": [
-        "OBS-0017"
+        "OBS-0017",
+        "OBS-0047"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0017",
+      "final_status": "合格",
+      "final_reason": "OBS-0047：A1とBは各CLI 0／23件。異なるDB本体ハッシュ・更新世代で追加0・削除0・属性変更1を保存。CVE-2026-44431／urllib3 1.24.1のVendorSeverity.almaが3→2、総合SeverityはHIGHのまま。 固定条件での限定判定・所有者承認済み（限定達成）。 同一WSL2専用キャッシュでの限定合格。 比較対象属性1件とは別にReferences変更15 CVE、URL延べ追加41・削除20。",
+      "selected_observation": "OBS-0047",
       "purpose": "旧DBから新DBへの更新影響を確認する。運用性。",
-      "reference_locator": "T-AIR・T-CLI；実機旧DB Schema2、新DB版・更新日時は未選定",
-      "preconditions": "異なる更新世代のDBが必要。Sprint 1で保存された比較は同一DBのみ。",
-      "procedure": "提案（未実行）: 旧・新DBを別キャッシュで固定し、同一入力の検出とDB情報の差分を記録する。DB取得は別途指示後。",
+      "reference_locator": "実機Trivy 0.77.0／DB Schema 2。 REF-CLI の保存CLIヘルプ、 REF-T077-AIR ・ REF-T077-SBOM の公式参照先。今回の公式本文再確認は行わず、旧 REF-TRIVY ・ REF-AIR の当時latest参照は履歴として区別する。",
+      "preconditions": "Trivy 0.77.0、固定Sprint 1 SBOM、準備記録と一致するSchema 2のDB A/B。専用キャッシュと正常／異常の独立コピーを使用。",
+      "procedure": "Sprint 3の事前確定条件に従い実行済み。詳細手順・実引数・期待結果・実測・各拒否層は[Sprint 3検証報告](../verification/sprint3-report.md)と保存証跡を参照。",
       "expected": "更新による増減と再評価理由を追跡でき、旧DBの結果を保持する。",
-      "spec_difference": "NextUpdateやdownload-db-onlyの存在は更新試験の実施証明ではない。",
-      "availability": "継続更新方式の利用可否は未判断。",
-      "notes": "[同一DB比較](../../results/replay-comparison.json)。F-03。",
+      "spec_difference": "今回の固定資材と実行条件で期待結果を確認。既存REF-TRIVY／REF-AIRの版固定本文未確認の範囲について公式仕様への全面適合は未判定。",
+      "availability": "同一WSL2の専用キャッシュ、Trivy 0.77.0、固定SBOMとDB A/Bでの限定合格・条件付き利用可。所有者承認済み（限定達成）。別端末・完全閉域・署名真正性・任意入力への一般化は未検証。",
+      "notes": "[同一DB比較](../../results/replay-comparison.json)。F-03。 [Sprint 3の全8ケースと限定条件](../verification/sprint3-report.md)。所有者承認済み（限定達成）。",
       "evaluation_target": "対象技術",
       "verification_method": "実機・設計評価"
     },
@@ -2015,29 +2045,36 @@
       "reference_ids": [
         "REF-TRIVY",
         "REF-CLI",
-        "REF-AIR"
+        "REF-AIR",
+        "REF-T077-AIR",
+        "REF-T077-SBOM"
       ],
       "related_plan_ids": [
         "TP-D"
       ],
-      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
+      "expectation_basis": "期待値本文・改訂1を維持。Sprint 3の正常系3・異常系5の条件は実行前に確定・freeze済み。今回はその条件と保存証跡の対応を登録した。",
+      "executed_sprints": [
+        "Sprint 3"
+      ],
+      "planned_sprints": [
+        "Sprint 3"
+      ],
       "scope": "移行項目",
       "observation_ids": [
-        "OBS-0018"
+        "OBS-0018",
+        "OBS-0048"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0018",
+      "final_status": "合格",
+      "final_reason": "OBS-0048：A2の旧DB本体・metadata・SBOMのハッシュと、照合結果の正規化ハッシュがA1と一致。CLI 0／23件。生JSONの実行日時・ReportID差は別記し、未定義の対象外差分0。 固定条件での限定判定・所有者承認済み（限定達成）。 同一WSL2専用キャッシュでの限定合格。",
+      "selected_observation": "OBS-0048",
       "purpose": "更新前の結果を復元できるか確認する。運用性・再現性。",
-      "reference_locator": "T-AIR；Trivy 0.77.0／旧DB Schema2、切替手順未確定",
-      "preconditions": "旧DB保全、検証用新DBと切替・失敗時復帰手順が必要。",
-      "procedure": "提案（未実行）: 検証用キャッシュで新DBから旧DBへ戻し、旧DBハッシュと旧結果の再現を確認する。",
+      "reference_locator": "実機Trivy 0.77.0／DB Schema 2。 REF-CLI の保存CLIヘルプ、 REF-T077-AIR ・ REF-T077-SBOM の公式参照先。今回の公式本文再確認は行わず、旧 REF-TRIVY ・ REF-AIR の当時latest参照は履歴として区別する。",
+      "preconditions": "Trivy 0.77.0、固定Sprint 1 SBOM、準備記録と一致するSchema 2のDB A/B。専用キャッシュと正常／異常の独立コピーを使用。",
+      "procedure": "Sprint 3の事前確定条件に従い実行済み。詳細手順・実引数・期待結果・実測・各拒否層は[Sprint 3検証報告](../verification/sprint3-report.md)と保存証跡を参照。",
       "expected": "旧版復帰の成否と、入力・DBハッシュ・検出比較を保存できる。",
-      "spec_difference": "ロールバック仕様・互換性の版固定確認も未実施。",
-      "availability": "ロールバック方式の利用可否は未判断。",
-      "notes": "[既存の運用上の課題](../verification/sprint1-trivy.md#db取得・更新と閉域網)。F-03。",
+      "spec_difference": "今回の固定資材と実行条件で期待結果を確認。既存REF-TRIVY／REF-AIRの版固定本文未確認の範囲について公式仕様への全面適合は未判定。",
+      "availability": "同一WSL2の専用キャッシュ、Trivy 0.77.0、固定SBOMとDB A/Bでの限定合格・条件付き利用可。所有者承認済み（限定達成）。別端末・完全閉域・署名真正性・任意入力への一般化は未検証。",
+      "notes": "[既存の運用上の課題](../verification/sprint1-trivy.md#db取得・更新と閉域網)。F-03。 [Sprint 3の全8ケースと限定条件](../verification/sprint3-report.md)。所有者承認済み（限定達成）。",
       "evaluation_target": "対象技術",
       "verification_method": "実機・設計評価"
     },
@@ -4104,7 +4141,7 @@
       "evidence_files": [
         {
           "path": "results/sprint2/S2-20261228-01/checksums.json",
-          "sha256": "8531002f80579e3d8dab6326ef9b4247e56df002b0359f6f7610d597fbd039ea"
+          "sha256": "7eefd7236c8d3f91185e045e27d0f128e60ecfc21bc968b48acafcf90b6265d5"
         },
         {
           "path": "results/sprint2/S2-20261228-01/comparison.json",
@@ -4112,7 +4149,7 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/execution.json",
-          "sha256": "e9f153be52aee072b01b436755add7d74a6b8ab6917c074669549684b630ffd0"
+          "sha256": "f7e0e124d4b423075d7a40d69a0409f7d202d69648f9cd05f9069cf78ad84ca6"
         },
         {
           "path": "results/sprint2/S2-20261228-01/input-freeze.json",
@@ -4124,11 +4161,11 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.cdx.json",
-          "sha256": "4b4fb70fab5129237c2e9a609cc8e0d30d4b43df0dfbb49a7c4fa9da107441c3"
+          "sha256": "ce37eae7cd1e6598788ffdbec9c15a99240e2477f94af7126a6533b0597a2687"
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.cdx.normalized.json",
-          "sha256": "297e25a0ae3612bb22b9093ac978eef84f474d284fcbc811ad14355afec993e5"
+          "sha256": "065fd37743a51e0ec049484aeb9acb531216820925c37148b9753c124a49b5d0"
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.cdx.stderr.log",
@@ -4140,11 +4177,11 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.spdx.json",
-          "sha256": "26e25377ea8d43c8b9a4046f9f3b4af9bf5913609b67260ad2f48ec10076540b"
+          "sha256": "cca565d0035e2fc9256a630a9b9ef2df6e78d5fdf76c47fa8d0324d58d094984"
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.spdx.normalized.json",
-          "sha256": "af7c886330348b077351b27f3fe18e0463e3718af8badfa0a0eae7ec1db31c2f"
+          "sha256": "c5815125057cf9b3121f4cba2381f989c200df0a3f716ba603e322ddbaf01fc3"
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.spdx.stderr.log",
@@ -4156,11 +4193,11 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.cdx.json",
-          "sha256": "adb450ad0faea1cb1e6caad20be7d13a7360183cc04743cf88aa82e42533d12f"
+          "sha256": "e1665d516db68c33b33b6205fbaaedc0a365fb54813df78980c40ea826704461"
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.cdx.normalized.json",
-          "sha256": "68161e3f35eb79898311c046c147898cb4e94cd9d251edd7845dc6240b43d72f"
+          "sha256": "1466601f00def04e9cd0b7712ca79d14fe08ea6302ea07e565af3b6792d3f5d2"
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.cdx.stderr.log",
@@ -4172,11 +4209,11 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.spdx.json",
-          "sha256": "47f0e1a8fd8dce8b1129b5a8900bf7f2696c6eaa0422b282e6da5245b3fb37f2"
+          "sha256": "14d92cd340a105d0782d8a356ff4609be4a52ce9d5f40427d7f4d8a260c4209a"
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.spdx.normalized.json",
-          "sha256": "fb6cacd15ad9b825be32cb10f26bc225fe9c8e5f1d56f42b1c7c0e4409ed1fd8"
+          "sha256": "27cd23d76ebb09529baa40e8c5fdded4308a8f3691f506a098808d8d8ef60f31"
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.spdx.stderr.log",
@@ -4230,7 +4267,7 @@
       "evidence_files": [
         {
           "path": "results/sprint2/S2-20261228-01/checksums.json",
-          "sha256": "8531002f80579e3d8dab6326ef9b4247e56df002b0359f6f7610d597fbd039ea"
+          "sha256": "7eefd7236c8d3f91185e045e27d0f128e60ecfc21bc968b48acafcf90b6265d5"
         },
         {
           "path": "results/sprint2/S2-20261228-01/comparison.json",
@@ -4238,7 +4275,7 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/execution.json",
-          "sha256": "e9f153be52aee072b01b436755add7d74a6b8ab6917c074669549684b630ffd0"
+          "sha256": "f7e0e124d4b423075d7a40d69a0409f7d202d69648f9cd05f9069cf78ad84ca6"
         },
         {
           "path": "results/sprint2/S2-20261228-01/input-freeze.json",
@@ -4250,11 +4287,11 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.cdx.json",
-          "sha256": "4b4fb70fab5129237c2e9a609cc8e0d30d4b43df0dfbb49a7c4fa9da107441c3"
+          "sha256": "ce37eae7cd1e6598788ffdbec9c15a99240e2477f94af7126a6533b0597a2687"
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.cdx.normalized.json",
-          "sha256": "297e25a0ae3612bb22b9093ac978eef84f474d284fcbc811ad14355afec993e5"
+          "sha256": "065fd37743a51e0ec049484aeb9acb531216820925c37148b9753c124a49b5d0"
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.cdx.stderr.log",
@@ -4266,11 +4303,11 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.spdx.json",
-          "sha256": "26e25377ea8d43c8b9a4046f9f3b4af9bf5913609b67260ad2f48ec10076540b"
+          "sha256": "cca565d0035e2fc9256a630a9b9ef2df6e78d5fdf76c47fa8d0324d58d094984"
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.spdx.normalized.json",
-          "sha256": "af7c886330348b077351b27f3fe18e0463e3718af8badfa0a0eae7ec1db31c2f"
+          "sha256": "c5815125057cf9b3121f4cba2381f989c200df0a3f716ba603e322ddbaf01fc3"
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.spdx.stderr.log",
@@ -4282,11 +4319,11 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.cdx.json",
-          "sha256": "adb450ad0faea1cb1e6caad20be7d13a7360183cc04743cf88aa82e42533d12f"
+          "sha256": "e1665d516db68c33b33b6205fbaaedc0a365fb54813df78980c40ea826704461"
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.cdx.normalized.json",
-          "sha256": "68161e3f35eb79898311c046c147898cb4e94cd9d251edd7845dc6240b43d72f"
+          "sha256": "1466601f00def04e9cd0b7712ca79d14fe08ea6302ea07e565af3b6792d3f5d2"
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.cdx.stderr.log",
@@ -4298,11 +4335,11 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.spdx.json",
-          "sha256": "47f0e1a8fd8dce8b1129b5a8900bf7f2696c6eaa0422b282e6da5245b3fb37f2"
+          "sha256": "14d92cd340a105d0782d8a356ff4609be4a52ce9d5f40427d7f4d8a260c4209a"
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.spdx.normalized.json",
-          "sha256": "fb6cacd15ad9b825be32cb10f26bc225fe9c8e5f1d56f42b1c7c0e4409ed1fd8"
+          "sha256": "27cd23d76ebb09529baa40e8c5fdded4308a8f3691f506a098808d8d8ef60f31"
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.spdx.stderr.log",
@@ -4356,7 +4393,7 @@
       "evidence_files": [
         {
           "path": "results/sprint2/S2-20261228-01/checksums.json",
-          "sha256": "8531002f80579e3d8dab6326ef9b4247e56df002b0359f6f7610d597fbd039ea"
+          "sha256": "7eefd7236c8d3f91185e045e27d0f128e60ecfc21bc968b48acafcf90b6265d5"
         },
         {
           "path": "results/sprint2/S2-20261228-01/comparison.json",
@@ -4364,7 +4401,7 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/execution.json",
-          "sha256": "e9f153be52aee072b01b436755add7d74a6b8ab6917c074669549684b630ffd0"
+          "sha256": "f7e0e124d4b423075d7a40d69a0409f7d202d69648f9cd05f9069cf78ad84ca6"
         },
         {
           "path": "results/sprint2/S2-20261228-01/input-freeze.json",
@@ -4376,11 +4413,11 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.cdx.json",
-          "sha256": "4b4fb70fab5129237c2e9a609cc8e0d30d4b43df0dfbb49a7c4fa9da107441c3"
+          "sha256": "ce37eae7cd1e6598788ffdbec9c15a99240e2477f94af7126a6533b0597a2687"
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.cdx.normalized.json",
-          "sha256": "297e25a0ae3612bb22b9093ac978eef84f474d284fcbc811ad14355afec993e5"
+          "sha256": "065fd37743a51e0ec049484aeb9acb531216820925c37148b9753c124a49b5d0"
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.cdx.stderr.log",
@@ -4392,11 +4429,11 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.spdx.json",
-          "sha256": "26e25377ea8d43c8b9a4046f9f3b4af9bf5913609b67260ad2f48ec10076540b"
+          "sha256": "cca565d0035e2fc9256a630a9b9ef2df6e78d5fdf76c47fa8d0324d58d094984"
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.spdx.normalized.json",
-          "sha256": "af7c886330348b077351b27f3fe18e0463e3718af8badfa0a0eae7ec1db31c2f"
+          "sha256": "c5815125057cf9b3121f4cba2381f989c200df0a3f716ba603e322ddbaf01fc3"
         },
         {
           "path": "results/sprint2/S2-20261228-01/license.spdx.stderr.log",
@@ -4408,11 +4445,11 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.cdx.json",
-          "sha256": "adb450ad0faea1cb1e6caad20be7d13a7360183cc04743cf88aa82e42533d12f"
+          "sha256": "e1665d516db68c33b33b6205fbaaedc0a365fb54813df78980c40ea826704461"
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.cdx.normalized.json",
-          "sha256": "68161e3f35eb79898311c046c147898cb4e94cd9d251edd7845dc6240b43d72f"
+          "sha256": "1466601f00def04e9cd0b7712ca79d14fe08ea6302ea07e565af3b6792d3f5d2"
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.cdx.stderr.log",
@@ -4424,11 +4461,11 @@
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.spdx.json",
-          "sha256": "47f0e1a8fd8dce8b1129b5a8900bf7f2696c6eaa0422b282e6da5245b3fb37f2"
+          "sha256": "14d92cd340a105d0782d8a356ff4609be4a52ce9d5f40427d7f4d8a260c4209a"
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.spdx.normalized.json",
-          "sha256": "fb6cacd15ad9b825be32cb10f26bc225fe9c8e5f1d56f42b1c7c0e4409ed1fd8"
+          "sha256": "27cd23d76ebb09529baa40e8c5fdded4308a8f3691f506a098808d8d8ef60f31"
         },
         {
           "path": "results/sprint2/S2-20261228-01/lock.spdx.stderr.log",
@@ -4486,7 +4523,7 @@
         },
         {
           "path": "results/sprint2/S2-20261228-02-schema/checksums.json",
-          "sha256": "183da59b16bbda26d2cb2977464411881d627bbbaa7a2a12b431c884dc0ca26f"
+          "sha256": "8347817536c25f9a18d25a15f7bc86d40f5e03c611fab33d1238214ecb7648c9"
         },
         {
           "path": "results/sprint2/S2-20261228-02-schema/download-attrs.stderr.log",
@@ -4538,7 +4575,7 @@
         },
         {
           "path": "results/sprint2/S2-20261228-02-schema/execution.json",
-          "sha256": "914e5c2572eebbded59765e60efec7f1c8d98564a567d54bcfeb0cd6b2e20cfd"
+          "sha256": "1fd5cf43fe21c8bfb7e897dffd6d26da9e5ff8bf531b9eca73454cf7e7490369"
         },
         {
           "path": "results/sprint2/S2-20261228-02-schema/format-error-details.json",
@@ -4558,7 +4595,7 @@
         },
         {
           "path": "results/sprint2/S2-20261228-02-schema/installation.json",
-          "sha256": "4a782449cff5ba287fa9554efbaa1b3ce985c9218da19555fe783f8a04fdb299"
+          "sha256": "44c1bc925d50e7ef65964c95e304ba5291b0b3d95e2d7e11d5b1c542526cfad1"
         },
         {
           "path": "results/sprint2/S2-20261228-02-schema/legacy.cdx.json",
@@ -4566,19 +4603,19 @@
         },
         {
           "path": "results/sprint2/S2-20261228-02-schema/license.cdx.json",
-          "sha256": "4b4fb70fab5129237c2e9a609cc8e0d30d4b43df0dfbb49a7c4fa9da107441c3"
+          "sha256": "ce37eae7cd1e6598788ffdbec9c15a99240e2477f94af7126a6533b0597a2687"
         },
         {
           "path": "results/sprint2/S2-20261228-02-schema/license.spdx.json",
-          "sha256": "26e25377ea8d43c8b9a4046f9f3b4af9bf5913609b67260ad2f48ec10076540b"
+          "sha256": "cca565d0035e2fc9256a630a9b9ef2df6e78d5fdf76c47fa8d0324d58d094984"
         },
         {
           "path": "results/sprint2/S2-20261228-02-schema/lock.cdx.json",
-          "sha256": "adb450ad0faea1cb1e6caad20be7d13a7360183cc04743cf88aa82e42533d12f"
+          "sha256": "e1665d516db68c33b33b6205fbaaedc0a365fb54813df78980c40ea826704461"
         },
         {
           "path": "results/sprint2/S2-20261228-02-schema/lock.spdx.json",
-          "sha256": "47f0e1a8fd8dce8b1129b5a8900bf7f2696c6eaa0422b282e6da5245b3fb37f2"
+          "sha256": "14d92cd340a105d0782d8a356ff4609be4a52ce9d5f40427d7f4d8a260c4209a"
         },
         {
           "path": "results/sprint2/S2-20261228-02-schema/oracle.json",
@@ -4623,6 +4660,485 @@
         {
           "path": "results/sprint2/S2-20261228-02-schema/wheel-provenance.json",
           "sha256": "b9e1c46d6d6eb98ea45e2ede112da0e45dd5df1ed5c5d0c58a6813b305304869"
+        }
+      ]
+    },
+    {
+      "id": "OBS-0046",
+      "case_id": "TP-A-04-03-001",
+      "legacy_id": null,
+      "observed_at": "2026-12-29T03:34:32.573236+00:00",
+      "sprint": "Sprint 3",
+      "kind": "承認済み固定条件の実機検証（限定合格・第三者レビュー待ち）",
+      "status": "合格",
+      "result": "正常系A1の搬入ハッシュ一致・照合CLI 0／23件と、専用コピーによる異常系5件を確認。欠落2・不正JSON・Schema不一致はTrivyが各終了1で拒否。DB破損はSHA-256ゲート終了1で拒否しTrivy未起動。",
+      "evidence": "[正常系実行](../../results/sprint3/S3-20261229-01-normal/execution.json)／[異常系実行](../../results/sprint3/S3-20261229-02-negative/execution.json)",
+      "run_ids": [
+        "S3-20261229-01-normal",
+        "S3-20261229-02-negative"
+      ],
+      "cause_type": "固定したDB運用・拒否条件の検証",
+      "cause": "Sprint 1では未実行だったDB搬入・更新・復元と異常系を、事前確定の条件により実行した。",
+      "change": "原本・基準DBを保全し、正常系の専用作業先と異常系各専用コピーだけを使用。DB自動更新を抑止。追加改善・再試行なし。",
+      "success_conditions": "対応する正常／異常シナリオの全期待条件と保護対象の前後ハッシュ一致を確認。正式完了判定とは分離。",
+      "expectation_revision": "1",
+      "expected_snapshot": "搬入・復元のコマンド、ハッシュ、検出差分、終了コードを記録できる。",
+      "evidence_files": [
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A1/command.json",
+          "sha256": "34416680855c4201e5dbcc95dda0ad5aafca17d4d05f17233571f9d889a8284a"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A1/db-after.json",
+          "sha256": "3a62f8cc53051bc8c9d60b2560dfaf06d1256171ae5309bf923507cd0929f809"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A1/db-before.json",
+          "sha256": "3a62f8cc53051bc8c9d60b2560dfaf06d1256171ae5309bf923507cd0929f809"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A1/db-metadata.json",
+          "sha256": "ed68cb2539b8ba525df8b9ff5d8bda4d845019cecc810b3cf518ab4d8377b8e3"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A1/normalized.json",
+          "sha256": "0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A1/result.json",
+          "sha256": "f2cf15f924bbdb94e3ace61504382b22f2f21331daf256e44414f5734391a41f"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A1/scan.json",
+          "sha256": "32e6ab5b56e8173f35615c2dcae3c0868b0c3811caf743d594d7f28fec796d31"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A1/scan.stderr.log",
+          "sha256": "f19bddf0100a8d87578c5394ad7fa9b729ece857ce00ff49c6b721a784c89277"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A1/scan.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/execution.json",
+          "sha256": "1d8ad64764fe7e41fb74db869722e89436447463e91097505d7542bf514d89ea"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/freeze.json",
+          "sha256": "162ecdd40f777601a99749493982ac9fed78842a8c2e52e50a4684566855dadf"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/runner-source.py",
+          "sha256": "ad3d6c4480d4d2516b5b88955cafca303e19c8f5b3614731dda2f35517ca88e2"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/sha256sums.txt",
+          "sha256": "a033c185431e7f395d398adc3a12cb964a2fc1c4f7cabda74ebdfef9d6e830e9"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/command.json",
+          "sha256": "b05af035c10c8097b34c8d34412c1dbb3b6243dc9dfa8ac599578450141eecfd"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/copy-before-mutation.json",
+          "sha256": "8c1facffcebb4cd14b73ce9638f8851620f131e48f13f7483c0388c2e6cdacc3"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/fixture-after-execution.json",
+          "sha256": "1334bc475f475f1b217237564141e76336a3ab9150ac4df8035e7406fbfa2029"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/fixture-before-execution.json",
+          "sha256": "1334bc475f475f1b217237564141e76336a3ab9150ac4df8035e7406fbfa2029"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/gate-result.json",
+          "sha256": "9d59b7b30c533ee7aaff6535ddbe0b23fdd5320e362aa51156a99cd4ff9c2dbd"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/mutation.json",
+          "sha256": "fb49e08f5c8e7ef893138daa4596520c3b0bc22c5dc1c76331598ccd52eaa3ee"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/result.json",
+          "sha256": "7e46f282c8fdabefc1ac6c61d9b27a27a1dd1001be9c4668572a21c7b6b0347c"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/sha256-check.json",
+          "sha256": "89fd58824706976e7df7ba16cc9c675dcf390fedfe9d9be79663efa042624539"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/stderr.log",
+          "sha256": "d1f9235ab4c78d6e429c8db3b90e46ea34380916045aae774d027b513ad3982b"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/stdout.log",
+          "sha256": "f834229bd373480c83a6c3a4bddc19590d66370d0042f35977a2fd2c5f64e1eb"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-missing/command.json",
+          "sha256": "228ac434256e4392e82c5920c5839b107144a9c8a931cd848eb2662ee30c0525"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-missing/copy-before-mutation.json",
+          "sha256": "8c1facffcebb4cd14b73ce9638f8851620f131e48f13f7483c0388c2e6cdacc3"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-missing/db-auto-update-observation.json",
+          "sha256": "45adf77204badab92fc91498f3d35d4bf209526b1186ae6343bfb6ffca4cb7db"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-missing/fixture-after-execution.json",
+          "sha256": "90bfedb6a77a06fda2b93384d90fb98ee718adee93b95d1b0ece8e62456fbf34"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-missing/fixture-before-execution.json",
+          "sha256": "90bfedb6a77a06fda2b93384d90fb98ee718adee93b95d1b0ece8e62456fbf34"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-missing/mutation.json",
+          "sha256": "2c385e16572089a686a6c6110308d0fcaa91eb1ad9bd2126c84f3a25aa0ff7f6"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-missing/result.json",
+          "sha256": "3dc38763ac3ff48d7e621e0cc9fba51bb52d3de3bc8a7d460c3ca6d37cf5ee35"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-missing/sha256-check.json",
+          "sha256": "1a1104cdef93180441d25f620ee29a6c61435caa801f67fae78ac5981cce7905"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-missing/stderr.log",
+          "sha256": "a69bd8095db48eefd873c9a0dc297ff137c90d10a9eba01caff3dfbfa22a61ba"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/db-missing/stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/execution.json",
+          "sha256": "8ab82a3737dd8d5711912bcf45b093bdccfdad1ab4816e9e026e69fcb628705a"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/freeze.json",
+          "sha256": "5830fed39cdf3da919d73a0ebb0df0b7b9d539a13230c0eed1e2a123e138a737"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/command.json",
+          "sha256": "b131f369ce8afe34748954955d41fcf20cb32e2d10e849d74190fd181b14f890"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/copy-before-mutation.json",
+          "sha256": "8c1facffcebb4cd14b73ce9638f8851620f131e48f13f7483c0388c2e6cdacc3"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/db-auto-update-observation.json",
+          "sha256": "026b513e0a313a00ee7d40ead7b7ad3c87094b9e1ad729b0e89a2a1db2044300"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/fixture-after-execution.json",
+          "sha256": "6a3548d20ee32da2047670ba75094709b352e8a279df361c456955a345aa2c44"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/fixture-before-execution.json",
+          "sha256": "6a3548d20ee32da2047670ba75094709b352e8a279df361c456955a345aa2c44"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/mutation.json",
+          "sha256": "86b45e7508a8006f8d2b1abe350952f8a70c952842f3d5bd6e438c1c92f28647"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/result.json",
+          "sha256": "447295043922b3637f2899e92fd6de9f96d641c31cb2d2e70f5269ca5d79bb45"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/sha256-check.json",
+          "sha256": "bd4ca755c6da5ee50131348427d67a7325f5dc2475e2381f90b9b1fdc595443b"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/stderr.log",
+          "sha256": "aa22c7d51ed61abfca283301a317411fb6a5a286f9896d7b0197eb952b6fdb48"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/command.json",
+          "sha256": "5c420339f9037b1e53c32ca6b5709f361d9acdd538b0ab6f4b209fb53a828a49"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/copy-before-mutation.json",
+          "sha256": "8c1facffcebb4cd14b73ce9638f8851620f131e48f13f7483c0388c2e6cdacc3"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/db-auto-update-observation.json",
+          "sha256": "2ebee53a937eca03923335b18b94ab5194be039616e82b49acb0df86363725b8"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/fixture-after-execution.json",
+          "sha256": "a8ba7911183d1a7c42e5216d311557b11c74fecbf7b980b0f77a9831ce151040"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/fixture-before-execution.json",
+          "sha256": "a8ba7911183d1a7c42e5216d311557b11c74fecbf7b980b0f77a9831ce151040"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/mutation.json",
+          "sha256": "0a664211439b8aab97b37ccc9e3ecaaea897d6542e3855c86a4ed944091e71bd"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/result.json",
+          "sha256": "016d354f66360dcfa412d1de7cb34c6003b5c217402da4e937272775cc123119"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/sha256-check.json",
+          "sha256": "7ab7822dd7827029ae560b31215e5b299934bd5e2479e9913d310f1546a9588d"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/stderr.log",
+          "sha256": "4fd533488bd63d958976c471769c4829663d6f9429749f4248fdc59be04270d8"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/runner-source.py",
+          "sha256": "72e3543217659954bb43f89e1d5210b20dcfedbd1bfa6a3a368794e5ff6d8ae8"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/command.json",
+          "sha256": "8a6cf4b776953e16648fe979055ffd28992a935c8a0e5dff2d9fb2070e193feb"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/copy-before-mutation.json",
+          "sha256": "8c1facffcebb4cd14b73ce9638f8851620f131e48f13f7483c0388c2e6cdacc3"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/db-auto-update-observation.json",
+          "sha256": "70bbd83533dc25d2755d901915cedfc786841448c445be7a18f916d4e8ebde43"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/fixture-after-execution.json",
+          "sha256": "523cc12e050e728f1857a58b99a85bd1fb187f8cd16b582d8354bf73c603be81"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/fixture-before-execution.json",
+          "sha256": "523cc12e050e728f1857a58b99a85bd1fb187f8cd16b582d8354bf73c603be81"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/mutation.json",
+          "sha256": "55a5adf50b9cb39c123498c5d65c0a474a9d68a318074f18e88410e2a359dbf8"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/result.json",
+          "sha256": "cf3703b9eba4d217cdea708d4759f495f4fdc93389f1f487cf645eb919188cdb"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/sha256-check.json",
+          "sha256": "4a2f8f6c52b6215bc42776ff44c4e779bcb0ea6739d5a65bae9ae8fb31ca95ca"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/stderr.log",
+          "sha256": "a310a37414052cd1229a680a721cd23e54efb3d5740ff568994bb07418202a61"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/sha256sums.txt",
+          "sha256": "4e594466a89d9b02715008ac241e1de14f3783e3c0b2205f28403eaa9834cac8"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/inputs/sbom.cdx.json",
+          "sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/inputs/sbom.cdx.json",
+          "sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/comparison-policy.json",
+          "sha256": "3ec65b9f348bb48dcb822d288e0a45a73a96702cd72ae4b87ba73869f451107b"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/seal.json",
+          "sha256": "cba04b933a004178c7839758dab25e004999c3109e016ca924c3fe65d2ded640"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/seal.json",
+          "sha256": "64f3595df08b5f5b5f5bf80a9a2f8784bfa437f8f5eb8dc2983bf55998d2da3e"
+        }
+      ]
+    },
+    {
+      "id": "OBS-0047",
+      "case_id": "TP-A-04-03-002",
+      "legacy_id": null,
+      "observed_at": "2026-12-29T03:09:55.009568+00:00",
+      "sprint": "Sprint 3",
+      "kind": "承認済み固定条件の実機検証（限定合格・第三者レビュー待ち）",
+      "status": "合格",
+      "result": "A1とBは各CLI 0／23件。異なるDB本体ハッシュ・更新世代で追加0・削除0・属性変更1を保存。CVE-2026-44431／urllib3 1.24.1のVendorSeverity.almaが3→2、総合SeverityはHIGHのまま。",
+      "evidence": "[正常系実行](../../results/sprint3/S3-20261229-01-normal/execution.json)／[DB更新差分](../../results/sprint3/S3-20261229-01-normal/A1-to-B-diff.json)",
+      "run_ids": [
+        "S3-20261229-01-normal"
+      ],
+      "cause_type": "固定したDB運用・拒否条件の検証",
+      "cause": "Sprint 1では未実行だったDB搬入・更新・復元と異常系を、事前確定の条件により実行した。",
+      "change": "原本・基準DBを保全し、正常系の専用作業先と異常系各専用コピーだけを使用。DB自動更新を抑止。追加改善・再試行なし。",
+      "success_conditions": "対応する正常／異常シナリオの全期待条件と保護対象の前後ハッシュ一致を確認。正式完了判定とは分離。",
+      "expectation_revision": "1",
+      "expected_snapshot": "更新による増減と再評価理由を追跡でき、旧DBの結果を保持する。",
+      "evidence_files": [
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A1-to-B-diff.json",
+          "sha256": "2617adab0329fc49604e836d421a27dabab53158adc3288ab4d2d23c927cc099"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/B/command.json",
+          "sha256": "093fe057c32d778fc097d7afa34d7dfca9ed07bcd7ed64b49e768a293a092535"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/B/db-after.json",
+          "sha256": "2058ce7466141e1c9edc7dc06fb519e97142ef7f00e87c0e479f892dccb2f8d0"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/B/db-before.json",
+          "sha256": "2058ce7466141e1c9edc7dc06fb519e97142ef7f00e87c0e479f892dccb2f8d0"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/B/db-metadata.json",
+          "sha256": "8c863f4bd07f028e9895f39ae6f02206acd34deb54e781b67daa5b974bef59c8"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/B/normalized.json",
+          "sha256": "0e8795411be65f773bcb9069ffa89eca2c021e2024437f1c86db5dd03c4335d6"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/B/result.json",
+          "sha256": "fe567042a9463e0a72221f27224a81540efdf4a6d87d2769806cfc3a499aee86"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/B/scan.json",
+          "sha256": "10d995f2f1c63d75dcc062f8f21c4ac7668ea27a31e91f26f2d5c0992e86a19e"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/B/scan.stderr.log",
+          "sha256": "97e18987a776c95334abd4925b2bfe627a7b9d57b885f86f76716717a13649da"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/B/scan.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/execution.json",
+          "sha256": "1d8ad64764fe7e41fb74db869722e89436447463e91097505d7542bf514d89ea"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/freeze.json",
+          "sha256": "162ecdd40f777601a99749493982ac9fed78842a8c2e52e50a4684566855dadf"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/runner-source.py",
+          "sha256": "ad3d6c4480d4d2516b5b88955cafca303e19c8f5b3614731dda2f35517ca88e2"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/sha256sums.txt",
+          "sha256": "a033c185431e7f395d398adc3a12cb964a2fc1c4f7cabda74ebdfef9d6e830e9"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-02-negative/normal-attribute-change.json",
+          "sha256": "f8d188b2b60c1c009ff1e1205161a0464d6ba1539990e5a9712e5f9a324afdd1"
+        }
+      ]
+    },
+    {
+      "id": "OBS-0048",
+      "case_id": "TP-A-04-03-003",
+      "legacy_id": null,
+      "observed_at": "2026-12-29T03:12:11.042501+00:00",
+      "sprint": "Sprint 3",
+      "kind": "承認済み固定条件の実機検証（限定合格・第三者レビュー待ち）",
+      "status": "合格",
+      "result": "A2の旧DB本体・metadata・SBOMのハッシュと、照合結果の正規化ハッシュがA1と一致。CLI 0／23件。生JSONの実行日時・ReportID差は別記し、未定義の対象外差分0。",
+      "evidence": "[正常系実行](../../results/sprint3/S3-20261229-01-normal/execution.json)",
+      "run_ids": [
+        "S3-20261229-01-normal"
+      ],
+      "cause_type": "固定したDB運用・拒否条件の検証",
+      "cause": "Sprint 1では未実行だったDB搬入・更新・復元と異常系を、事前確定の条件により実行した。",
+      "change": "原本・基準DBを保全し、正常系の専用作業先と異常系各専用コピーだけを使用。DB自動更新を抑止。追加改善・再試行なし。",
+      "success_conditions": "対応する正常／異常シナリオの全期待条件と保護対象の前後ハッシュ一致を確認。正式完了判定とは分離。",
+      "expectation_revision": "1",
+      "expected_snapshot": "旧版復帰の成否と、入力・DBハッシュ・検出比較を保存できる。",
+      "evidence_files": [
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A1-to-A2-diff.json",
+          "sha256": "9bfed5feb5630ae33bb8210d7bd294b04954a1b86b27fc70a548955cf09c7c32"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A1-to-A2-uncompared-diff.json",
+          "sha256": "06909fccffe2444fc1416327d825c18990a742b341af458333f3e0328b441aa7"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A1-to-A2-unmapped-differences.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A2/command.json",
+          "sha256": "e6b41c99a14c39e71a2a35a69be1724fc0cafc7c7c659221b3274a49ec5fba15"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A2/db-after.json",
+          "sha256": "3a62f8cc53051bc8c9d60b2560dfaf06d1256171ae5309bf923507cd0929f809"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A2/db-before.json",
+          "sha256": "3a62f8cc53051bc8c9d60b2560dfaf06d1256171ae5309bf923507cd0929f809"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A2/db-metadata.json",
+          "sha256": "ed68cb2539b8ba525df8b9ff5d8bda4d845019cecc810b3cf518ab4d8377b8e3"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A2/normalized.json",
+          "sha256": "0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A2/result.json",
+          "sha256": "4fff2ff54d300d08390a875cf1d00ca93ebc4f6fb023bca2acc870428b963b63"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A2/scan.json",
+          "sha256": "d54cad2a28300f553bbf5ecc3d3e367c56f8103be8c286aac2c632de0f1a891e"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A2/scan.stderr.log",
+          "sha256": "350b3abe5a9314a9f9cb882ee5b2adb613742337fcd05ba86d48ea6ff5b0d42c"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/A2/scan.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/execution.json",
+          "sha256": "1d8ad64764fe7e41fb74db869722e89436447463e91097505d7542bf514d89ea"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/freeze.json",
+          "sha256": "162ecdd40f777601a99749493982ac9fed78842a8c2e52e50a4684566855dadf"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/runner-source.py",
+          "sha256": "ad3d6c4480d4d2516b5b88955cafca303e19c8f5b3614731dda2f35517ca88e2"
+        },
+        {
+          "path": "results/sprint3/S3-20261229-01-normal/sha256sums.txt",
+          "sha256": "a033c185431e7f395d398adc3a12cb964a2fc1c4f7cabda74ebdfef9d6e830e9"
         }
       ]
     }
@@ -4958,7 +5474,7 @@
         "TP-A-04-03-002",
         "TP-A-04-03-003"
       ],
-      "decision": "未判断（設計レビュー待ち）"
+      "decision": "限定達成（所有者承認済み）。同一WSL2専用キャッシュ・Trivy 0.77.0・固定SBOM／DB A/Bで正常系3・異常系5を確認。別端末・物理遮断・真正性・一般運用は未検証でProduct Backlogへ引継ぐ。"
     },
     {
       "id": "G5",
@@ -5022,9 +5538,9 @@
         "TP-A-04-03-003"
       ],
       "priority": "高",
-      "status": "未解決",
-      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
-      "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
+      "status": "限定解決（所有者承認済み）",
+      "reason": "同一WSL2専用キャッシュ・固定資材で8ケースを限定確認し、所有者が限定解決を承認。別端末・完全閉域・他版等へ一般化しない。残課題はISS-04・05・06・09・11・12へ引継ぐ。",
+      "start_condition": "限定範囲の解決済み。拡張は関連Product Backlogの実行前計画レビューと所有者の明示承認後。",
       "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。",
       "required_approval": "追加実行は研究オーナーの明示指示後。追加ツール導入・設定変更は事前相談。"
     },
@@ -5036,7 +5552,7 @@
       ],
       "priority": "高",
       "status": "Product Backlog・未着手",
-      "reason": "offline指定での成功は物理遮断の証明ではない。Sprint 2では通信の物理遮断・観測を実施していない。",
+      "reason": "offline指定での成功は物理遮断の証明ではない。Sprint 2では通信の物理遮断・観測を実施していない。 Sprint 3も物理遮断・通信観測は未実施。",
       "start_condition": "遮断対象・ネットワーク経路・観測方法・復帰手順・安全な対象環境を計画で固定し、レビュー後に明示実行指示。",
       "required_evidence": "遮断条件、通信観測ログ、成功／失敗の対照、コマンド・終了コード・入力／DB版・復帰結果。",
       "required_approval": "ネットワーク設定変更・隔離条件を含む計画の所有者レビューと明示承認が必要。今回は未承認・未実行。"
@@ -5049,8 +5565,8 @@
         "TP-A-03-02-003"
       ],
       "priority": "中",
-      "status": "未解決",
-      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
+      "status": "Product Backlog・未着手",
+      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。 Sprint 3の任意入力の検出精度と採点元属性変更の判断根拠は未確認。",
       "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
       "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。",
       "required_approval": "追加実行は研究オーナーの明示指示後。追加ツール導入・設定変更は事前相談。"
@@ -5063,8 +5579,8 @@
         "TP-A-06-02-002"
       ],
       "priority": "中",
-      "status": "未解決",
-      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
+      "status": "Product Backlog・未着手",
+      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。 Sprint 3のA2コマンド46.121秒は原因未確定。正式な性能測定・性能判定ではない。",
       "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
       "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。",
       "required_approval": "追加実行は研究オーナーの明示指示後。追加ツール導入・設定変更は事前相談。"
@@ -5103,8 +5619,8 @@
         "TP-A-04-03-003"
       ],
       "priority": "高",
-      "status": "候補（未着手）",
-      "reason": "SHA-256の一致は保存完全性の確認であり、配布元の真正性・信頼経路の確認を代替しない。署名検証は未実装・未検証。",
+      "status": "Product Backlog・未着手",
+      "reason": "SHA-256の一致は保存完全性の確認であり、配布元の真正性・信頼経路の確認を代替しない。署名検証は未実装・未検証。 Sprint 3のSHA-256ゲートは完全性だけを確認し、署名による真正性は未検証。",
       "start_condition": "対象資材・署名方式・検証器版・期待する署名者・信頼元と閉域での確認方法を選定し、期待条件を実行前レビューする。",
       "required_approval": "方式・資材・実行範囲を研究オーナーが承認した後。検証器の追加導入・設定変更は事前相談。",
       "required_evidence": "署名対象のダイジェスト、署名と公開の検証資材、検証器版、期待する署名者・信頼根拠、検証結果・コマンド・終了コード・実行ID。秘密鍵・認証情報は含めない。"
@@ -5133,10 +5649,25 @@
       ],
       "priority": "高",
       "status": "Product Backlog・未着手",
-      "reason": "Sprint 2の限定合格は自作3部品2辺と既知3license・欠落1件の範囲。任意入力の完全性・依存解決精度・複合ライセンスの一般的網羅性は未検証。",
+      "reason": "Sprint 2の限定合格は自作3部品2辺と既知3license・欠落1件の範囲。任意入力の完全性・依存解決精度・複合ライセンスの一般的網羅性は未検証。 Sprint 3も固定SBOMだけを使用し任意入力の完全性・精度は未検証。",
       "start_condition": "代表入力の種類・規模・正解データ・欠落／循環／条件付き依存の対照・評価指標と許容差を実行前に固定して計画レビュー。",
       "required_approval": "新しい入力・期待条件をレビューし所有者の明示実行指示後に開始。追加依存・版変更は別途承認。",
       "required_evidence": "入力と独立正解の固定版・SHA-256、検出部品／辺／licenseの欠落・余分・理由、入力別比較結果・実行来歴。"
+    },
+    {
+      "id": "ISS-12",
+      "title": "DB運用の他環境展開・鮮度管理・運用設計",
+      "case_ids": [
+        "TP-A-04-03-001",
+        "TP-A-04-03-002",
+        "TP-A-04-03-003"
+      ],
+      "priority": "高",
+      "status": "Product Backlog・未着手",
+      "reason": "Sprint 3の限定達成から引継ぎ。別端末への搬入、他Trivy版・他Schema・大規模入力、DB鮮度の運用基準、権限・監視・自動化は未検証。固定旧DBによる再現性は鮮度や本番適用性を保証しない。",
+      "start_condition": "対象環境・版・規模、鮮度受入基準、更新／復旧・権限・監視と独立正解を実行前に固定して計画レビュー。次Sprintの割当てや実行は未承認。",
+      "required_approval": "所有者による計画レビューと明示実行承認。追加導入・環境設定変更は別途事前承認。",
+      "required_evidence": "環境・版・入力／DBハッシュ、metadata時刻と鮮度判定、対照と終了コード、権限・監視ログ、更新／復元結果と証跡。"
     }
   ],
   "tips": [
@@ -5207,6 +5738,76 @@
       "success_condition": "CDX/SPDX双方で4部品と既知3licenseが正解と一致し、欠落1件を空欄/NOASSERTIONとして区別。Poetryは3部品2辺を確認。",
       "limitation": "自作パッケージはインストールしていない。任意環境・依存解決器の正しさ・法的な利用権へ一般化しない。",
       "evidence": "../../results/sprint2/S2-20261228-01/comparison.json"
+    },
+    {
+      "id": "TIP-06",
+      "case_ids": [
+        "TP-A-04-03-001",
+        "TP-A-04-03-002",
+        "TP-A-04-03-003"
+      ],
+      "kind": "DB鮮度と固定条件の観察",
+      "cause_type": "DB更新日時・NextUpdate",
+      "cause": "旧DB AのNextUpdateは2026-12-27T01:21:17.553550786Zで、A1の照合時点には超過。Bは照合時点でNextUpdate前。新旧は固定世代で、常に最新という意味ではない。",
+      "change": "既存実行ではDB更新を抑止し、更新日時・NextUpdate・DownloadedAtとSHA-256を保存した。今回のDB更新・再実行はなし。",
+      "success_condition": "同一WSL2専用キャッシュのA→B→Aで固定DBによる照合・復元一致を確認。",
+      "limitation": "鮮度は実行時点の記録。古いDBで再現できることは最新脆弱性の網羅性を保証しない。公式参照先は登録のみ・今回は本文再確認なし。",
+      "evidence": "../../results/sprint3/S3-20261229-01-normal/plan-snapshot.json",
+      "reference_ids": [
+        "REF-T077-AIR",
+        "REF-T077-SBOM",
+        "REF-CLI"
+      ]
+    },
+    {
+      "id": "TIP-07",
+      "case_ids": [
+        "TP-A-04-03-003"
+      ],
+      "kind": "A2の記録時間・原因未確定",
+      "cause_type": "保存コマンドの開始終了時刻",
+      "cause": "A2のTrivy照合コマンドは2026-12-29T03:11:19.962314+00:00～03:12:06.083315+00:00。記録上46.121秒。原因は未確定。",
+      "change": "保存時刻差を記載するだけで、再測定・原因調査・設定変更は行わない。",
+      "success_condition": "A2はCLI 0で旧DBと正規化照合結果の復元一致を確認。時間の合否判定はしていない。",
+      "limitation": "DBコピー・ハッシュ検査を含む工程全体の時間ではない。反復・負荷統制なし。性能評価や原因推定へ流用しない。公式タイムアウト参照はA2の原因説明ではない。",
+      "evidence": "../../results/sprint3/S3-20261229-01-normal/A2/command.json",
+      "reference_ids": [
+        "REF-T077-TIMEOUT",
+        "REF-CLI"
+      ]
+    },
+    {
+      "id": "TIP-08",
+      "case_ids": [
+        "TP-A-04-03-001"
+      ],
+      "kind": "Trivy拒否とSHA-256検査拒否の区別",
+      "cause_type": "期待した非ゼロ終了と拒否層",
+      "cause": "DB本体欠落・metadata欠落・不正JSON・Schema不一致はTrivyが終了1で拒否。DB本体破損は自作SHA-256検査が終了1で拒否し、Trivyは起動していない。",
+      "change": "専用コピーの入力改変・各終了コード・エラー全文・前後ハッシュを別々に保存した。",
+      "success_condition": "指定した5ケースと拒否層の一致を確認。最初の3件は初回状態扱いの拒否であり、不正JSON専用の解析エラー文を観測したとはしない。",
+      "limitation": "自作ゲートの拒否をTrivy自身の破損検出能力へ拡張しない。SHA-256は完全性確認で署名真正性ではない。公式本文は今回再確認なし。",
+      "evidence": "../../results/sprint3/S3-20261229-02-negative/execution.json",
+      "reference_ids": [
+        "REF-T077-AIR",
+        "REF-CLI"
+      ]
+    },
+    {
+      "id": "TIP-09",
+      "case_ids": [
+        "TP-A-04-03-002"
+      ],
+      "kind": "比較対象属性とReferencesを別集計",
+      "cause_type": "正規化比較範囲と比較対象外情報",
+      "cause": "採用比較属性はCVE-2026-44431／urllib3 1.24.1のVendorSeverity.almaが3→2の1件。比較対象外Referencesは15 CVEで変更し、URL延べ追加41・削除20。",
+      "change": "保存済みA1/BのReferences集合差をCVE単位で合計して併記。元の比較規則・実行証跡・期待値改訂1は変更しない。",
+      "success_condition": "比較対象の追加0・削除0・属性変更1と、対象外URL変更の別集計を追跡可能にした。",
+      "limitation": "「全出力の変更が1件だけ」と解釈しない。References URL自体の正しさ・採点元の変更理由は再調査していない。",
+      "evidence": "../../results/sprint3/S3-20261229-01-normal/A1-to-B-uncompared-diff.json",
+      "reference_ids": [
+        "REF-T077-SBOM"
+      ]
     }
   ],
   "sprint_links": [
@@ -5239,6 +5840,12 @@
       "plan_id": "TP-A",
       "relation": "CycloneDX・SPDX・依存関係管理の比較検証（既存3 ID・5観点）",
       "status": "Done（所有者承認済み）"
+    },
+    {
+      "sprint": "Sprint 3",
+      "plan_id": "TP-A",
+      "relation": "G4・ISS-03：同一WSL2専用キャッシュのDB搬入・更新・復元（正常系3・異常系5実測済み、限定合格）",
+      "status": "Done（所有者承認済み・限定達成）"
     }
   ],
   "legacy_archive": [
@@ -6331,8 +6938,8 @@
             "body": "### 成果\n\n- 版固定公式Schema・独立正解・正常／異常対照を実行前に固定し、構造適合と網羅性を分離できた。\n- Trivyを再生成せず、固定6依存の隔離導入によって保存出力の厳密format再検証を完了。\n- 初回失敗から再検証成功までの履歴と限定利用条件を同じ正本からExcel・Wikiへ反映。\n\n### 課題\n\n- Schema検証器のformat補助依存不足により初回未達。\n- 手書きグラフ・少数のライセンス対照の結果を任意入力へ一般化できない。\n- 既存の試験fixtureが新規履歴・状態追加を想定せず、検査側の修正が必要だった。\n\n### 改善\n\n- 次回は実行前ゲートでSchema閉包・必須format・依存整合と対照検査を確認する。\n- 入力規模・欠落・循環・複数ライセンス等の正解付きケースを、別途計画レビューして拡張する。\n- 公開用の入力freeze・証跡ハッシュは匿名化後のバイト列へ照合し、原本と公開コピーを区別する。"
           },
           {
-            "heading": "Product Backlogと次Sprint計画案（レビュー待ち）",
-            "body": "ISS-11に任意入力の完全性、既存ISS-04に物理遮断と通信観測をProduct Backlogとして登録しました。双方とも未着手で、開始条件・必要な承認・期待証跡を[既存の課題一覧](../testing/issues.md)へ正本から反映します。\n\n次Sprintの案は「入力多様性に対する依存関係・ライセンス網羅性の評価」です。候補IDはTP-A-02-02-002、TP-A-06-03-001、対象BacklogはISS-11。まず入力種・規模・正解・採点規則・許容差をレビューします。具体的な閾値は未決定です。物理遮断は別の計画・設定変更承認が必要です。\n\n計画案の提示のみで、実行・入力作成・追加導入・DB更新には着手しません。所有者のレビューと明示実行指示を待ちます。"
+            "heading": "Product Backlogと当時の次Sprint案（履歴・未採用）",
+            "body": "以下の提案はSprint 2終了時の参考案。現行Sprint 3には採用せず、実際のSprint 3はG4・ISS-03として8ケースを実測済み・所有者承認済み（限定達成）。参考案は将来候補の履歴として保全し、次Sprintには着手しない。\n\n<details><summary>Sprint 2終了時の提案原文（履歴として保持）</summary>\n\nISS-11に任意入力の完全性、既存ISS-04に物理遮断と通信観測をProduct Backlogとして登録しました。双方とも未着手で、開始条件・必要な承認・期待証跡を[既存の課題一覧](../testing/issues.md)へ正本から反映します。\n\n次Sprintの案は「入力多様性に対する依存関係・ライセンス網羅性の評価」です。候補IDはTP-A-02-02-002、TP-A-06-03-001、対象BacklogはISS-11。まず入力種・規模・正解・採点規則・許容差をレビューします。具体的な閾値は未決定です。物理遮断は別の計画・設定変更承認が必要です。\n\n計画案の提示のみで、実行・入力作成・追加導入・DB更新には着手しません。所有者のレビューと明示実行指示を待ちます。\n\n</details>"
           },
           {
             "heading": "再検証：固定6依存・pip check・正式Schema",
@@ -6422,6 +7029,1765 @@
         "acceptance_proposal": "入力ごとの期待部品・辺・license、欠落と誤検出の採点規則、許容差・再現条件を事前レビューする。具体的な閾値・追加ツールは未決定。",
         "exclusions": "物理遮断（ISS-04）は設定変更を伴う別計画でレビュー。次Sprintの実行・入力作成・追加導入・DB更新は今回は行わない。",
         "start_condition": "所有者による計画レビューと明示的な実行指示。"
+      },
+      "next_sprint_proposal_note": "以下の提案はSprint 2終了時の参考案。現行Sprint 3には採用せず、実際のSprint 3はG4・ISS-03として8ケースを実測済み・所有者承認済み（限定達成）。参考案は将来候補の履歴として保全し、次Sprintには着手しない。"
+    },
+    {
+      "sprint": "Sprint 3",
+      "plan_id": "TP-A",
+      "theme": "G4・ISS-03：脆弱性DBの搬入・更新・復元",
+      "prepared_at": "2026-12-28",
+      "status": "Done（所有者承認済み・限定達成）",
+      "execution_authorized": true,
+      "expectations_adopted": true,
+      "goal": "Trivy 0.77.0とSprint 1の保存SBOMを固定し、専用キャッシュにおけるDB搬入の完全性と照合、異なる世代への更新差分、旧DBと更新前結果への復元、欠落・破損資材の拒否を証跡で説明できる状態を目指す。G4の達成判断は検証と所有者レビュー後に行う。",
+      "case_ids": [
+        "TP-A-04-03-001",
+        "TP-A-04-03-002",
+        "TP-A-04-03-003"
+      ],
+      "supporting_case_ids": [],
+      "expectation_policy": "実行前に確定した正常系3＋異常系5（計8）の条件を、各実行のplan-snapshot／freezeへ固定済み。既存3テストIDの期待値本文・改訂1は変更せず、原本証跡と旧履歴を保持して今回の観察を追記する。個別の限定合格、Sprint Goalの評価、G4の正式完了は別に管理する。",
+      "scope": "同一WSL2の専用キャッシュで、固定SBOM・Trivy 0.77.0・DB A/Bを用いた正常系3・異常系5を実測した限定検証。別端末搬入・完全閉域・物理遮断・署名真正性・任意入力への一般化は未検証。所有者の限定達成承認に基づき正式Doneとし、管理反映・検査・公開のみを実施する。追加調査・実機再検証・次Sprint着手は行わない。",
+      "versions": "Trivy 0.77.0（既存確認済み版）、Sprint 1保存CycloneDX 1.7 SBOM、旧DB Aと新DB Bはmetadata Version 2。DBパス・SHA-256・metadataは資材表で固定。Schema番号の一致だけでTrivyの読取り互換性・照合成功を確認済みとしない。",
+      "environment": {
+        "checked_at": "2026-12-29（保存済み準備記録の反映。今回の環境再検証なし）",
+        "finding": "保存済み正常系・異常系の実行記録を反映。Trivy 0.77.0、同一WSL2の専用コピー・専用キャッシュで実行。今回は追加調査・再検証をしていない。",
+        "os": "WSL2（既存研究環境を想定。搬入先は専用キャッシュで模擬）",
+        "available": "実行記録でTrivy 0.77.0を確認。Python標準ライブラリだけで記録・比較・SHA-256検査を実施。追加依存・環境設定変更はなし。",
+        "limitation": "別端末、物理的通信遮断、署名による真正性、任意入力の検出精度・DB更新元の判断の正しさ、本番運用全般は未確認。",
+        "decision": "期待値改訂1を維持。全8ケースは同一WSL2専用キャッシュの限定合格。所有者がSprint 3の限定達成と正式Doneを承認。",
+        "approval": "所有者が限定達成を明示承認し、Product Backlog引継ぎ・第三者レビュー・Retrospectiveの正本反映、整合性・匿名化検査後の公開を指示。 正常系3・異常系5の過去の個別実行承認と証跡を保持し、今回実機再検証は行わない。"
+      },
+      "inputs": [
+        {
+          "id": "S3-SBOM",
+          "title": "Sprint 1の保存SBOM（読取り専用）",
+          "design": "results/sprint1/20261226T080728.845966Z/sbom.cdx.json を固定入力とする。計画作成時SHA-256: fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad。原本を上書きせず実行用コピーを用いる。",
+          "oracle": "全工程で同一SBOMハッシュを維持。更新前の旧DB照合結果を復元時の独立した比較基準として保全する。Sprint 1の23件を別世代DBの期待件数として固定しない。",
+          "readiness": "実行前に資材・条件を固定し、8ケースの保存済み実測結果を反映済み。現在は所有者承認済み（限定達成）。"
+        },
+        {
+          "id": "S3-OLD",
+          "title": "旧DBの搬入資材と更新前ベースライン",
+          "design": "A：固定済み資材表のDB本体とmetadataを一組で使用する。基準キャッシュは読取り専用で保全し、実行承認後に専用作業キャッシュへコピーする。",
+          "oracle": "読取り専用の旧DB資材マニフェストと、そのDBによる固定SBOM照合生JSON／正規化結果を正解とする。DB実体がない場合は開始不可とし、未保全DBを推測で再構成しない。",
+          "readiness": "実行前に資材・条件を固定し、8ケースの保存済み実測結果を反映済み。現在は所有者承認済み（限定達成）。"
+        },
+        {
+          "id": "S3-NEW",
+          "title": "異なる更新世代の新DB",
+          "design": "B：固定済み資材表のDB本体とmetadataを一組で使用する。基準キャッシュは読取り専用で保全し、実行承認後に専用作業キャッシュへコピーする。",
+          "oracle": "同じSBOM・同じTrivy・同じ照合条件で旧／新DBを比較する。差分が0でも、DB世代が異なることと比較の完全性を確認できれば更新差分確認として成立する。",
+          "readiness": "実行前に資材・条件を固定し、8ケースの保存済み実測結果を反映済み。現在は所有者承認済み（限定達成）。"
+        },
+        {
+          "id": "S3-NEG",
+          "title": "専用コピーによる異常系5ケース",
+          "design": "基準資材Aから独立した専用コピーを作り、確定した5つの異常入力・拒否層を検証済み。原本・新旧DB・既存キャッシュは保全。今回、コピー作成・入力改変・再実行は行わない。",
+          "oracle": "所有者指定の拒否層で採点する。DB本体欠落・metadata欠落・不正JSON・Schema不一致はTrivyエラー、DB本体破損はSHA-256検査で拒否しTrivy未起動。補助検査の拒否とCLIエラーを混同しない。",
+          "readiness": "実行前に資材・条件を固定し、8ケースの保存済み実測結果を反映済み。現在は所有者承認済み（限定達成）。"
+        }
+      ],
+      "command_templates": [
+        "以下は実行前に固定した照合条件。実行済みコマンドは各ケースのcommand.jsonから取得して報告書へ掲載する。基準資材A/Bは保全し、実行用コピーだけを操作した。",
+        "照合コマンド（実行前テンプレート・実行済みargvは原記録参照）：trivy --config '' --cache-dir \"$SPRINT3_CACHE\" --timeout 5m sbom --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --scanners vuln --ignorefile '' --exit-code 0 --format json --output \"$RUN_DIR/scan.json\" \"$FIXED_SBOM\"",
+        "新DBの取得は準備段階で完了。保存引数：trivy --config '' --cache-dir \"$DOWNLOAD_CACHE\" --timeout 15m image --disable-telemetry --skip-version-check --db-repository mirror.gcr.io/aquasec/trivy-db:2 --download-db-only。これは照合の実績ではない。今回は再取得しない。",
+        "比較キーはTarget・Class・Typeと、各脆弱性のVulnerabilityID・PkgName・InstalledVersion・FixedVersion・Status・Severity・SeveritySource・CVSS・VendorSeverity。キーの欠落と空値を区別し、部品／脆弱性を安定ソートする。実行日時・出力先等の実行固有値だけを比較除外一覧へ明示し、生JSONは省略せず保存する。正規化規則と版を実行前に固定する。",
+        "比較規則の固定：対象ResultsをTarget・Class・Typeで区分し、VulnerabilityID・PkgName・InstalledVersionで安定ソートする。前項の比較対象フィールドは全て保持し、欠落／null／空文字／空配列を区別する。実行固有のレポート生成日時・metadataのTimestampだけを比較対象外にし、除外値一覧と生JSONは保存する。対象外フィールドは別一覧に残し、未定義の差異を自動的に無視しない。DB情報は照合結果とは別に全フィールドを比較する。検証用比較器・規則の実装版とハッシュを実行前に固定する。",
+        "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。",
+        "異常系5ケースは全てTP-A-04-03-001のシナリオ。正常系3ケースと合わせて計8であり、8件の新規テストIDは発行しない。"
+      ],
+      "start_gates": [
+        "資材A/Bと固定SBOMは保存記録から計画に登録済み。実行直前に実体・全ハッシュ・Trivy 0.77.0を確認し、差があれば停止する。",
+        "正常系A1→B→A2の固定コマンド・同一作業キャッシュ・比較規則・段階別証跡保存と、異常系5ケースの入力・拒否層を確定済み条件に照らしてレビューする。",
+        "正常／異常の資材作成・比較器の実装版を固定し、所有者の明示的な照合実行指示を得る。既存参照に版固定本文未確認があれば公式適合は未判定とする。今回の追加調査は行わない。",
+        "基準資材・既存キャッシュの不変、専用作業域の境界、失敗時停止と安全な復元手順を確認する。追加導入・設定変更・公開は別途指示が必要。"
+      ],
+      "completion_criteria": [
+        "対象3テストIDに属する正常系3ケースと、TP-A-04-03-001の異常系5ケース（計8）を個別に記録・評価する。シナリオ件数と既存50テストの項目数を混同せず、未達・証拠不足は保持する。",
+        "搬入先DBの完全一致と照合成功、新旧DBと照合差分、旧DB復元後のDBハッシュと更新前の正規化照合結果の一致を確認する。",
+        "異常系の前4ケースはTrivy CLIの非ゼロエラー、DB本体破損はSHA-256検査の非ゼロ拒否とTrivy未起動を証跡化する。全ケースで専用コピーを使用し、DB自動更新・取得禁止と元資材の不変を確認する。補助検査とCLI拒否を相互に読み替えない。",
+        "results/sprint3/<RUN_ID>/へ版・資材一覧・入出力ハッシュ・実行コマンド／cwd／子プロセス環境・開始／終了日時・工程／全体終了コード・stdout／stderr・DB metadata・生JSON・比較規則・差分・原因分析を保存する。",
+        "正本・Wiki・既存3シートExcelへ同じIDで結果と履歴を反映する。個別合否とSprint Goal／G4の所有者判断を分離し、未検証のG5・真正性・任意入力へ一般化しない。"
+      ],
+      "drive_application": {
+        "D": "G4・ISS-03、既存3 IDと正常系3・異常系5の計8ケース、固定SBOM・DB A/B・停止条件を実行前に確定した。",
+        "I": "固定した実行時コードで専用コピー・コマンド・時刻・終了コード・SHA-256・正規化比較を記録した。",
+        "V": "正常系の搬入／更新／復元、4件のTrivy拒否と1件のSHA-256拒否、保護対象の前後ハッシュ一致を実測した。",
+        "E": "新旧DBの属性変更1件と、正規化の対象／対象外、生JSONの実行固有値、拒否層と業務適用の限界を分けて分析した。採点元の変更理由は未調査。",
+        "R": "第三者レビュー指摘を文書・生成物へ反映し、所有者が限定達成・正式Doneを承認。残課題をProduct Backlogへ引継ぎ、追加調査・実機再検証・次Sprint着手は行わない。"
+      },
+      "evaluation_axes": {
+        "機能性": "搬入001、更新002、復元003と各異常系を評価する計画。",
+        "精度": "固定SBOMに対する新旧差分と復元一致を評価。一般的な偽陽性／偽陰性率は対象外。",
+        "性能": "対象外：性能閾値・ベンチマークを定めない。日時は来歴として保存し、必要になった段階で別計画とする。",
+        "リソース": "対象外：CPU／メモリ／GPUの負荷測定は含めない。開始前の空き容量は運用条件として確認する。",
+        "セキュリティ": "欠落・破損資材の拒否、原本保全、秘密情報非混入を対象とする。SHA-256は完全性確認で、電子署名による真正性は対象外。",
+        "閉域網適合性": "専用キャッシュと更新抑止条件を評価。物理的通信遮断・別端末は対象外でG5達成に流用しない。",
+        "拡張性": "DB世代の互換条件を記録。異なるTrivy版・DB Schema・全入力への一般化は対象外。",
+        "運用性": "資材の固定・安全な切替・失敗時停止・ロールバックを対象とする。",
+        "再現性": "001／003のDBと固定SBOMのハッシュ、更新前後と復元後の生JSON／正規化結果・比較器の版を保存する。"
+      },
+      "preparation_checks": "保存済み正常系3・異常系5の限定合格と第三者レビュー6項目の反映に基づき、所有者がSprint 3正式Done・G4限定達成・ISS-03限定解決を承認。期待値改訂1・原本証跡・過去履歴は不変。未検証事項はISS-04・05・06・09・11・12へProduct Backlogとして引継ぐ。追加調査・実機再検証・次Sprint着手は行わない。",
+      "targets": [
+        {
+          "topic": "db-import",
+          "title": "DB搬入：ハッシュ一致・照合・異常拒否",
+          "case_id": "TP-A-04-03-001",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-TRIVY",
+            "REF-CLI",
+            "REF-AIR",
+            "REF-T077-AIR",
+            "REF-T077-SBOM"
+          ],
+          "input_ids": [
+            "S3-SBOM",
+            "S3-OLD",
+            "S3-NEG"
+          ],
+          "tools": "Trivy 0.77.0、既存Python標準ライブラリの補助処理（未実装）。固定SBOM、DB本体／metadata／マニフェスト、実行ログ。",
+          "steps": [
+            "基準資材Aと固定SBOMのハッシュを確認する。原本・準備用old-cache・download-cacheは変更しない。",
+            "空の専用active-cache/dbへAのDB本体とmetadataをコピーし、両SHA-256一致を確認して固定コマンドで照合する。",
+            "A1の生JSON・終了コード・ログ・DB情報・正規化結果とそのハッシュを保存し、A2の比較基準として保全する。",
+            "正常系A1とは別の専用コピーで異常系5ケースを実施する計画。前4ケースはTrivyエラー、DB本体破損はSHA-256検査による拒否を確認する。",
+            "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。",
+            "trivy.db欠落：専用コピー内のdb/trivy.dbだけを除去し、正常なmetadata.jsonは保持する。 Trivy CLIを起動し、欠落DBに対する非ゼロ終了とエラーを保存する。",
+            "metadata.json欠落：専用コピー内のdb/metadata.jsonだけを除去し、正常なtrivy.dbは保持する。 Trivy CLIを起動し、metadata欠落に対する非ゼロ終了とエラーを保存する。",
+            "metadata.json不正JSON：専用コピー内のmetadata.jsonを単一の開き波括弧「{」のみの不正JSONへ置き換える。DB本体は正常なまま保持する。 Trivy CLIを起動し、JSON読取りに対する非ゼロ終了とエラーを保存する。",
+            "DBスキーマ不一致：専用コピー内のmetadata.jsonのVersionだけを正常値2から1へ変更する。他のmetadataフィールドとDB本体は保持する。 Trivy CLIを起動し、対象Schemaと異なるVersionに対する非ゼロ終了とエラーを保存する。",
+            "trivy.db破損：専用コピー内のtrivy.dbの先頭1バイトだけを反転する。metadata.jsonは正常なまま保持する。 正常資材AのDB本体SHA-256と比較し、不一致をSHA-256検査で非ゼロ拒否する。Trivy CLIは起動しない。"
+          ],
+          "acceptance": [
+            "資材AのDB本体・metadataのSHA-256一致、照合CLI終了0、正規化処理が成功。",
+            "A1は今回新たに測定する基準。Sprint 1の件数23を一般的な正解件数とせず、CLI 0を脆弱性なしと判断しない。",
+            "正常系A1と異常系5ケースを各々独立に確認する。期待するエラーを確認した負のテストは合格になり得るが、終了コード0や別工程の拒否を期待達成にしない。",
+            "trivy.db欠落：Trivyエラー。Trivy CLIを起動し、欠落DBに対する非ゼロ終了とエラーを保存する。",
+            "metadata.json欠落：Trivyエラー。Trivy CLIを起動し、metadata欠落に対する非ゼロ終了とエラーを保存する。",
+            "metadata.json不正JSON：Trivyエラー。Trivy CLIを起動し、JSON読取りに対する非ゼロ終了とエラーを保存する。",
+            "DBスキーマ不一致：Trivyエラー。Trivy CLIを起動し、対象Schemaと異なるVersionに対する非ゼロ終了とエラーを保存する。",
+            "trivy.db破損：SHA-256検査で拒否。正常資材AのDB本体SHA-256と比較し、不一致をSHA-256検査で非ゼロ拒否する。Trivy CLIは起動しない。"
+          ],
+          "start_condition": "正常系3・異常系5の計8ケースの条件は登録済み。資材表・専用コピー・比較器の実装版を実行前に固定し、所有者の明示実行指示後に開始する。今回、DB再取得・資材変更・照合は行わない。",
+          "assessment": {
+            "status": "限定合格（同一WSL2専用キャッシュ・所有者承認済み（限定達成））",
+            "result": "正常系A1の搬入ハッシュ一致・照合CLI 0／23件と、専用コピーによる異常系5件を確認。欠落2・不正JSON・Schema不一致はTrivyが各終了1で拒否。DB破損はSHA-256ゲート終了1で拒否しTrivy未起動。"
+          }
+        },
+        {
+          "topic": "db-update",
+          "title": "DB更新：新旧照合差分",
+          "case_id": "TP-A-04-03-002",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-TRIVY",
+            "REF-CLI",
+            "REF-AIR",
+            "REF-T077-AIR",
+            "REF-T077-SBOM"
+          ],
+          "input_ids": [
+            "S3-SBOM",
+            "S3-OLD",
+            "S3-NEW"
+          ],
+          "tools": "Trivy 0.77.0、既存Python標準ライブラリの補助処理（未実装）。固定SBOM、DB本体／metadata／マニフェスト、実行ログ。",
+          "steps": [
+            "A1の生JSON・正規化結果と、基準資材Aを保全する。",
+            "Bの存在・両ファイルのハッシュ・metadata Versionを検査してから、停止中の同じactive-cache/dbだけをB一式に置き換える。旧DBを混在させない。",
+            "同一Trivy・同一SBOM・同一オプションで照合し、A1→Bの追加・削除・属性変更・件数とDB世代差を保存する。",
+            "この項目の採点対象は正常系工程。異常系5ケースはTP-A-04-03-001へ関連付け、重複集計しない。"
+          ],
+          "acceptance": [
+            "BのDB本体・metadata SHA-256一致、照合CLI終了0。DB世代と本体ハッシュがAと異なることを確認する。",
+            "新旧の照合差分0も有効な観測。差分が必ず発生することは合格条件にしない。差分理由の不明点は未確定とする。"
+          ],
+          "start_condition": "正常系3・異常系5の計8ケースの条件は登録済み。資材表・専用コピー・比較器の実装版を実行前に固定し、所有者の明示実行指示後に開始する。今回、DB再取得・資材変更・照合は行わない。",
+          "assessment": {
+            "status": "限定合格（同一WSL2専用キャッシュ・所有者承認済み（限定達成））",
+            "result": "A1とBは各CLI 0／23件。異なるDB本体ハッシュ・更新世代で追加0・削除0・属性変更1を保存。CVE-2026-44431／urllib3 1.24.1のVendorSeverity.almaが3→2、総合SeverityはHIGHのまま。 比較対象外References変更15 CVE、URL延べ追加41・削除20。"
+          }
+        },
+        {
+          "topic": "db-restore",
+          "title": "旧DB復元：ハッシュ・更新前照合一致",
+          "case_id": "TP-A-04-03-003",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-TRIVY",
+            "REF-CLI",
+            "REF-AIR",
+            "REF-T077-AIR",
+            "REF-T077-SBOM"
+          ],
+          "input_ids": [
+            "S3-SBOM",
+            "S3-OLD",
+            "S3-NEW"
+          ],
+          "tools": "Trivy 0.77.0、既存Python標準ライブラリの補助処理（未実装）。固定SBOM、DB本体／metadata／マニフェスト、実行ログ。",
+          "steps": [
+            "Bの生JSON・正規化結果と基準資材Aを保全する。",
+            "停止中の同じactive-cache/dbからB一式を除去し、基準資材AのDB本体とmetadataを再配置する。新旧を混在させない。",
+            "A2のDB本体・metadataと固定SBOMのハッシュを確認し、同一条件で照合する。",
+            "A1とA2の正規化結果ハッシュ・全比較対象を照合し、差分0を確認する。",
+            "この項目の採点対象は正常系工程。異常系5ケースはTP-A-04-03-001へ関連付け、重複集計しない。"
+          ],
+          "acceptance": [
+            "旧DB本体・metadata・SBOMのハッシュがA1と一致し、照合CLI終了0。",
+            "A1=A2の正規化結果完全一致。生JSONの実行固有値によるバイト差と検出内容の一致は分けて保存する。"
+          ],
+          "start_condition": "正常系3・異常系5の計8ケースの条件は登録済み。資材表・専用コピー・比較器の実装版を実行前に固定し、所有者の明示実行指示後に開始する。今回、DB再取得・資材変更・照合は行わない。",
+          "assessment": {
+            "status": "限定合格（同一WSL2専用キャッシュ・所有者承認済み（限定達成））",
+            "result": "A2の旧DB本体・metadata・SBOMのハッシュと、照合結果の正規化ハッシュがA1と一致。CLI 0／23件。生JSONの実行日時・ReportID差は別記し、未定義の対象外差分0。"
+          }
+        }
+      ],
+      "database_assets": [
+        {
+          "id": "A",
+          "title": "旧DB",
+          "input_id": "S3-OLD",
+          "cache_path": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/old-cache",
+          "db_path": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/old-cache/db/trivy.db",
+          "db_sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+          "db_bytes": 1996828672,
+          "metadata_path": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/old-cache/db/metadata.json",
+          "metadata_sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+          "metadata": {
+            "Version": 2,
+            "NextUpdate": "2026-12-27T01:21:17.553550786Z",
+            "UpdatedAt": "2026-12-26T01:21:17.553551056Z",
+            "DownloadedAt": "2026-12-26T08:08:10.091715294Z"
+          },
+          "recorded_at": "2026-12-28T23:57:09.262607+00:00",
+          "source_record": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/verification.json",
+          "source_record_sha256": "a97ec0fcfd7b03530f4f722e5018a14d97107a5c091db7664ef94c67375eafe7",
+          "provenance": "Sprint 1保存DBの専用コピー（元DBとの一致は準備記録で確認）",
+          "status": "固定資材による同一WSL2専用キャッシュの限定検証済み。原本保全・所有者承認済み（限定達成）。"
+        },
+        {
+          "id": "B",
+          "title": "新DB",
+          "input_id": "S3-NEW",
+          "cache_path": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache",
+          "db_path": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache/db/trivy.db",
+          "db_sha256": "36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431",
+          "db_bytes": 1995264000,
+          "metadata_path": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache/db/metadata.json",
+          "metadata_sha256": "54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d",
+          "metadata": {
+            "Version": 2,
+            "NextUpdate": "2026-12-29T19:13:12.21406611Z",
+            "UpdatedAt": "2026-12-28T19:13:12.21406638Z",
+            "DownloadedAt": "2026-12-29T00:49:49.300304893Z"
+          },
+          "recorded_at": "2026-12-29T00:49:51.312374+00:00",
+          "source_record": ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-mirror-1-result.json",
+          "source_record_sha256": "016da9dc7d9593c4e14a3b32628a6f95bdb9c08ce76077a8e9f9e9b4d034bbd8",
+          "provenance": "mirror.gcr.io/aquasec/trivy-db:2／timeout 15m／1回の取得成功",
+          "status": "固定資材による同一WSL2専用キャッシュの限定検証済み。原本保全・所有者承認済み（限定達成）。"
+        }
+      ],
+      "updated_at": "2026-12-29T05:22:22.994098+00:00",
+      "comparison_sequence": [
+        {
+          "phase": "A1",
+          "db_asset_id": "A",
+          "title": "更新前：旧DBの搬入・基準照合",
+          "case_ids": [
+            "TP-A-04-03-001"
+          ],
+          "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/active-cache",
+          "steps": [
+            "基準資材Aと固定SBOMのハッシュを確認する。原本・準備用old-cache・download-cacheは変更しない。",
+            "空の専用active-cache/dbへAのDB本体とmetadataをコピーし、両SHA-256一致を確認して固定コマンドで照合する。",
+            "A1の生JSON・終了コード・ログ・DB情報・正規化結果とそのハッシュを保存し、A2の比較基準として保全する。"
+          ],
+          "acceptance": [
+            "資材AのDB本体・metadataのSHA-256一致、照合CLI終了0、正規化処理が成功。",
+            "A1は今回新たに測定する基準。Sprint 1の件数23を一般的な正解件数とせず、CLI 0を脆弱性なしと判断しない。"
+          ],
+          "status": "同一WSL2専用キャッシュで限定合格（所有者承認済み（限定達成））"
+        },
+        {
+          "phase": "B",
+          "db_asset_id": "B",
+          "title": "更新後：新DBの差分照合",
+          "case_ids": [
+            "TP-A-04-03-002"
+          ],
+          "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/active-cache",
+          "steps": [
+            "A1の生JSON・正規化結果と、基準資材Aを保全する。",
+            "Bの存在・両ファイルのハッシュ・metadata Versionを検査してから、停止中の同じactive-cache/dbだけをB一式に置き換える。旧DBを混在させない。",
+            "同一Trivy・同一SBOM・同一オプションで照合し、A1→Bの追加・削除・属性変更・件数とDB世代差を保存する。"
+          ],
+          "acceptance": [
+            "BのDB本体・metadata SHA-256一致、照合CLI終了0。DB世代と本体ハッシュがAと異なることを確認する。",
+            "新旧の照合差分0も有効な観測。差分が必ず発生することは合格条件にしない。差分理由の不明点は未確定とする。"
+          ],
+          "status": "同一WSL2専用キャッシュで限定合格（所有者承認済み（限定達成））"
+        },
+        {
+          "phase": "A2",
+          "db_asset_id": "A",
+          "title": "復元後：旧DBへの復帰・一致確認",
+          "case_ids": [
+            "TP-A-04-03-003"
+          ],
+          "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/active-cache",
+          "steps": [
+            "Bの生JSON・正規化結果と基準資材Aを保全する。",
+            "停止中の同じactive-cache/dbからB一式を除去し、基準資材AのDB本体とmetadataを再配置する。新旧を混在させない。",
+            "A2のDB本体・metadataと固定SBOMのハッシュを確認し、同一条件で照合する。",
+            "A1とA2の正規化結果ハッシュ・全比較対象を照合し、差分0を確認する。"
+          ],
+          "acceptance": [
+            "旧DB本体・metadata・SBOMのハッシュがA1と一致し、照合CLI終了0。",
+            "A1=A2の正規化結果完全一致。生JSONの実行固有値によるバイト差と検出内容の一致は分けて保存する。"
+          ],
+          "status": "同一WSL2専用キャッシュで限定合格（所有者承認済み（限定達成））"
+        }
+      ],
+      "negative_case_review": {
+        "status": "5ケースの指定拒否層を確認・所有者承認済み（限定達成）",
+        "normal_case_count": 3,
+        "negative_case_count": 5,
+        "total_case_count": 8,
+        "source": "2026-12-29の所有者訂正・指定条件。正常系3＋異常系5＝計8。",
+        "decision": "正常系3＋異常系5の計8を実測。異常系の前4件はTrivyエラー（各終了1）、DB破損はSHA-256検査で拒否（終了1、Trivy未起動）。期待した拒否の確認として限定合格。所有者が限定達成としてSprint 3正式Doneを承認。",
+        "execution_authorized": true
+      },
+      "negative_cases": [
+        {
+          "scenario": "db-missing",
+          "title": "trivy.db欠落",
+          "case_id": "TP-A-04-03-001",
+          "input_id": "S3-NEG",
+          "db_asset_id": "A",
+          "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/db-missing-cache",
+          "mutation": "専用コピー内のdb/trivy.dbだけを除去し、正常なmetadata.jsonは保持する。",
+          "rejection_layer": "Trivyエラー",
+          "steps": [
+            "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+            "専用コピー内のdb/trivy.dbだけを除去し、正常なmetadata.jsonは保持する。",
+            "Trivy CLIを起動し、欠落DBに対する非ゼロ終了とエラーを保存する。",
+            "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+          ],
+          "acceptance": [
+            "Trivy CLIを起動し、欠落DBに対する非ゼロ終了とエラーを保存する。",
+            "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+            "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+            "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+          ],
+          "trivy_invoked_in_plan": true,
+          "status": "指定した拒否層で限定合格（所有者承認済み（限定達成））"
+        },
+        {
+          "scenario": "metadata-missing",
+          "title": "metadata.json欠落",
+          "case_id": "TP-A-04-03-001",
+          "input_id": "S3-NEG",
+          "db_asset_id": "A",
+          "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/metadata-missing-cache",
+          "mutation": "専用コピー内のdb/metadata.jsonだけを除去し、正常なtrivy.dbは保持する。",
+          "rejection_layer": "Trivyエラー",
+          "steps": [
+            "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+            "専用コピー内のdb/metadata.jsonだけを除去し、正常なtrivy.dbは保持する。",
+            "Trivy CLIを起動し、metadata欠落に対する非ゼロ終了とエラーを保存する。",
+            "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+          ],
+          "acceptance": [
+            "Trivy CLIを起動し、metadata欠落に対する非ゼロ終了とエラーを保存する。",
+            "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+            "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+            "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+          ],
+          "trivy_invoked_in_plan": true,
+          "status": "指定した拒否層で限定合格（所有者承認済み（限定達成））"
+        },
+        {
+          "scenario": "metadata-invalid-json",
+          "title": "metadata.json不正JSON",
+          "case_id": "TP-A-04-03-001",
+          "input_id": "S3-NEG",
+          "db_asset_id": "A",
+          "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/metadata-invalid-json-cache",
+          "mutation": "専用コピー内のmetadata.jsonを単一の開き波括弧「{」のみの不正JSONへ置き換える。DB本体は正常なまま保持する。",
+          "rejection_layer": "Trivyエラー",
+          "steps": [
+            "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+            "専用コピー内のmetadata.jsonを単一の開き波括弧「{」のみの不正JSONへ置き換える。DB本体は正常なまま保持する。",
+            "Trivy CLIを起動し、JSON読取りに対する非ゼロ終了とエラーを保存する。",
+            "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+          ],
+          "acceptance": [
+            "Trivy CLIを起動し、JSON読取りに対する非ゼロ終了とエラーを保存する。",
+            "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+            "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+            "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+          ],
+          "trivy_invoked_in_plan": true,
+          "status": "指定した拒否層で限定合格（所有者承認済み（限定達成））"
+        },
+        {
+          "scenario": "schema-mismatch",
+          "title": "DBスキーマ不一致",
+          "case_id": "TP-A-04-03-001",
+          "input_id": "S3-NEG",
+          "db_asset_id": "A",
+          "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/schema-mismatch-cache",
+          "mutation": "専用コピー内のmetadata.jsonのVersionだけを正常値2から1へ変更する。他のmetadataフィールドとDB本体は保持する。",
+          "rejection_layer": "Trivyエラー",
+          "steps": [
+            "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+            "専用コピー内のmetadata.jsonのVersionだけを正常値2から1へ変更する。他のmetadataフィールドとDB本体は保持する。",
+            "Trivy CLIを起動し、対象Schemaと異なるVersionに対する非ゼロ終了とエラーを保存する。",
+            "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+          ],
+          "acceptance": [
+            "Trivy CLIを起動し、対象Schemaと異なるVersionに対する非ゼロ終了とエラーを保存する。",
+            "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+            "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+            "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+          ],
+          "trivy_invoked_in_plan": true,
+          "status": "指定した拒否層で限定合格（所有者承認済み（限定達成））"
+        },
+        {
+          "scenario": "db-corrupted",
+          "title": "trivy.db破損",
+          "case_id": "TP-A-04-03-001",
+          "input_id": "S3-NEG",
+          "db_asset_id": "A",
+          "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/db-corrupted-cache",
+          "mutation": "専用コピー内のtrivy.dbの先頭1バイトだけを反転する。metadata.jsonは正常なまま保持する。",
+          "rejection_layer": "SHA-256検査で拒否",
+          "steps": [
+            "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+            "専用コピー内のtrivy.dbの先頭1バイトだけを反転する。metadata.jsonは正常なまま保持する。",
+            "正常資材AのDB本体SHA-256と比較し、不一致をSHA-256検査で非ゼロ拒否する。Trivy CLIは起動しない。",
+            "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+          ],
+          "acceptance": [
+            "正常資材AのDB本体SHA-256と比較し、不一致をSHA-256検査で非ゼロ拒否する。Trivy CLIは起動しない。",
+            "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+            "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+            "DB本体の不一致ハッシュ・期待ハッシュ・検査器非ゼロ終了と、Trivy未起動を保存する。"
+          ],
+          "trivy_invoked_in_plan": false,
+          "status": "指定した拒否層で限定合格（所有者承認済み（限定達成））"
+        }
+      ],
+      "approval_basis": "所有者が限定達成を明示承認し、Product Backlog引継ぎ・第三者レビュー・Retrospectiveの正本反映、整合性・匿名化検査後の公開を指示。 正常系3・異常系5の過去の個別実行承認と証跡を保持し、今回実機再検証は行わない。",
+      "scenario_results": [
+        {
+          "id": "A1",
+          "kind": "正常系",
+          "case_id": "TP-A-04-03-001",
+          "title": "旧DB Aの搬入・基準照合",
+          "expected": [
+            "資材AのDB本体・metadataのSHA-256一致、照合CLI終了0、正規化処理が成功。",
+            "A1は今回新たに測定する基準。Sprint 1の件数23を一般的な正解件数とせず、CLI 0を脆弱性なしと判断しない。"
+          ],
+          "measured": "CLI終了0、検出23件（一意CVE 23件）。DB SHA-256=2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5、metadata SHA-256=b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb、正規化結果SHA-256=0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb。",
+          "verdict": "合格",
+          "judgment_scope": "同一WSL2専用キャッシュ、固定資材・指定条件での限定合格。所有者承認済み（限定達成）。",
+          "exit_code": 0,
+          "rejection_layer": "正常照合（拒否なし）",
+          "trivy_invoked": true,
+          "record": "results/sprint3/S3-20261229-01-normal/execution.json",
+          "record_sha256": "1d8ad64764fe7e41fb74db869722e89436447463e91097505d7542bf514d89ea",
+          "record_collection": "stages",
+          "record_index": 0,
+          "observed_at": "2026-12-29T03:09:18.345080+00:00",
+          "evidence": [
+            {
+              "label": "実測・判定根拠",
+              "path": "results/sprint3/S3-20261229-01-normal/A1/result.json",
+              "sha256": "f2cf15f924bbdb94e3ace61504382b22f2f21331daf256e44414f5734391a41f"
+            },
+            {
+              "label": "実引数・終了コード",
+              "path": "results/sprint3/S3-20261229-01-normal/A1/command.json",
+              "sha256": "34416680855c4201e5dbcc95dda0ad5aafca17d4d05f17233571f9d889a8284a"
+            },
+            {
+              "label": "生の照合JSON",
+              "path": "results/sprint3/S3-20261229-01-normal/A1/scan.json",
+              "sha256": "32e6ab5b56e8173f35615c2dcae3c0868b0c3811caf743d594d7f28fec796d31"
+            },
+            {
+              "label": "正規化結果",
+              "path": "results/sprint3/S3-20261229-01-normal/A1/normalized.json",
+              "sha256": "0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb"
+            },
+            {
+              "label": "搬入DBハッシュ",
+              "path": "results/sprint3/S3-20261229-01-normal/A1/db-before.json",
+              "sha256": "3a62f8cc53051bc8c9d60b2560dfaf06d1256171ae5309bf923507cd0929f809"
+            },
+            {
+              "label": "実行後DBハッシュ",
+              "path": "results/sprint3/S3-20261229-01-normal/A1/db-after.json",
+              "sha256": "3a62f8cc53051bc8c9d60b2560dfaf06d1256171ae5309bf923507cd0929f809"
+            },
+            {
+              "label": "DB metadata",
+              "path": "results/sprint3/S3-20261229-01-normal/A1/db-metadata.json",
+              "sha256": "ed68cb2539b8ba525df8b9ff5d8bda4d845019cecc810b3cf518ab4d8377b8e3"
+            },
+            {
+              "label": "stderr",
+              "path": "results/sprint3/S3-20261229-01-normal/A1/scan.stderr.log",
+              "sha256": "f19bddf0100a8d87578c5394ad7fa9b729ece857ce00ff49c6b721a784c89277"
+            },
+            {
+              "label": "stdout",
+              "path": "results/sprint3/S3-20261229-01-normal/A1/scan.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "observed_values": {
+            "phase": "A1",
+            "case_ids": [
+              "TP-A-04-03-001"
+            ],
+            "asset": "A",
+            "status": "正常系の期待条件を充足",
+            "started_at": "2026-12-29T03:08:37.879749+00:00",
+            "expected": [
+              "資材AのDB本体・metadataのSHA-256一致、照合CLI終了0、正規化処理が成功。",
+              "A1は今回新たに測定する基準。Sprint 1の件数23を一般的な正解件数とせず、CLI 0を脆弱性なしと判断しない。"
+            ],
+            "cli_exit_code": 0,
+            "finding_count": 23,
+            "unique_vulnerability_ids": 23,
+            "severity_counts": {
+              "MEDIUM": 15,
+              "HIGH": 8
+            },
+            "db_sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+            "metadata_sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+            "sbom_sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad",
+            "normalized_sha256": "0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb",
+            "scan_sha256": "b4f85b02734334276327ff31e52cd6aea1cc8ffaeff7f97664fb40bfa95d5849",
+            "completed_at": "2026-12-29T03:09:18.345080+00:00"
+          }
+        },
+        {
+          "id": "B",
+          "kind": "正常系",
+          "case_id": "TP-A-04-03-002",
+          "title": "新DB Bへ更新・差分照合",
+          "expected": [
+            "BのDB本体・metadata SHA-256一致、照合CLI終了0。DB世代と本体ハッシュがAと異なることを確認する。",
+            "新旧の照合差分0も有効な観測。差分が必ず発生することは合格条件にしない。差分理由の不明点は未確定とする。"
+          ],
+          "measured": "CLI終了0、検出23件（一意CVE 23件）。DB SHA-256=36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431、metadata SHA-256=54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d、正規化結果SHA-256=0e8795411be65f773bcb9069ffa89eca2c021e2024437f1c86db5dd03c4335d6。A1→Bは追加0・削除0・比較対象属性変更1件。 比較対象外のReferencesは15 CVEで変更し、URL延べ追加41・削除20。",
+          "verdict": "合格",
+          "judgment_scope": "同一WSL2専用キャッシュ、固定資材・指定条件での限定合格。所有者承認済み（限定達成）。",
+          "exit_code": 0,
+          "rejection_layer": "正常照合（拒否なし）",
+          "trivy_invoked": true,
+          "record": "results/sprint3/S3-20261229-01-normal/execution.json",
+          "record_sha256": "1d8ad64764fe7e41fb74db869722e89436447463e91097505d7542bf514d89ea",
+          "record_collection": "stages",
+          "record_index": 1,
+          "observed_at": "2026-12-29T03:09:55.009568+00:00",
+          "evidence": [
+            {
+              "label": "実測・判定根拠",
+              "path": "results/sprint3/S3-20261229-01-normal/B/result.json",
+              "sha256": "fe567042a9463e0a72221f27224a81540efdf4a6d87d2769806cfc3a499aee86"
+            },
+            {
+              "label": "実引数・終了コード",
+              "path": "results/sprint3/S3-20261229-01-normal/B/command.json",
+              "sha256": "093fe057c32d778fc097d7afa34d7dfca9ed07bcd7ed64b49e768a293a092535"
+            },
+            {
+              "label": "生の照合JSON",
+              "path": "results/sprint3/S3-20261229-01-normal/B/scan.json",
+              "sha256": "10d995f2f1c63d75dcc062f8f21c4ac7668ea27a31e91f26f2d5c0992e86a19e"
+            },
+            {
+              "label": "正規化結果",
+              "path": "results/sprint3/S3-20261229-01-normal/B/normalized.json",
+              "sha256": "0e8795411be65f773bcb9069ffa89eca2c021e2024437f1c86db5dd03c4335d6"
+            },
+            {
+              "label": "搬入DBハッシュ",
+              "path": "results/sprint3/S3-20261229-01-normal/B/db-before.json",
+              "sha256": "2058ce7466141e1c9edc7dc06fb519e97142ef7f00e87c0e479f892dccb2f8d0"
+            },
+            {
+              "label": "実行後DBハッシュ",
+              "path": "results/sprint3/S3-20261229-01-normal/B/db-after.json",
+              "sha256": "2058ce7466141e1c9edc7dc06fb519e97142ef7f00e87c0e479f892dccb2f8d0"
+            },
+            {
+              "label": "DB metadata",
+              "path": "results/sprint3/S3-20261229-01-normal/B/db-metadata.json",
+              "sha256": "8c863f4bd07f028e9895f39ae6f02206acd34deb54e781b67daa5b974bef59c8"
+            },
+            {
+              "label": "stderr",
+              "path": "results/sprint3/S3-20261229-01-normal/B/scan.stderr.log",
+              "sha256": "97e18987a776c95334abd4925b2bfe627a7b9d57b885f86f76716717a13649da"
+            },
+            {
+              "label": "stdout",
+              "path": "results/sprint3/S3-20261229-01-normal/B/scan.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "observed_values": {
+            "phase": "B",
+            "case_ids": [
+              "TP-A-04-03-002"
+            ],
+            "asset": "B",
+            "status": "正常系の期待条件を充足",
+            "started_at": "2026-12-29T03:09:18.685387+00:00",
+            "expected": [
+              "BのDB本体・metadata SHA-256一致、照合CLI終了0。DB世代と本体ハッシュがAと異なることを確認する。",
+              "新旧の照合差分0も有効な観測。差分が必ず発生することは合格条件にしない。差分理由の不明点は未確定とする。"
+            ],
+            "cli_exit_code": 0,
+            "finding_count": 23,
+            "unique_vulnerability_ids": 23,
+            "severity_counts": {
+              "MEDIUM": 15,
+              "HIGH": 8
+            },
+            "db_sha256": "36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431",
+            "metadata_sha256": "54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d",
+            "sbom_sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad",
+            "normalized_sha256": "0e8795411be65f773bcb9069ffa89eca2c021e2024437f1c86db5dd03c4335d6",
+            "scan_sha256": "1008c568512c8553f90c6659b718286a5c5a4c31d8a09d154f1a4ad2c3fa24f0",
+            "completed_at": "2026-12-29T03:09:55.009568+00:00"
+          }
+        },
+        {
+          "id": "A2",
+          "kind": "正常系",
+          "case_id": "TP-A-04-03-003",
+          "title": "旧DB Aへ復元・一致照合",
+          "expected": [
+            "旧DB本体・metadata・SBOMのハッシュがA1と一致し、照合CLI終了0。",
+            "A1=A2の正規化結果完全一致。生JSONの実行固有値によるバイト差と検出内容の一致は分けて保存する。"
+          ],
+          "measured": "CLI終了0、検出23件（一意CVE 23件）。DB SHA-256=2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5、metadata SHA-256=b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb、正規化結果SHA-256=0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb。A1とDB一式・正規化結果のハッシュ一致。生JSONの日時・実行識別子差は別に保存。",
+          "verdict": "合格",
+          "judgment_scope": "同一WSL2専用キャッシュ、固定資材・指定条件での限定合格。所有者承認済み（限定達成）。",
+          "exit_code": 0,
+          "rejection_layer": "正常照合（拒否なし）",
+          "trivy_invoked": true,
+          "record": "results/sprint3/S3-20261229-01-normal/execution.json",
+          "record_sha256": "1d8ad64764fe7e41fb74db869722e89436447463e91097505d7542bf514d89ea",
+          "record_collection": "stages",
+          "record_index": 2,
+          "observed_at": "2026-12-29T03:12:11.042501+00:00",
+          "evidence": [
+            {
+              "label": "実測・判定根拠",
+              "path": "results/sprint3/S3-20261229-01-normal/A2/result.json",
+              "sha256": "4fff2ff54d300d08390a875cf1d00ca93ebc4f6fb023bca2acc870428b963b63"
+            },
+            {
+              "label": "実引数・終了コード",
+              "path": "results/sprint3/S3-20261229-01-normal/A2/command.json",
+              "sha256": "e6b41c99a14c39e71a2a35a69be1724fc0cafc7c7c659221b3274a49ec5fba15"
+            },
+            {
+              "label": "生の照合JSON",
+              "path": "results/sprint3/S3-20261229-01-normal/A2/scan.json",
+              "sha256": "d54cad2a28300f553bbf5ecc3d3e367c56f8103be8c286aac2c632de0f1a891e"
+            },
+            {
+              "label": "正規化結果",
+              "path": "results/sprint3/S3-20261229-01-normal/A2/normalized.json",
+              "sha256": "0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb"
+            },
+            {
+              "label": "搬入DBハッシュ",
+              "path": "results/sprint3/S3-20261229-01-normal/A2/db-before.json",
+              "sha256": "3a62f8cc53051bc8c9d60b2560dfaf06d1256171ae5309bf923507cd0929f809"
+            },
+            {
+              "label": "実行後DBハッシュ",
+              "path": "results/sprint3/S3-20261229-01-normal/A2/db-after.json",
+              "sha256": "3a62f8cc53051bc8c9d60b2560dfaf06d1256171ae5309bf923507cd0929f809"
+            },
+            {
+              "label": "DB metadata",
+              "path": "results/sprint3/S3-20261229-01-normal/A2/db-metadata.json",
+              "sha256": "ed68cb2539b8ba525df8b9ff5d8bda4d845019cecc810b3cf518ab4d8377b8e3"
+            },
+            {
+              "label": "stderr",
+              "path": "results/sprint3/S3-20261229-01-normal/A2/scan.stderr.log",
+              "sha256": "350b3abe5a9314a9f9cb882ee5b2adb613742337fcd05ba86d48ea6ff5b0d42c"
+            },
+            {
+              "label": "stdout",
+              "path": "results/sprint3/S3-20261229-01-normal/A2/scan.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "observed_values": {
+            "phase": "A2",
+            "case_ids": [
+              "TP-A-04-03-003"
+            ],
+            "asset": "A",
+            "status": "正常系の期待条件を充足",
+            "started_at": "2026-12-29T03:09:55.011018+00:00",
+            "expected": [
+              "旧DB本体・metadata・SBOMのハッシュがA1と一致し、照合CLI終了0。",
+              "A1=A2の正規化結果完全一致。生JSONの実行固有値によるバイト差と検出内容の一致は分けて保存する。"
+            ],
+            "cli_exit_code": 0,
+            "finding_count": 23,
+            "unique_vulnerability_ids": 23,
+            "severity_counts": {
+              "MEDIUM": 15,
+              "HIGH": 8
+            },
+            "db_sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+            "metadata_sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+            "sbom_sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad",
+            "normalized_sha256": "0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb",
+            "scan_sha256": "703b5f0897d5626d055c1fe1d61aeb77526632bbc08684b3665abfa663f353af",
+            "completed_at": "2026-12-29T03:12:11.042501+00:00"
+          }
+        },
+        {
+          "id": "db-missing",
+          "kind": "異常系",
+          "case_id": "TP-A-04-03-001",
+          "title": "trivy.db欠落",
+          "expected": [
+            "Trivy CLIを起動し、欠落DBに対する非ゼロ終了とエラーを保存する。",
+            "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+            "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+            "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+          ],
+          "measured": "観測した拒否層：Trivy、終了コード1。Trivy起動：あり。\n2026-12-29T12:29:03+09:00\tERROR\t[vulndb] The first run cannot skip downloading DB\n2026-12-29T12:29:03+09:00\tFATAL\tFatal error\trun error: init error: DB error: database error: --skip-db-update cannot be specified on the first run\nコピー直後の正常資材ハッシュ一致。改変後：DB本体=欠落、metadata=b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb。",
+          "verdict": "合格",
+          "judgment_scope": "同一WSL2専用キャッシュ、固定資材・指定条件での限定合格。所有者承認済み（限定達成）。指定した拒否層の確認であり、エラーを正常処理の成功とはしない。",
+          "exit_code": 1,
+          "rejection_layer": "Trivy",
+          "trivy_invoked": true,
+          "record": "results/sprint3/S3-20261229-02-negative/execution.json",
+          "record_sha256": "8ab82a3737dd8d5711912bcf45b093bdccfdad1ab4816e9e026e69fcb628705a",
+          "record_collection": "cases",
+          "record_index": 0,
+          "observed_at": "2026-12-29T03:29:03.134324+00:00",
+          "evidence": [
+            {
+              "label": "実測・判定根拠",
+              "path": "results/sprint3/S3-20261229-02-negative/db-missing/result.json",
+              "sha256": "3dc38763ac3ff48d7e621e0cc9fba51bb52d3de3bc8a7d460c3ca6d37cf5ee35"
+            },
+            {
+              "label": "実引数・終了コード",
+              "path": "results/sprint3/S3-20261229-02-negative/db-missing/command.json",
+              "sha256": "228ac434256e4392e82c5920c5839b107144a9c8a931cd848eb2662ee30c0525"
+            },
+            {
+              "label": "エラー全文",
+              "path": "results/sprint3/S3-20261229-02-negative/db-missing/stderr.log",
+              "sha256": "a69bd8095db48eefd873c9a0dc297ff137c90d10a9eba01caff3dfbfa22a61ba"
+            },
+            {
+              "label": "stdout",
+              "path": "results/sprint3/S3-20261229-02-negative/db-missing/stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "label": "SHA-256検査結果",
+              "path": "results/sprint3/S3-20261229-02-negative/db-missing/sha256-check.json",
+              "sha256": "1a1104cdef93180441d25f620ee29a6c61435caa801f67fae78ac5981cce7905"
+            },
+            {
+              "label": "意図した異常入力",
+              "path": "results/sprint3/S3-20261229-02-negative/db-missing/mutation.json",
+              "sha256": "2c385e16572089a686a6c6110308d0fcaa91eb1ad9bd2126c84f3a25aa0ff7f6"
+            },
+            {
+              "label": "改変前コピー",
+              "path": "results/sprint3/S3-20261229-02-negative/db-missing/copy-before-mutation.json",
+              "sha256": "8c1facffcebb4cd14b73ce9638f8851620f131e48f13f7483c0388c2e6cdacc3"
+            },
+            {
+              "label": "異常資材の実行前ハッシュ",
+              "path": "results/sprint3/S3-20261229-02-negative/db-missing/fixture-before-execution.json",
+              "sha256": "90bfedb6a77a06fda2b93384d90fb98ee718adee93b95d1b0ece8e62456fbf34"
+            },
+            {
+              "label": "実行後ハッシュ",
+              "path": "results/sprint3/S3-20261229-02-negative/db-missing/fixture-after-execution.json",
+              "sha256": "90bfedb6a77a06fda2b93384d90fb98ee718adee93b95d1b0ece8e62456fbf34"
+            },
+            {
+              "label": "DB自動更新の観測",
+              "path": "results/sprint3/S3-20261229-02-negative/db-missing/db-auto-update-observation.json",
+              "sha256": "45adf77204badab92fc91498f3d35d4bf209526b1186ae6343bfb6ffca4cb7db"
+            }
+          ],
+          "observed_values": {
+            "scenario": "db-missing",
+            "title": "trivy.db欠落",
+            "case_id": "TP-A-04-03-001",
+            "expected_rejection_layer": "Trivyエラー",
+            "expected": [
+              "Trivy CLIを起動し、欠落DBに対する非ゼロ終了とエラーを保存する。",
+              "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+              "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+              "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+            ],
+            "cache_path": "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-02-negative/negative/db-missing-cache",
+            "started_at": "2026-12-29T03:28:46.130026+00:00",
+            "status": "期待する異常拒否を確認",
+            "trivy_invoked": true,
+            "observed_exit_code": 1,
+            "observed_rejection_layer": "Trivy",
+            "error_content": "2026-12-29T12:29:03+09:00\tERROR\t[vulndb] The first run cannot skip downloading DB\n2026-12-29T12:29:03+09:00\tFATAL\tFatal error\trun error: init error: DB error: database error: --skip-db-update cannot be specified on the first run",
+            "completed_at": "2026-12-29T03:29:03.134324+00:00",
+            "sha256_check": "sha256-check.json",
+            "fixture_changed_during_execution": false
+          }
+        },
+        {
+          "id": "metadata-missing",
+          "kind": "異常系",
+          "case_id": "TP-A-04-03-001",
+          "title": "metadata.json欠落",
+          "expected": [
+            "Trivy CLIを起動し、metadata欠落に対する非ゼロ終了とエラーを保存する。",
+            "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+            "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+            "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+          ],
+          "measured": "観測した拒否層：Trivy、終了コード1。Trivy起動：あり。\n2026-12-29T12:30:11+09:00\tERROR\t[vulndb] The first run cannot skip downloading DB\n2026-12-29T12:30:11+09:00\tFATAL\tFatal error\trun error: init error: DB error: database error: --skip-db-update cannot be specified on the first run\nコピー直後の正常資材ハッシュ一致。改変後：DB本体=2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5、metadata=欠落。",
+          "verdict": "合格",
+          "judgment_scope": "同一WSL2専用キャッシュ、固定資材・指定条件での限定合格。所有者承認済み（限定達成）。指定した拒否層の確認であり、エラーを正常処理の成功とはしない。",
+          "exit_code": 1,
+          "rejection_layer": "Trivy",
+          "trivy_invoked": true,
+          "record": "results/sprint3/S3-20261229-02-negative/execution.json",
+          "record_sha256": "8ab82a3737dd8d5711912bcf45b093bdccfdad1ab4816e9e026e69fcb628705a",
+          "record_collection": "cases",
+          "record_index": 1,
+          "observed_at": "2026-12-29T03:30:15.949449+00:00",
+          "evidence": [
+            {
+              "label": "実測・判定根拠",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/result.json",
+              "sha256": "016d354f66360dcfa412d1de7cb34c6003b5c217402da4e937272775cc123119"
+            },
+            {
+              "label": "実引数・終了コード",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/command.json",
+              "sha256": "5c420339f9037b1e53c32ca6b5709f361d9acdd538b0ab6f4b209fb53a828a49"
+            },
+            {
+              "label": "エラー全文",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/stderr.log",
+              "sha256": "4fd533488bd63d958976c471769c4829663d6f9429749f4248fdc59be04270d8"
+            },
+            {
+              "label": "stdout",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "label": "SHA-256検査結果",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/sha256-check.json",
+              "sha256": "7ab7822dd7827029ae560b31215e5b299934bd5e2479e9913d310f1546a9588d"
+            },
+            {
+              "label": "意図した異常入力",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/mutation.json",
+              "sha256": "0a664211439b8aab97b37ccc9e3ecaaea897d6542e3855c86a4ed944091e71bd"
+            },
+            {
+              "label": "改変前コピー",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/copy-before-mutation.json",
+              "sha256": "8c1facffcebb4cd14b73ce9638f8851620f131e48f13f7483c0388c2e6cdacc3"
+            },
+            {
+              "label": "異常資材の実行前ハッシュ",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/fixture-before-execution.json",
+              "sha256": "a8ba7911183d1a7c42e5216d311557b11c74fecbf7b980b0f77a9831ce151040"
+            },
+            {
+              "label": "実行後ハッシュ",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/fixture-after-execution.json",
+              "sha256": "a8ba7911183d1a7c42e5216d311557b11c74fecbf7b980b0f77a9831ce151040"
+            },
+            {
+              "label": "DB自動更新の観測",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-missing/db-auto-update-observation.json",
+              "sha256": "2ebee53a937eca03923335b18b94ab5194be039616e82b49acb0df86363725b8"
+            }
+          ],
+          "observed_values": {
+            "scenario": "metadata-missing",
+            "title": "metadata.json欠落",
+            "case_id": "TP-A-04-03-001",
+            "expected_rejection_layer": "Trivyエラー",
+            "expected": [
+              "Trivy CLIを起動し、metadata欠落に対する非ゼロ終了とエラーを保存する。",
+              "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+              "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+              "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+            ],
+            "cache_path": "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-02-negative/negative/metadata-missing-cache",
+            "started_at": "2026-12-29T03:29:03.137036+00:00",
+            "status": "期待する異常拒否を確認",
+            "trivy_invoked": true,
+            "observed_exit_code": 1,
+            "observed_rejection_layer": "Trivy",
+            "error_content": "2026-12-29T12:30:11+09:00\tERROR\t[vulndb] The first run cannot skip downloading DB\n2026-12-29T12:30:11+09:00\tFATAL\tFatal error\trun error: init error: DB error: database error: --skip-db-update cannot be specified on the first run",
+            "completed_at": "2026-12-29T03:30:15.949449+00:00",
+            "sha256_check": "sha256-check.json",
+            "fixture_changed_during_execution": false
+          }
+        },
+        {
+          "id": "metadata-invalid-json",
+          "kind": "異常系",
+          "case_id": "TP-A-04-03-001",
+          "title": "metadata.json不正JSON",
+          "expected": [
+            "Trivy CLIを起動し、JSON読取りに対する非ゼロ終了とエラーを保存する。",
+            "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+            "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+            "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+          ],
+          "measured": "観測した拒否層：Trivy、終了コード1。Trivy起動：あり。\n2026-12-29T12:31:23+09:00\tERROR\t[vulndb] The first run cannot skip downloading DB\n2026-12-29T12:31:23+09:00\tFATAL\tFatal error\trun error: init error: DB error: database error: --skip-db-update cannot be specified on the first run\nコピー直後の正常資材ハッシュ一致。改変後：DB本体=2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5、metadata=021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96。",
+          "verdict": "合格",
+          "judgment_scope": "同一WSL2専用キャッシュ、固定資材・指定条件での限定合格。所有者承認済み（限定達成）。指定した拒否層の確認であり、エラーを正常処理の成功とはしない。",
+          "exit_code": 1,
+          "rejection_layer": "Trivy",
+          "trivy_invoked": true,
+          "record": "results/sprint3/S3-20261229-02-negative/execution.json",
+          "record_sha256": "8ab82a3737dd8d5711912bcf45b093bdccfdad1ab4816e9e026e69fcb628705a",
+          "record_collection": "cases",
+          "record_index": 2,
+          "observed_at": "2026-12-29T03:31:27.960689+00:00",
+          "evidence": [
+            {
+              "label": "実測・判定根拠",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/result.json",
+              "sha256": "447295043922b3637f2899e92fd6de9f96d641c31cb2d2e70f5269ca5d79bb45"
+            },
+            {
+              "label": "実引数・終了コード",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/command.json",
+              "sha256": "b131f369ce8afe34748954955d41fcf20cb32e2d10e849d74190fd181b14f890"
+            },
+            {
+              "label": "エラー全文",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/stderr.log",
+              "sha256": "aa22c7d51ed61abfca283301a317411fb6a5a286f9896d7b0197eb952b6fdb48"
+            },
+            {
+              "label": "stdout",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "label": "SHA-256検査結果",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/sha256-check.json",
+              "sha256": "bd4ca755c6da5ee50131348427d67a7325f5dc2475e2381f90b9b1fdc595443b"
+            },
+            {
+              "label": "意図した異常入力",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/mutation.json",
+              "sha256": "86b45e7508a8006f8d2b1abe350952f8a70c952842f3d5bd6e438c1c92f28647"
+            },
+            {
+              "label": "改変前コピー",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/copy-before-mutation.json",
+              "sha256": "8c1facffcebb4cd14b73ce9638f8851620f131e48f13f7483c0388c2e6cdacc3"
+            },
+            {
+              "label": "異常資材の実行前ハッシュ",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/fixture-before-execution.json",
+              "sha256": "6a3548d20ee32da2047670ba75094709b352e8a279df361c456955a345aa2c44"
+            },
+            {
+              "label": "実行後ハッシュ",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/fixture-after-execution.json",
+              "sha256": "6a3548d20ee32da2047670ba75094709b352e8a279df361c456955a345aa2c44"
+            },
+            {
+              "label": "DB自動更新の観測",
+              "path": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/db-auto-update-observation.json",
+              "sha256": "026b513e0a313a00ee7d40ead7b7ad3c87094b9e1ad729b0e89a2a1db2044300"
+            }
+          ],
+          "observed_values": {
+            "scenario": "metadata-invalid-json",
+            "title": "metadata.json不正JSON",
+            "case_id": "TP-A-04-03-001",
+            "expected_rejection_layer": "Trivyエラー",
+            "expected": [
+              "Trivy CLIを起動し、JSON読取りに対する非ゼロ終了とエラーを保存する。",
+              "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+              "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+              "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+            ],
+            "cache_path": "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-02-negative/negative/metadata-invalid-json-cache",
+            "started_at": "2026-12-29T03:30:15.950277+00:00",
+            "status": "期待する異常拒否を確認",
+            "trivy_invoked": true,
+            "observed_exit_code": 1,
+            "observed_rejection_layer": "Trivy",
+            "error_content": "2026-12-29T12:31:23+09:00\tERROR\t[vulndb] The first run cannot skip downloading DB\n2026-12-29T12:31:23+09:00\tFATAL\tFatal error\trun error: init error: DB error: database error: --skip-db-update cannot be specified on the first run",
+            "completed_at": "2026-12-29T03:31:27.960689+00:00",
+            "sha256_check": "sha256-check.json",
+            "fixture_changed_during_execution": false
+          }
+        },
+        {
+          "id": "schema-mismatch",
+          "kind": "異常系",
+          "case_id": "TP-A-04-03-001",
+          "title": "DBスキーマ不一致",
+          "expected": [
+            "Trivy CLIを起動し、対象Schemaと異なるVersionに対する非ゼロ終了とエラーを保存する。",
+            "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+            "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+            "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+          ],
+          "measured": "観測した拒否層：Trivy、終了コード1。Trivy起動：あり。\n2026-12-29T12:32:17+09:00\tERROR\tThe local DB has an old schema version which is not supported by the current version of Trivy CLI. DB needs to be updated.\n2026-12-29T12:32:17+09:00\tFATAL\tFatal error\trun error: init error: DB error: database error: validate error: --skip-db-update cannot be specified with the old DB schema. Local DB: 1, Expected: 2\nコピー直後の正常資材ハッシュ一致。改変後：DB本体=2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5、metadata=7e51296ca6aa2f72a14ba4fa77db595a269b511fb0d67330e043016ca4efb5a7。",
+          "verdict": "合格",
+          "judgment_scope": "同一WSL2専用キャッシュ、固定資材・指定条件での限定合格。所有者承認済み（限定達成）。指定した拒否層の確認であり、エラーを正常処理の成功とはしない。",
+          "exit_code": 1,
+          "rejection_layer": "Trivy",
+          "trivy_invoked": true,
+          "record": "results/sprint3/S3-20261229-02-negative/execution.json",
+          "record_sha256": "8ab82a3737dd8d5711912bcf45b093bdccfdad1ab4816e9e026e69fcb628705a",
+          "record_collection": "cases",
+          "record_index": 3,
+          "observed_at": "2026-12-29T03:32:22.611049+00:00",
+          "evidence": [
+            {
+              "label": "実測・判定根拠",
+              "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/result.json",
+              "sha256": "cf3703b9eba4d217cdea708d4759f495f4fdc93389f1f487cf645eb919188cdb"
+            },
+            {
+              "label": "実引数・終了コード",
+              "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/command.json",
+              "sha256": "8a6cf4b776953e16648fe979055ffd28992a935c8a0e5dff2d9fb2070e193feb"
+            },
+            {
+              "label": "エラー全文",
+              "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/stderr.log",
+              "sha256": "a310a37414052cd1229a680a721cd23e54efb3d5740ff568994bb07418202a61"
+            },
+            {
+              "label": "stdout",
+              "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "label": "SHA-256検査結果",
+              "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/sha256-check.json",
+              "sha256": "4a2f8f6c52b6215bc42776ff44c4e779bcb0ea6739d5a65bae9ae8fb31ca95ca"
+            },
+            {
+              "label": "意図した異常入力",
+              "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/mutation.json",
+              "sha256": "55a5adf50b9cb39c123498c5d65c0a474a9d68a318074f18e88410e2a359dbf8"
+            },
+            {
+              "label": "改変前コピー",
+              "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/copy-before-mutation.json",
+              "sha256": "8c1facffcebb4cd14b73ce9638f8851620f131e48f13f7483c0388c2e6cdacc3"
+            },
+            {
+              "label": "異常資材の実行前ハッシュ",
+              "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/fixture-before-execution.json",
+              "sha256": "523cc12e050e728f1857a58b99a85bd1fb187f8cd16b582d8354bf73c603be81"
+            },
+            {
+              "label": "実行後ハッシュ",
+              "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/fixture-after-execution.json",
+              "sha256": "523cc12e050e728f1857a58b99a85bd1fb187f8cd16b582d8354bf73c603be81"
+            },
+            {
+              "label": "DB自動更新の観測",
+              "path": "results/sprint3/S3-20261229-02-negative/schema-mismatch/db-auto-update-observation.json",
+              "sha256": "70bbd83533dc25d2755d901915cedfc786841448c445be7a18f916d4e8ebde43"
+            }
+          ],
+          "observed_values": {
+            "scenario": "schema-mismatch",
+            "title": "DBスキーマ不一致",
+            "case_id": "TP-A-04-03-001",
+            "expected_rejection_layer": "Trivyエラー",
+            "expected": [
+              "Trivy CLIを起動し、対象Schemaと異なるVersionに対する非ゼロ終了とエラーを保存する。",
+              "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+              "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+              "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+            ],
+            "cache_path": "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-02-negative/negative/schema-mismatch-cache",
+            "started_at": "2026-12-29T03:31:27.961513+00:00",
+            "status": "期待する異常拒否を確認",
+            "trivy_invoked": true,
+            "observed_exit_code": 1,
+            "observed_rejection_layer": "Trivy",
+            "error_content": "2026-12-29T12:32:17+09:00\tERROR\tThe local DB has an old schema version which is not supported by the current version of Trivy CLI. DB needs to be updated.\n2026-12-29T12:32:17+09:00\tFATAL\tFatal error\trun error: init error: DB error: database error: validate error: --skip-db-update cannot be specified with the old DB schema. Local DB: 1, Expected: 2",
+            "completed_at": "2026-12-29T03:32:22.611049+00:00",
+            "sha256_check": "sha256-check.json",
+            "fixture_changed_during_execution": false
+          }
+        },
+        {
+          "id": "db-corrupted",
+          "kind": "異常系",
+          "case_id": "TP-A-04-03-001",
+          "title": "trivy.db破損",
+          "expected": [
+            "正常資材AのDB本体SHA-256と比較し、不一致をSHA-256検査で非ゼロ拒否する。Trivy CLIは起動しない。",
+            "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+            "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+            "DB本体の不一致ハッシュ・期待ハッシュ・検査器非ゼロ終了と、Trivy未起動を保存する。"
+          ],
+          "measured": "観測した拒否層：SHA-256検査、終了コード1。Trivy起動：なし。\nSHA-256 mismatch: expected=2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5 actual=dc1496d59e0e45345dbeae4b74d78f342e5a9a9b80decc2150dc8150eb35dae7\nコピー直後の正常資材ハッシュ一致。改変後：DB本体=dc1496d59e0e45345dbeae4b74d78f342e5a9a9b80decc2150dc8150eb35dae7、metadata=b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb。",
+          "verdict": "合格",
+          "judgment_scope": "同一WSL2専用キャッシュ、固定資材・指定条件での限定合格。所有者承認済み（限定達成）。指定した拒否層の確認であり、エラーを正常処理の成功とはしない。",
+          "exit_code": 1,
+          "rejection_layer": "SHA-256検査",
+          "trivy_invoked": false,
+          "record": "results/sprint3/S3-20261229-02-negative/execution.json",
+          "record_sha256": "8ab82a3737dd8d5711912bcf45b093bdccfdad1ab4816e9e026e69fcb628705a",
+          "record_collection": "cases",
+          "record_index": 4,
+          "observed_at": "2026-12-29T03:34:32.573236+00:00",
+          "evidence": [
+            {
+              "label": "実測・判定根拠",
+              "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/result.json",
+              "sha256": "7e46f282c8fdabefc1ac6c61d9b27a27a1dd1001be9c4668572a21c7b6b0347c"
+            },
+            {
+              "label": "実引数・終了コード",
+              "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/command.json",
+              "sha256": "b05af035c10c8097b34c8d34412c1dbb3b6243dc9dfa8ac599578450141eecfd"
+            },
+            {
+              "label": "エラー全文",
+              "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/stderr.log",
+              "sha256": "d1f9235ab4c78d6e429c8db3b90e46ea34380916045aae774d027b513ad3982b"
+            },
+            {
+              "label": "stdout",
+              "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/stdout.log",
+              "sha256": "f834229bd373480c83a6c3a4bddc19590d66370d0042f35977a2fd2c5f64e1eb"
+            },
+            {
+              "label": "SHA-256検査結果",
+              "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/sha256-check.json",
+              "sha256": "89fd58824706976e7df7ba16cc9c675dcf390fedfe9d9be79663efa042624539"
+            },
+            {
+              "label": "意図した異常入力",
+              "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/mutation.json",
+              "sha256": "fb49e08f5c8e7ef893138daa4596520c3b0bc22c5dc1c76331598ccd52eaa3ee"
+            },
+            {
+              "label": "改変前コピー",
+              "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/copy-before-mutation.json",
+              "sha256": "8c1facffcebb4cd14b73ce9638f8851620f131e48f13f7483c0388c2e6cdacc3"
+            },
+            {
+              "label": "異常資材の実行前ハッシュ",
+              "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/fixture-before-execution.json",
+              "sha256": "1334bc475f475f1b217237564141e76336a3ab9150ac4df8035e7406fbfa2029"
+            },
+            {
+              "label": "実行後ハッシュ",
+              "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/fixture-after-execution.json",
+              "sha256": "1334bc475f475f1b217237564141e76336a3ab9150ac4df8035e7406fbfa2029"
+            },
+            {
+              "label": "SHA-256拒否の実測",
+              "path": "results/sprint3/S3-20261229-02-negative/db-corrupted/gate-result.json",
+              "sha256": "9d59b7b30c533ee7aaff6535ddbe0b23fdd5320e362aa51156a99cd4ff9c2dbd"
+            }
+          ],
+          "observed_values": {
+            "scenario": "db-corrupted",
+            "title": "trivy.db破損",
+            "case_id": "TP-A-04-03-001",
+            "expected_rejection_layer": "SHA-256検査で拒否",
+            "expected": [
+              "正常資材AのDB本体SHA-256と比較し、不一致をSHA-256検査で非ゼロ拒否する。Trivy CLIは起動しない。",
+              "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+              "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+              "DB本体の不一致ハッシュ・期待ハッシュ・検査器非ゼロ終了と、Trivy未起動を保存する。"
+            ],
+            "cache_path": "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-02-negative/negative/db-corrupted-cache",
+            "started_at": "2026-12-29T03:32:22.611925+00:00",
+            "status": "期待する異常拒否を確認",
+            "trivy_invoked": false,
+            "observed_exit_code": 1,
+            "observed_rejection_layer": "SHA-256検査",
+            "error_content": "SHA-256 mismatch: expected=2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5 actual=dc1496d59e0e45345dbeae4b74d78f342e5a9a9b80decc2150dc8150eb35dae7",
+            "completed_at": "2026-12-29T03:34:32.573236+00:00",
+            "sha256_check": "sha256-check.json",
+            "fixture_changed_during_execution": false
+          }
+        }
+      ],
+      "execution_command_refs": [
+        {
+          "id": "A1",
+          "title": "旧DB Aの搬入・基準照合",
+          "case_id": "TP-A-04-03-001",
+          "record": "results/sprint3/S3-20261229-01-normal/A1/command.json",
+          "sha256": "34416680855c4201e5dbcc95dda0ad5aafca17d4d05f17233571f9d889a8284a",
+          "inputs": [
+            "results/sprint3/S3-20261229-01-normal/inputs/sbom.cdx.json"
+          ],
+          "outputs": [
+            "results/sprint3/S3-20261229-01-normal/A1/scan.json"
+          ],
+          "logs": [
+            "results/sprint3/S3-20261229-01-normal/A1/scan.stdout.log",
+            "results/sprint3/S3-20261229-01-normal/A1/scan.stderr.log"
+          ],
+          "role": "Trivy：保存SBOMと配置済みDBを照合する実行。SBOM生成・DB取得ではない。"
+        },
+        {
+          "id": "B",
+          "title": "新DB Bへ更新・差分照合",
+          "case_id": "TP-A-04-03-002",
+          "record": "results/sprint3/S3-20261229-01-normal/B/command.json",
+          "sha256": "093fe057c32d778fc097d7afa34d7dfca9ed07bcd7ed64b49e768a293a092535",
+          "inputs": [
+            "results/sprint3/S3-20261229-01-normal/inputs/sbom.cdx.json"
+          ],
+          "outputs": [
+            "results/sprint3/S3-20261229-01-normal/B/scan.json"
+          ],
+          "logs": [
+            "results/sprint3/S3-20261229-01-normal/B/scan.stdout.log",
+            "results/sprint3/S3-20261229-01-normal/B/scan.stderr.log"
+          ],
+          "role": "Trivy：保存SBOMと配置済みDBを照合する実行。SBOM生成・DB取得ではない。"
+        },
+        {
+          "id": "A2",
+          "title": "旧DB Aへ復元・一致照合",
+          "case_id": "TP-A-04-03-003",
+          "record": "results/sprint3/S3-20261229-01-normal/A2/command.json",
+          "sha256": "e6b41c99a14c39e71a2a35a69be1724fc0cafc7c7c659221b3274a49ec5fba15",
+          "inputs": [
+            "results/sprint3/S3-20261229-01-normal/inputs/sbom.cdx.json"
+          ],
+          "outputs": [
+            "results/sprint3/S3-20261229-01-normal/A2/scan.json"
+          ],
+          "logs": [
+            "results/sprint3/S3-20261229-01-normal/A2/scan.stdout.log",
+            "results/sprint3/S3-20261229-01-normal/A2/scan.stderr.log"
+          ],
+          "role": "Trivy：保存SBOMと配置済みDBを照合する実行。SBOM生成・DB取得ではない。"
+        },
+        {
+          "id": "db-missing",
+          "title": "trivy.db欠落",
+          "case_id": "TP-A-04-03-001",
+          "record": "results/sprint3/S3-20261229-02-negative/db-missing/command.json",
+          "sha256": "228ac434256e4392e82c5920c5839b107144a9c8a931cd848eb2662ee30c0525",
+          "inputs": [
+            "results/sprint3/S3-20261229-02-negative/inputs/sbom.cdx.json"
+          ],
+          "outputs": [],
+          "logs": [
+            "results/sprint3/S3-20261229-02-negative/db-missing/stdout.log",
+            "results/sprint3/S3-20261229-02-negative/db-missing/stderr.log"
+          ],
+          "role": "Trivy自身のDBエラーを観測。正常資材用の事前検査による拒否ではない。"
+        },
+        {
+          "id": "metadata-missing",
+          "title": "metadata.json欠落",
+          "case_id": "TP-A-04-03-001",
+          "record": "results/sprint3/S3-20261229-02-negative/metadata-missing/command.json",
+          "sha256": "5c420339f9037b1e53c32ca6b5709f361d9acdd538b0ab6f4b209fb53a828a49",
+          "inputs": [
+            "results/sprint3/S3-20261229-02-negative/inputs/sbom.cdx.json"
+          ],
+          "outputs": [],
+          "logs": [
+            "results/sprint3/S3-20261229-02-negative/metadata-missing/stdout.log",
+            "results/sprint3/S3-20261229-02-negative/metadata-missing/stderr.log"
+          ],
+          "role": "Trivy自身のDBエラーを観測。正常資材用の事前検査による拒否ではない。"
+        },
+        {
+          "id": "metadata-invalid-json",
+          "title": "metadata.json不正JSON",
+          "case_id": "TP-A-04-03-001",
+          "record": "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/command.json",
+          "sha256": "b131f369ce8afe34748954955d41fcf20cb32e2d10e849d74190fd181b14f890",
+          "inputs": [
+            "results/sprint3/S3-20261229-02-negative/inputs/sbom.cdx.json"
+          ],
+          "outputs": [],
+          "logs": [
+            "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/stdout.log",
+            "results/sprint3/S3-20261229-02-negative/metadata-invalid-json/stderr.log"
+          ],
+          "role": "Trivy自身のDBエラーを観測。正常資材用の事前検査による拒否ではない。"
+        },
+        {
+          "id": "schema-mismatch",
+          "title": "DBスキーマ不一致",
+          "case_id": "TP-A-04-03-001",
+          "record": "results/sprint3/S3-20261229-02-negative/schema-mismatch/command.json",
+          "sha256": "8a6cf4b776953e16648fe979055ffd28992a935c8a0e5dff2d9fb2070e193feb",
+          "inputs": [
+            "results/sprint3/S3-20261229-02-negative/inputs/sbom.cdx.json"
+          ],
+          "outputs": [],
+          "logs": [
+            "results/sprint3/S3-20261229-02-negative/schema-mismatch/stdout.log",
+            "results/sprint3/S3-20261229-02-negative/schema-mismatch/stderr.log"
+          ],
+          "role": "Trivy自身のDBエラーを観測。正常資材用の事前検査による拒否ではない。"
+        },
+        {
+          "id": "db-corrupted",
+          "title": "trivy.db破損",
+          "case_id": "TP-A-04-03-001",
+          "record": "results/sprint3/S3-20261229-02-negative/db-corrupted/command.json",
+          "sha256": "b05af035c10c8097b34c8d34412c1dbb3b6243dc9dfa8ac599578450141eecfd",
+          "inputs": [],
+          "outputs": [
+            "results/sprint3/S3-20261229-02-negative/db-corrupted/gate-result.json"
+          ],
+          "logs": [
+            "results/sprint3/S3-20261229-02-negative/db-corrupted/stdout.log",
+            "results/sprint3/S3-20261229-02-negative/db-corrupted/stderr.log"
+          ],
+          "role": "自作SHA-256検査スクリプトによる拒否。Trivyは起動しない。"
+        }
+      ],
+      "report_link": "../verification/sprint3-report.md",
+      "goal_assessment": {
+        "status": "達成",
+        "reason": "正常系3（A→B→A）・異常系5の全8ケースの期待条件を保存済み証跡で確認。Trivy 0.77.0・固定SBOM・固定DB A/B・同一WSL2専用キャッシュに限る限定達成。計画A全域や本番運用への一般化は未承認。",
+        "owner_decision": "所有者がSprint 3の限定達成と正式Doneを承認。G4は限定達成、ISS-03は限定解決。未検証事項はProduct Backlogへ引継ぎ、次Sprintには着手しない。"
+      },
+      "input_freeze": {
+        "path": "results/sprint3/S3-20261229-01-normal/freeze.json",
+        "sha256": "162ecdd40f777601a99749493982ac9fed78842a8c2e52e50a4684566855dadf",
+        "frozen_at": "2026-12-29T03:08:37.828698+00:00",
+        "negative_freeze": {
+          "path": "results/sprint3/S3-20261229-02-negative/freeze.json",
+          "sha256": "5830fed39cdf3da919d73a0ebb0df0b7b9d539a13230c0eed1e2a123e138a737"
+        }
+      },
+      "execution_report": {
+        "sections": [
+          {
+            "heading": "レビュー状態と評価範囲",
+            "body": "全8ケースは同一WSL2の専用キャッシュ、固定SBOM・Trivy 0.77.0・DB A/Bでの**限定合格**です。第三者レビュー指摘の反映後、所有者が**Sprint 3の限定達成・正式Done、G4限定達成、ISS-03限定解決**を承認しました。8ケースは既存3テストID内のシナリオであり、50項目へ8件を追加しません。別端末・完全閉域・本番運用の一括承認ではありません。"
+          },
+          {
+            "heading": "目的・仮説・事前固定",
+            "body": "Trivy 0.77.0と同じSprint 1保存SBOMに対し、DBだけをA→B→Aへ切り替えると更新による差分を特定し、旧DBへ戻した際は同じ正規化結果を再現できるか確認しました。\n\n[正常系の実行前freeze](../../results/sprint3/S3-20261229-01-normal/freeze.json)／[異常系の実行前freeze](../../results/sprint3/S3-20261229-02-negative/freeze.json)／[正常系計画スナップショット](../../results/sprint3/S3-20261229-01-normal/plan-snapshot.json)／[異常系計画スナップショット](../../results/sprint3/S3-20261229-02-negative/plan-snapshot.json)を実行前に保存しています。期待値を実測結果へ合わせる変更・再試行は行っていません。"
+          },
+          {
+            "heading": "実行手順・コマンド・来歴",
+            "body": "正常系：2026-12-29T03:07:04.181387+00:00 ～ 2026-12-29T03:12:31.062602+00:00。異常系：2026-12-29T03:28:21.193786+00:00 ～ 2026-12-29T03:35:42.867520+00:00。日時は保存記録のタイムゾーン付き値です。\n\n[正常系の全実行記録](../../results/sprint3/S3-20261229-01-normal/execution.json)／[異常系の全実行記録](../../results/sprint3/S3-20261229-02-negative/execution.json)／[正常系の実行時コード](../../results/sprint3/S3-20261229-01-normal/runner-source.py)／[異常系の実行時コード](../../results/sprint3/S3-20261229-02-negative/runner-source.py)／[SHA-256検査コード](../../results/sprint3/S3-20261229-02-negative/sha256-gate.py)。以下のコマンドは各command.jsonのargvから生成し、推測で引数を補完しません。",
+            "include_commands": true
+          },
+          {
+            "heading": "V：実機で確認した事実",
+            "body": "正常系A1・B・A2の照合CLIは各終了0、検出23件（一意CVE23、HIGH 8・MEDIUM 15）。異常系は4件のTrivy拒否と1件のSHA-256検査拒否を確認しました。\n\n[新旧DBの照合差分](../../results/sprint3/S3-20261229-01-normal/A1-to-B-diff.json)：追加0、削除0、比較対象属性変更1。[復元前後の照合差分](../../results/sprint3/S3-20261229-01-normal/A1-to-A2-diff.json)：差分0。[正規化対象外を含む生データ側の差分](../../results/sprint3/S3-20261229-01-normal/A1-to-A2-uncompared-diff.json)はCreatedAt・ReportIDだけでした。\n\n[実行前に固定した比較規則](../../results/sprint3/S3-20261229-01-normal/comparison-policy.json)に従い、Target/Class/Typeと脆弱性ID・部品名・版・修正版・状態・深刻度・採点元・CVSS・VendorSeverityを比較しました。欠落／null／空値・重複を保持します。ReportIDは正規化対象に含まない実行識別子として値と差分を保存し、未知の対象外差分を自動無視しない条件で確認しました。生JSONのバイト一致と正規化結果の一致を混同しません。\n\n### A→B→Aのハッシュ・照合結果比較\n\n| 工程 | DB本体SHA-256 | metadata SHA-256 | 正規化照合SHA-256 | 件数／CLI |\n| --- | --- | --- | --- | --- |\n| A1 | 2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5 | b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb | 0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb | 23件／0 |\n| B | 36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431 | 54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d | 0e8795411be65f773bcb9069ffa89eca2c021e2024437f1c86db5dd03c4335d6 | 23件／0 |\n| A2 | 2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5 | b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb | 0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb | 23件／0 |\n\nA1=A2のDB本体・metadata・正規化照合ハッシュを確認。Bは新旧世代とDB本体ハッシュが異なり、照合件数は同じでも属性差分が1件ありました。\n\n### 比較対象外Referencesの変更\n\n比較対象属性変更1件と、比較対象外References変更15 CVE（URL延べ追加41・削除20）は別集計です。Referencesは正規化比較の採点対象外ですが、変化を省略せず保存差分と下表で明示します。採点対象の定義・判定は変更しません。\n\n| CVE | パッケージ | URL追加 | URL削除 |\n| --- | --- | --- | --- |\n| CVE-2023-32681 | requests 2.19.1 | 10 | 2 |\n| CVE-2023-43804 | urllib3 1.24.1 | 6 | 1 |\n| CVE-2023-45803 | urllib3 1.24.1 | 2 | 1 |\n| CVE-2024-22195 | Jinja2 2.10.1 | 2 | 1 |\n| CVE-2024-34064 | Jinja2 2.10.1 | 2 | 1 |\n| CVE-2024-35195 | requests 2.19.1 | 2 | 1 |\n| CVE-2024-37891 | urllib3 1.24.1 | 2 | 1 |\n| CVE-2024-47081 | requests 2.19.1 | 2 | 1 |\n| CVE-2024-56326 | Jinja2 2.10.1 | 2 | 1 |\n| CVE-2025-27516 | Jinja2 2.10.1 | 2 | 1 |\n| CVE-2025-66418 | urllib3 1.24.1 | 2 | 2 |\n| CVE-2025-66471 | urllib3 1.24.1 | 2 | 2 |\n| CVE-2026-21441 | urllib3 1.24.1 | 1 | 1 |\n| CVE-2026-44431 | urllib3 1.24.1 | 2 | 3 |\n| CVE-2026-97689 | urllib3 1.24.1 | 2 | 1 |\n\n[Referencesを含む保存済みの比較対象外差分](../../results/sprint3/S3-20261229-01-normal/A1-to-B-uncompared-diff.json)。同じURLが複数CVEに現れる場合は各CVEで数えた延べ数です。"
+          },
+          {
+            "heading": "E：差異・原因分析と確認の限界",
+            "body": "保存された新旧DB照合差分では、脆弱性ID **CVE-2026-44431**、対象 **urllib3 1.24.1** の **VendorSeverity.alma** が **3 → 2** でした。総合SeverityはHIGHのままで、他の採用比較フィールドに変更はありません。\n\n[比較対象属性変更の根拠・前後値](../../results/sprint3/S3-20261229-02-negative/normal-attribute-change.json)。DB世代差による観測結果であり、採点元が値を変更した理由は追加調査していません。対応優先度の自動変更やリスク解消を意味しません。\n\nDB欠落・metadata欠落・不正JSONはすべてTrivyが初回状態扱いで「--skip-db-update cannot be specified on the first run」と拒否しました。不正JSONについて独立したJSON解析エラー文を観測したとは記載しません。スキーマ不一致はLocal DB 1 / Expected 2で拒否しました。破損DBは自作SHA-256ゲートが拒否したため、破損DBに対するTrivy自身の動作はこのケースでは未検証です。\n\n比較対象属性変更1件と、比較対象外References変更15 CVE（URL延べ追加41・削除20）は別集計です。Referencesは正規化比較の採点対象外ですが、変化を省略せず保存差分と下表で明示します。採点対象の定義・判定は変更しません。 A2の照合コマンドの保存時刻差は46.121秒です。原因は未確定で、DBコピー・ハッシュ検査を含む工程全体の時間でも正式な性能測定でもありません。再調査・再測定は行いません。"
+          },
+          {
+            "heading": "原本・既存環境の保護結果",
+            "body": "正常系：[保護対象の実行前ハッシュ](../../results/sprint3/S3-20261229-01-normal/source-integrity-before.json)／[実行後ハッシュ](../../results/sprint3/S3-20261229-01-normal/source-integrity-after.json)。異常系：[保護対象の実行前ハッシュ](../../results/sprint3/S3-20261229-02-negative/protected-integrity-before.json)／[実行後ハッシュ](../../results/sprint3/S3-20261229-02-negative/protected-integrity-after.json)／[先行ケースのコピー不変確認](../../results/sprint3/S3-20261229-02-negative/case-copies-final-integrity.json)。\n\n原本SBOM・新旧の基準DB・既存DBキャッシュ・正常系キャッシュと証跡は前後で一致しました。DB操作は各実行用の専用コピーだけです。DB自動更新抑止フラグを維持し、異常系のログにDB取得・更新イベントはありませんでした。追加ツール導入・既存環境の設定変更は行っていません。これはファイル保全と実行条件の確認であり、物理遮断・システム全領域の無変更証明ではありません。\n\n[正常系の最終証跡ハッシュ一覧](../../results/sprint3/S3-20261229-01-normal/sha256sums.txt)／[異常系の最終証跡ハッシュ一覧](../../results/sprint3/S3-20261229-02-negative/sha256sums.txt)。正常系の実行中一覧は原記録として別名で保持し、プロセス終了後のログまで最終一覧へ封緘しました。"
+          },
+          {
+            "heading": "業務適用の見通し・利用条件・残存課題",
+            "body": "確認範囲では、固定SBOMに対するDB更新影響の比較、搬入資材の完全性確認、旧DBへの復元手順、異常資材の受入検査の設計資料に活用できます。利用条件はTrivy 0.77.0、固定SBOM、新旧の固定Schema 2 DB、同一WSL2の独立キャッシュ、保存済み比較規則です。限定的な方式の確認であり、本番運用の一括承認ではありません。\n\n未確認は別端末への搬入、物理的通信遮断と通信観測、署名による配布元の真正性、任意入力の検出精度、他版・他Schema・大規模入力、採点元の判断根拠、運用権限・監視・自動化です。SHA-256一致は完全性であり真正性を保証しません。既存ISS-03は限定解決（所有者承認済み）、ISS-04・ISS-09等の残課題は未完了のままです。"
+          },
+          {
+            "heading": "管理反映・所有者承認・正式Done",
+            "body": "保存済み正常系3・異常系5の限定合格と第三者レビュー6項目の反映に基づき、所有者がSprint 3正式Done・G4限定達成・ISS-03限定解決を承認。期待値改訂1・原本証跡・過去履歴は不変。未検証事項はISS-04・05・06・09・11・12へProduct Backlogとして引継ぐ。追加調査・実機再検証・次Sprint着手は行わない。\n\n承認記録日時：2026-12-29T05:22:22.994098+00:00。今回の公開は明示承認の範囲で行い、再調査・実機再検証・次Sprint着手は行いません。"
+          },
+          {
+            "heading": "DRIVEの適用",
+            "body": "| 力 | 今回の実施・制約 |\n| --- | --- |\n| D | G4・ISS-03、既存3 IDと正常系3・異常系5の計8ケース、固定SBOM・DB A/B・停止条件を実行前に確定した。 |\n| I | 固定した実行時コードで専用コピー・コマンド・時刻・終了コード・SHA-256・正規化比較を記録した。 |\n| V | 正常系の搬入／更新／復元、4件のTrivy拒否と1件のSHA-256拒否、保護対象の前後ハッシュ一致を実測した。 |\n| E | 新旧DBの属性変更1件と、正規化の対象／対象外、生JSONの実行固有値、拒否層と業務適用の限界を分けて分析した。採点元の変更理由は未調査。 |\n| R | 第三者レビュー指摘を文書と生成物へ反映した。期待値改訂1・原本・過去履歴を保全し、所有者の限定達成承認により正式Doneとする。追加調査・実機再検証・次Sprint着手は行わない。 |\n"
+          },
+          {
+            "heading": "第三者レビュー指摘と技術Tips",
+            "body": "[TIP-06：DB鮮度と固定条件](../testing/issues.md#tip-06)／[TIP-07：A2の記録時間](../testing/issues.md#tip-07)／[TIP-08：拒否層](../testing/issues.md#tip-08)／[TIP-09：比較対象とReferences](../testing/issues.md#tip-09)。Trivy v0.77の公式参照先をTipsに併記します。今回は公式本文の再取得・再調査はせず、本文未確認の範囲は公式適合未判定のままです。"
+          },
+          {
+            "heading": "Sprint Retrospective",
+            "body": "### 成果\n\n- 固定資材・期待値改訂1・比較規則に基づき、A→B→Aと異常系5件を証跡付きで評価できた。\n- Trivy拒否4件と独自SHA-256ゲート拒否1件、属性差分とReferences差分、完全性と真正性を区別した。\n- 正本からWiki・既存3シートExcelを生成し、第三者レビューを反映して限定達成の所有者承認を得た。\n\n### 課題\n\n- 同一WSL2専用キャッシュの限定結果であり、別端末・物理遮断・真正性・一般運用へ一般化できない。\n- A2の46.121秒の原因は未確定で、DB鮮度基準と正式な性能評価も未整備。\n- 概要の旧記述と公開コピーの絶対パス・証跡ハッシュの整合に注意が必要だった。\n\n### 改善\n\n- 概要・機能別評価・持越し状態まで正本の現状と揃え、限定範囲と残課題を先に示す。\n- 次の検証を行う場合は対象／対象外属性・鮮度・計測区間・拒否層を実行前に明確化する。\n- 匿名化は公開コピーだけに適用し、公開バイトに証跡ハッシュを再対応させる。残課題は既存Product Backlogで管理し、開始には別途承認を要する。"
+          },
+          {
+            "heading": "Product Backlogへの引継ぎ",
+            "body": "未検証事項は[既存課題一覧](../testing/issues.md)へ引継ぎます。ISS-04：物理遮断・通信観測、ISS-05：精度・採点根拠、ISS-06：A2の時間と性能、ISS-09：署名真正性、ISS-11：任意入力の完全性、ISS-12：他環境・他版・鮮度・運用設計。いずれも未着手。優先度・開始条件・必要承認・期待証跡は同じ正本で管理し、次Sprintの実作業には着手しません。"
+          }
+        ]
+      },
+      "execution_options": [
+        {
+          "option": "sbom",
+          "description": "保存済みSBOMを読み、配置した脆弱性DBと照合するサブコマンド。SBOMを新しく生成する処理ではありません。"
+        },
+        {
+          "option": "--config ''",
+          "description": "設定ファイルの指定を空にし、既存設定ファイルの影響を避けます。"
+        },
+        {
+          "option": "--cache-dir",
+          "description": "このケースだけで使う専用キャッシュを指定します。A→B→Aでは同じ作業先のDBを切り替え、異常系は各々独立コピーです。"
+        },
+        {
+          "option": "--timeout 5m",
+          "description": "照合コマンドの待機上限です。DB取得時に承認された15mとは別の、確定済み照合条件です。"
+        },
+        {
+          "option": "--offline-scan",
+          "description": "依存解析で外部参照を抑止する指定です。ネットワークの物理遮断を証明するものではありません。"
+        },
+        {
+          "option": "--skip-db-update / --skip-java-db-update",
+          "description": "配置したDBを自動更新しない指定です。欠落・不正な資材を外部取得で自動修復しません。"
+        },
+        {
+          "option": "--disable-telemetry / --skip-version-check",
+          "description": "テレメトリー送信と新しいTrivy版の確認を抑止します。"
+        },
+        {
+          "option": "--scanners vuln",
+          "description": "脆弱性照合を対象にします。ライセンス検査やSBOM生成とは区別します。"
+        },
+        {
+          "option": "--ignorefile ''",
+          "description": "既存の除外ファイルの影響を避けるため空指定にしています。"
+        },
+        {
+          "option": "--exit-code 0",
+          "description": "脆弱性が見つかっても正常な照合は終了0にします。安全・検出ゼロの意味ではなく、DB初期化等の致命的エラーは非ゼロです。"
+        },
+        {
+          "option": "--format json / --output",
+          "description": "照合結果を指定ファイルにJSON形式で保存します。stdoutが空でも結果が未生成とは限りません。"
+        },
+        {
+          "option": "Python -B と sha256-gate.py",
+          "description": "最後の異常系はTrivyではなく自作Pythonスクリプトを実行します。-Bはバイトコードキャッシュ作成を抑止し、指定ファイルのSHA-256が期待値と違えば終了1で拒否します。"
+        }
+      ],
+      "completion_checks": {
+        "execution_cases": 8,
+        "normal_cases": 3,
+        "negative_cases": 5,
+        "expected_conditions_met": 8,
+        "evidence_integrity": "保存済み2実行の最終ハッシュ一覧を照合。再実行なし。",
+        "review_status": "第三者レビュー指摘6項目反映済み・所有者承認済み",
+        "formal_completion": "Done（限定達成・所有者承認済み）",
+        "public_deployment": "所有者公開承認済み。公開後の配信確認結果・コミットIDは管理側の公開記録に保存する。"
+      },
+      "noncompared_references": {
+        "comparison_scope": "比較対象外References。比較対象の属性変更1件とは別集計。",
+        "changed_cve_count": 15,
+        "added_url_total": 41,
+        "removed_url_total": 20,
+        "counting_rule": "CVEごとのReferencesの集合差を合計。同じURLが別CVEに現れれば延べ数として数え、配列順だけの差は追加・削除に数えない。",
+        "source_record": "results/sprint3/S3-20261229-01-normal/A1-to-B-uncompared-diff.json",
+        "source_sha256": "6b72e57d760f76870a4b8438810c0b5482a1a12413d48a7e5a8c9394bed86b9f",
+        "details": [
+          {
+            "vulnerability_id": "CVE-2023-32681",
+            "package": "requests",
+            "installed_version": "2.19.1",
+            "added_urls": [
+              "https://access.redhat.com/errata/RHSA-2023:7050",
+              "https://bugzilla.redhat.com/2213594",
+              "https://bugzilla.redhat.com/2213836",
+              "https://bugzilla.redhat.com/2213847",
+              "https://bugzilla.redhat.com/2217853",
+              "https://bugzilla.redhat.com/2217862",
+              "https://bugzilla.redhat.com/2218267",
+              "https://bugzilla.redhat.com/2222717",
+              "https://bugzilla.redhat.com/263261",
+              "https://errata.almalinux.org/8/ALSA-2023-7050.html"
+            ],
+            "removed_urls": [
+              "https://access.redhat.com/errata/RHSA-2023:4350",
+              "https://errata.almalinux.org/9/ALSA-2023-4350.html"
+            ],
+            "added_count": 10,
+            "removed_count": 2
+          },
+          {
+            "vulnerability_id": "CVE-2023-43804",
+            "package": "urllib3",
+            "installed_version": "1.24.1",
+            "added_urls": [
+              "https://access.redhat.com/errata/RHSA-2024:2987",
+              "https://bugzilla.redhat.com/2158559",
+              "https://bugzilla.redhat.com/2240059",
+              "https://bugzilla.redhat.com/2249755",
+              "https://bugzilla.redhat.com/2257854",
+              "https://errata.almalinux.org/8/ALSA-2024-2987.html"
+            ],
+            "removed_urls": [
+              "https://errata.almalinux.org/9/ALSA-2024-2159.html"
+            ],
+            "added_count": 6,
+            "removed_count": 1
+          },
+          {
+            "vulnerability_id": "CVE-2023-45803",
+            "package": "urllib3",
+            "installed_version": "1.24.1",
+            "added_urls": [
+              "https://access.redhat.com/errata/RHSA-2024:2968",
+              "https://errata.almalinux.org/8/ALSA-2024-2968.html"
+            ],
+            "removed_urls": [
+              "https://errata.almalinux.org/9/ALSA-2024-2132.html"
+            ],
+            "added_count": 2,
+            "removed_count": 1
+          },
+          {
+            "vulnerability_id": "CVE-2024-22195",
+            "package": "Jinja2",
+            "installed_version": "2.10.1",
+            "added_urls": [
+              "https://access.redhat.com/errata/RHSA-2024:3102",
+              "https://errata.almalinux.org/8/ALSA-2024-3102.html"
+            ],
+            "removed_urls": [
+              "https://errata.almalinux.org/9/ALSA-2024-2348.html"
+            ],
+            "added_count": 2,
+            "removed_count": 1
+          },
+          {
+            "vulnerability_id": "CVE-2024-34064",
+            "package": "Jinja2",
+            "installed_version": "2.10.1",
+            "added_urls": [
+              "https://access.redhat.com/errata/RHSA-2024:4231",
+              "https://errata.almalinux.org/8/ALSA-2024-4231.html"
+            ],
+            "removed_urls": [
+              "https://errata.almalinux.org/9/ALSA-2024-9150.html"
+            ],
+            "added_count": 2,
+            "removed_count": 1
+          },
+          {
+            "vulnerability_id": "CVE-2024-35195",
+            "package": "requests",
+            "installed_version": "2.19.1",
+            "added_urls": [
+              "https://access.redhat.com/errata/RHSA-2025:0012",
+              "https://errata.almalinux.org/8/ALSA-2025-0012.html"
+            ],
+            "removed_urls": [
+              "https://errata.almalinux.org/9/ALSA-2025-7049.html"
+            ],
+            "added_count": 2,
+            "removed_count": 1
+          },
+          {
+            "vulnerability_id": "CVE-2024-37891",
+            "package": "urllib3",
+            "installed_version": "1.24.1",
+            "added_urls": [
+              "https://access.redhat.com/errata/RHSA-2024:8843",
+              "https://errata.almalinux.org/8/ALSA-2024-8843.html"
+            ],
+            "removed_urls": [
+              "https://errata.almalinux.org/9/ALSA-2024-9458.html"
+            ],
+            "added_count": 2,
+            "removed_count": 1
+          },
+          {
+            "vulnerability_id": "CVE-2024-47081",
+            "package": "requests",
+            "installed_version": "2.19.1",
+            "added_urls": [
+              "https://access.redhat.com/errata/RHSA-2025:14999",
+              "https://errata.almalinux.org/8/ALSA-2025-14999.html"
+            ],
+            "removed_urls": [
+              "https://errata.almalinux.org/9/ALSA-2025-12519.html"
+            ],
+            "added_count": 2,
+            "removed_count": 1
+          },
+          {
+            "vulnerability_id": "CVE-2024-56326",
+            "package": "Jinja2",
+            "installed_version": "2.10.1",
+            "added_urls": [
+              "https://access.redhat.com/errata/RHSA-2025:0711",
+              "https://errata.almalinux.org/8/ALSA-2025-0711.html"
+            ],
+            "removed_urls": [
+              "https://errata.almalinux.org/9/ALSA-2025-0667.html"
+            ],
+            "added_count": 2,
+            "removed_count": 1
+          },
+          {
+            "vulnerability_id": "CVE-2025-27516",
+            "package": "Jinja2",
+            "installed_version": "2.10.1",
+            "added_urls": [
+              "https://access.redhat.com/errata/RHSA-2025:3388",
+              "https://errata.almalinux.org/8/ALSA-2025-3388.html"
+            ],
+            "removed_urls": [
+              "https://errata.almalinux.org/9/ALSA-2025-3406.html"
+            ],
+            "added_count": 2,
+            "removed_count": 1
+          },
+          {
+            "vulnerability_id": "CVE-2025-66418",
+            "package": "urllib3",
+            "installed_version": "1.24.1",
+            "added_urls": [
+              "https://access.redhat.com/errata/RHSA-2026:1254",
+              "https://errata.almalinux.org/8/ALSA-2026-1254.html"
+            ],
+            "removed_urls": [
+              "https://access.redhat.com/errata/RHSA-2026:1239",
+              "https://errata.almalinux.org/9/ALSA-2026-1239.html"
+            ],
+            "added_count": 2,
+            "removed_count": 2
+          },
+          {
+            "vulnerability_id": "CVE-2025-66471",
+            "package": "urllib3",
+            "installed_version": "1.24.1",
+            "added_urls": [
+              "https://access.redhat.com/errata/RHSA-2026:1254",
+              "https://errata.almalinux.org/8/ALSA-2026-1254.html"
+            ],
+            "removed_urls": [
+              "https://access.redhat.com/errata/RHSA-2026:1239",
+              "https://errata.almalinux.org/9/ALSA-2026-1239.html"
+            ],
+            "added_count": 2,
+            "removed_count": 2
+          },
+          {
+            "vulnerability_id": "CVE-2026-21441",
+            "package": "urllib3",
+            "installed_version": "1.24.1",
+            "added_urls": [
+              "https://errata.almalinux.org/8/ALSA-2026-1254.html"
+            ],
+            "removed_urls": [
+              "https://errata.almalinux.org/9/ALSA-2026-1239.html"
+            ],
+            "added_count": 1,
+            "removed_count": 1
+          },
+          {
+            "vulnerability_id": "CVE-2026-44431",
+            "package": "urllib3",
+            "installed_version": "1.24.1",
+            "added_urls": [
+              "https://access.redhat.com/errata/RHSA-2026:49927",
+              "https://errata.almalinux.org/8/ALSA-2026-49927.html"
+            ],
+            "removed_urls": [
+              "https://access.redhat.com/errata/RHSA-2026:28159",
+              "https://bugzilla.redhat.com/2477154",
+              "https://errata.almalinux.org/9/ALSA-2026-28159.html"
+            ],
+            "added_count": 2,
+            "removed_count": 3
+          },
+          {
+            "vulnerability_id": "CVE-2026-97689",
+            "package": "urllib3",
+            "installed_version": "1.24.1",
+            "added_urls": [
+              "https://access.redhat.com/errata/RHSA-2026:92474",
+              "https://errata.almalinux.org/8/ALSA-2026-92474.html"
+            ],
+            "removed_urls": [
+              "https://errata.almalinux.org/9/ALSA-2026-90494.html"
+            ],
+            "added_count": 2,
+            "removed_count": 1
+          }
+        ]
+      },
+      "recorded_timing": {
+        "phase": "A2",
+        "elapsed_seconds": 46.121,
+        "source_record": "results/sprint3/S3-20261229-01-normal/A2/command.json",
+        "source_sha256": "e6b41c99a14c39e71a2a35a69be1724fc0cafc7c7c659221b3274a49ec5fba15",
+        "scope": "保存されたTrivyコマンドの開始～終了。DBコピー・前後ハッシュ計算を含む工程全体の時間ではない。",
+        "cause": "未確定",
+        "limitation": "反復測定・条件統制・性能基準の検証はしていない。性能の合否や原因の推定へ流用しない。"
+      },
+      "owner_approval": {
+        "decision": "Sprint 3の限定達成・正式Done、G4限定達成、ISS-03限定解決を承認",
+        "recorded_at": "2026-12-29T05:22:22.994098+00:00",
+        "basis": "所有者が限定達成を明示承認し、Product Backlog引継ぎ・第三者レビュー・Retrospectiveの正本反映、整合性・匿名化検査後の公開を指示。",
+        "publication_authorized": true,
+        "next_sprint_execution_authorized": false
+      },
+      "retrospective": {
+        "成果": [
+          "固定資材・期待値改訂1・比較規則に基づき、A→B→Aと異常系5件を証跡付きで評価できた。",
+          "Trivy拒否4件と独自SHA-256ゲート拒否1件、属性差分とReferences差分、完全性と真正性を区別した。",
+          "正本からWiki・既存3シートExcelを生成し、第三者レビューを反映して限定達成の所有者承認を得た。"
+        ],
+        "課題": [
+          "同一WSL2専用キャッシュの限定結果であり、別端末・物理遮断・真正性・一般運用へ一般化できない。",
+          "A2の46.121秒の原因は未確定で、DB鮮度基準と正式な性能評価も未整備。",
+          "概要の旧記述と公開コピーの絶対パス・証跡ハッシュの整合に注意が必要だった。"
+        ],
+        "改善": [
+          "概要・機能別評価・持越し状態まで正本の現状と揃え、限定範囲と残課題を先に示す。",
+          "次の検証を行う場合は対象／対象外属性・鮮度・計測区間・拒否層を実行前に明確化する。",
+          "匿名化は公開コピーだけに適用し、公開バイトに証跡ハッシュを再対応させる。残課題は既存Product Backlogで管理し、開始には別途承認を要する。"
+        ]
       }
     }
   ]

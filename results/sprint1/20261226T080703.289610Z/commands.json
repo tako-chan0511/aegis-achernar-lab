@@ -1,19 +1,19 @@
 [
   {
-    "command": "trivy --config '' --cache-dir ${HOME}/projects/Project AEGIS-poc/.cache/trivy --timeout 5m --version",
-    "cwd": "${HOME}/projects/Project AEGIS-poc",
+    "command": "trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/trivy --timeout 5m --version",
+    "cwd": "${PROJECT_ROOT}",
     "started_at": "2026-12-26T08:07:03.291024+00:00",
     "exit_code": 0
   },
   {
-    "command": "trivy --config '' --cache-dir ${HOME}/projects/Project AEGIS-poc/.cache/trivy --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --scanners license --format cyclonedx --output ${HOME}/projects/Project AEGIS-poc/results/sprint1/20261226T080703.289610Z/sbom.cdx.json samples/python",
-    "cwd": "${HOME}/projects/Project AEGIS-poc",
+    "command": "trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/trivy --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --scanners license --format cyclonedx --output ${PROJECT_ROOT}/results/sprint1/20261226T080703.289610Z/sbom.cdx.json samples/python",
+    "cwd": "${PROJECT_ROOT}",
     "started_at": "2026-12-26T08:07:03.408844+00:00",
     "exit_code": 0
   },
   {
-    "command": "trivy --config '' --cache-dir ${HOME}/projects/Project AEGIS-poc/.cache/trivy --timeout 5m fs --disable-telemetry --skip-version-check --download-db-only --no-progress",
-    "cwd": "${HOME}/projects/Project AEGIS-poc",
+    "command": "trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/trivy --timeout 5m fs --disable-telemetry --skip-version-check --download-db-only --no-progress",
+    "cwd": "${PROJECT_ROOT}",
     "started_at": "2026-12-26T08:07:03.530133+00:00",
     "exit_code": 1
   }

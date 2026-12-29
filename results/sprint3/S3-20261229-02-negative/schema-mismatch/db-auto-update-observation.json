@@ -1,0 +1,35 @@
+{
+  "update_disabled_flags": [
+    "--offline-scan",
+    "--skip-db-update",
+    "--skip-java-db-update"
+  ],
+  "observed_download_events": [],
+  "physical_network_isolation_tested": false,
+  "files_before": {
+    "trivy.db": {
+      "exists": true,
+      "sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+      "bytes": 1996828672
+    },
+    "metadata.json": {
+      "exists": true,
+      "sha256": "7e51296ca6aa2f72a14ba4fa77db595a269b511fb0d67330e043016ca4efb5a7",
+      "bytes": 170
+    },
+    "other_entries": []
+  },
+  "files_after": {
+    "trivy.db": {
+      "exists": true,
+      "sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+      "bytes": 1996828672
+    },
+    "metadata.json": {
+      "exists": true,
+      "sha256": "7e51296ca6aa2f72a14ba4fa77db595a269b511fb0d67330e043016ca4efb5a7",
+      "bytes": 170
+    },
+    "other_entries": []
+  }
+}

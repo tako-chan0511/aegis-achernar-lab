@@ -1,0 +1,10 @@
+{
+  "metadata.json": {
+    "sha256": "54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d",
+    "bytes": 151
+  },
+  "trivy.db": {
+    "sha256": "36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431",
+    "bytes": 1995264000
+  }
+}

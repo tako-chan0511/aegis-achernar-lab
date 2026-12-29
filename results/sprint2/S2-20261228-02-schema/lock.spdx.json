@@ -2,8 +2,8 @@
   "spdxVersion": "SPDX-2.3",
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
-  "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/lock",
-  "documentNamespace": "http://trivy.dev/filesystem/${HOME}/projects/Project AEGIS-poc/samples/sprint2/lock-f81e2665-f153-4080-8d72-d9b16e0b3b52",
+  "name": "${PROJECT_ROOT}/samples/sprint2/lock",
+  "documentNamespace": "http://trivy.dev/filesystem/${PROJECT_ROOT}/samples/sprint2/lock-f81e2665-f153-4080-8d72-d9b16e0b3b52",
   "creationInfo": {
     "creators": [
       "Organization: aquasecurity",
@@ -135,7 +135,7 @@
       ]
     },
     {
-      "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/lock",
+      "name": "${PROJECT_ROOT}/samples/sprint2/lock",
       "SPDXID": "SPDXRef-Filesystem-90d7cf716b49b05",
       "downloadLocation": "NONE",
       "filesAnalyzed": false,

@@ -42,6 +42,9 @@ def load(path=None):
                     raise ValueError('Execution evidence file mismatch')
     for plan in data['plans']:
         if plan.get('learning'):learning_commands(plan)
+    for prep in data.get('sprint_preparations',[]):
+        recorded_execution_commands(prep)
+        verify_execution_scenarios(prep)
     return data
 
 
@@ -67,6 +70,60 @@ def learning_commands(plan):
                        'environment_recorded':'virtual_env_override' in record,'virtual_env_override':record.get('virtual_env_override'),
                        'run_exit_code':source.get('exit_code') if isinstance(source,dict) else None})
     return result
+
+
+
+def recorded_execution_commands(prep):
+    result=[]
+    for ref in prep.get('execution_command_refs',[]):
+        raw=evidence_bytes(ref['record'])
+        if hashlib.sha256(raw).hexdigest()!=ref['sha256']:raise ValueError('Execution command evidence hash mismatch')
+        record=json.loads(raw)
+        result.append({**ref,'argv':record['argv'],'command':shlex.join(record['argv']),'exit_code':record['exit_code'],'started_at':record['started_at'],'completed_at':record['completed_at']})
+    return result
+
+
+def verify_execution_scenarios(prep):
+    for item in prep.get('scenario_results',[]):
+        raw=evidence_bytes(item['record'])
+        if hashlib.sha256(raw).hexdigest()!=item['record_sha256']:raise ValueError('Scenario record hash mismatch')
+        source=json.loads(raw)
+        entry=source[item['record_collection']][item['record_index']]
+        code=entry['cli_exit_code'] if item['kind']=='正常系' else entry['observed_exit_code']
+        if source['exit_code']!=0 or entry!=item['observed_values'] or entry['expected']!=item['expected'] or code!=item['exit_code']:raise ValueError('Scenario differs from saved execution')
+        if item['verdict']!='合格' or entry['status'] not in ['正常系の期待条件を充足','期待する異常拒否を確認']:raise ValueError('Unsubstantiated scenario verdict')
+        for evidence in item['evidence']:
+            if hashlib.sha256(evidence_bytes(evidence['path'])).hexdigest()!=evidence['sha256']:raise ValueError('Scenario evidence hash mismatch')
+
+
+def evidence_links(items):
+    return '／'.join('['+item['label']+'](../../'+item['path']+')' for item in items)
+
+
+def execution_report_markdown(prep,d,banner):
+    number=int(prep['sprint'].split()[-1])
+    body=table(['項目','実行状況'],[['Sprint Goal',prep['goal']],['状態',prep['status']],['入力固定',prep.get('input_freeze',{})],['Goal評価',prep.get('goal_assessment',{})]])+'\n'
+    body+=f"## {len(prep['targets'])}観点と{len(prep['case_ids'])}つの個別テスト\n\n"+table(['観点','対応ID','優先度','観点評価','実機結果・制約'],[[t['title'],t['case_id'],t['priority'],t.get('assessment',{}).get('status','未検証'),t.get('assessment',{}).get('result','未実施')] for t in prep['targets']])+'\n'
+    body+=table(['テストID','現在判定','適用期待値改訂','判定根拠・利用条件'],[[c['id'],c['final_status'],c['revision'],c['final_reason']+' '+c['availability']] for c in d['cases'] if c['id'] in prep['case_ids']])+'\n'
+    if prep.get('scenario_results'):
+        body+='## 全8ケースの期待結果・実測結果・判定・直接証跡\n\n'
+        body+='ケース数8とテストID数3は別の集計です。負のテストの終了1は、指定の拒否を確認した場合に限り合格としています。\n\n'
+        for item in prep['scenario_results']:
+            body+='### '+item['id']+'：'+item['title']+' {#s3-case-'+item['id'].lower()+'}\n\n'
+            body+='対象：['+item['case_id']+'](../testing/plan-a.md#'+item['case_id'].lower()+')。'+evidence_links(item['evidence'])+'\n\n'
+            body+=table(['項目','内容'],[['種別',item['kind']],['期待結果',item['expected']],['実測結果',item['measured']],['判定',item['verdict']],['判定範囲',item['judgment_scope']],['終了コード',item['exit_code']],['観測した拒否層',item['rejection_layer']],['Trivy起動',item['trivy_invoked']],['実測日時',item['observed_at']]])+'\n'
+    for section in prep['execution_report']['sections']:
+        body+='## '+section['heading']+'\n\n'+section['body']+'\n\n'
+        if section.get('include_commands'):
+            body+='### 初心者向け：何を実行したコマンドか\n\n以下は8ケースの主処理です。版確認等を含む全工程は各実行記録へ保存しています。Trivyの終了0は安全の証明ではなく、異常系の終了1は期待した拒否の確認です。\n\n'
+            for command in recorded_execution_commands(prep):
+                body+='#### '+command['id']+'：'+command['title']+'\n\n'+command['role']+'\n\n'
+                body+='[実行コマンドの原記録](../../'+command['record']+')。終了コード '+str(command['exit_code'])+'。'+command['started_at']+' ～ '+command['completed_at']+'。\n\n'
+                body+='<div data-execution-command="'+command['id']+'"><pre class="recorded-command"><code data-execution-command-value="command">'+escape(command['command'])+'</code></pre></div>\n\n'
+                attached=[{'label':label,'path':path} for label,key in [('入力','inputs'),('出力','outputs'),('ログ','logs')] for path in command[key]]
+                body+=evidence_links(attached)+'\n\n'
+            body+='### オプションの意味と指定理由\n\n'+table(['コマンド・オプション','初心者向け解説'],[[o['option'],o['description']] for o in prep.get('execution_options',[])])+'\n'
+    return (f'# Sprint {number}：実機検証結果・DRIVE分析\n\n'+banner+body).encode()
 
 
 def validate(d):
@@ -145,6 +202,7 @@ def validate(d):
         for r in d[key]:
             if set(r['case_ids'])-cases.keys(): raise ValueError('Unknown linked case: '+key)
     for tip in d['tips']:
+        if set(tip.get('reference_ids',[]))-refs.keys():raise ValueError('Unknown Tips reference')
         if set(tip.get('related_tip_ids',[]))-{t['id'] for t in d['tips']} or tip['id'] in tip.get('related_tip_ids',[]):raise ValueError('Invalid related Tips reference')
     for g in d['completion_gates']:
         support=g.get('supporting_case_ids',[])
@@ -152,13 +210,39 @@ def validate(d):
         if len(g['case_ids'])!=len(set(g['case_ids'])) or len(support)!=len(set(support)) or set(support)&set(g['case_ids']):raise ValueError('Overlapping gate roles')
         if support and not g.get('scope_note'):raise ValueError('Missing gate scope')
     if any(not i.get('required_approval') for i in d['issues']):raise ValueError('Missing issue approval boundary')
+    for prep in d.get('sprint_preparations',[]):
+        assets=prep.get('database_assets',[])
+        asset_ids=[a['id'] for a in assets]
+        if len(asset_ids)!=len(set(asset_ids)):raise ValueError('Duplicate preparation DB asset')
+        for asset in assets:
+            for key in ['db_sha256','metadata_sha256','source_record_sha256']:
+                if not re.fullmatch('[a-f0-9]{64}',asset.get(key,'')):raise ValueError('Invalid preparation DB hash')
+            if not isinstance(asset.get('metadata',{}).get('Version'),int):raise ValueError('Missing preparation DB metadata schema')
+        for stage in prep.get('comparison_sequence',[]):
+            if stage['db_asset_id'] not in asset_ids or set(stage['case_ids'])-set(prep['case_ids']):raise ValueError('Invalid preparation comparison stage')
+    for prep in d.get('sprint_preparations',[]):
+        negatives=prep.get('negative_cases',[])
+        if not negatives:continue
+        review=prep['negative_case_review']
+        if review['normal_case_count']!=len(prep.get('comparison_sequence',[])) or review['negative_case_count']!=len(negatives) or review['total_case_count']!=review['normal_case_count']+len(negatives):raise ValueError('Preparation scenario counts mismatch')
+        if len({n['scenario'] for n in negatives})!=len(negatives):raise ValueError('Duplicate preparation negative scenario')
+        for n in negatives:
+            if n['case_id'] not in prep['case_ids'] or n['rejection_layer'] not in ['Trivyエラー','SHA-256検査で拒否']:raise ValueError('Invalid preparation negative scenario')
+            if n['trivy_invoked_in_plan']!=(n['rejection_layer']=='Trivyエラー'):raise ValueError('Negative scenario rejection layer mismatch')
+    for prep in d.get('sprint_preparations',[]):
+        scenario_ids=[r['id'] for r in prep.get('scenario_results',[])]
+        if len(scenario_ids)!=len(set(scenario_ids)):raise ValueError('Duplicate execution scenario')
+        for r in prep.get('scenario_results',[]):
+            if r['case_id'] not in prep['case_ids'] or r['kind'] not in ['正常系','異常系'] or r['verdict'] not in ['合格','不合格']:raise ValueError('Invalid execution scenario')
+            if r['record_collection'] not in ['stages','cases'] or not r['record'].startswith('results/'):raise ValueError('Invalid scenario evidence locator')
+        if scenario_ids and len(scenario_ids)!=prep['negative_case_review']['total_case_count']:raise ValueError('Execution scenario count mismatch')
     preparation_sprints=set()
     for prep in d.get('sprint_preparations',[]):
         if prep['sprint'] in preparation_sprints:raise ValueError('Duplicate sprint preparation')
         preparation_sprints.add(prep['sprint'])
         if prep['plan_id'] not in plans or not prep.get('goal') or not prep.get('status'):raise ValueError('Invalid preparation plan')
         if not isinstance(prep.get('execution_authorized'),bool):raise ValueError('Missing execution permission')
-        if 'レビュー待ち' in prep['status'] and prep['execution_authorized']:raise ValueError('Preparation is not execution approval')
+        if ('計画レビュー待ち' in prep['status'] or ('レビュー待ち' in prep['status'] and not prep.get('execution_report'))) and prep['execution_authorized']:raise ValueError('Preparation is not execution approval')
         if prep.get('expectations_adopted') and (not prep['execution_authorized'] or not prep.get('approval_basis')):raise ValueError('Expectation adoption requires explicit execution approval')
         goal=prep.get('goal_assessment')
         if goal and (goal.get('status') not in ['評価中','未達','達成'] or not goal.get('reason') or not goal.get('owner_decision')):raise ValueError('Invalid Sprint Goal assessment')
@@ -276,13 +360,28 @@ def preparation_cells(d,case_id):
 
 def preparation_markdown(prep):
     approved=prep.get('expectations_adopted',False)
-    body=f'## {prep["sprint"]}：検証計画と実行状況 {{#sprint-2-preparation}}\n\n'
+    anchor=prep['sprint'].lower().replace(' ','-')+'-preparation'
+    body=f'## {prep["sprint"]}：検証計画と実行状況 {{#{anchor}}}\n\n'
     body+=table(['項目','計画案'],[['テーマ',prep['theme']],['計画作成日',prep['prepared_at']],['状態',prep['status']],['Sprint Goal',prep['goal']],['対象ID',prep['case_ids']],['補助証拠（重複集計しない）',prep['supporting_case_ids']],['対象版',prep['versions']],['範囲',prep['scope']],['期待値の扱い',prep['expectation_policy']]])+'\n'
     if prep.get('goal_assessment'):
         body+='### Sprint Goalの評価（個別合否と別）\n\n'+table(['項目','内容'],list(prep['goal_assessment'].items()))+'\n'
     if prep.get('report_link'):body+='[実機検証の事実・差異分析・利用条件・実行証跡]('+prep['report_link']+')\n\n'
     body+='### 現在のWSL2環境\n\n'+table(['確認項目','事実・制約'],[[k,v] for k,v in [('確認日',prep['environment']['checked_at']),('確認範囲',prep['environment']['finding']),('環境',prep['environment']['os']),('既存ツール',prep['environment']['available']),('制約',prep['environment']['limitation']),('実施可否',prep['environment']['decision']),('必要な承認',prep['environment']['approval'])]])+'\n'
     body+='### 入力と独立正解の設計\n\n'+table(['入力ID','入力','作成・利用方法','正解と制約','準備状況'],[[r[k] for k in ['id','title','design','oracle','readiness']] for r in prep['inputs']])+'\n'
+    for asset in prep.get('database_assets',[]):
+        body+=f'### 固定DB資材 {asset["id"]}：{asset["title"]}\n\n'
+        body+=table(['項目','保存記録に基づく固定値'],[['キャッシュ',asset['cache_path']],['DB本体',asset['db_path']],['DB SHA-256',asset['db_sha256']],['DBサイズ（bytes）',asset['db_bytes']],['metadata',asset['metadata_path']],['metadata SHA-256',asset['metadata_sha256']],['準備記録日時',asset['recorded_at']],['来歴',asset['provenance']],['記録元（配信リンクではない）',asset['source_record']],['記録元 SHA-256',asset['source_record_sha256']],['状態',asset['status']]])+'\n'
+        body+='```json\n'+json.dumps(asset['metadata'],ensure_ascii=False,indent=2)+'\n```\n\n'
+    if prep.get('comparison_sequence'):
+        body+='### A→B→Aの照合条件'+('（実測結果反映済み）' if prep.get('scenario_results') else '（未実行）')+'\n\n'
+        body+=table(['工程','資材','対象ID','専用作業キャッシュ','手順','受入条件','状態'],[[c['phase']+'：'+c['title'],c['db_asset_id'],c['case_ids'],c['cache_path'],c['steps'],c['acceptance'],c['status']] for c in prep['comparison_sequence']])+'\n'
+    if prep.get('negative_case_review'):
+        body+='### 正常系・異常系の件数と適用範囲\n\n'+table(['項目','確認状況'],list(prep['negative_case_review'].items()))+'\n'
+    if prep.get('negative_cases'):
+        body+='### 異常系5ケース（全てTP-A-04-03-001、'+('実測結果反映済み' if prep.get('scenario_results') else '未実行')+'）\n\n'
+        body+='各ケースは正常系と分離した専用コピーを使用し、DB自動更新は禁止します。前4ケースのTrivyエラーと、DB破損のSHA-256検査による拒否を分けて採点します。\n\n'
+        for n in prep['negative_cases']:
+            body+='#### '+n['title']+'\n\n'+table(['項目','確定した計画条件'],[['対応ID',n['case_id']],['専用コピー',n['cache_path']],['異常入力',n['mutation']],['期待する拒否層',n['rejection_layer']],['Trivy起動予定',n['trivy_invoked_in_plan']],['手順',n['steps']],['受入条件',n['acceptance']],['状態',n['status']]])+'\n'
     for target in prep['targets']:
         body+=f'### {target["title"]}（{target["priority"]}）\n\n'
         body+=table(['項目','承認済み計画' if approved else '実行前レビュー用の案'],[['対応ID',target['case_id']],['公式資料ID',target['reference_ids']],['必要ツール',target['tools']],['入力ID',target['input_ids']],['実機手順' if approved else '実機手順（未実行）',target['steps']],['受入条件（現行改訂へ適用）' if approved else '受入条件案（現行期待値は未変更）',target['acceptance']],['開始条件',target['start_condition']]])+'\n'
@@ -372,6 +471,22 @@ def excel_tables(d,digest):
     refs={r['id']:r for r in d['references']}
     for prep in d.get('sprint_preparations',[]):
         plans.append(plan_record('Sprint準備',{'計画ID':prep['sprint'],'名称':prep['theme'],'検証目的':prep['goal'],'対象技術':prep['versions'],'検証範囲':prep['scope']+'\n'+excel_text([i['id']+'：'+i['design']+'\n独立正解：'+i['oracle']+'\n準備状況：'+i['readiness'] for i in prep['inputs']]),'評価基準':prep['expectation_policy'],'完了条件':prep['completion_criteria'],'状態':prep['status'],'評価要約':prep['preparation_checks'],'項目数':len(prep['case_ids']),'9評価軸':prep['evaluation_axes'],'利用できる範囲':prep['environment']['decision'],'残課題・制約':prep['environment'],'関連項目ID':prep['case_ids'],'補助証拠ID':prep['supporting_case_ids'],'対応範囲':prep['drive_application'],'準備手順':prep['command_templates'],'開始条件':prep['start_gates']}))
+        for asset in prep.get('database_assets',[]):
+            plans.append(plan_record('SprintDB資材',{'計画ID':prep['sprint']+'/'+asset['id'],'名称':asset['title'],'状態':asset['status'],'検証範囲':{k:asset[k] for k in ['cache_path','db_path','db_sha256','db_bytes','metadata_path','metadata_sha256']},'評価要約':asset['metadata'],'資料・版・出典':{k:asset[k] for k in ['recorded_at','provenance','source_record','source_record_sha256']},'関連項目ID':prep['case_ids']}))
+        for stage in prep.get('comparison_sequence',[]):
+            plans.append(plan_record('Sprint照合工程',{'計画ID':prep['sprint']+'/'+stage['phase'],'名称':stage['title'],'対象技術':stage['db_asset_id'],'検証範囲':stage['cache_path'],'準備手順':stage['steps'],'評価基準':stage['acceptance'],'状態':stage['status'],'関連項目ID':stage['case_ids']}))
+        for n in prep.get('negative_cases',[]):
+            plans.append(plan_record('Sprint異常系ケース',{'計画ID':prep['sprint']+'/'+n['scenario'],'名称':n['title'],'状態':n['status'],'対象技術':n['rejection_layer'],'検証範囲':{'専用コピー':n['cache_path'],'異常入力':n['mutation'],'Trivy起動予定':n['trivy_invoked_in_plan']},'準備手順':n['steps'],'評価基準':n['acceptance'],'関連項目ID':[n['case_id']]}))
+        if prep.get('negative_case_review'):
+            plans.append(plan_record('Sprint異常系対応',{'計画ID':prep['sprint']+'/negative-cases','名称':'正常系・異常系の条件と件数','状態':prep['negative_case_review']['status'],'評価要約':prep['negative_case_review'],'関連項目ID':prep['case_ids']}))
+        for r in prep.get('scenario_results',[]):
+            plans.append(plan_record('Sprint実行ケース',{'計画ID':prep['sprint']+'/'+r['id'],'名称':r['title'],'状態':r['verdict'],'評価基準':r['expected'],'評価要約':r['measured'],'対象技術':r['rejection_layer'],'残課題・制約':r['judgment_scope'],'関連項目ID':[r['case_id']],'資料・版・出典':r['evidence']}))
+        for c in recorded_execution_commands(prep):
+            plans.append(plan_record('Sprint実行コマンド',{'計画ID':prep['sprint']+'/'+c['id'],'名称':c['title'],'状態':'保存証跡から取得','評価要約':'終了コード '+str(c['exit_code'])+'／'+c['started_at']+' ～ '+c['completed_at'],'準備手順':c['command'],'検証目的':c['role'],'資料・版・出典':{'path':c['record'],'sha256':c['sha256']},'関連項目ID':[c['case_id']]}))
+        for index,o in enumerate(prep.get('execution_options',[])):
+            plans.append(plan_record('Sprintコマンド解説',{'計画ID':prep['sprint']+'/'+str(index+1),'名称':o['option'],'評価要約':o['description'],'状態':'実行済み条件の解説'}))
+        for index,section in enumerate(prep.get('execution_report',{}).get('sections',[])):
+            plans.append(plan_record('Sprint検証報告',{'計画ID':prep['sprint']+'/'+str(index+1),'名称':section['heading'],'評価要約':section['body'],'状態':prep['status'],'関連項目ID':prep['case_ids']}))
         if prep.get('goal_assessment'):
             goal=prep['goal_assessment']
             plans.append(plan_record('Sprint Goal評価',{'計画ID':prep['sprint'],'名称':'Sprint Goal（個別合否とは別評価）','検証目的':prep['goal'],'状態':goal['status'],'評価要約':goal['reason'],'残課題・制約':goal['owner_decision'],'関連項目ID':prep['case_ids']}))
@@ -394,7 +509,7 @@ def excel_tables(d,digest):
     headers3=['区分','ID','名称','対象項目ID','優先度','状態','理由・原因','原因種別','変更・対処','成功条件','残課題・制約','開始条件','必要な承認','必要証跡','証跡']
     tips=[headers3]
     for r in d['issues']:tips.append(['課題',r['id'],r['title'],excel_text(r['case_ids']),r['priority'],r['status'],r['reason'],'','','','',r['start_condition'],r['required_approval'],r['required_evidence'],''])
-    for t in d['tips']:tips.append(['Tips',t['id'],t['kind'],excel_text(t['case_ids']),'','',t['cause'],t['cause_type'],t['change'],t['success_condition'],t['limitation']+(' 関連Tips：'+ '、'.join(t['related_tip_ids']) if t.get('related_tip_ids') else ''),'','','',t['evidence']])
+    for t in d['tips']:tips.append(['Tips',t['id'],t['kind'],excel_text(t['case_ids']),'','',t['cause'],t['cause_type'],t['change'],t['success_condition'],t['limitation']+(' 関連Tips：'+ '、'.join(t['related_tip_ids']) if t.get('related_tip_ids') else '')+('\n公式参照：'+'／'.join(id+'：'+(refs[id]['url'] or refs[id]['local'])+'；'+refs[id]['version']+'；'+refs[id]['checked_at'] for id in t['reference_ids']) if t.get('reference_ids') else ''),'','','',t['evidence']])
     tables=[]
     for name,rows,priority in zip(SHEET_NAMES,[plans,cases,tips],EXCEL_PRIORITY):
         order=[rows[0].index(h) for h in priority]+[i for i,h in enumerate(rows[0]) if h not in priority]
@@ -468,15 +583,10 @@ def outputs(d,digest):
     for prep in d.get('sprint_preparations',[]):
         selected_refs={id for t in prep['targets'] for id in t['reference_ids']}
         body+=preparation_markdown({**prep,'_references':[r for r in d['references'] if r['id'] in selected_refs]})+'\n'
+        if prep.get('execution_report'):
+            number=int(prep['sprint'].split()[-1])
+            result[f'docs/verification/sprint{number}-report.md']=execution_report_markdown(prep,d,banner)
         if prep['sprint']=='Sprint 2':
-            if prep.get('execution_report'):
-                report=prep['execution_report']
-                report_body=table(['項目','実行状況'],[['Sprint Goal',prep['goal']],['状態',prep['status']],['入力固定',prep.get('input_freeze',{})],['Goal評価',prep.get('goal_assessment',{})]])+'\n'
-                report_body+='## 5観点と3つの個別テスト\n\n'+table(['観点','対応ID','優先度','観点評価','実機結果・制約'],[[t['title'],t['case_id'],t['priority'],t.get('assessment',{}).get('status','未検証'),t.get('assessment',{}).get('result','未実施')] for t in prep['targets']])+'\n'
-                report_body+=table(['テストID','現在判定','適用期待値改訂','判定根拠・利用条件'],[[c['id'],c['final_status'],c['revision'],c['final_reason']+' '+c['availability']] for c in d['cases'] if c['id'] in prep['case_ids']])+'\n'
-                for section in report['sections']:
-                    report_body+='## '+section['heading']+'\n\n'+section['body']+'\n\n'
-                result['docs/verification/sprint2-report.md']=('# Sprint 2：実機検証結果・DRIVE分析\n\n'+banner+report_body).encode()
             result['docs/sprints/sprint-02.md']=(f'# Sprint 2：{prep["theme"]}\n\n'+banner+f'状態: **{prep["status"]}**。開発世代: v0.1 Achernar。\n\n'+
                 '## Sprint Goal\n\n'+prep['goal']+'\n\n'+
                 '## 計画レビューの入口\n\n'+
@@ -487,6 +597,16 @@ def outputs(d,digest):
                 '- [PoC検証標準](../guide/poc-verification.md)\n'+
                 '- [Achernarの完了条件・ロードマップ](../architecture/research-roadmap.md#achernar-completion)\n\n'+
                 (('## 実行状況とSprint Goal評価\n\n'+prep['preparation_checks']+'\n\n'+table(['項目','内容'],list(prep.get('goal_assessment',{}).items()))+'\n'+('[実機結果・DRIVE分析・利用条件]('+prep['report_link']+')\n' if prep.get('report_link') else '')) if prep.get('execution_authorized') else '実機検証は未着手です。計画レビューと対象範囲を明示した実行指示の後に開始します。追加導入は別途承認が必要です。\n')).encode()
+        else:
+            number=int(prep['sprint'].split()[-1])
+            anchor=prep['sprint'].lower().replace(' ','-')+'-preparation'
+            result[f'docs/sprints/sprint-{number:02d}.md']=(f'# {prep["sprint"]}：{prep["theme"]}\n\n'+banner+
+                f'状態: **{prep["status"]}**。開発世代: v0.1 Achernar。\n\n## Sprint Goal\n\n'+prep['goal']+'\n\n'+
+                '- [対象ID・受入条件案・手順・証跡保存計画](../testing/plans.md#'+anchor+')\n'+
+                '- [計画Aの現在判定・証跡](../testing/plan-a.md)\n'+
+                '- [G4と完了条件](../architecture/research-roadmap.md#achernar-completion)\n'+
+                '- [課題・制約・開始条件](../testing/issues.md)\n'+
+                '- [DRIVEと共通管理方式](../guide/test-management.md)\n\n'+prep['preparation_checks']+'\n'+(('\n## 検証結果・第三者レビュー\n\n[全ケースの実測・証跡・初心者向け解説]('+prep['report_link']+')\n\n'+table(['項目','状況'],list(prep.get('goal_assessment',{}).items()))) if prep.get('report_link') else '')).encode()
     page('plans','個別テスト計画一覧',body)
     stats=Counter(c['final_status'] for c in d['cases'])
     migrated=len({m['case_id'] for m in d['legacy_mapping']})
@@ -505,7 +625,7 @@ def outputs(d,digest):
         body+='\n'
     page('items','大中小分類・テスト項目と実行履歴',body)
     page('migration','旧41項目と新IDの対応', '旧版の文書・判定・証跡は変更しません。DB初回失敗と再試行成功だけを同じ目的へ統合し、他の項目を削除していません。\n\n'+table(['旧ID','新項目ID','履歴ID','旧判定','原本'],[[m['old_id'],m['case_id'],m['observation_id'],m['old_status'],f"[旧項目]({m['source']})"] for m in d['legacy_mapping']]))
-    page('issues','検証課題・技術Tips', '## 検証課題\n\n候補登録と実行承認は別です。期待値改訂・実機履歴・選択証跡に基づく現在判定を管理し、過去の期待値と証跡を保持します。\n\n'+table(['課題ID','課題・理由','対象ID','優先度・状態','開始条件','必要な承認','必要証跡'],[[i['id'],i['title']+'：'+i['reason'],i['case_ids'],i['priority']+'・'+i['status'],i['start_condition'],i['required_approval'],i['required_evidence']] for i in d['issues']])+'\n## 技術Tips\n\n'+table(['Tips ID','対象ID','原因種別・原因','変更','成功条件','制約・証跡'],[[f"<span id=\"{t['id'].lower()}\">{t['id']}</span>",t['case_ids'],t['kind']+'／'+t['cause_type']+'：'+t['cause'],t['change'],t['success_condition'],t['limitation']+f" [証跡]({t['evidence']})"+(' 関連Tips：'+'、'.join(f'[{id}](#'+id.lower()+')' for id in t['related_tip_ids']) if t.get('related_tip_ids') else '')] for t in d['tips']]))
+    page('issues','検証課題・技術Tips', '## 検証課題\n\n候補登録と実行承認は別です。期待値改訂・実機履歴・選択証跡に基づく現在判定を管理し、過去の期待値と証跡を保持します。\n\n'+table(['課題ID','課題・理由','対象ID','優先度・状態','開始条件','必要な承認','必要証跡'],[[i['id'],i['title']+'：'+i['reason'],i['case_ids'],i['priority']+'・'+i['status'],i['start_condition'],i['required_approval'],i['required_evidence']] for i in d['issues']])+'\n## 技術Tips\n\n'+table(['Tips ID','対象ID','原因種別・原因','変更','成功条件','制約・証跡'],[[f"<span id=\"{t['id'].lower()}\">{t['id']}</span>",t['case_ids'],t['kind']+'／'+t['cause_type']+'：'+t['cause'],t['change'],t['success_condition'],t['limitation']+f" [証跡]({t['evidence']})"+(' 関連Tips：'+'、'.join(f'[{id}](#'+id.lower()+')' for id in t['related_tip_ids']) if t.get('related_tip_ids') else '')+(' 公式参照：'+'／'.join('['+id+']('+(refs[id]['url'] or refs[id]['local'])+') '+refs[id]['version']+'；'+refs[id]['checked_at'] for id in t['reference_ids']) if t.get('reference_ids') else '')] for t in d['tips']]))
     page('sprints','Sprintとテスト計画の対応',table(['Sprint','計画ID','関係','状態'],[[s['sprint'],s['plan_id'],s['relation'],s['status']] for s in d['sprint_links']])+'\nSprint 1のA/B/C/Dへの関連は、旧対象外項目の整理を含みます。B/C/Dの新規実行を意味しません。項目ごとの実施Sprintは実行履歴、候補Sprintは別欄で管理します。未割当は着手の許可ではありません。\n')
     result['public/downloads/achernar-tests.xlsx']=workbook(excel_tables(d,digest))
     payload=evaluation_payload(d,digest)

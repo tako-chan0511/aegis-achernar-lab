@@ -1,0 +1,11 @@
+{
+  "trivy.db": {
+    "exists": false
+  },
+  "metadata.json": {
+    "exists": true,
+    "sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+    "bytes": 153
+  },
+  "other_entries": []
+}

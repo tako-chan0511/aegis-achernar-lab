@@ -1,0 +1,8 @@
+{
+  "description": "専用コピー内のtrivy.dbの先頭1バイトだけを反転する。metadata.jsonは正常なまま保持する。",
+  "started_at": "2026-12-29T03:34:17.877723+00:00",
+  "offset": 0,
+  "original_byte": "00",
+  "altered_byte": "01",
+  "completed_at": "2026-12-29T03:34:17.877907+00:00"
+}

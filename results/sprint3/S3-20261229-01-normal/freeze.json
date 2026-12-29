@@ -1,0 +1,98 @@
+{
+  "frozen_at": "2026-12-29T03:08:37.828698+00:00",
+  "run_id": "S3-20261229-01-normal",
+  "source_files": {
+    "results/sprint1/20261226T080728.845966Z/sbom.cdx.json": {
+      "sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad",
+      "bytes": 2709
+    },
+    ".cache/trivy/db/trivy.db": {
+      "sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+      "bytes": 1996828672
+    },
+    ".cache/trivy/db/metadata.json": {
+      "sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+      "bytes": 153
+    },
+    ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/old-cache/db/trivy.db": {
+      "sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+      "bytes": 1996828672
+    },
+    ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/old-cache/db/metadata.json": {
+      "sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+      "bytes": 153
+    },
+    ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache/db/trivy.db": {
+      "sha256": "36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431",
+      "bytes": 1995264000
+    },
+    ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache/db/metadata.json": {
+      "sha256": "54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d",
+      "bytes": 151
+    }
+  },
+  "plan_sha256": "d0f8f74cc7bab1223c75fdea4ea438cd76aadb96e7f0ef3635ef36ac9fc0e0c1",
+  "runner_sha256": "ad3d6c4480d4d2516b5b88955cafca303e19c8f5b3614731dda2f35517ca88e2",
+  "comparison_policy_sha256": "3ec65b9f348bb48dcb822d288e0a45a73a96702cd72ae4b87ba73869f451107b",
+  "sbom_sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad",
+  "expected_stages": [
+    {
+      "phase": "A1",
+      "db_asset_id": "A",
+      "title": "更新前：旧DBの搬入・基準照合",
+      "case_ids": [
+        "TP-A-04-03-001"
+      ],
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/active-cache",
+      "steps": [
+        "基準資材Aと固定SBOMのハッシュを確認する。原本・準備用old-cache・download-cacheは変更しない。",
+        "空の専用active-cache/dbへAのDB本体とmetadataをコピーし、両SHA-256一致を確認して固定コマンドで照合する。",
+        "A1の生JSON・終了コード・ログ・DB情報・正規化結果とそのハッシュを保存し、A2の比較基準として保全する。"
+      ],
+      "acceptance": [
+        "資材AのDB本体・metadataのSHA-256一致、照合CLI終了0、正規化処理が成功。",
+        "A1は今回新たに測定する基準。Sprint 1の件数23を一般的な正解件数とせず、CLI 0を脆弱性なしと判断しない。"
+      ],
+      "status": "未実行"
+    },
+    {
+      "phase": "B",
+      "db_asset_id": "B",
+      "title": "更新後：新DBの差分照合",
+      "case_ids": [
+        "TP-A-04-03-002"
+      ],
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/active-cache",
+      "steps": [
+        "A1の生JSON・正規化結果と、基準資材Aを保全する。",
+        "Bの存在・両ファイルのハッシュ・metadata Versionを検査してから、停止中の同じactive-cache/dbだけをB一式に置き換える。旧DBを混在させない。",
+        "同一Trivy・同一SBOM・同一オプションで照合し、A1→Bの追加・削除・属性変更・件数とDB世代差を保存する。"
+      ],
+      "acceptance": [
+        "BのDB本体・metadata SHA-256一致、照合CLI終了0。DB世代と本体ハッシュがAと異なることを確認する。",
+        "新旧の照合差分0も有効な観測。差分が必ず発生することは合格条件にしない。差分理由の不明点は未確定とする。"
+      ],
+      "status": "未実行"
+    },
+    {
+      "phase": "A2",
+      "db_asset_id": "A",
+      "title": "復元後：旧DBへの復帰・一致確認",
+      "case_ids": [
+        "TP-A-04-03-003"
+      ],
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/active-cache",
+      "steps": [
+        "Bの生JSON・正規化結果と基準資材Aを保全する。",
+        "停止中の同じactive-cache/dbからB一式を除去し、基準資材AのDB本体とmetadataを再配置する。新旧を混在させない。",
+        "A2のDB本体・metadataと固定SBOMのハッシュを確認し、同一条件で照合する。",
+        "A1とA2の正規化結果ハッシュ・全比較対象を照合し、差分0を確認する。"
+      ],
+      "acceptance": [
+        "旧DB本体・metadata・SBOMのハッシュがA1と一致し、照合CLI終了0。",
+        "A1=A2の正規化結果完全一致。生JSONの実行固有値によるバイト差と検出内容の一致は分けて保存する。"
+      ],
+      "status": "未実行"
+    }
+  ]
+}

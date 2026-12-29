@@ -1,0 +1,22 @@
+{
+  "scenario": "db-missing",
+  "title": "trivy.db欠落",
+  "case_id": "TP-A-04-03-001",
+  "expected_rejection_layer": "Trivyエラー",
+  "expected": [
+    "Trivy CLIを起動し、欠落DBに対する非ゼロ終了とエラーを保存する。",
+    "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+    "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+    "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+  ],
+  "cache_path": "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-02-negative/negative/db-missing-cache",
+  "started_at": "2026-12-29T03:28:46.130026+00:00",
+  "status": "期待する異常拒否を確認",
+  "trivy_invoked": true,
+  "observed_exit_code": 1,
+  "observed_rejection_layer": "Trivy",
+  "error_content": "2026-12-29T12:29:03+09:00\tERROR\t[vulndb] The first run cannot skip downloading DB\n2026-12-29T12:29:03+09:00\tFATAL\tFatal error\trun error: init error: DB error: database error: --skip-db-update cannot be specified on the first run",
+  "completed_at": "2026-12-29T03:29:03.134324+00:00",
+  "sha256_check": "sha256-check.json",
+  "fixture_changed_during_execution": false
+}

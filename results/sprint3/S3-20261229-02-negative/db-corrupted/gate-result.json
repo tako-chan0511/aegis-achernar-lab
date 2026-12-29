@@ -1,0 +1,6 @@
+{
+  "path": "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-02-negative/negative/db-corrupted-cache/db/trivy.db",
+  "expected_sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+  "actual_sha256": "dc1496d59e0e45345dbeae4b74d78f342e5a9a9b80decc2150dc8150eb35dae7",
+  "match": false
+}

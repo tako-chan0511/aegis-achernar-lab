@@ -38,7 +38,7 @@
     {
       "id": "76c4089d-2dcb-4947-91f7-1fb002b3b2bc",
       "type": "application",
-      "name": "${HOME}/projects/Project AEGIS-poc/samples/sprint2/lock"
+      "name": "${PROJECT_ROOT}/samples/sprint2/lock"
     }
   ],
   "other_relationships": [

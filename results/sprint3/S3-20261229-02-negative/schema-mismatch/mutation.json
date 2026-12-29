@@ -1,0 +1,5 @@
+{
+  "description": "専用コピー内のmetadata.jsonのVersionだけを正常値2から1へ変更する。他のmetadataフィールドとDB本体は保持する。",
+  "started_at": "2026-12-29T03:32:12.442507+00:00",
+  "completed_at": "2026-12-29T03:32:12.442697+00:00"
+}

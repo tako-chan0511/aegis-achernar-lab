@@ -1,0 +1,30 @@
+{
+  "results/sprint1/20261226T080728.845966Z/sbom.cdx.json": {
+    "sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad",
+    "bytes": 2709
+  },
+  ".cache/trivy/db/trivy.db": {
+    "sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+    "bytes": 1996828672
+  },
+  ".cache/trivy/db/metadata.json": {
+    "sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+    "bytes": 153
+  },
+  ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/old-cache/db/trivy.db": {
+    "sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+    "bytes": 1996828672
+  },
+  ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/old-cache/db/metadata.json": {
+    "sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+    "bytes": 153
+  },
+  ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache/db/trivy.db": {
+    "sha256": "36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431",
+    "bytes": 1995264000
+  },
+  ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache/db/metadata.json": {
+    "sha256": "54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d",
+    "bytes": 151
+  }
+}

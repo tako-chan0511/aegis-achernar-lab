@@ -1,7 +1,7 @@
 [
   {
     "argv": [
-      "/usr/bin/python3",
+      "${PYTHON_EXECUTABLE}",
       "-m",
       "venv",
       "--without-pip",
@@ -97,7 +97,7 @@
   },
   {
     "argv": [
-      "/usr/bin/python3",
+      "${PYTHON_EXECUTABLE}",
       "-m",
       "pip",
       "--python",
@@ -117,7 +117,7 @@
   },
   {
     "argv": [
-      "/usr/bin/python3",
+      "${PYTHON_EXECUTABLE}",
       "-m",
       "pip",
       "--python",

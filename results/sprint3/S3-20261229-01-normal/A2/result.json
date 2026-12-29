@@ -1,0 +1,26 @@
+{
+  "phase": "A2",
+  "case_ids": [
+    "TP-A-04-03-003"
+  ],
+  "asset": "A",
+  "status": "正常系の期待条件を充足",
+  "started_at": "2026-12-29T03:09:55.011018+00:00",
+  "expected": [
+    "旧DB本体・metadata・SBOMのハッシュがA1と一致し、照合CLI終了0。",
+    "A1=A2の正規化結果完全一致。生JSONの実行固有値によるバイト差と検出内容の一致は分けて保存する。"
+  ],
+  "cli_exit_code": 0,
+  "finding_count": 23,
+  "unique_vulnerability_ids": 23,
+  "severity_counts": {
+    "MEDIUM": 15,
+    "HIGH": 8
+  },
+  "db_sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+  "metadata_sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+  "sbom_sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad",
+  "normalized_sha256": "0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb",
+  "scan_sha256": "703b5f0897d5626d055c1fe1d61aeb77526632bbc08684b3665abfa663f353af",
+  "completed_at": "2026-12-29T03:12:11.042501+00:00"
+}

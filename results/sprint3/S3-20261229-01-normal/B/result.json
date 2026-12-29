@@ -1,0 +1,26 @@
+{
+  "phase": "B",
+  "case_ids": [
+    "TP-A-04-03-002"
+  ],
+  "asset": "B",
+  "status": "正常系の期待条件を充足",
+  "started_at": "2026-12-29T03:09:18.685387+00:00",
+  "expected": [
+    "BのDB本体・metadata SHA-256一致、照合CLI終了0。DB世代と本体ハッシュがAと異なることを確認する。",
+    "新旧の照合差分0も有効な観測。差分が必ず発生することは合格条件にしない。差分理由の不明点は未確定とする。"
+  ],
+  "cli_exit_code": 0,
+  "finding_count": 23,
+  "unique_vulnerability_ids": 23,
+  "severity_counts": {
+    "MEDIUM": 15,
+    "HIGH": 8
+  },
+  "db_sha256": "36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431",
+  "metadata_sha256": "54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d",
+  "sbom_sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad",
+  "normalized_sha256": "0e8795411be65f773bcb9069ffa89eca2c021e2024437f1c86db5dd03c4335d6",
+  "scan_sha256": "1008c568512c8553f90c6659b718286a5c5a4c31d8a09d154f1a4ad2c3fa24f0",
+  "completed_at": "2026-12-29T03:09:55.009568+00:00"
+}

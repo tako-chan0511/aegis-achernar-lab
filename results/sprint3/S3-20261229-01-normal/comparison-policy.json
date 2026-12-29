@@ -1,0 +1,35 @@
+{
+  "comparison_fields": [
+    "VulnerabilityID",
+    "PkgName",
+    "InstalledVersion",
+    "FixedVersion",
+    "Status",
+    "Severity",
+    "SeveritySource",
+    "CVSS",
+    "VendorSeverity"
+  ],
+  "scope_fields": [
+    "Target",
+    "Class",
+    "Type"
+  ],
+  "sort_fields": [
+    "VulnerabilityID",
+    "PkgName",
+    "InstalledVersion"
+  ],
+  "missing_null_empty_distinct": true,
+  "duplicates_preserved": true,
+  "excluded_runtime_paths": [
+    "/CreatedAt",
+    "/Metadata/Timestamp"
+  ],
+  "uncompared_fields": "全生JSONを保全し、選択比較フィールド以外はuncompared-fields.jsonと差分へ保存する。",
+  "known_uncompared_runtime_identity": "/ReportIDは既存Sprint 1の保存出力でも実行ごとに異なる識別子。正規化対象に含めず、値と差分を明示保存する。日時以外の未知な対象外フィールド差はA1/A2で自動無視せず停止する。",
+  "db_metadata": "全フィールドを別途記録し、A2はDB本体とmetadataのバイトハッシュがA1と一致すること。",
+  "normal_cases_only": true,
+  "stop_on_first_mismatch": true,
+  "retries": 0
+}

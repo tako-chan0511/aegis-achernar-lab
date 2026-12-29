@@ -1,0 +1,16 @@
+{
+  "scenario": "db-corrupted",
+  "kind": "SHA-256検査",
+  "argv": [
+    "${PYTHON_EXECUTABLE}",
+    "-B",
+    "${PROJECT_ROOT}/results/sprint3/S3-20261229-02-negative/sha256-gate.py",
+    "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-02-negative/negative/db-corrupted-cache/db/trivy.db",
+    "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5"
+  ],
+  "cwd": "${PROJECT_ROOT}",
+  "environment_overrides": {},
+  "started_at": "2026-12-29T03:34:23.042416+00:00",
+  "exit_code": 1,
+  "completed_at": "2026-12-29T03:34:27.875775+00:00"
+}

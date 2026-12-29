@@ -1,0 +1,414 @@
+{
+  "frozen_at": "2026-12-29T03:28:46.128817+00:00",
+  "run_id": "S3-20261229-02-negative",
+  "plan_sha256": "d0f8f74cc7bab1223c75fdea4ea438cd76aadb96e7f0ef3635ef36ac9fc0e0c1",
+  "runner_sha256": "72e3543217659954bb43f89e1d5210b20dcfedbd1bfa6a3a368794e5ff6d8ae8",
+  "gate_source_sha256": "1ecfed2298d4fa9d9f0daed24946759b8a7442cb854f3958b4735c0e059e2957",
+  "protected_files": {
+    "results/sprint1/20261226T080728.845966Z/sbom.cdx.json": {
+      "sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad",
+      "bytes": 2709
+    },
+    ".cache/trivy/db/trivy.db": {
+      "sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+      "bytes": 1996828672
+    },
+    ".cache/trivy/db/metadata.json": {
+      "sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+      "bytes": 153
+    },
+    ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/old-cache/db/trivy.db": {
+      "sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+      "bytes": 1996828672
+    },
+    ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/old-cache/db/metadata.json": {
+      "sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+      "bytes": 153
+    },
+    ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache/db/trivy.db": {
+      "sha256": "36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431",
+      "bytes": 1995264000
+    },
+    ".cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache/db/metadata.json": {
+      "sha256": "54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d",
+      "bytes": 151
+    },
+    ".cache/sprint3-db/validation/S3-20261229-01-normal/active-cache/db/trivy.db": {
+      "sha256": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+      "bytes": 1996828672
+    },
+    ".cache/sprint3-db/validation/S3-20261229-01-normal/active-cache/db/metadata.json": {
+      "sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+      "bytes": 153
+    },
+    "results/sprint3/S3-20261229-01-normal/A1/command.json": {
+      "sha256": "201cf3f43416ac7acfabeaf973211a69db837d393dfb7417a1255f77015de929",
+      "bytes": 885
+    },
+    "results/sprint3/S3-20261229-01-normal/A1/db-after.json": {
+      "sha256": "3a62f8cc53051bc8c9d60b2560dfaf06d1256171ae5309bf923507cd0929f809",
+      "bytes": 255
+    },
+    "results/sprint3/S3-20261229-01-normal/A1/db-before.json": {
+      "sha256": "3a62f8cc53051bc8c9d60b2560dfaf06d1256171ae5309bf923507cd0929f809",
+      "bytes": 255
+    },
+    "results/sprint3/S3-20261229-01-normal/A1/db-metadata.json": {
+      "sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+      "bytes": 153
+    },
+    "results/sprint3/S3-20261229-01-normal/A1/excluded-runtime-values.json": {
+      "sha256": "99ce6d849b4b46c4a754ffa0363b19e4d395ef5202cd4d5778ac5ee0a01c4c24",
+      "bytes": 149
+    },
+    "results/sprint3/S3-20261229-01-normal/A1/normalized.json": {
+      "sha256": "0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb",
+      "bytes": 42079
+    },
+    "results/sprint3/S3-20261229-01-normal/A1/result.json": {
+      "sha256": "f2cf15f924bbdb94e3ace61504382b22f2f21331daf256e44414f5734391a41f",
+      "bytes": 1078
+    },
+    "results/sprint3/S3-20261229-01-normal/A1/scan.json": {
+      "sha256": "b4f85b02734334276327ff31e52cd6aea1cc8ffaeff7f97664fb40bfa95d5849",
+      "bytes": 121193
+    },
+    "results/sprint3/S3-20261229-01-normal/A1/scan.stderr.log": {
+      "sha256": "f19bddf0100a8d87578c5394ad7fa9b729ece857ce00ff49c6b721a784c89277",
+      "bytes": 285
+    },
+    "results/sprint3/S3-20261229-01-normal/A1/scan.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "results/sprint3/S3-20261229-01-normal/A1/uncompared-fields.json": {
+      "sha256": "0b2ba3b3bf5367ecf402c6cc665ae7e8d12a51f712d18c19684915a4d1ced4d4",
+      "bytes": 97173
+    },
+    "results/sprint3/S3-20261229-01-normal/A1-to-A2-diff.json": {
+      "sha256": "9bfed5feb5630ae33bb8210d7bd294b04954a1b86b27fc70a548955cf09c7c32",
+      "bytes": 189
+    },
+    "results/sprint3/S3-20261229-01-normal/A1-to-A2-uncompared-diff.json": {
+      "sha256": "06909fccffe2444fc1416327d825c18990a742b341af458333f3e0328b441aa7",
+      "bytes": 282
+    },
+    "results/sprint3/S3-20261229-01-normal/A1-to-A2-unmapped-differences.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "results/sprint3/S3-20261229-01-normal/A1-to-B-db-metadata-diff.json": {
+      "sha256": "4e59476982cd0006e8780a4c7f9ea2dbb4b3aa4d0f56105ac7b1d57bb6317325",
+      "bytes": 392
+    },
+    "results/sprint3/S3-20261229-01-normal/A1-to-B-diff.json": {
+      "sha256": "2617adab0329fc49604e836d421a27dabab53158adc3288ab4d2d23c927cc099",
+      "bytes": 4414
+    },
+    "results/sprint3/S3-20261229-01-normal/A1-to-B-uncompared-diff.json": {
+      "sha256": "6b72e57d760f76870a4b8438810c0b5482a1a12413d48a7e5a8c9394bed86b9f",
+      "bytes": 46518
+    },
+    "results/sprint3/S3-20261229-01-normal/A2/command.json": {
+      "sha256": "a1ff8ccfcb8f17cf2504e68a1a5e443b58f753565927420a40915bb517801389",
+      "bytes": 885
+    },
+    "results/sprint3/S3-20261229-01-normal/A2/db-after.json": {
+      "sha256": "3a62f8cc53051bc8c9d60b2560dfaf06d1256171ae5309bf923507cd0929f809",
+      "bytes": 255
+    },
+    "results/sprint3/S3-20261229-01-normal/A2/db-before.json": {
+      "sha256": "3a62f8cc53051bc8c9d60b2560dfaf06d1256171ae5309bf923507cd0929f809",
+      "bytes": 255
+    },
+    "results/sprint3/S3-20261229-01-normal/A2/db-metadata.json": {
+      "sha256": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb",
+      "bytes": 153
+    },
+    "results/sprint3/S3-20261229-01-normal/A2/excluded-runtime-values.json": {
+      "sha256": "5cb66e8c72ca0c4dc481ca1e71f5ec7cb5638a83a80e12a606599a6de6e9e33b",
+      "bytes": 149
+    },
+    "results/sprint3/S3-20261229-01-normal/A2/normalized.json": {
+      "sha256": "0b165603ceecd17316ba4315e705fadeba6bb89119bf8914a1fcae1d75106ecb",
+      "bytes": 42079
+    },
+    "results/sprint3/S3-20261229-01-normal/A2/result.json": {
+      "sha256": "4fff2ff54d300d08390a875cf1d00ca93ebc4f6fb023bca2acc870428b963b63",
+      "bytes": 1059
+    },
+    "results/sprint3/S3-20261229-01-normal/A2/scan.json": {
+      "sha256": "703b5f0897d5626d055c1fe1d61aeb77526632bbc08684b3665abfa663f353af",
+      "bytes": 121193
+    },
+    "results/sprint3/S3-20261229-01-normal/A2/scan.stderr.log": {
+      "sha256": "350b3abe5a9314a9f9cb882ee5b2adb613742337fcd05ba86d48ea6ff5b0d42c",
+      "bytes": 285
+    },
+    "results/sprint3/S3-20261229-01-normal/A2/scan.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "results/sprint3/S3-20261229-01-normal/A2/uncompared-fields.json": {
+      "sha256": "c1989b032fbc38b9c9efb75a06bd96d013965a1bb493eafa29723792cf79233f",
+      "bytes": 97173
+    },
+    "results/sprint3/S3-20261229-01-normal/B/command.json": {
+      "sha256": "d2b52bc4a520fc181faa88a40d2751972c8d242a496622b6965c27abf4eb0d29",
+      "bytes": 883
+    },
+    "results/sprint3/S3-20261229-01-normal/B/db-after.json": {
+      "sha256": "2058ce7466141e1c9edc7dc06fb519e97142ef7f00e87c0e479f892dccb2f8d0",
+      "bytes": 255
+    },
+    "results/sprint3/S3-20261229-01-normal/B/db-before.json": {
+      "sha256": "2058ce7466141e1c9edc7dc06fb519e97142ef7f00e87c0e479f892dccb2f8d0",
+      "bytes": 255
+    },
+    "results/sprint3/S3-20261229-01-normal/B/db-metadata.json": {
+      "sha256": "54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d",
+      "bytes": 151
+    },
+    "results/sprint3/S3-20261229-01-normal/B/excluded-runtime-values.json": {
+      "sha256": "5b3c97af0b446ceba530d83bbba9897ed59dc693d361ae6de059dbb10fc4d891",
+      "bytes": 149
+    },
+    "results/sprint3/S3-20261229-01-normal/B/normalized.json": {
+      "sha256": "0e8795411be65f773bcb9069ffa89eca2c021e2024437f1c86db5dd03c4335d6",
+      "bytes": 42079
+    },
+    "results/sprint3/S3-20261229-01-normal/B/result.json": {
+      "sha256": "fe567042a9463e0a72221f27224a81540efdf4a6d87d2769806cfc3a499aee86",
+      "bytes": 1122
+    },
+    "results/sprint3/S3-20261229-01-normal/B/scan.json": {
+      "sha256": "1008c568512c8553f90c6659b718286a5c5a4c31d8a09d154f1a4ad2c3fa24f0",
+      "bytes": 122385
+    },
+    "results/sprint3/S3-20261229-01-normal/B/scan.stderr.log": {
+      "sha256": "97e18987a776c95334abd4925b2bfe627a7b9d57b885f86f76716717a13649da",
+      "bytes": 285
+    },
+    "results/sprint3/S3-20261229-01-normal/B/scan.stdout.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "results/sprint3/S3-20261229-01-normal/B/uncompared-fields.json": {
+      "sha256": "0e825c1a9a7a8a76e4be93955929f9f58ccdfe52fd3aaedf218bdc3040840ae5",
+      "bytes": 98365
+    },
+    "results/sprint3/S3-20261229-01-normal/RESULT.md": {
+      "sha256": "f050af0199842d94bf0ce92ccc9b9dd5489cdb4c7294cb29345037a78db0f70f",
+      "bytes": 841
+    },
+    "results/sprint3/S3-20261229-01-normal/comparison-policy.json": {
+      "sha256": "3ec65b9f348bb48dcb822d288e0a45a73a96702cd72ae4b87ba73869f451107b",
+      "bytes": 1138
+    },
+    "results/sprint3/S3-20261229-01-normal/execution.json": {
+      "sha256": "fb9c908302dc376b91798af43193945a65c0b3b47dfe3d69c56ab425ea041f14",
+      "bytes": 8169
+    },
+    "results/sprint3/S3-20261229-01-normal/freeze.json": {
+      "sha256": "162ecdd40f777601a99749493982ac9fed78842a8c2e52e50a4684566855dadf",
+      "bytes": 4900
+    },
+    "results/sprint3/S3-20261229-01-normal/inputs/sbom.cdx.json": {
+      "sha256": "fa670b08f3a4393b52c17af21f5d78f2fb6864699c9396319efb64d31a30ffad",
+      "bytes": 2709
+    },
+    "results/sprint3/S3-20261229-01-normal/plan-snapshot.json": {
+      "sha256": "d0f8f74cc7bab1223c75fdea4ea438cd76aadb96e7f0ef3635ef36ac9fc0e0c1",
+      "bytes": 38366
+    },
+    "results/sprint3/S3-20261229-01-normal/runner-source.py": {
+      "sha256": "ad3d6c4480d4d2516b5b88955cafca303e19c8f5b3614731dda2f35517ca88e2",
+      "bytes": 19582
+    },
+    "results/sprint3/S3-20261229-01-normal/runner.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "results/sprint3/S3-20261229-01-normal/runner.stdout.log": {
+      "sha256": "e756c01a42422bda5aa66ef0512158978662cc2920599e4249097a342942080b",
+      "bytes": 8371
+    },
+    "results/sprint3/S3-20261229-01-normal/seal.json": {
+      "sha256": "cba04b933a004178c7839758dab25e004999c3109e016ca924c3fe65d2ded640",
+      "bytes": 412
+    },
+    "results/sprint3/S3-20261229-01-normal/sha256sums.inprocess.txt": {
+      "sha256": "5a6ea136c5c313eece79557fdd9e686e589b3a7a0c2fa0e43d7c6e3307b3f93d",
+      "bytes": 4472
+    },
+    "results/sprint3/S3-20261229-01-normal/sha256sums.txt": {
+      "sha256": "f930b882ef28a6305789aa86597f5c7a447503af40e7c80323e968d560dc9fd4",
+      "bytes": 4639
+    },
+    "results/sprint3/S3-20261229-01-normal/source-integrity-after.json": {
+      "sha256": "a33463614a4aeda4ea0c84b76e4da7c90ea87f4c6418291c402adb4f36a39bf9",
+      "bytes": 1231
+    },
+    "results/sprint3/S3-20261229-01-normal/source-integrity-before.json": {
+      "sha256": "a33463614a4aeda4ea0c84b76e4da7c90ea87f4c6418291c402adb4f36a39bf9",
+      "bytes": 1231
+    },
+    "results/sprint3/S3-20261229-01-normal/version.stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "results/sprint3/S3-20261229-01-normal/version.stdout.log": {
+      "sha256": "64b2398a1191f37ec4021ba799444e1b7a31e0451f6ec7a2f4adb130b5934b00",
+      "bytes": 16
+    }
+  },
+  "cases": [
+    {
+      "scenario": "db-missing",
+      "title": "trivy.db欠落",
+      "case_id": "TP-A-04-03-001",
+      "input_id": "S3-NEG",
+      "db_asset_id": "A",
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/db-missing-cache",
+      "mutation": "専用コピー内のdb/trivy.dbだけを除去し、正常なmetadata.jsonは保持する。",
+      "rejection_layer": "Trivyエラー",
+      "steps": [
+        "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+        "専用コピー内のdb/trivy.dbだけを除去し、正常なmetadata.jsonは保持する。",
+        "Trivy CLIを起動し、欠落DBに対する非ゼロ終了とエラーを保存する。",
+        "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+      ],
+      "acceptance": [
+        "Trivy CLIを起動し、欠落DBに対する非ゼロ終了とエラーを保存する。",
+        "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+        "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+        "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+      ],
+      "trivy_invoked_in_plan": true,
+      "status": "未実行"
+    },
+    {
+      "scenario": "metadata-missing",
+      "title": "metadata.json欠落",
+      "case_id": "TP-A-04-03-001",
+      "input_id": "S3-NEG",
+      "db_asset_id": "A",
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/metadata-missing-cache",
+      "mutation": "専用コピー内のdb/metadata.jsonだけを除去し、正常なtrivy.dbは保持する。",
+      "rejection_layer": "Trivyエラー",
+      "steps": [
+        "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+        "専用コピー内のdb/metadata.jsonだけを除去し、正常なtrivy.dbは保持する。",
+        "Trivy CLIを起動し、metadata欠落に対する非ゼロ終了とエラーを保存する。",
+        "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+      ],
+      "acceptance": [
+        "Trivy CLIを起動し、metadata欠落に対する非ゼロ終了とエラーを保存する。",
+        "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+        "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+        "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+      ],
+      "trivy_invoked_in_plan": true,
+      "status": "未実行"
+    },
+    {
+      "scenario": "metadata-invalid-json",
+      "title": "metadata.json不正JSON",
+      "case_id": "TP-A-04-03-001",
+      "input_id": "S3-NEG",
+      "db_asset_id": "A",
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/metadata-invalid-json-cache",
+      "mutation": "専用コピー内のmetadata.jsonを単一の開き波括弧「{」のみの不正JSONへ置き換える。DB本体は正常なまま保持する。",
+      "rejection_layer": "Trivyエラー",
+      "steps": [
+        "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+        "専用コピー内のmetadata.jsonを単一の開き波括弧「{」のみの不正JSONへ置き換える。DB本体は正常なまま保持する。",
+        "Trivy CLIを起動し、JSON読取りに対する非ゼロ終了とエラーを保存する。",
+        "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+      ],
+      "acceptance": [
+        "Trivy CLIを起動し、JSON読取りに対する非ゼロ終了とエラーを保存する。",
+        "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+        "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+        "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+      ],
+      "trivy_invoked_in_plan": true,
+      "status": "未実行"
+    },
+    {
+      "scenario": "schema-mismatch",
+      "title": "DBスキーマ不一致",
+      "case_id": "TP-A-04-03-001",
+      "input_id": "S3-NEG",
+      "db_asset_id": "A",
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/schema-mismatch-cache",
+      "mutation": "専用コピー内のmetadata.jsonのVersionだけを正常値2から1へ変更する。他のmetadataフィールドとDB本体は保持する。",
+      "rejection_layer": "Trivyエラー",
+      "steps": [
+        "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+        "専用コピー内のmetadata.jsonのVersionだけを正常値2から1へ変更する。他のmetadataフィールドとDB本体は保持する。",
+        "Trivy CLIを起動し、対象Schemaと異なるVersionに対する非ゼロ終了とエラーを保存する。",
+        "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+      ],
+      "acceptance": [
+        "Trivy CLIを起動し、対象Schemaと異なるVersionに対する非ゼロ終了とエラーを保存する。",
+        "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+        "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+        "前4ケースは意図した異常をTrivyへ渡す試験。正常資材用の事前ハッシュ／存在検査による拒否だけで、Trivyエラーの成功へ読み替えない。"
+      ],
+      "trivy_invoked_in_plan": true,
+      "status": "未実行"
+    },
+    {
+      "scenario": "db-corrupted",
+      "title": "trivy.db破損",
+      "case_id": "TP-A-04-03-001",
+      "input_id": "S3-NEG",
+      "db_asset_id": "A",
+      "cache_path": ".cache/sprint3-db/validation/<RUN_ID>/negative/db-corrupted-cache",
+      "mutation": "専用コピー内のtrivy.dbの先頭1バイトだけを反転する。metadata.jsonは正常なまま保持する。",
+      "rejection_layer": "SHA-256検査で拒否",
+      "steps": [
+        "実行承認後に基準資材Aからケースごとに独立した使い捨てコピーを作成する。コピー前に元資材の固定ハッシュを検査し、意図した欠落・変更だけをケース用マニフェストへ記録する。原本・old-cache・download-cache・正常系active-cacheは変更しない。",
+        "専用コピー内のtrivy.dbの先頭1バイトだけを反転する。metadata.jsonは正常なまま保持する。",
+        "正常資材AのDB本体SHA-256と比較し、不一致をSHA-256検査で非ゼロ拒否する。Trivy CLIは起動しない。",
+        "DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合テンプレートを使い、--offline-scan --skip-db-update --skip-java-db-update --disable-telemetry --skip-version-checkを維持する。DB取得・フォールバック取得・自動修復・再試行は行わない。この条件は物理的通信遮断の証明ではない。"
+      ],
+      "acceptance": [
+        "正常資材AのDB本体SHA-256と比較し、不一致をSHA-256検査で非ゼロ拒否する。Trivy CLIは起動しない。",
+        "正常な照合成功として扱わず、拒否層・工程・終了コード・stdout／stderrとエラー内容を保存する。",
+        "DB自動更新・取得を行わず、元資材と他ケースのDBが不変であることを確認する。",
+        "DB本体の不一致ハッシュ・期待ハッシュ・検査器非ゼロ終了と、Trivy未起動を保存する。"
+      ],
+      "trivy_invoked_in_plan": false,
+      "status": "未実行"
+    }
+  ],
+  "base_argv": [
+    "trivy",
+    "--config",
+    "",
+    "--cache-dir",
+    "${PROJECT_ROOT}/.cache/sprint3-db/validation/S3-20261229-01-normal/active-cache",
+    "--timeout",
+    "5m",
+    "sbom",
+    "--disable-telemetry",
+    "--skip-version-check",
+    "--offline-scan",
+    "--skip-db-update",
+    "--skip-java-db-update",
+    "--scanners",
+    "vuln",
+    "--ignorefile",
+    "",
+    "--exit-code",
+    "0",
+    "--format",
+    "json",
+    "--output",
+    "${PROJECT_ROOT}/results/sprint3/S3-20261229-01-normal/A1/scan.json",
+    "${PROJECT_ROOT}/results/sprint3/S3-20261229-01-normal/inputs/sbom.cdx.json"
+  ],
+  "policy": "4ケースはTrivy CLI非ゼロのDBエラー、破損DBだけはSHA-256検査非ゼロ・Trivy未起動。独立専用コピー、DB自動更新・取得・フォールバック・再試行は禁止。期待不一致で次ケースへ進まない。"
+}
