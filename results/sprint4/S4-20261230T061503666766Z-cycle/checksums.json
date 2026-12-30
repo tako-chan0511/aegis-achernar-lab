@@ -1,0 +1,23 @@
+{
+  "conditional/cdx.stderr.log": "89b767e073524dc00e0590ccf7971d89c74c7ac72b269d28ddbaca77bf027027",
+  "conditional/cdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "conditional/conditional.cdx.json": "d7eb9040fab6bc330e5ab3f04606d6d05a4bd66db25654db39448cb4b34e2f12",
+  "conditional/conditional.spdx.json": "13bbd3362ebf2064ec7cba0369e84c1b16ea38453aa846033d814ee8cf716e84",
+  "conditional/expected.json": "c5ff987bf2ad850e2d8328baa3b5e8642fade7a9de2d16441cead9099afeb843",
+  "conditional/spdx.stderr.log": "89b767e073524dc00e0590ccf7971d89c74c7ac72b269d28ddbaca77bf027027",
+  "conditional/spdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cycle/cdx.stderr.log": "f8b4d22bea3d4852e98a130e646d689d52e108375cd2fc35a67ac20cbc0c9610",
+  "cycle/cdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "cycle/cycle.cdx.json": "0081fd30283cfd182cb936ea1a18fa1e1b56bf7d38ecc16c6ba8ac48b5ec8239",
+  "cycle/cycle.spdx.json": "21b893c8666c6cb2a99bf2cd468dc55577bbb314a5d2d5525935de3e09ff93a1",
+  "cycle/expected.json": "aaf7712ce7291084d6bf10b86e5a2af773902806e143d8bd14adb4282dd8a75d",
+  "cycle/spdx.stderr.log": "f8b4d22bea3d4852e98a130e646d689d52e108375cd2fc35a67ac20cbc0c9610",
+  "cycle/spdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "execution.json": "0d8019f150987f32b0f2b4c05003d38996b36f5258f0c3de05b986a4b29edf5b",
+  "freeze.json": "85a15e012c1d0957d89c3f8fdb8142824c9a619868b830a20bb32aef40593da0",
+  "plan-snapshot.json": "628e0a96841d25ed024e8d395e491d08350317b1075040b21811d99a2b6cae47",
+  "preservation.json": "8243835a2624d0d2c98230753b24a3175dfc0b6b632997e08540b376a4e811f6",
+  "runner.py": "22020ed1904a19a47ef0be42407bebd7c5b0bd897da9cdbdb4745db2dc48b839",
+  "schema-validation.json": "f493bcb38fb823c20140c1a78adbb7bba381c68e59d652557a8a2ca8bce65c73",
+  "trivy-version.txt": "64b2398a1191f37ec4021ba799444e1b7a31e0451f6ec7a2f4adb130b5934b00"
+}

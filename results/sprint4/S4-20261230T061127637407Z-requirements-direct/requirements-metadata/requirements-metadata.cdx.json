@@ -1,0 +1,181 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:03a30101-aff1-44d8-adca-c2785a310980",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T06:11:28+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.77.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "6c580a77-860b-45a0-82f0-51c4c54f1a63",
+      "type": "application",
+      "name": "samples/sprint4/requirements-metadata/input",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "c04a20f8-5abc-45d4-b45e-eacfbaf5ba8c",
+      "type": "application",
+      "name": "requirements.txt",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aegis-a@1.0.0",
+      "type": "library",
+      "name": "aegis-a",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/aegis-a@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aegis-b@2.0.0",
+      "type": "library",
+      "name": "aegis-b",
+      "version": "2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/aegis-b@2.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aegis-c@3.0.0",
+      "type": "library",
+      "name": "aegis-c",
+      "version": "3.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:pypi/aegis-c@3.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aegis-d@1.2.0",
+      "type": "library",
+      "name": "aegis-d",
+      "version": "1.2.0",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "purl": "pkg:pypi/aegis-d@1.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aegis-e@1.1.0",
+      "type": "library",
+      "name": "aegis-e",
+      "version": "1.1.0",
+      "purl": "pkg:pypi/aegis-e@1.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "6c580a77-860b-45a0-82f0-51c4c54f1a63",
+      "dependsOn": [
+        "c04a20f8-5abc-45d4-b45e-eacfbaf5ba8c"
+      ]
+    },
+    {
+      "ref": "c04a20f8-5abc-45d4-b45e-eacfbaf5ba8c",
+      "dependsOn": [
+        "pkg:pypi/aegis-a@1.0.0",
+        "pkg:pypi/aegis-b@2.0.0",
+        "pkg:pypi/aegis-c@3.0.0",
+        "pkg:pypi/aegis-d@1.2.0",
+        "pkg:pypi/aegis-e@1.1.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/aegis-a@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aegis-b@2.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aegis-c@3.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aegis-d@1.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aegis-e@1.1.0",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

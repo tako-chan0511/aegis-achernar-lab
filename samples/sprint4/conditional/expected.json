@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "fixture_revision": 1,
+  "fixture_id": "conditional",
+  "level": "探索",
+  "target_test_ids": [
+    "TP-A-02-02-002",
+    "TP-A-06-03-001"
+  ],
+  "issue_id": "ISS-11",
+  "created_at": "2026-12-30T04:51:13.357520+00:00",
+  "basis": "所有者指定モデルと事前の自作拡張から固定。ツール出力に依存しない独立正解。",
+  "execution": {
+    "status": "未実行",
+    "test_verdict": "未検証",
+    "run_id": null,
+    "observed_at": null,
+    "exit_code": null,
+    "actual_result": null
+  },
+  "input": {
+    "scan_path": "input",
+    "format": "poetry.lock 2.0 + pyproject.toml",
+    "files_sha256": {
+      "input/poetry.lock": "fe3ab8194ffaaab9274f9c535bec84ee2e630b164f3154f09674674bc5e0bc60",
+      "input/pyproject.toml": "6d189cd67c2b2f5283639297b3a7f109191380668c87b8ad3e5696d29b3047f6"
+    }
+  },
+  "runtime_profile": {
+    "target_tool_version": "Trivy 0.77.0",
+    "include_dev_deps": false,
+    "virtual_env": null,
+    "environment_scope": "将来のTrivy子プロセス内だけで絶対パスへ解決して指定。現在の環境・VIRTUAL_ENVは変更しない。",
+    "scan_scope": "input/だけを対象とする。oracle・expected・metadata・他ケースをscan rootへ含めない。",
+    "network": "実行時もDB取得・依存導入による補完をしない。今回すべて未実行。"
+  },
+  "domain_oracle": {
+    "libraries": {
+      "aegis-a": {
+        "symbol": "A",
+        "version": "1.0.0",
+        "purl": "pkg:pypi/aegis-a@1.0.0",
+        "license": {
+          "kind": "single",
+          "expression": "MIT"
+        }
+      },
+      "aegis-b": {
+        "symbol": "B",
+        "version": "2.0.0",
+        "purl": "pkg:pypi/aegis-b@2.0.0",
+        "license": {
+          "kind": "single",
+          "expression": "Apache-2.0"
+        }
+      },
+      "aegis-c": {
+        "symbol": "C",
+        "version": "3.0.0",
+        "purl": "pkg:pypi/aegis-c@3.0.0",
+        "license": {
+          "kind": "single",
+          "expression": "BSD-3-Clause"
+        }
+      },
+      "aegis-d": {
+        "symbol": "D",
+        "version": "1.2.0",
+        "purl": "pkg:pypi/aegis-d@1.2.0",
+        "license": {
+          "kind": "compound",
+          "expression": "MIT OR Apache-2.0"
+        }
+      },
+      "aegis-e": {
+        "symbol": "E",
+        "version": "1.1.0",
+        "purl": "pkg:pypi/aegis-e@1.1.0",
+        "license": {
+          "kind": "missing",
+          "expression": null
+        }
+      }
+    },
+    "direct": [
+      "aegis-a",
+      "aegis-b"
+    ],
+    "edges": [
+      [
+        "aegis-a",
+        "aegis-c"
+      ],
+      [
+        "aegis-b",
+        "aegis-c"
+      ],
+      [
+        "aegis-b",
+        "aegis-e"
+      ],
+      [
+        "aegis-c",
+        "aegis-d"
+      ]
+    ],
+    "counts": {
+      "libraries": 5,
+      "library_edges": 4
+    }
+  },
+  "expected_detection": {
+    "mode": "exploratory",
+    "libraries": {
+      "aegis-a": {
+        "symbol": "A",
+        "version": "1.0.0",
+        "purl": "pkg:pypi/aegis-a@1.0.0"
+      },
+      "aegis-b": {
+        "symbol": "B",
+        "version": "2.0.0",
+        "purl": "pkg:pypi/aegis-b@2.0.0"
+      },
+      "aegis-c": {
+        "symbol": "C",
+        "version": "3.0.0",
+        "purl": "pkg:pypi/aegis-c@3.0.0"
+      },
+      "aegis-d": {
+        "symbol": "D",
+        "version": "1.2.0",
+        "purl": "pkg:pypi/aegis-d@1.2.0"
+      },
+      "aegis-e": {
+        "symbol": "E",
+        "version": "1.1.0",
+        "purl": "pkg:pypi/aegis-e@1.1.0"
+      }
+    },
+    "edges": [
+      [
+        "aegis-a",
+        "aegis-c"
+      ],
+      [
+        "aegis-b",
+        "aegis-c"
+      ],
+      [
+        "aegis-b",
+        "aegis-e"
+      ],
+      [
+        "aegis-c",
+        "aegis-d"
+      ]
+    ],
+    "counts": {
+      "libraries": 5,
+      "library_edges": 4
+    },
+    "direct": [
+      "aegis-a",
+      "aegis-b"
+    ],
+    "direct_note": "rootは部品・library間の辺の件数に含めない。",
+    "licenses": {
+      "aegis-a": {
+        "oracle_kind": "single",
+        "oracle_expression": "MIT",
+        "availability": "officially_unsupported",
+        "component_in_detection_scope": true,
+        "expected_expression": null,
+        "source": null
+      },
+      "aegis-b": {
+        "oracle_kind": "single",
+        "oracle_expression": "Apache-2.0",
+        "availability": "officially_unsupported",
+        "component_in_detection_scope": true,
+        "expected_expression": null,
+        "source": null
+      },
+      "aegis-c": {
+        "oracle_kind": "single",
+        "oracle_expression": "BSD-3-Clause",
+        "availability": "officially_unsupported",
+        "component_in_detection_scope": true,
+        "expected_expression": null,
+        "source": null
+      },
+      "aegis-d": {
+        "oracle_kind": "compound",
+        "oracle_expression": "MIT OR Apache-2.0",
+        "availability": "officially_unsupported",
+        "component_in_detection_scope": true,
+        "expected_expression": null,
+        "source": null
+      },
+      "aegis-e": {
+        "oracle_kind": "missing",
+        "oracle_expression": null,
+        "availability": "officially_unsupported",
+        "component_in_detection_scope": true,
+        "expected_expression": null,
+        "source": null
+      }
+    },
+    "expected_exclusions": [],
+    "explained_gaps": {
+      "components_vs_domain": [],
+      "edges_vs_domain": [],
+      "reason": null
+    }
+  },
+  "acceptance": {
+    "scope": "探索・観察用。成功を事前に確定しない。",
+    "component_and_edge_tolerance": null,
+    "license_rule": "availableの既知単一licenseとDのOR式を比較。Dの意味欠落は差異。Eの欠落、公式非対応、入力不足をそれぞれ分け、取得成功へ数えない。",
+    "format_comparison": "同じ入力のCDX 1.7／SPDX 2.3を独立正解へ各々照合。両出力同士の一致だけでは正解としない。SPDX declared/concludedも別記録。",
+    "unsupported_rule": "非対応・入力不足の説明と、モデル全体の網羅性達成を区別する。",
+    "schema_rule": "この資材だけでSchema適合を判定しない。終了コード0だけで合格にしない。"
+  },
+  "reference_ids": [
+    "REF-S4-PY"
+  ],
+  "limitations": [
+    "手書きの読取りfixture。実在パッケージの構成でも依存解決器の出力でもない。",
+    "ツールの実動作、利用可否、複合式保持、公式仕様適合は未検証。"
+  ],
+  "exploration": {
+    "conditional_edge": [
+      "aegis-b",
+      "aegis-e"
+    ],
+    "marker": "sys_platform == 'win32'",
+    "raw_lock_projection": {
+      "libraries": [
+        "aegis-a",
+        "aegis-b",
+        "aegis-c",
+        "aegis-d",
+        "aegis-e"
+      ],
+      "edges": [
+        [
+          "aegis-a",
+          "aegis-c"
+        ],
+        [
+          "aegis-b",
+          "aegis-c"
+        ],
+        [
+          "aegis-b",
+          "aegis-e"
+        ],
+        [
+          "aegis-c",
+          "aegis-d"
+        ]
+      ],
+      "counts": {
+        "libraries": 5,
+        "library_edges": 4
+      }
+    },
+    "target_environment_projections": {
+      "linux": {
+        "sys_platform": "linux",
+        "libraries": [
+          "aegis-a",
+          "aegis-b",
+          "aegis-c",
+          "aegis-d"
+        ],
+        "edges": [
+          [
+            "aegis-a",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-c"
+          ],
+          [
+            "aegis-c",
+            "aegis-d"
+          ]
+        ],
+        "counts": {
+          "libraries": 4,
+          "library_edges": 3
+        }
+      },
+      "win32": {
+        "sys_platform": "win32",
+        "libraries": [
+          "aegis-a",
+          "aegis-b",
+          "aegis-c",
+          "aegis-d",
+          "aegis-e"
+        ],
+        "edges": [
+          [
+            "aegis-a",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-e"
+          ],
+          [
+            "aegis-c",
+            "aegis-d"
+          ]
+        ],
+        "counts": {
+          "libraries": 5,
+          "library_edges": 4
+        }
+      }
+    },
+    "evaluation": "expected_detectionの5部品4辺はraw lockの構造正解。Trivyがmarkerを評価するかは未検証で、linux/win32の意味上の正解とは別に比較する。実行ホストのOSを対象環境と自動同一視しない。",
+    "not_a_gate": "ツールが条件を評価・保持すると決め付けない。条件を無条件化した出力を対象環境の完全性合格にはしない。"
+  }
+}

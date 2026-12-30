@@ -1,0 +1,13 @@
+{
+  "name": "aegis-sprint4-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Own handwritten parser fixture; never install or resolve",
+  "dependencies": {
+    "aegis-a": "1.0.0",
+    "aegis-b": "2.0.0"
+  },
+  "devDependencies": {
+    "aegis-f": "1.0.0"
+  }
+}

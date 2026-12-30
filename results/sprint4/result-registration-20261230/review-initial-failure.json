@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-12-30T06:22:22.945283+00:00",
+  "command": [
+    "python3",
+    "-B",
+    "results/sprint4/result-registration-20261230/review-source.py"
+  ],
+  "exit_code": 1,
+  "error": "AssertionError: ('poetry', 'spdx-json', [])",
+  "cause": "保存照合ツール初版がwrapperから直接部品への関係をDEPENDS_ONだけに限定。SPDXのfile-wrapperはCONTAINSでA/Bを表現していた。",
+  "change": "SPDXのwrapper CONTAINSを別枠の直接集合の照合へ含める。library間依存辺には加算しない。原本・期待値・実機結果は変更しない。",
+  "technical_execution_failure": false
+}

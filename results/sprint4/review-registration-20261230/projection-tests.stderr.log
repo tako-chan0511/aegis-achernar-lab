@@ -1,0 +1,16 @@
+test_absolute_paths_in_json_keys_and_values_are_anonymized (test_projection.WikiProjectionTests.test_absolute_paths_in_json_keys_and_values_are_anonymized) ... ok
+test_brand_replaced_without_removing_analysis (test_projection.WikiProjectionTests.test_brand_replaced_without_removing_analysis) ... ok
+test_machine_identifiers_removed_and_versions_preserved (test_projection.WikiProjectionTests.test_machine_identifiers_removed_and_versions_preserved) ... ok
+test_only_third_party_description_removed (test_projection.WikiProjectionTests.test_only_third_party_description_removed) ... ok
+test_projection_cache_does_not_survive_a_new_projection_session (test_projection.WikiProjectionTests.test_projection_cache_does_not_survive_a_new_projection_session) ... ok
+test_public_excel_and_wiki_use_public_data_digest (test_projection.WikiProjectionTests.test_public_excel_and_wiki_use_public_data_digest) ... ok
+test_public_management_preserves_technical_content_and_rebases_digest (test_projection.WikiProjectionTests.test_public_management_preserves_technical_content_and_rebases_digest) ... ok
+test_spdx_document_namespace_embedded_local_path_is_anonymized (test_projection.WikiProjectionTests.test_spdx_document_namespace_embedded_local_path_is_anonymized) ... ok
+test_sprint3_public_commands_report_and_workbook_do_not_leak_paths (test_projection.WikiProjectionTests.test_sprint3_public_commands_report_and_workbook_do_not_leak_paths) ... ok
+test_sprint4_public_checksums_and_current_result_links_match (test_projection.WikiProjectionTests.test_sprint4_public_checksums_and_current_result_links_match) ... ok
+test_sprint4_public_outputs_and_excel_xml_are_anonymous (test_projection.WikiProjectionTests.test_sprint4_public_outputs_and_excel_xml_are_anonymous) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 6.824s
+
+OK

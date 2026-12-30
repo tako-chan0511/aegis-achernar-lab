@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-30T05:33:58.411052+00:00",
+  "status": "passed",
+  "source_sha256": "f5bafc504aa3e755e6b667923b7f85cde3115b6083c05765a0f68176839e6d52",
+  "cases": 50,
+  "observations": 48,
+  "new_technical_observations": 0,
+  "adopted_revision": "3",
+  "current_target_verdict": "未検証",
+  "old_revision2_passes_preserved": 2,
+  "old_revision1_archives_preserved": true,
+  "old_current_case_fields_archived_without_changes": true,
+  "old_selected_observations_preserved": [
+    "OBS-0043",
+    "OBS-0044"
+  ],
+  "unrelated_48_cases_unchanged": true,
+  "old_observations_unchanged": true,
+  "old_sprint2_sprint3_preparations_unchanged": true,
+  "accepted_criteria_commands_inputs_unchanged": true,
+  "planned_required_runs": 10,
+  "planned_exploratory_runs": 4,
+  "actual_results_registered": 0,
+  "protected_file_count": 424,
+  "fixture_file_count": 31,
+  "existing_git_state_preserved": true,
+  "boundary": "技術検証なし。事前確認成功は所有者報告として受領。Codexは管理機構の整合性確認のみ。"
+}

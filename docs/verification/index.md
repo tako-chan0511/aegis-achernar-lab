@@ -5,7 +5,10 @@
 
 | 資料 | 内容 |
 | --- | --- |
-| [Sprint 3：実機検証結果・DRIVE分析](./sprint3-report.md) | DB運用の正常系3・異常系5、全期待結果と実測・直接証跡・コマンド解説。指摘反映済み・所有者承認待ち・正式完了未判定 |
+| [Sprint 4：第三者レビュー指摘反映](./sprint4-review-update.md) | 改訂3の登録済み状態、Schema実行時証跡の制約、Tips/Backlog、G2と公開用匿名化を整合。所有者承認待ち |
+| [Sprint 4：実機検証結果・DRIVE分析](./sprint4-report.md) | 必須10/10合格・探索4/4完了。全14保存Schemaエラー0。条件式未保持・OS別完全性未確認。指摘反映済み・所有者承認待ち |
+| [Sprint 4：実行計画・期待値改訂の登録・整合性検査](./sprint4-plan-registration.md) | 計画・承認・改訂3採用・結果反映の登録履歴。旧期待値・過去判定・履歴を保持 |
+| [Sprint 3：実機検証結果・DRIVE分析](./sprint3-report.md) | DB運用の正常系3・異常系5、全期待結果と実測・直接証跡・コマンド解説。所有者承認済み・正式Done（限定達成） |
 | [Sprint 2：実機検証結果・DRIVE分析](./sprint2-report.md) | 同一入力のCycloneDX/SPDX、依存グラフ、license取得、Schema対照と未達・利用条件 |
 | [Sprint 1：TrivyによるSBOM生成・スキャン](./sprint1-trivy.md) | コマンド、JSON構造、検出結果、再実行、閉域網の課題 |
 | [Sprint 1：完了報告](./sprint1-report.md) | 完了条件と成果・残課題 |

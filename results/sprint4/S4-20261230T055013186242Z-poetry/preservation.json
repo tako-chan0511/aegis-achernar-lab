@@ -1,0 +1,6 @@
+{
+  "fixture_unchanged": true,
+  "fixture_check_stdout": "{\n  \"status\": \"静的確認成功\",\n  \"case_count\": 7,\n  \"cases\": [\n    {\n      \"case\": \"poetry\",\n      \"libraries\": 5,\n      \"library_edges\": 4,\n      \"input_files\": 2\n    },\n    {\n      \"case\": \"npm-prod\",\n      \"libraries\": 5,\n      \"library_edges\": 4,\n      \"input_files\": 2\n    },\n    {\n      \"case\": \"npm-dev\",\n      \"libraries\": 6,\n      \"library_edges\": 4,\n      \"input_files\": 2\n    },\n    {\n      \"case\": \"requirements-direct\",\n      \"libraries\": 2,\n      \"library_edges\": 0,\n      \"input_files\": 2\n    },\n    {\n      \"case\": \"requirements-metadata\",\n      \"libraries\": 5,\n      \"library_edges\": 0,\n      \"input_files\": 6\n    },\n    {\n      \"case\": \"cycle\",\n      \"libraries\": 5,\n      \"library_edges\": 5,\n      \"input_files\": 2\n    },\n    {\n      \"case\": \"conditional\",\n      \"libraries\": 5,\n      \"library_edges\": 4,\n      \"input_files\": 2\n    }\n  ],\n  \"freeze_checked\": true,\n  \"trivy_executed\": false\n}\n",
+  "fixture_check_stderr": "",
+  "management_unchanged": true
+}

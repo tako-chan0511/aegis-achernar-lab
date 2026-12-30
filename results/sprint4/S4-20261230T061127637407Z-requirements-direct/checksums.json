@@ -1,0 +1,23 @@
+{
+  "execution.json": "f0415e1e405f97d55d6ca35ca86109d0a70ce1a18f1415feb2aeec24713907d7",
+  "freeze.json": "85a15e012c1d0957d89c3f8fdb8142824c9a619868b830a20bb32aef40593da0",
+  "plan-snapshot.json": "9c02f87807271d4eaa672aaf20a064536d72adab20e05db670de2e1408e0168e",
+  "preservation.json": "8243835a2624d0d2c98230753b24a3175dfc0b6b632997e08540b376a4e811f6",
+  "requirements-direct/cdx.stderr.log": "49c432f088eac064160ca2565d2d27b24235be64fb17fa2bbd869d8b67642317",
+  "requirements-direct/cdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "requirements-direct/expected.json": "3834f78f3b19a7b012a2b66bfc9bad1a94212468ceab23acd1f47951f8ba3fa6",
+  "requirements-direct/requirements-direct.cdx.json": "57b7ecdafc7e0c6efa4b10cccf3080033fd985c31ba55e4a763425aefe00157d",
+  "requirements-direct/requirements-direct.spdx.json": "3758297eb7dc337dff66f07fac6102095d44a37a99f5bd3a1ded3b866b069d75",
+  "requirements-direct/spdx.stderr.log": "49c432f088eac064160ca2565d2d27b24235be64fb17fa2bbd869d8b67642317",
+  "requirements-direct/spdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "requirements-metadata/cdx.stderr.log": "f6b5b3e8bb44ad70d9f78d6dc99b7c64e76e9db055939db4ec009227e4b72ba3",
+  "requirements-metadata/cdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "requirements-metadata/expected.json": "383c8f8c7075d2cd5ceee75acb099ae8a015caf3c179b2b2832cd5f5be9167d5",
+  "requirements-metadata/requirements-metadata.cdx.json": "7820a1e238d8543ab9cc5d4710a8e2561e789ba5da9efb1ad0863f786a92dcc8",
+  "requirements-metadata/requirements-metadata.spdx.json": "03d0006262f1bf46112d5294d2bac2129f9178da2d1eaf64e8b3e898354ec031",
+  "requirements-metadata/spdx.stderr.log": "f6b5b3e8bb44ad70d9f78d6dc99b7c64e76e9db055939db4ec009227e4b72ba3",
+  "requirements-metadata/spdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runner.py": "22020ed1904a19a47ef0be42407bebd7c5b0bd897da9cdbdb4745db2dc48b839",
+  "schema-validation.json": "2ff0fdd33657e6f013f77444b545e5414565abe59e93ac67b5f6f252d23eb810",
+  "trivy-version.txt": "64b2398a1191f37ec4021ba799444e1b7a31e0451f6ec7a2f4adb130b5934b00"
+}

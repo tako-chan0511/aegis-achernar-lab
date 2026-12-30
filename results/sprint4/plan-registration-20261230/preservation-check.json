@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-30T05:11:13.650935+00:00",
+  "status": "passed",
+  "checks": [
+    "50ケースの期待値・判定・選択履歴を保持。対象2 IDの候補Sprintだけ追加。",
+    "全実機履歴・旧ID/旧原本・既存Sprint準備計画・計画A〜D・完了条件を保持。",
+    "必須10／探索4の未実行テンプレート・形式・入力・flag・expected SHA-256を照合。",
+    "固定fixture/freeze・旧results・Git内部・公開用管理資材・依存定義をSHA-256で保全確認。",
+    "公式2原本の提供元バイト一致・Git blob・番号付き本文抜粋・SHA-256を照合。",
+    "既存Git状態行を保持。Git add/commit/pushなし。"
+  ],
+  "immutable_files_checked": 388,
+  "fixture_files_checked": 31,
+  "existing_case_count": 50,
+  "existing_observation_count": 48,
+  "planned_required_runs": 10,
+  "planned_exploratory_runs": 4,
+  "actual_trivy_runs": 0,
+  "source_sha256": "0fe6fec494a1ac4a98515d4bff22db0aa0a84ea62723af0eb526947a1362aa18",
+  "schema_and_reference_scope": "全7ケース14実行の計画基準はエラー0。必須10／探索4を分離し全件未実行。"
+}

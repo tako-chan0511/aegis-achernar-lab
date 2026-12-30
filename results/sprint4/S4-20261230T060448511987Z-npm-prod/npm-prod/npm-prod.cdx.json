@@ -1,0 +1,205 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:ffcf93dc-aa0b-467f-b017-fbfd06f22d0e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T06:04:48+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.77.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "1460eea7-0cb8-4105-a1f4-2baa71f28d01",
+      "type": "application",
+      "name": "samples/sprint4/npm-prod/input",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "8da50cc3-b878-4ad3-a4a9-a6dd8cbc77fe",
+      "type": "application",
+      "name": "package-lock.json",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/aegis-a@1.0.0",
+      "type": "library",
+      "name": "aegis-a",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "purl": "pkg:npm/aegis-a@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "aegis-a@1.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/aegis-b@2.0.0",
+      "type": "library",
+      "name": "aegis-b",
+      "version": "2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:npm/aegis-b@2.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "aegis-b@2.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/aegis-c@3.0.0",
+      "type": "library",
+      "name": "aegis-c",
+      "version": "3.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "purl": "pkg:npm/aegis-c@3.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "aegis-c@3.0.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/aegis-d@1.2.0",
+      "type": "library",
+      "name": "aegis-d",
+      "version": "1.2.0",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/aegis-d@1.2.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "aegis-d@1.2.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/aegis-e@1.1.0",
+      "type": "library",
+      "name": "aegis-e",
+      "version": "1.1.0",
+      "purl": "pkg:npm/aegis-e@1.1.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "aegis-e@1.1.0"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "1460eea7-0cb8-4105-a1f4-2baa71f28d01",
+      "dependsOn": [
+        "8da50cc3-b878-4ad3-a4a9-a6dd8cbc77fe"
+      ]
+    },
+    {
+      "ref": "8da50cc3-b878-4ad3-a4a9-a6dd8cbc77fe",
+      "dependsOn": [
+        "pkg:npm/aegis-a@1.0.0",
+        "pkg:npm/aegis-b@2.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/aegis-a@1.0.0",
+      "dependsOn": [
+        "pkg:npm/aegis-c@3.0.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/aegis-b@2.0.0",
+      "dependsOn": [
+        "pkg:npm/aegis-c@3.0.0",
+        "pkg:npm/aegis-e@1.1.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/aegis-c@3.0.0",
+      "dependsOn": [
+        "pkg:npm/aegis-d@1.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/aegis-d@1.2.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/aegis-e@1.1.0",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

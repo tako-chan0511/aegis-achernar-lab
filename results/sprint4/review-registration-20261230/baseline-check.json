@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "scripts/manage_poc.py",
+    "--check"
+  ],
+  "started_at": "2026-12-30T08:24:01.110918+00:00",
+  "completed_at": "2026-12-30T08:24:01.385699+00:00",
+  "exit_code": 0,
+  "stdout": "Checked: 50 cases, 50 observations, 19 Wiki/Excel outputs\n",
+  "stderr": ""
+}

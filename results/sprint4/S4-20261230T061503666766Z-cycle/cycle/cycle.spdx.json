@@ -1,0 +1,268 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "samples/sprint4/cycle/input",
+  "documentNamespace": "http://trivy.dev/filesystem/samples/sprint4/cycle/input-9d867fb1-f842-4cd7-8859-c19a60a036a5",
+  "creationInfo": {
+    "creators": [
+      "Organization: aquasecurity",
+      "Tool: trivy-0.77.0"
+    ],
+    "created": "2026-12-30T06:15:03Z"
+  },
+  "packages": [
+    {
+      "name": "poetry.lock",
+      "SPDXID": "SPDXRef-Application-2a715429fbdbac2b",
+      "downloadLocation": "NONE",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "primaryPackagePurpose": "APPLICATION",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-30T06:15:03Z",
+          "annotationType": "OTHER",
+          "comment": "Class: lang-pkgs"
+        },
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-30T06:15:03Z",
+          "annotationType": "OTHER",
+          "comment": "Type: poetry"
+        }
+      ]
+    },
+    {
+      "name": "aegis-a",
+      "SPDXID": "SPDXRef-Package-ebc87d6a9e065462",
+      "versionInfo": "1.0.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NONE",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: poetry.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/aegis-a@1.0.0"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-30T06:15:03Z",
+          "annotationType": "OTHER",
+          "comment": "PkgID: aegis-a@1.0.0"
+        },
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-30T06:15:03Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: poetry"
+        }
+      ]
+    },
+    {
+      "name": "aegis-b",
+      "SPDXID": "SPDXRef-Package-2b6b92097483140f",
+      "versionInfo": "2.0.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NONE",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: poetry.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/aegis-b@2.0.0"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-30T06:15:03Z",
+          "annotationType": "OTHER",
+          "comment": "PkgID: aegis-b@2.0.0"
+        },
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-30T06:15:03Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: poetry"
+        }
+      ]
+    },
+    {
+      "name": "aegis-c",
+      "SPDXID": "SPDXRef-Package-bdef5d2ac957250",
+      "versionInfo": "3.0.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NONE",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: poetry.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/aegis-c@3.0.0"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-30T06:15:03Z",
+          "annotationType": "OTHER",
+          "comment": "PkgID: aegis-c@3.0.0"
+        },
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-30T06:15:03Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: poetry"
+        }
+      ]
+    },
+    {
+      "name": "aegis-d",
+      "SPDXID": "SPDXRef-Package-917f092d55e54fa8",
+      "versionInfo": "1.2.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NONE",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: poetry.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/aegis-d@1.2.0"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-30T06:15:03Z",
+          "annotationType": "OTHER",
+          "comment": "PkgID: aegis-d@1.2.0"
+        },
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-30T06:15:03Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: poetry"
+        }
+      ]
+    },
+    {
+      "name": "aegis-e",
+      "SPDXID": "SPDXRef-Package-8bcd2950491b2084",
+      "versionInfo": "1.1.0",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NONE",
+      "filesAnalyzed": false,
+      "sourceInfo": "package found in: poetry.lock",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:pypi/aegis-e@1.1.0"
+        }
+      ],
+      "primaryPackagePurpose": "LIBRARY",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-30T06:15:03Z",
+          "annotationType": "OTHER",
+          "comment": "PkgID: aegis-e@1.1.0"
+        },
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-30T06:15:03Z",
+          "annotationType": "OTHER",
+          "comment": "PkgType: poetry"
+        }
+      ]
+    },
+    {
+      "name": "samples/sprint4/cycle/input",
+      "SPDXID": "SPDXRef-Filesystem-a9f38ffe282fb587",
+      "downloadLocation": "NONE",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "primaryPackagePurpose": "SOURCE",
+      "annotations": [
+        {
+          "annotator": "Tool: trivy-0.77.0",
+          "annotationDate": "2026-12-30T06:15:03Z",
+          "annotationType": "OTHER",
+          "comment": "SchemaVersion: 2"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-Application-2a715429fbdbac2b",
+      "relatedSpdxElement": "SPDXRef-Package-2b6b92097483140f",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Application-2a715429fbdbac2b",
+      "relatedSpdxElement": "SPDXRef-Package-ebc87d6a9e065462",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relatedSpdxElement": "SPDXRef-Filesystem-a9f38ffe282fb587",
+      "relationshipType": "DESCRIBES"
+    },
+    {
+      "spdxElementId": "SPDXRef-Filesystem-a9f38ffe282fb587",
+      "relatedSpdxElement": "SPDXRef-Application-2a715429fbdbac2b",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-2b6b92097483140f",
+      "relatedSpdxElement": "SPDXRef-Package-8bcd2950491b2084",
+      "relationshipType": "DEPENDS_ON"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-2b6b92097483140f",
+      "relatedSpdxElement": "SPDXRef-Package-bdef5d2ac957250",
+      "relationshipType": "DEPENDS_ON"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-917f092d55e54fa8",
+      "relatedSpdxElement": "SPDXRef-Package-ebc87d6a9e065462",
+      "relationshipType": "DEPENDS_ON"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-bdef5d2ac957250",
+      "relatedSpdxElement": "SPDXRef-Package-917f092d55e54fa8",
+      "relationshipType": "DEPENDS_ON"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ebc87d6a9e065462",
+      "relatedSpdxElement": "SPDXRef-Package-bdef5d2ac957250",
+      "relationshipType": "DEPENDS_ON"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:9ab593ea-326e-4bc0-9f57-9f65d759165d",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-30T06:11:27+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.77.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "d4944c42-6956-450b-8456-c8d165129eb7",
+      "type": "application",
+      "name": "samples/sprint4/requirements-direct/input",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "2cf26d6b-0e7a-4991-9765-5353cb32acf9",
+      "type": "application",
+      "name": "requirements.txt",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aegis-a@1.0.0",
+      "type": "library",
+      "name": "aegis-a",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/aegis-a@1.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/aegis-b@2.0.0",
+      "type": "library",
+      "name": "aegis-b",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/aegis-b@2.0.0",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "2cf26d6b-0e7a-4991-9765-5353cb32acf9",
+      "dependsOn": [
+        "pkg:pypi/aegis-a@1.0.0",
+        "pkg:pypi/aegis-b@2.0.0"
+      ]
+    },
+    {
+      "ref": "d4944c42-6956-450b-8456-c8d165129eb7",
+      "dependsOn": [
+        "2cf26d6b-0e7a-4991-9765-5353cb32acf9"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/aegis-a@1.0.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/aegis-b@2.0.0",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

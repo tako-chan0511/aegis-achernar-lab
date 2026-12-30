@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-12-30T08:30:34.933979+00:00",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    ".publication",
+    "-p",
+    "test_projection.py",
+    "-v"
+  ],
+  "exit_code": 1,
+  "tests": 11,
+  "error": "KeyError: 'expected_snapshot'",
+  "cause": "投影テスト追加時に旧移行観察にも新規実行用expected_snapshotが必須であると誤って仮定。",
+  "change": "任意フィールドの存在も保持して比較するようテストを修正。正本・観察履歴・投影の技術結果は変更しない。",
+  "technical_rerun": false
+}

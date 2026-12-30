@@ -1,0 +1,16 @@
+[
+  {
+    "file": "poetry.cdx.json",
+    "schema": "cyclonedx-1.7.schema.json",
+    "declaration_matched": true,
+    "errors": [],
+    "structural_passed": true
+  },
+  {
+    "file": "poetry.spdx.json",
+    "schema": "spdx-2.3.schema.json",
+    "declaration_matched": true,
+    "errors": [],
+    "structural_passed": true
+  }
+]

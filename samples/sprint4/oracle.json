@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "fixture_revision": 1,
+  "created_at": "2026-12-30T04:51:13.357520+00:00",
+  "target_test_ids": [
+    "TP-A-02-02-002",
+    "TP-A-06-03-001"
+  ],
+  "issue_id": "ISS-11",
+  "basis": "所有者指定の自作モデル。入力パーサー・Trivy出力・既存SBOMから正解を生成していない。A〜Eの版・辺・licenseを独立に固定。",
+  "model": {
+    "libraries": {
+      "aegis-a": {
+        "symbol": "A",
+        "version": "1.0.0",
+        "purl": "pkg:pypi/aegis-a@1.0.0",
+        "license": {
+          "kind": "single",
+          "expression": "MIT"
+        }
+      },
+      "aegis-b": {
+        "symbol": "B",
+        "version": "2.0.0",
+        "purl": "pkg:pypi/aegis-b@2.0.0",
+        "license": {
+          "kind": "single",
+          "expression": "Apache-2.0"
+        }
+      },
+      "aegis-c": {
+        "symbol": "C",
+        "version": "3.0.0",
+        "purl": "pkg:pypi/aegis-c@3.0.0",
+        "license": {
+          "kind": "single",
+          "expression": "BSD-3-Clause"
+        }
+      },
+      "aegis-d": {
+        "symbol": "D",
+        "version": "1.2.0",
+        "purl": "pkg:pypi/aegis-d@1.2.0",
+        "license": {
+          "kind": "compound",
+          "expression": "MIT OR Apache-2.0"
+        }
+      },
+      "aegis-e": {
+        "symbol": "E",
+        "version": "1.1.0",
+        "purl": "pkg:pypi/aegis-e@1.1.0",
+        "license": {
+          "kind": "missing",
+          "expression": null
+        }
+      }
+    },
+    "direct": [
+      "aegis-a",
+      "aegis-b"
+    ],
+    "edges": [
+      [
+        "aegis-a",
+        "aegis-c"
+      ],
+      [
+        "aegis-b",
+        "aegis-c"
+      ],
+      [
+        "aegis-b",
+        "aegis-e"
+      ],
+      [
+        "aegis-c",
+        "aegis-d"
+      ]
+    ],
+    "counts": {
+      "libraries": 5,
+      "library_edges": 4
+    }
+  },
+  "npm_identity": "同じname/versionを用い、purlのtypeだけnpmへ置き換える。",
+  "extensions": {
+    "F": {
+      "name": "aegis-f",
+      "version": "1.0.0",
+      "license_expression": "MIT",
+      "reason": "Fの版・licenseは指定がないため、自作対照として1.0.0/MITへ固定。ルートのdevDependencyだけで、library間の辺は追加しない。"
+    },
+    "cycle": {
+      "added_edges": [
+        [
+          "aegis-d",
+          "aegis-a"
+        ]
+      ],
+      "cycle": [
+        "aegis-a",
+        "aegis-c",
+        "aegis-d",
+        "aegis-a"
+      ]
+    },
+    "conditional": {
+      "edge": [
+        "aegis-b",
+        "aegis-e"
+      ],
+      "marker": "sys_platform == 'win32'",
+      "target_profiles": [
+        "linux",
+        "win32"
+      ]
+    }
+  },
+  "normalization": {
+    "identity": "libraryのname/version/purlを完全一致で比較。予期しないlibraryも残して差分へ数える。",
+    "edges": "CDX dependsOn、SPDX DEPENDS_ONと逆向きDEPENDENCY_OFを同方向へ正規化。library間だけを数え、root/fileの辺・CONTAINS・DESCRIBESは別記録。",
+    "direct": "モデルの直接依存はA・B。requirementsの全pinやrootラッパーの関係を直接依存の独立正解へ読み替えない。",
+    "licenses": "CDX license.id/表現expression、SPDX licenseDeclared/licenseConcludedを別々に保存・比較。空欄/NONE/NOASSERTIONは取得成功ではない。",
+    "compound": "DはMIT OR Apache-2.0という単一の選択式。ORをANDや単一MIT/Apacheへ置換しない。順序・括弧・空白以外の変更は差異。単純なID配列だけではOR保持を証明できない。",
+    "missing": "Eは正解自体にlicense記載なし。入力方式の公式非対応や既知licenseの入力不足とは別区分。",
+    "tolerance": "必須ケースの対象部品・辺は欠落0／余分0。既知licenseは式の意味保持を要求し、複合式の分解・欠落を成功へ緩和しない。公式非対応・入力不足は理由付きで別報告し、網羅性達成には数えない。",
+    "references": "未解決参照はエラー。形式固有ID・UUID・時刻・namespaceは理由付きで除外し、生値を保持する。",
+    "scope": "独立正解は自作入力の読取り評価用。依存解決器・任意入力・利用権・Schema適合の検証結果ではない。"
+  }
+}

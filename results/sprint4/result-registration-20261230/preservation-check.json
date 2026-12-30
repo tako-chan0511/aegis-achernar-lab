@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-30T07:43:26.204919+00:00",
+  "status": "passed",
+  "source_sha256": "8d076306ca2f3a8c5f313ea60ca208cf754df7c7c0a1aed467b2fb60f07a34f0",
+  "existing_observations_preserved": 48,
+  "appended_observation_ids": [
+    "OBS-0049",
+    "OBS-0050"
+  ],
+  "current_observation_count": 50,
+  "existing_cases": 50,
+  "unrelated_cases_unchanged": 48,
+  "expectation_revision3_and_body_unchanged": true,
+  "old_expectation_archives_unchanged": true,
+  "acceptance_conditions_unchanged": true,
+  "old_sprint2_sprint3_preparations_unchanged": true,
+  "protected_files_checked": 520,
+  "fixture_files_checked": 31,
+  "saved_execution_artifacts_checked": 80,
+  "trivy_rerun": false,
+  "schema_rerun": false,
+  "status_preserved_as": "第三者レビュー待ち",
+  "done_or_publication_decision": false
+}

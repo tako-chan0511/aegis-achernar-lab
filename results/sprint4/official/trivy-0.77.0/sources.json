@@ -1,0 +1,104 @@
+{
+  "saved_at": "2026-12-30T05:09:21.372831+00:00",
+  "purpose": "Sprint 4の計画用公式証跡。固定済みsamples/sprint4とは別領域。",
+  "files": [
+    {
+      "file": "python.md",
+      "repository_path": "docs/guide/coverage/language/python.md",
+      "source_url": "https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/coverage/language/python.md",
+      "provided_path": "${TMP_ROOT}/sprint4-official/python.md",
+      "target_version": "Trivy 0.77.0",
+      "commit": "4443afacf0ed5869ea54462418ba06d9aaecdc0d",
+      "sha256": "2dc1127da48c028c614509b9d5f86ea242e7d77c2bbacd575fa606959c68b968",
+      "git_blob_sha1": "d75e0ee65ee8c512e42311fd4638a63dcd278497",
+      "saved_tree_blob_sha1": "d75e0ee65ee8c512e42311fd4638a63dcd278497",
+      "matches_saved_official_tree": true,
+      "bytes": 7637,
+      "line_count": 171,
+      "checked_at": "2026-12-30T05:09:21.372831+00:00",
+      "classification": "公式資料で確認（提供本文を読取り、保存済み公式Git treeと照合）",
+      "sections": [
+        {
+          "heading": "Package manager scanner support",
+          "start_line": 7,
+          "end_line": 13,
+          "numbered_excerpt": "7: | Package manager | SBOM | Vulnerability | License |\n8: |-----------------|:----:|:-------------:|:-------:|\n9: | pip             |  ✓   |       ✓       |    ✓    |\n10: | Pipenv          |  ✓   |       ✓       |    -    |\n11: | Poetry          |  ✓   |       ✓       |    -    |\n12: | uv              |  ✓   |       ✓       |    -    |\n13: | pylock          |  ✓   |       ✓       |    -    |"
+        },
+        {
+          "heading": "Transitive dependencies and dependency graph support",
+          "start_line": 26,
+          "end_line": 33,
+          "numbered_excerpt": "26: \n27: | Package manager | File             | Transitive dependencies | Dev dependencies | [Dependency graph][dependency-graph] | Position | [Detection Priority][detection-priority] |\n28: |-----------------|------------------|:-----------------------:|:----------------:|:------------------------------------:|:--------:|:----------------------------------------:|\n29: | pip             | requirements.txt |            -            |     Include      |                  -                   |    ✓     |                    ✓                     |\n30: | Pipenv          | Pipfile.lock     |            ✓            |     Include      |                  -                   |    ✓     |                Not needed                |\n31: | Poetry          | poetry.lock      |            ✓            |     [Exclude](#poetry)      |                  ✓                   |    -     |                Not needed                |\n32: | uv              | uv.lock          |            ✓            |     [Exclude](#uv)      |                  ✓                   |    -     |                Not needed                |\n33: | pylock          | pylock.toml[^2]  |            ✓            |     [Exclude](#pylock)      |                  ✓                   |    -     |                Not needed                |"
+        },
+        {
+          "heading": "pip / Dependency detection",
+          "start_line": 85,
+          "end_line": 89,
+          "numbered_excerpt": "85: `requirements.txt` files usually contain only the direct dependencies and not contain the transitive dependencies.\n86: Therefore, Trivy scans only for the direct dependencies with `requirements.txt`.\n87: \n88: To detect transitive dependencies as well, you need to generate `requirements.txt` that contains them.\n89: Like described above, you can do it with `pip freeze` or `pip-compile`."
+        },
+        {
+          "heading": "pip / License detection",
+          "start_line": 112,
+          "end_line": 121,
+          "numbered_excerpt": "112: #### License detection\n113: \n114: `requirements.txt` files don't contain information about licenses.\n115: Therefore, Trivy checks `METADATA` files from `lib/site-packages` directory. \n116: \n117: Trivy uses 3 ways to detect `site-packages` directory:\n118: \n119: - Checks `VIRTUAL_ENV` environment variable.\n120: - Detects path to `python`[^1] binary and checks `../lib/pythonX.Y/site-packages` directory.\n121: - Detects path to `python`[^1] binary and checks `../../lib/site-packages` directory."
+        },
+        {
+          "heading": "Poetry",
+          "start_line": 130,
+          "end_line": 136,
+          "numbered_excerpt": "130: ### Poetry\n131: Trivy uses `poetry.lock` to identify dependencies and find vulnerabilities.\n132: To build the correct dependency graph, `pyproject.toml` also needs to be present next to `poetry.lock`.\n133: \n134: License detection is not supported for `Poetry`.\n135: \n136: By default, Trivy doesn't report development dependencies. Use the `--include-dev-deps` flag to include them."
+        }
+      ]
+    },
+    {
+      "file": "nodejs.md",
+      "repository_path": "docs/guide/coverage/language/nodejs.md",
+      "source_url": "https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/coverage/language/nodejs.md",
+      "provided_path": "${TMP_ROOT}/sprint4-official/nodejs.md",
+      "target_version": "Trivy 0.77.0",
+      "commit": "4443afacf0ed5869ea54462418ba06d9aaecdc0d",
+      "sha256": "717fd0a27480617de04a8033a0b989c43c1107dd1c54ed1cb835765a30caa70a",
+      "git_blob_sha1": "e9e4593d2e26ea3080d216ac37915e52decaf4fc",
+      "saved_tree_blob_sha1": "e9e4593d2e26ea3080d216ac37915e52decaf4fc",
+      "matches_saved_official_tree": true,
+      "bytes": 6471,
+      "line_count": 112,
+      "checked_at": "2026-12-30T05:09:21.372831+00:00",
+      "classification": "公式資料で確認（提供本文を読取り、保存済み公式Git treeと照合）",
+      "sections": [
+        {
+          "heading": "Scanner support",
+          "start_line": 6,
+          "end_line": 12,
+          "numbered_excerpt": "6: \n7: | Artifact | SBOM | Vulnerability | License |\n8: |----------|:----:|:-------------:|:-------:|\n9: | npm      |  ✓   |       ✓       |    ✓    |\n10: | Yarn     |  ✓   |       ✓       |    ✓    |\n11: | pnpm     |  ✓   |       ✓       |    ✓    |\n12: | Bun      |  ✓   |       ✓       |    ✓    |"
+        },
+        {
+          "heading": "Dependency graph and development dependencies",
+          "start_line": 15,
+          "end_line": 21,
+          "numbered_excerpt": "15: \n16: | Package manager | File              | Transitive dependencies |         Dev dependencies          | [Dependency graph][dependency-graph] | Position |\n17: |:---------------:|-------------------|:-----------------------:|:---------------------------------:|:------------------------------------:|:--------:|\n18: |       npm       | package-lock.json |            ✓            |         [Excluded](#npm)          |                  ✓                   |    ✓     |\n19: |      Yarn       | yarn.lock         |            ✓            |         [Excluded](#yarn)         |                  ✓                   |    ✓     |\n20: |      pnpm       | pnpm-lock.yaml    |            ✓            | [Excluded](#lock-file-v9-version) |                  ✓                   |    -     |\n21: |       Bun       | bun.lock          |            ✓            |         [Excluded](#bun)          |                  ✓                   |    ✓     |"
+        },
+        {
+          "heading": "npm / Licenses and --include-dev-deps",
+          "start_line": 38,
+          "end_line": 46,
+          "numbered_excerpt": "38: ### npm\n39: Trivy parses `package-lock.json`.\n40: \n41: By default, Trivy doesn't report development dependencies. Use the `--include-dev-deps` flag to include them.\n42: \n43: #### Licenses\n44: Trivy retrieves dependency license information from the lock file (starting with v2).\n45: If license information is missing, Trivy analyzes the `node_modules` directory located next to the `package-lock.json` file to detect licenses.\n46: If the `license` field in `package.json` references an external file (e.g. `SEE LICENSE IN LICENSE` or `LicenseRef-LICENSE`), Trivy reads that file to classify the license."
+        }
+      ]
+    }
+  ],
+  "version_mapping": {
+    "tag": "v0.77.0",
+    "commit": "4443afacf0ed5869ea54462418ba06d9aaecdc0d",
+    "tag_record": "tag.json",
+    "tag_record_sha256": "aba799f008a32b744b095894290b41b0463f239bb47f60b82871de805c7ccd41",
+    "tree_selection": "tree-selection.json",
+    "tree_selection_sha256": "053f678def75cda1efcbcb86252592bed964c11c5ad5cec23e47503e64c85872"
+  },
+  "provenance": "${TMP_ROOT}/sprint4-officialの提供済み本文をそのまま保存。Sprint 2に保存された公式tag/treeの記録とGit blob一致を確認。ネットワークでの再取得・電子署名検証は実施していない。",
+  "limitations": [
+    "複合license式保持、循環・条件markerの実動作は公式資料だけでは確定しない。",
+    "依存導入やMETADATA補完、Trivy実行は行っていない。",
+    "公式md原本は相対リンク・独自構文をそのまま保持し、Wiki記事として変換しない。Wikiからは本JSONの該当行抜粋・ハッシュを参照する。"
+  ]
+}

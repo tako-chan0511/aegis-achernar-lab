@@ -1,0 +1,34 @@
+[
+  {
+    "case": "npm-prod",
+    "file": "npm-prod/npm-prod.cdx.json",
+    "schema": "cyclonedx-1.7.schema.json",
+    "declaration_matched": true,
+    "errors": [],
+    "structural_passed": true
+  },
+  {
+    "case": "npm-prod",
+    "file": "npm-prod/npm-prod.spdx.json",
+    "schema": "spdx-2.3.schema.json",
+    "declaration_matched": true,
+    "errors": [],
+    "structural_passed": true
+  },
+  {
+    "case": "npm-dev",
+    "file": "npm-dev/npm-dev.cdx.json",
+    "schema": "cyclonedx-1.7.schema.json",
+    "declaration_matched": true,
+    "errors": [],
+    "structural_passed": true
+  },
+  {
+    "case": "npm-dev",
+    "file": "npm-dev/npm-dev.spdx.json",
+    "schema": "spdx-2.3.schema.json",
+    "declaration_matched": true,
+    "errors": [],
+    "structural_passed": true
+  }
+]

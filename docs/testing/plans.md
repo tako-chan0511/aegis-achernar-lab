@@ -2,7 +2,7 @@
 
 > 過去判定は履歴です。現在の機能評価は[総合評価](./index.md)・各計画ページを参照してください。DB初回取得の現在の判定は合格です。再試験を含め同一目的の1項目として集計します。
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `f25a2be52e760c025b669ee1b5dd961fc2ab1d4872b9a4d52c6df4923e67bb3a`。Sprint 2 Doneを維持。Sprint 3は同一WSL2専用キャッシュでの限定合格・第三者レビュー指摘反映済み・所有者承認済み（限定達成）。Sprint 3正式Done・公開承認済み。次Sprintには未着手。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `f3cc8303172507a7b4bb829cbd9237488c98f72c385649027bd71951ac8cecab`。Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。。生成処理はPoCを実行しません。
 
 ## TP-A：SBOM・サプライチェーン管理
 
@@ -16,8 +16,8 @@
 | 完了条件 | v0.1必須条件G1〜G4の対応項目に証跡・差異・利用制約・未達理由をそろえ、所有者が達成判断。VEX/AIBOMは探索項目で別判断。 |
 | 位置付け | v0.1中心 |
 | 主管と境界 | DB搬入はA、物理遮断条件・証跡規約はD。LLM品質・エージェント制御はB/Cに委譲。 |
-| 9評価軸 | 機能性：台帳・形式・DB照合を正解と確認<br>精度：欠落・FP/FNを独立正解で比較。未検証<br>性能：入力規模・DB固定の反復時間。閾値未定<br>リソース：CPU・ピークメモリ未測定。GPUは対象外<br>セキュリティ：採点元・影響根拠・優先度。認可はD主管<br>閉域網適合性：同一WSL2専用キャッシュのDB搬入・更新・復元と拒否層を限定確認。別端末・完全閉域は未検証。物理遮断はDを参照。<br>拡張性：形式相互運用はA、API方式はCを参照<br>運用性：DB切替・監査証跡・保守条件。費用比較はD<br>再現性：Sprint 1の旧5フィールド同一DB比較と、Sprint 3の実行時コード・固定SBOM／DB・比較規則・ハッシュによるA→B→Aを区別して記録。 |
-| 状態 | Sprint 2・3の限定実測結果を反映済み。Sprint 3は第三者レビュー指摘反映済み・所有者承認済み（限定達成）。計画全域の評価は未完了。Sprint 3は限定達成として正式Done。 |
+| 9評価軸 | 機能性：台帳・形式・DB照合を正解と確認<br>精度：固定入力・独立正解の範囲で部品/辺の欠落・余分0、版/purl・取得対象license/OR式保持を確認。任意入力・規模の一般的精度、FP/FN、OS別完全性は未検証。<br>性能：入力規模・DB固定の反復時間。閾値未定<br>リソース：CPU・ピークメモリ未測定。GPUは対象外<br>セキュリティ：採点元・影響根拠・優先度。認可はD主管<br>閉域網適合性：同一WSL2専用キャッシュのDB搬入・更新・復元と拒否層を限定確認。別端末・完全閉域は未検証。物理遮断はDを参照。<br>拡張性：形式相互運用はA、API方式はCを参照<br>運用性：DB切替・監査証跡・保守条件。費用比較はD<br>再現性：Sprint 1の旧5フィールド同一DB比較と、Sprint 3の実行時コード・固定SBOM／DB・比較規則・ハッシュによるA→B→Aを区別して記録。 Sprint 4は14生成物・実行記録・固定入力の対応を確認したが、Schema検証の実行時プロファイル一式の保存には制約がある。ISS-07/16へ継続。 |
+| 状態 | Sprint 2/3の正式Doneを維持。Sprint 4は所有者承認済み・正式Done、ISS-11限定解決。固定条件・残課題を保持。計画全域とG2正式達成は別判断。 |
 
 ## TP-B：ローカルLLM・SLM
 
@@ -565,4 +565,241 @@ DB自動更新は禁止。Trivyを呼ぶ4ケースは固定SBOMと既存照合�
 | REF-T077-AIR | [公式資料](https://trivy.dev/docs/v0.77/guide/advanced/air-gap/) | Trivy v0.77公式参照先／実機0.77.0。本文未再確認。／2026-12-29（参照先登録のみ。今回の再取得・本文調査なし） | 閉域向けDB資材・更新抑止の参照先。実測の根拠は保存CLIヘルプとSprint 3証跡。 | 文書URL参照。本文ハッシュの固定対象は別記 |
 
 保存済み正常系3・異常系5の限定合格と第三者レビュー6項目の反映に基づき、所有者がSprint 3正式Done・G4限定達成・ISS-03限定解決を承認。期待値改訂1・原本証跡・過去履歴は不変。未検証事項はISS-04・05・06・09・11・12へProduct Backlogとして引継ぐ。追加調査・実機再検証・次Sprint着手は行わない。
+
+## Sprint 4：検証計画と実行状況 {#sprint-4-preparation}
+
+| 項目 | 計画案 |
+| --- | --- |
+| テーマ | ISS-11：入力多様性に対する部品・依存辺・ライセンスの完全性 |
+| 計画作成日 | 2026-12-30 |
+| 状態 | Done（所有者承認済み・限定達成） |
+| Sprint Goal | 固定した必須5ケースで部品・辺・版・purl・licenseの保持／欠落と入力方式の制約をCDX/SPDXへ各々照合し、探索2ケースの循環・条件付き依存の観察結果を必須合否と分離して説明できる状態にする。 |
+| 対象ID | TP-A-02-02-002、TP-A-06-03-001 |
+| 補助証拠（重複集計しない） |  |
+| 対象版 | Trivy 0.77.0 / commit 4443afacf0ed5869ea54462418ba06d9aaecdc0d（保存済み版情報。今回CLI起動なし）、CycloneDX 1.7、SPDX 2.3、Draft-07、Python 3.12.3・jsonschema 4.10.3とSprint 2の既存専用Schema環境を計画対象とする。Schemaはsamples/sprint2/schemasの固定閉包を再利用し、版変更・取得・導入を行わない。 |
+| 範囲 | 必須5ケース×CDX/SPDX=10実行、探索2ケース×CDX/SPDX=4実行、合計14実行を保存証跡で確認（必須10/10合格・探索4/4完了）。対象IDは2件、入力ケースは7件で別集計。CDXはCycloneDX 1.7、SPDXはSPDX JSON 2.3をネイティブ生成し、相互変換は行わない。探索2ケースは必須合否・必須合格率から除外し、結果を省略せず個別に記録する。循環は両形式5部品5辺一致。条件markerは両形式で未保持、OS別完全性は未確認。 |
+| 期待値の扱い | 所有者承認済みの改訂3本文・受入条件は変更せず、保存済み実機結果を対象2 IDへ新規観察として追記した。改訂1/2の期待値・限定合格・全過去履歴は保持。必須10回の限定合格と探索4回の完了・条件表現の制約を分離する。正式Doneや一般的完全性の達成へ拡張しない。 |
+
+### Sprint Goalの評価（個別合否と別）
+
+| 項目 | 内容 |
+| --- | --- |
+| status | 達成 |
+| reason | 必須10/10合格、探索4/4実行完了（必須合否と別集計）。全14生成物の保存Schemaエラー0・参照不整合0。循環は両形式5部品5辺一致。条件付き依存は両形式5部品4辺だがsys_platform式が保持されず、OS別完全性は未確認。 固定条件の技術的結果を反映した段階で、第三者レビュー指摘反映済み・所有者承認待ち。 所有者が固定範囲の達成と正式Doneを承認。 |
+| owner_decision | Sprint 4正式Done・ISS-11限定解決・既存限定条件/残課題を保持した公開を所有者が明示承認。 |
+
+[実機検証の事実・差異分析・利用条件・実行証跡](../verification/sprint4-report.md)
+
+### 現在のWSL2環境
+
+| 確認項目 | 事実・制約 |
+| --- | --- |
+| 確認日 | 2026-12-30T06:24:40.713008+00:00 |
+| 確認範囲 | 保存済み4実行群・14生成物・各チェックサムと改訂3/固定入力の対応を照合。必須10/10合格、探索4/4実行完了（必須合否と別集計）。全14生成物の保存Schemaエラー0・参照不整合0。循環は両形式5部品5辺一致。条件付き依存は両形式5部品4辺だがsys_platform式が保持されず、OS別完全性は未確認。 今回は保存記録と生成物の整合性検査のみ。 |
+| 環境 | 既存研究環境。OS・Trivyの再計測は今回行わず、Sprint 2保存環境記録を参照する。 |
+| 既存ツール | 保存されたtrivy-version.txtは各群とも0.77.0。保存Schema記録は全14件エラー0。今回の版取得・Schema再実行・依存導入はない。 |
+| 制約 | 今回CodexはTrivy実行・依存導入・DB取得・公開を行わない。METADATAは自作情報のみ。物理遮断、任意規模、一般的依存解決精度・法的利用権は評価しない。 |
+| 実施可否 | 固定必須10回は限定合格、探索4回は別枠で完了。第三者レビュー指摘反映済み・所有者承認待ち。OS別依存管理・一般的完全性は未確認。 |
+| 必要な承認 | 期待値改訂3・14実行は既承認で結果登録済み。今回の第三者レビュー反映は依頼済み。正式Done・G2判断・限定解決確定・公開は所有者承認待ち。追加調査・再検証・次Sprint着手は行わない。 |
+
+### 入力と独立正解の設計
+
+| 入力ID | 入力 | 作成・利用方法 | 正解と制約 | 準備状況 |
+| --- | --- | --- | --- | --- |
+| I-S4-POETRY | 必須：Poetryの5部品4辺 | samples/sprint4/poetry/inputだけを対象とする。 既存fixture・freezeを変更しない。 | samples/sprint4/poetry/expected.json：5部品／4辺。domain_oracleとexpected_detectionを分離。root/fileは部品・library間辺の件数から分離。 | fixture_revision=1、expected.json SHA-256=6a542b07b6342f9979d1b89f8b495c71b22a96977b1e94b9c9d09c1f8b207491。全入力SHA-256はケース別expected.jsonとsamples/sprint4/freeze.jsonに保持。CDX/SPDXの2実行を保存証跡で確認。両方とも固定必須条件に合格。 |
+| I-S4-NPM-PROD | 必須：npm開発依存Fを除外 | samples/sprint4/npm-prod/inputだけを対象とする。 npmの2ケースは入力バイト列同一。--include-dev-depsはnpm-devだけに指定。Fは1.0.0／MIT、root開発依存のみ。 既存fixture・freezeを変更しない。 | samples/sprint4/npm-prod/expected.json：5部品／4辺。domain_oracleとexpected_detectionを分離。root/fileは部品・library間辺の件数から分離。 | fixture_revision=1、expected.json SHA-256=663c37ec9efaf455d01df5edf1707338bb12e146e7700465db739e62e0e13d5a。全入力SHA-256はケース別expected.jsonとsamples/sprint4/freeze.jsonに保持。CDX/SPDXの2実行を保存証跡で確認。両方とも固定必須条件に合格。 |
+| I-S4-NPM-DEV | 必須：npm開発依存Fを追加 | samples/sprint4/npm-dev/inputだけを対象とする。 npmの2ケースは入力バイト列同一。--include-dev-depsはnpm-devだけに指定。Fは1.0.0／MIT、root開発依存のみ。 既存fixture・freezeを変更しない。 | samples/sprint4/npm-dev/expected.json：6部品／4辺。domain_oracleとexpected_detectionを分離。root/fileは部品・library間辺の件数から分離。 | fixture_revision=1、expected.json SHA-256=7a568d05457ffa2d569c5b7f289b0ab834edd76c9682e4f0245a6089c44e955e。全入力SHA-256はケース別expected.jsonとsamples/sprint4/freeze.jsonに保持。CDX/SPDXの2実行を保存証跡で確認。両方とも固定必須条件に合格。 |
+| I-S4-REQUIREMENTS-DIRECT | 必須：requirements直接依存A・Bのみ | samples/sprint4/requirements-direct/inputだけを対象とする。 VIRTUAL_ENVは子プロセス内だけsamples/sprint4/requirements-direct/metadata-emptyへ指定。 既存fixture・freezeを変更しない。 | samples/sprint4/requirements-direct/expected.json：2部品／0辺。domain_oracleとexpected_detectionを分離。root/fileは部品・library間辺の件数から分離。 | fixture_revision=1、expected.json SHA-256=3834f78f3b19a7b012a2b66bfc9bad1a94212468ceab23acd1f47951f8ba3fa6。全入力SHA-256はケース別expected.jsonとsamples/sprint4/freeze.jsonに保持。CDX/SPDXの2実行を保存証跡で確認。両方とも固定必須条件に合格。 |
+| I-S4-REQUIREMENTS-METADATA | 必須：requirements全5部品＋隔離METADATA | samples/sprint4/requirements-metadata/inputだけを対象とする。 VIRTUAL_ENVは子プロセス内だけsamples/sprint4/requirements-metadata/metadataへ指定。 既存fixture・freezeを変更しない。 | samples/sprint4/requirements-metadata/expected.json：5部品／0辺。domain_oracleとexpected_detectionを分離。root/fileは部品・library間辺の件数から分離。 | fixture_revision=1、expected.json SHA-256=383c8f8c7075d2cd5ceee75acb099ae8a015caf3c179b2b2832cd5f5be9167d5。全入力SHA-256はケース別expected.jsonとsamples/sprint4/freeze.jsonに保持。CDX/SPDXの2実行を保存証跡で確認。両方とも固定必須条件に合格。 |
+| I-S4-CYCLE | 探索：循環依存D→Aを追加 | samples/sprint4/cycle/inputだけを対象とする。 既存fixture・freezeを変更しない。 | samples/sprint4/cycle/expected.json：5部品／5辺。domain_oracleとexpected_detectionを分離。root/fileは部品・library間辺の件数から分離。 | fixture_revision=1、expected.json SHA-256=aaf7712ce7291084d6bf10b86e5a2af773902806e143d8bd14adb4282dd8a75d。全入力SHA-256はケース別expected.jsonとsamples/sprint4/freeze.jsonに保持。CDX/SPDXの2実行を保存証跡で確認。探索として完了し必須合否へ加算しない。 |
+| I-S4-CONDITIONAL | 探索：B→Eの条件付き依存 | samples/sprint4/conditional/inputだけを対象とする。 既存fixture・freezeを変更しない。 | samples/sprint4/conditional/expected.json：5部品／4辺はraw lock。linuxの意味上4部品3辺／win32は5部品4辺を別表で照合し、Trivyのmarker評価は未検証。。domain_oracleとexpected_detectionを分離。root/fileは部品・library間辺の件数から分離。 | fixture_revision=1、expected.json SHA-256=c5ff987bf2ad850e2d8328baa3b5e8642fade7a9de2d16441cead9099afeb843。全入力SHA-256はケース別expected.jsonとsamples/sprint4/freeze.jsonに保持。CDX/SPDXの2実行を保存証跡で確認。探索として完了し必須合否へ加算しない。 |
+
+### 必須5ケース：部品・依存辺・版・purlの完全性（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-02-02-002 |
+| 公式資料ID | REF-S4-T077-PY、REF-S4-T077-NPM |
+| 必要ツール | 既存Trivy 0.77.0。固定入力と独立正解。Poetry/npm/pipの実行・依存導入は不要。 |
+| 入力ID | I-S4-POETRY、I-S4-NPM-PROD、I-S4-NPM-DEV、I-S4-REQUIREMENTS-DIRECT、I-S4-REQUIREMENTS-METADATA |
+| 実機手順 | 実行前にsamples/sprint4/verify.pyとfreeze SHA-256を確認し、input/だけをscan rootとする。出力先・キャッシュは新規専用領域を用い、原本を上書きしない。、必須5ケースを両形式で生成し、全libraryのname/version/purlとlibrary間の辺を各expected_detectionへ照合。予期しない部品・重複・未解決参照も残す。、domain_oracleとの差分を別集計し、requirementsの入力不足・グラフ非対応を検出漏れや網羅性達成と混同しない。root・file・CONTAINS・DESCRIBESの根拠を別記する。 |
+| 受入条件（現行改訂へ適用） | 必須10実行で対象部品・library間の辺の欠落0／余分0、name・版・purl一致。Poetry=5部品4辺、npm-prod=5部品4辺（F除外）、npm-dev=6部品4辺（F追加）、requirements-direct=2部品0辺、requirements-metadata=5部品0辺。、直接依存はPoetry/npmでA・B、npm-devではA・B・F。requirementsの全pinやroot辺から直接／推移を推定しない。、requirements-directのC/D/Eと4辺、全5pinの4辺はモデルに対する説明すべき未取得情報として記録し、input不足・公式非対応と実装欠落を分離する。 |
+| 開始条件 | 所有者が新期待値採用と必須10／探索4の計14実行を承認し、事前確認全件成功を報告済み。対象2 IDは改訂3を採用。実機検証は研究オーナーとChatGPTが担当し、今回Codexは起動しない。 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 確認済み（固定必須条件） |
+| result | 必須10件の部品/辺の欠落・余分0、版/purl一致。Poetry5/4、npm-prod5/4、npm-dev6/4、requirements-direct2/0、全5pin＋METADATA5/0。root/file関係は別記録。 |
+
+### 必須5ケース：licenseの複合OR式・欠落・公式非対応の区別（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-02-02-002 |
+| 公式資料ID | REF-S4-T077-PY、REF-S4-T077-NPM、REF-CDX17-LICENSES、REF-SPDX23-PKG |
+| 必要ツール | 既存licenseスキャナーと固定自作METADATAのみ。--license-full、外部license補完、依存導入は計画に含めない。 |
+| 入力ID | I-S4-POETRY、I-S4-NPM-PROD、I-S4-NPM-DEV、I-S4-REQUIREMENTS-DIRECT、I-S4-REQUIREMENTS-METADATA |
+| 実機手順 | domain_oracleのlicenseとexpected_detection.licensesのavailabilityを別軸で照合し、抽出元・生値・正規化値・警告を保存。、CDXのlicense.id/expression、SPDXのlicenseDeclared/licenseConcludedを別々に保存し、Dの選択式の意味が両形式に保持されるか確認。、Eの元情報欠落、Poetryのlicense公式非対応、requirements-directの一致METADATAなしを別々に記録。隔離METADATAを子プロセスのVIRTUAL_ENVにだけ指定し、外部環境混入を禁止。 |
+| 受入条件（現行改訂へ適用） | 取得対象のA=MIT、B=Apache-2.0、C=BSD-3-Clause、D=MIT OR Apache-2.0が独立正解と一致。npm-devのF=MITも一致。、DのORをAND・単独licenseへ変更しない。単純なID配列への分解や空欄はOR保持の成功とせず、意味保持を証明できなければ未達として差異を記録。、Eの欠落はCDXの空状態／SPDXのNOASSERTION等を取得成功に数えない。Poetryの公式非対応・requirementsの入力不足も取得成功に数えず、理由を分離。空欄・NONE・NOASSERTIONの生値は保持。 |
+| 開始条件 | 所有者が新期待値採用と必須10／探索4の計14実行を承認し、事前確認全件成功を報告済み。対象2 IDは改訂3を採用。実機検証は研究オーナーとChatGPTが担当し、今回Codexは起動しない。 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 確認済み（固定入力・取得対応範囲） |
+| result | npmとrequirements＋隔離METADATAでDのMIT OR Apache-2.0をCDX expression／SPDX declared・concludedへ保持。Eの欠落、Poetry公式非対応、requirements直接のみの入力不足を区別。 |
+
+### 必須5＋探索2ケース：正式Schema・参照整合・CDX/SPDXの独立比較（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-06-03-001 |
+| 公式資料ID | REF-T077-SBOM、REF-CDX17-FIXED、REF-CDX17-DEFS、REF-CDX17-JSF、REF-CDX17-LICENSES、REF-SPDX23-FIXED、REF-JSONSCHEMA410 |
+| 必要ツール | Sprint 2の既存専用Schema環境と正式Schema閉包・正負対照。Draft7Validator/FormatChecker、ローカル参照のみ。追加導入しない。 |
+| 入力ID | I-S4-POETRY、I-S4-NPM-PROD、I-S4-NPM-DEV、I-S4-REQUIREMENTS-DIRECT、I-S4-REQUIREMENTS-METADATA、I-S4-CYCLE、I-S4-CONDITIONAL |
+| 実機手順 | 既存環境の版・閉包ハッシュ・date-time/uri/iri-reference/date/idn-emailの必須format登録と正常／異常対照を開始条件として確認。不足時は停止し、未検証とする。、全14生成物へ各形式の版・SPDX dataLicense=CC0-1.0、正式SchemaとID参照整合を適用。必須10／探索4を分けて記録。、必須10生成物は各々expected.jsonへ照合し、両形式間で識別・辺・licenseの保持／欠落を比較。CLI終了コードと期待達成、Schemaと網羅性は別判定。 |
+| 受入条件（現行改訂へ適用） | 必須10生成物で正式Schemaエラー0、未解決参照・重複ID等の参照不整合0。CDX=1.7／SPDX=SPDX-2.3、SPDX dataLicense=CC0-1.0。必要なformatとローカル参照を実際に検査し、JSON解析だけを適合としない。、必須部品・辺の欠落／余分0、版・purl一致、取得対象licenseのOR意味保持を、各形式から独立正解へ照合。両出力同士の一致だけを合格根拠にしない。、探索4生成物にも同じSchema・参照整合基準（エラー0）を観測するが、探索での未達・失敗は必須合否へ加算せず別記する。 |
+| 開始条件 | 所有者が新期待値採用と必須10／探索4の計14実行を承認し、事前確認全件成功を報告済み。対象2 IDは改訂3を採用。実機検証は研究オーナーとChatGPTが担当し、今回Codexは起動しない。 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 保存記録で確認（実行時証跡に制約） |
+| result | 保存Schemaエラー0・参照不整合0、CDX1.7/SPDX2.3。必須10件を独立正解へ個別照合。今回Schema再検証なし。 実行時validator/format/参照閉包・補助コード版の一式保存は不足し、全面的な厳密適合の保証とはしない。SPDX専用異常系対照も未検証。 |
+
+### 探索：循環依存の停止・部品重複・辺保持（P2）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-02-02-002 |
+| 公式資料ID | REF-S4-T077-PY、REF-S4-T077-NPM |
+| 必要ツール | 固定Poetry fixtureと既存Trivy。5分のタイムアウト・新規出力先。 |
+| 入力ID | I-S4-CYCLE |
+| 実機手順 | D→A追加でA→C→D→Aとなるlockを両形式で観察し、停止・エラー・重複・生の関係を記録。、正式Schema・参照整合と5部品5辺を比較し、未生成時も終了コード・stderrと未生成理由を保存。 |
+| 受入条件（現行改訂へ適用） | 探索2実行を必須10実行の合否・合格率から分離。期待構造は重複なし5部品5辺。無限展開・タイムアウト・未達も探索結果として保存。、Schemaエラー0・参照不整合0を探索の比較基準とし、期待挙動を公式保証・検証済み仕様と記載しない。 |
+| 開始条件 | 所有者が新期待値採用と必須10／探索4の計14実行を承認し、事前確認全件成功を報告済み。対象2 IDは改訂3を採用。実機検証は研究オーナーとChatGPTが担当し、今回Codexは起動しない。 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 探索完了・固定循環構造一致 |
+| result | 両形式5部品5辺、A→C→D→Aの循環辺保持。CLI0、重複/無限展開なし。必須合否とは別集計。 |
+
+### 探索：条件付き依存と対象環境別の意味（P2）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-02-02-002 |
+| 公式資料ID | REF-S4-T077-PY、REF-S4-T077-NPM |
+| 必要ツール | 固定Poetry fixtureのB→E marker。実行ホスト変更・OS導入はしない。 |
+| 入力ID | I-S4-CONDITIONAL |
+| 実機手順 | 同一lockを両形式で観察し、raw lockの5部品4辺と条件式保持を記録。、sys_platform=linuxで4部品3辺、win32で5部品4辺という独立した意味上の正解へ別々に照合。Trivyが対象環境を評価するか・条件を表現するかは未検証として結果を保存。 |
+| 受入条件（現行改訂へ適用） | 探索2実行を必須10実行の合否から分離し、raw lockと環境別の正解を混同しない。実行ホストを対象環境と自動同一視しない。、条件を落とした無条件グラフを、linux/win32の両方に対する完全性合格とはしない。Schemaエラー0・参照不整合0も探索内で記録する。 |
+| 開始条件 | 所有者が新期待値採用と必須10／探索4の計14実行を承認し、事前確認全件成功を報告済み。対象2 IDは改訂3を採用。実機検証は研究オーナーとChatGPTが担当し、今回Codexは起動しない。 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 探索完了・OS別完全性未確認 |
+| result | 両形式5部品4辺はraw lockと一致するがsys_platform条件式未保持。linux/win32別の依存完全性は未確認。必須合否とは別集計。 |
+
+### コマンドテンプレート（各実行の引数・終了コードは証跡を参照）
+
+```text
+trivy --config '' --cache-dir "$RUN_CACHE" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output "$RUN_DIR/poetry.cdx.json" "samples/sprint4/poetry/input"
+```
+
+```text
+trivy --config '' --cache-dir "$RUN_CACHE" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output "$RUN_DIR/poetry.spdx.json" "samples/sprint4/poetry/input"
+```
+
+```text
+trivy --config '' --cache-dir "$RUN_CACHE" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output "$RUN_DIR/npm-prod.cdx.json" "samples/sprint4/npm-prod/input"
+```
+
+```text
+trivy --config '' --cache-dir "$RUN_CACHE" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output "$RUN_DIR/npm-prod.spdx.json" "samples/sprint4/npm-prod/input"
+```
+
+```text
+trivy --config '' --cache-dir "$RUN_CACHE" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --include-dev-deps --format cyclonedx --output "$RUN_DIR/npm-dev.cdx.json" "samples/sprint4/npm-dev/input"
+```
+
+```text
+trivy --config '' --cache-dir "$RUN_CACHE" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --include-dev-deps --format spdx-json --output "$RUN_DIR/npm-dev.spdx.json" "samples/sprint4/npm-dev/input"
+```
+
+```text
+VIRTUAL_ENV="$PWD/samples/sprint4/requirements-direct/metadata-empty" trivy --config '' --cache-dir "$RUN_CACHE" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output "$RUN_DIR/requirements-direct.cdx.json" "samples/sprint4/requirements-direct/input"
+```
+
+```text
+VIRTUAL_ENV="$PWD/samples/sprint4/requirements-direct/metadata-empty" trivy --config '' --cache-dir "$RUN_CACHE" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output "$RUN_DIR/requirements-direct.spdx.json" "samples/sprint4/requirements-direct/input"
+```
+
+```text
+VIRTUAL_ENV="$PWD/samples/sprint4/requirements-metadata/metadata" trivy --config '' --cache-dir "$RUN_CACHE" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output "$RUN_DIR/requirements-metadata.cdx.json" "samples/sprint4/requirements-metadata/input"
+```
+
+```text
+VIRTUAL_ENV="$PWD/samples/sprint4/requirements-metadata/metadata" trivy --config '' --cache-dir "$RUN_CACHE" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output "$RUN_DIR/requirements-metadata.spdx.json" "samples/sprint4/requirements-metadata/input"
+```
+
+```text
+trivy --config '' --cache-dir "$RUN_CACHE" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output "$RUN_DIR/cycle.cdx.json" "samples/sprint4/cycle/input"
+```
+
+```text
+trivy --config '' --cache-dir "$RUN_CACHE" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output "$RUN_DIR/cycle.spdx.json" "samples/sprint4/cycle/input"
+```
+
+```text
+trivy --config '' --cache-dir "$RUN_CACHE" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output "$RUN_DIR/conditional.cdx.json" "samples/sprint4/conditional/input"
+```
+
+```text
+trivy --config '' --cache-dir "$RUN_CACHE" --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output "$RUN_DIR/conditional.spdx.json" "samples/sprint4/conditional/input"
+```
+
+### 開始条件とSprint完了条件
+
+| 区分 | 条件 |
+| --- | --- |
+| 実行開始 | 所有者が新期待値採用と必須10／探索4の計14実行を承認し、事前確認全件成功を報告済み。対象2 IDは改訂3を採用。実機検証は研究オーナーとChatGPTが担当し、今回Codexは起動しない。、改訂2の期待値・限定合格・選択履歴・利用条件を保持した上で、改訂3本文・適用条件を実機結果登録前に採用済み。新改訂の合格は過去履歴から継承しない。、固定fixture/freeze・公式本文・正式Schema閉包・厳密format環境等の事前確認は全件成功との所有者報告。Codexは今回その技術確認を再実行せず、登録内容・固定ファイル・生成物の整合だけを検査する。、新規RUN_DIR/RUN_CACHEを研究オーナーとChatGPTが実行時に用意。子プロセスだけにVIRTUAL_ENVを設定。DB取得・更新・外部参照取得は抑止し、物理遮断の成功とは扱わない。 |
+| 実機検証後の完了条件 | 必須10実行のCLI・正式Schema・参照整合・独立正解差分・OR保持・欠落／非対応の判定を保存し、受入条件の未達を隠さない。、探索4実行の停止・条件評価・未生成・制約を必須と別集計。ケース7件・実行14件・テストID2件・履歴回数を重複集計しない。、将来の各実行について実行ID・開始終了日時・argv・終了コード・ツール版・入力/コード/Schema/出力SHA-256・環境上書き・生JSON/警告/比較差分をresultsの新規領域へ保存。再試行・失敗を上書きしない。、適用期待値改訂と独立正解を根拠に現行評価更新を判断。Wiki・既存3シートExcel・HTMLを正本から生成し突合。Sprint完了・公開は所有者の別判断。 |
+
+### DRIVEと9評価軸
+
+| 力 | 適用 |
+| --- | --- |
+| D | 承認済みの固定必須5＋探索2ケース・期待値改訂3・計14実行を維持。探索を必須合否へ加算しない。 |
+| I | 今回、保存JSON・argv・日時・SHA-256・独立正解の照合と正本からWiki/既存3シートExcelへの生成を実施。対象CLIは起動しない。 |
+| V | 必須10/10合格、探索4/4実行完了（必須合否と別集計）。全14生成物の保存Schemaエラー0・参照不整合0。循環は両形式5部品5辺一致。条件付き依存は両形式5部品4辺だがsys_platform式が保持されず、OS別完全性は未確認。 生JSON・実行記録・Schema記録をJSONポインター・ハッシュへ結び付けた。 |
+| E | 入力不足・公式非対応・元情報欠落・OR式保持・条件式未保持を区別。条件式欠落の内部原因は未調査で、出力構造一致をOS別完全性と解釈しない。 |
+| R | 第三者レビューで限定解決候補・利用条件と残課題を確認する段階。今回、再実行・改善実装・追加調査・正式Done・公開には進まない。 |
+
+| 評価軸 | 対象・対象外の理由と見直し条件 |
+| --- | --- |
+| 機能性 | 対象2 ID・改訂3の固定必須10回は限定合格。探索4回は別評価で完了。 |
+| 精度 | 固定正解に対し部品/辺の欠落・余分0、版/purl一致、取得対象のOR式保持を確認。一般的完全性・OS別条件付き依存は未確認。 |
+| 性能 | 対象外：性能ベンチマークを含めない。5分timeoutは停止条件で性能合格基準ではない。入力規模・SLAの選定時に見直す。 |
+| リソース | 対象外：CPU/メモリ/GPU測定を含めない。負荷要件が定まった場合に別計画で見直す。 |
+| セキュリティ | 自作入力のみ、依存の導入・実行なし。完全性はSHA-256で確認し、真正性・法的利用権の認定は対象外。 |
+| 閉域網適合性 | offline/更新抑止を条件にするが物理遮断・通信観測は対象外。ISS-04/G5の達成へ流用せず、別途承認時に見直す。 |
+| 拡張性 | CDX/SPDXの保持／欠落と探索循環・条件依存を比較。相互変換、API/MCP、他版は対象外。 |
+| 運用性 | 保存済み終了コード・生JSON・警告・ハッシュと必須/探索区分を記録。条件式欠落を制約として明示し、実用範囲を限定。 |
+| 再現性 | 固定fixture/freeze/expected・4実行群のplan-snapshot/実行記録/生成物/チェックサムへ結び付けた。Poetry単独runのrunner本体とSchema補助モジュールの厳密な実行時コード版は保存証跡だけでは完全に追跡できない。 |
+
+### 公式資料・対象版・確認日
+
+| 参照ID | 公式資料 | 対象版・確認日 | 確認した範囲 | 本文SHA-256 |
+| --- | --- | --- | --- | --- |
+| REF-T077-SBOM | [公式資料](https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/supply-chain/sbom.md) | Trivy 0.77.0 / commit 4443afacf0ed5869ea54462418ba06d9aaecdc0d／2026-12-28（公式GitHub版固定本文を確認） | CycloneDX/SPDXの生成形式・CLI指定。文書内の出力例を現版の実機結果と混同しない | 9f729a8f1af3786a0ad79325ec84314803f1bed1b0eb4d57ac99be0c92e3ba28 |
+| REF-CDX17-FIXED | [公式資料](https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/bom-1.7.schema.json) | CycloneDX 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e／2026-12-28（公式Schema本文を確認。SBOM検証は未実施） | 正式JSON Schema、JSON Schema Draft-07。参照閉包・format検査は別途明示 | df472ef4aaf593904c479293723a1a5c191d6672715c93b3c0b5c318f3914221 |
+| REF-SPDX23-FIXED | [公式資料](https://raw.githubusercontent.com/spdx/spdx-spec/aadf3b0b8dbbabdb4d880b0fc714255fea436ff7/schemas/spdx-schema.json) | SPDX 2.3 / commit aadf3b0b8dbbabdb4d880b0fc714255fea436ff7／2026-12-28（公式Schema本文を確認。SBOM検証は未実施） | SPDX 2.3の正式JSON Schema。Schema適合と意味上の完全性を区別 | 239208b7ac287b3cf5d9a9af23f9d69863971102a5e1587a27a398b43490b89b |
+| REF-CDX17-DEFS | [公式資料](https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/cryptography-defs.schema.json) | CycloneDX specification 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e／2026-12-28（公式本文・参照閉包を確認） | CycloneDX 1.7の参照Schema：cryptography-defs.schema.json | 018ea7f78b5208ec647cfd10f669cc9c26aba6aceb79c4da7f9c0ef4c99b60de |
+| REF-CDX17-JSF | [公式資料](https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/jsf-0.82.schema.json) | CycloneDX specification 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e／2026-12-28（公式本文・参照閉包を確認） | CycloneDX 1.7の参照Schema：jsf-0.82.schema.json | 8bae002c25e723db7ee1f26afde680ae1a2b1a8f6b4b4b0fd65dc3becb090aae |
+| REF-CDX17-LICENSES | [公式資料](https://raw.githubusercontent.com/CycloneDX/specification/4b3f59453366e27c8073fd24e98bf21ef8892c8e/schema/spdx.schema.json) | CycloneDX specification 1.7 / commit 4b3f59453366e27c8073fd24e98bf21ef8892c8e／2026-12-28（公式本文・参照閉包を確認） | CycloneDX 1.7の参照Schema：spdx.schema.json | 54a6288292bc6c90b0d3952f5f939f17436fa76704ffe68a46e5b78539c7cc1b |
+| REF-JSONSCHEMA410 | [公式資料](https://python-jsonschema.readthedocs.io/en/v4.10.3/validate/) | jsonschema 4.10.3（現在の導入版）／2026-12-28（版固定公式文書を確認） | Draft7Validator、RefResolver、FormatChecker。未登録formatは厳密検査の成功根拠にしない | 文書URL参照。本文ハッシュの固定対象は別記 |
+| REF-SPDX23-PKG | [公式資料](https://raw.githubusercontent.com/spdx/spdx-spec/aadf3b0b8dbbabdb4d880b0fc714255fea436ff7/chapters/package-information.md) | SPDX v2.3 / commit aadf3b0b8dbbabdb4d880b0fc714255fea436ff7／2026-12-28（公式版固定本文を確認） | SPDX 2.3：パッケージ識別・purl・宣言ライセンスと結論ライセンス | 100080d1bd421b014e49dc2e6bfea7d56bc8d112065f2586b54b7f4b373ebe08 |
+| REF-S4-T077-PY | [公式資料](https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/coverage/language/python.md) | Trivy 0.77.0 / commit 4443afacf0ed5869ea54462418ba06d9aaecdc0d／2026-12-30（提供本文・保存公式treeと照合。今回のネットワーク再取得なし） | L7–13：Poetryのlicense非対応、L26–33：pipのグラフ非対応／Poetry対応、L85–89：requirements列挙範囲、L112–121：METADATA/VIRTUAL_ENV、L130–136：Poetry入力・license非対応。 保存本文：results/sprint4/official/trivy-0.77.0/python.md。提供元バイト列を保持し、該当行抜粋・blob照合・出典は保存参照JSONに記録。 | 2dc1127da48c028c614509b9d5f86ea242e7d77c2bbacd575fa606959c68b968 |
+| REF-S4-T077-NPM | [公式資料](https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/coverage/language/nodejs.md) | Trivy 0.77.0 / commit 4443afacf0ed5869ea54462418ba06d9aaecdc0d／2026-12-30（提供本文・保存公式treeと照合。今回のネットワーク再取得なし） | L6–12：npm license対応、L15–21：推移依存・グラフ対応、L38–46：開発依存既定除外／--include-dev-deps、v2以降lockのlicenseと欠落時の補完条件。 保存本文：results/sprint4/official/trivy-0.77.0/nodejs.md。提供元バイト列を保持し、該当行抜粋・blob照合・出典は保存参照JSONに記録。 | 717fd0a27480617de04a8033a0b989c43c1107dd1c54ed1cb835765a30caa70a |
+
+必須10/10合格、探索4/4実行完了（必須合否と別集計）。全14生成物の保存Schemaエラー0・参照不整合0。循環は両形式5部品5辺一致。条件付き依存は両形式5部品4辺だがsys_platform式が保持されず、OS別完全性は未確認。 対象2 IDは改訂3の必須条件に限定合格。過去期待値・判定・履歴・原本は保持。第三者レビュー指摘反映済み、状態は所有者承認待ち、ISS-11は限定解決候補。[全14件の結果・直接証跡・制約](../verification/sprint4-report.md)。今回Trivy再実行・追加調査・環境変更・公開なし。 対象2 IDの現行実機結果登録フラグはtrue。Tipsと4件のProduct Backlog、Schema実行時証跡の制約、G2との関係を反映。 Sprint 4正式Done・ISS-11限定解決・既存限定条件/残課題を保持した公開を所有者が明示承認。
 

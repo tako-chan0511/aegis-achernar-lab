@@ -604,7 +604,7 @@ def outputs(d,digest):
                 f'状態: **{prep["status"]}**。開発世代: v0.1 Achernar。\n\n## Sprint Goal\n\n'+prep['goal']+'\n\n'+
                 '- [対象ID・受入条件案・手順・証跡保存計画](../testing/plans.md#'+anchor+')\n'+
                 '- [計画Aの現在判定・証跡](../testing/plan-a.md)\n'+
-                '- [G4と完了条件](../architecture/research-roadmap.md#achernar-completion)\n'+
+                ('- [G4と完了条件](../architecture/research-roadmap.md#achernar-completion)\n' if number==3 else '- [Achernarの完了条件](../architecture/research-roadmap.md#achernar-completion)\n')+
                 '- [課題・制約・開始条件](../testing/issues.md)\n'+
                 '- [DRIVEと共通管理方式](../guide/test-management.md)\n\n'+prep['preparation_checks']+'\n'+(('\n## 検証結果・第三者レビュー\n\n[全ケースの実測・証跡・初心者向け解説]('+prep['report_link']+')\n\n'+table(['項目','状況'],list(prep.get('goal_assessment',{}).items()))) if prep.get('report_link') else '')).encode()
     page('plans','個別テスト計画一覧',body)

@@ -1,0 +1,50 @@
+{
+  "status": "静的確認成功",
+  "case_count": 7,
+  "cases": [
+    {
+      "case": "poetry",
+      "libraries": 5,
+      "library_edges": 4,
+      "input_files": 2
+    },
+    {
+      "case": "npm-prod",
+      "libraries": 5,
+      "library_edges": 4,
+      "input_files": 2
+    },
+    {
+      "case": "npm-dev",
+      "libraries": 6,
+      "library_edges": 4,
+      "input_files": 2
+    },
+    {
+      "case": "requirements-direct",
+      "libraries": 2,
+      "library_edges": 0,
+      "input_files": 2
+    },
+    {
+      "case": "requirements-metadata",
+      "libraries": 5,
+      "library_edges": 0,
+      "input_files": 6
+    },
+    {
+      "case": "cycle",
+      "libraries": 5,
+      "library_edges": 5,
+      "input_files": 2
+    },
+    {
+      "case": "conditional",
+      "libraries": 5,
+      "library_edges": 4,
+      "input_files": 2
+    }
+  ],
+  "freeze_checked": true,
+  "trivy_executed": false
+}

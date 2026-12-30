@@ -1,0 +1,22 @@
+{
+  "commit": "4443afacf0ed5869ea54462418ba06d9aaecdc0d",
+  "original_tree_sha256": "403a3f6da339fef693af6bdb7485f0eff4ed9f7a02a02b35b8aadd903ee33a91",
+  "entries": [
+    {
+      "path": "docs/guide/coverage/language/nodejs.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9e4593d2e26ea3080d216ac37915e52decaf4fc",
+      "size": 6471,
+      "url": "https://api.github.com/repos/aquasecurity/trivy/git/blobs/e9e4593d2e26ea3080d216ac37915e52decaf4fc"
+    },
+    {
+      "path": "docs/guide/coverage/language/python.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d75e0ee65ee8c512e42311fd4638a63dcd278497",
+      "size": 7637,
+      "url": "https://api.github.com/repos/aquasecurity/trivy/git/blobs/d75e0ee65ee8c512e42311fd4638a63dcd278497"
+    }
+  ]
+}

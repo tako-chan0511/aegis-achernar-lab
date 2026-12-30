@@ -1,0 +1,11 @@
+# Handwritten parser fixture only. Never install or resolve.
+[tool.poetry]
+name = "aegis-sprint4-fixture"
+version = "1.0.0"
+description = "Own synthetic dependency graph"
+authors = []
+
+[tool.poetry.dependencies]
+python = ">=3.12"
+aegis-a = "1.0.0"
+aegis-b = "2.0.0"

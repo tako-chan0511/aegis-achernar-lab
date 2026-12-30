@@ -39,7 +39,10 @@ export default {
   srcDir: '..',
   base: '/aegis-achernar-lab/',
   outDir: '../site',
-  srcExclude: ['.exchange/**', '**/node_modules/**', '**/.*/**', 'results/sprint1/**', 'site/**'],
+  // 公式原本の独自構文・元リポジトリ相対リンクを保持し、該当行はsources.jsonから参照する。
+  srcExclude: ['.exchange/**', '**/node_modules/**', '**/.*/**', 'results/sprint1/**', 'site/**',
+    'results/sprint4/official/trivy-0.77.0/python.md',
+    'results/sprint4/official/trivy-0.77.0/nodejs.md'],
   ignoreDeadLinks: false,
   cleanUrls: false,
   markdown: {

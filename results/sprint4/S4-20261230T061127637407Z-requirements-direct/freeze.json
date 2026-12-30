@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "fixture_revision": 1,
+  "frozen_at": "2026-12-30T04:53:19.897936+00:00",
+  "reason": "所有者依頼の入力と独立正解を実機実行前に固定。今回実行・正本更新・公開の許可はない。",
+  "path_base": "samples/sprint4/",
+  "algorithm": "SHA-256",
+  "files": {
+    "README.md": "11daf77fe11c350f5a88c4b5477ba30c8d71ba39a3df97fb4cc0719c6e10641c",
+    "conditional/expected.json": "c5ff987bf2ad850e2d8328baa3b5e8642fade7a9de2d16441cead9099afeb843",
+    "conditional/input/poetry.lock": "fe3ab8194ffaaab9274f9c535bec84ee2e630b164f3154f09674674bc5e0bc60",
+    "conditional/input/pyproject.toml": "6d189cd67c2b2f5283639297b3a7f109191380668c87b8ad3e5696d29b3047f6",
+    "cycle/expected.json": "aaf7712ce7291084d6bf10b86e5a2af773902806e143d8bd14adb4282dd8a75d",
+    "cycle/input/poetry.lock": "be3d7590350121fdce38401d6d55af17edc6f0769fa5d570e828bc48d0cc7eaa",
+    "cycle/input/pyproject.toml": "6d189cd67c2b2f5283639297b3a7f109191380668c87b8ad3e5696d29b3047f6",
+    "npm-dev/expected.json": "7a568d05457ffa2d569c5b7f289b0ab834edd76c9682e4f0245a6089c44e955e",
+    "npm-dev/input/package-lock.json": "fb4deb81c6b88949a6f5b7bbff41eb2a663bccdce0d6ce3524b59ace54c51a67",
+    "npm-dev/input/package.json": "f7c871b37d692c2825a001e1d7017759222f2e0ce7e2bbff44cd64c6084af953",
+    "npm-prod/expected.json": "663c37ec9efaf455d01df5edf1707338bb12e146e7700465db739e62e0e13d5a",
+    "npm-prod/input/package-lock.json": "fb4deb81c6b88949a6f5b7bbff41eb2a663bccdce0d6ce3524b59ace54c51a67",
+    "npm-prod/input/package.json": "f7c871b37d692c2825a001e1d7017759222f2e0ce7e2bbff44cd64c6084af953",
+    "oracle.json": "9c5febfe1699c8728210283e037fa2f1ca9153b1628c89e76c1b06ff685f14b1",
+    "poetry/expected.json": "6a542b07b6342f9979d1b89f8b495c71b22a96977b1e94b9c9d09c1f8b207491",
+    "poetry/input/poetry.lock": "c434886767f555e9885a78e421f0fbc1943d78fe1611976fdc8aa820f4826c4f",
+    "poetry/input/pyproject.toml": "6d189cd67c2b2f5283639297b3a7f109191380668c87b8ad3e5696d29b3047f6",
+    "references.json": "eb61f3fe801a3d4a93dd14db83cf91b8da94508a89e53c6e2cd0a106f2cbdae5",
+    "requirements-direct/expected.json": "3834f78f3b19a7b012a2b66bfc9bad1a94212468ceab23acd1f47951f8ba3fa6",
+    "requirements-direct/input/requirements.txt": "5f6dacb30b6a36275ea3d4aecae96a5acb29d195c1e45c3426ed0cec19df8bb3",
+    "requirements-direct/metadata-empty/lib/python3.12/site-packages/.keep": "de4a5a246fece6e5f979610c98ee7c79fc81d475f9cd588a0f94f5583db58bb4",
+    "requirements-metadata/expected.json": "383c8f8c7075d2cd5ceee75acb099ae8a015caf3c179b2b2832cd5f5be9167d5",
+    "requirements-metadata/input/requirements.txt": "92067e1f49495665582bf4d85485db166d65a9dfdc0f20283b68043f6e17d464",
+    "requirements-metadata/metadata/lib/python3.12/site-packages/aegis_a-1.0.0.dist-info/METADATA": "89676dc6ebc76f35fbf862bbba840dbed5da8a9afc8aa833ebe920b3e7be31a9",
+    "requirements-metadata/metadata/lib/python3.12/site-packages/aegis_b-2.0.0.dist-info/METADATA": "5eed3ff894beacf27139ee29c429fc431a9d347ede6322c4d9269242d5dd6306",
+    "requirements-metadata/metadata/lib/python3.12/site-packages/aegis_c-3.0.0.dist-info/METADATA": "dded8294a8001d5030fb11ebae471c0403e8b9b31a215e8e9aa912a980dccba7",
+    "requirements-metadata/metadata/lib/python3.12/site-packages/aegis_d-1.2.0.dist-info/METADATA": "a23ff60cc7b0c20f72e5efd94e15868705a3dbe9689b2222615beeea7e1f0837",
+    "requirements-metadata/metadata/lib/python3.12/site-packages/aegis_e-1.1.0.dist-info/METADATA": "5f2ed37ed826994d234c7de83aeeb1f93404f2a0e5e977e09d6faa079e7d3581",
+    "static-check.json": "7eab6b486709567dccf0fc8921fe5d91906f3593916a52104e4fc1b46f9798be",
+    "verify.py": "95f0c04af206f5eae18961e8a1ae86681bf59bdd79d2c8d6b88468bb28130585"
+  },
+  "input_sha256_by_case": {
+    "conditional": {
+      "input/poetry.lock": "fe3ab8194ffaaab9274f9c535bec84ee2e630b164f3154f09674674bc5e0bc60",
+      "input/pyproject.toml": "6d189cd67c2b2f5283639297b3a7f109191380668c87b8ad3e5696d29b3047f6"
+    },
+    "cycle": {
+      "input/poetry.lock": "be3d7590350121fdce38401d6d55af17edc6f0769fa5d570e828bc48d0cc7eaa",
+      "input/pyproject.toml": "6d189cd67c2b2f5283639297b3a7f109191380668c87b8ad3e5696d29b3047f6"
+    },
+    "npm-dev": {
+      "input/package-lock.json": "fb4deb81c6b88949a6f5b7bbff41eb2a663bccdce0d6ce3524b59ace54c51a67",
+      "input/package.json": "f7c871b37d692c2825a001e1d7017759222f2e0ce7e2bbff44cd64c6084af953"
+    },
+    "npm-prod": {
+      "input/package-lock.json": "fb4deb81c6b88949a6f5b7bbff41eb2a663bccdce0d6ce3524b59ace54c51a67",
+      "input/package.json": "f7c871b37d692c2825a001e1d7017759222f2e0ce7e2bbff44cd64c6084af953"
+    },
+    "poetry": {
+      "input/poetry.lock": "c434886767f555e9885a78e421f0fbc1943d78fe1611976fdc8aa820f4826c4f",
+      "input/pyproject.toml": "6d189cd67c2b2f5283639297b3a7f109191380668c87b8ad3e5696d29b3047f6"
+    },
+    "requirements-direct": {
+      "input/requirements.txt": "5f6dacb30b6a36275ea3d4aecae96a5acb29d195c1e45c3426ed0cec19df8bb3",
+      "metadata-empty/lib/python3.12/site-packages/.keep": "de4a5a246fece6e5f979610c98ee7c79fc81d475f9cd588a0f94f5583db58bb4"
+    },
+    "requirements-metadata": {
+      "input/requirements.txt": "92067e1f49495665582bf4d85485db166d65a9dfdc0f20283b68043f6e17d464",
+      "metadata/lib/python3.12/site-packages/aegis_a-1.0.0.dist-info/METADATA": "89676dc6ebc76f35fbf862bbba840dbed5da8a9afc8aa833ebe920b3e7be31a9",
+      "metadata/lib/python3.12/site-packages/aegis_b-2.0.0.dist-info/METADATA": "5eed3ff894beacf27139ee29c429fc431a9d347ede6322c4d9269242d5dd6306",
+      "metadata/lib/python3.12/site-packages/aegis_c-3.0.0.dist-info/METADATA": "dded8294a8001d5030fb11ebae471c0403e8b9b31a215e8e9aa912a980dccba7",
+      "metadata/lib/python3.12/site-packages/aegis_d-1.2.0.dist-info/METADATA": "a23ff60cc7b0c20f72e5efd94e15868705a3dbe9689b2222615beeea7e1f0837",
+      "metadata/lib/python3.12/site-packages/aegis_e-1.1.0.dist-info/METADATA": "5f2ed37ed826994d234c7de83aeeb1f93404f2a0e5e977e09d6faa079e7d3581"
+    }
+  },
+  "excluded": [
+    "freeze.json（自己参照を避けるため）"
+  ]
+}

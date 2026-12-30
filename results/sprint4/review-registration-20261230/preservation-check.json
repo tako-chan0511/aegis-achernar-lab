@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-30T08:33:58.947132+00:00",
+  "status": "passed",
+  "source_sha256": "9b2bdd14496804666efffc4e21f87cdfd4721ea17ee2ec8884b7626e1fb3bc0c",
+  "existing_case_count": 50,
+  "all_existing_observations_preserved": 50,
+  "new_technical_observations": 0,
+  "expectation_revision3_and_body_unchanged": true,
+  "old_case_and_revision_archives_preserved": true,
+  "actual_result_registered_flags": [
+    true,
+    true
+  ],
+  "current_status": "所有者承認待ち",
+  "g2_case_ids_unchanged": true,
+  "new_backlog": [
+    "ISS-13",
+    "ISS-14",
+    "ISS-15",
+    "ISS-16"
+  ],
+  "new_tips": [
+    "TIP-10",
+    "TIP-11",
+    "TIP-12"
+  ],
+  "protected_files_checked": 512,
+  "fixture_files_checked": 31,
+  "saved_execution_artifacts_checked": 80,
+  "allowlist_and_existing_publication_materials_unchanged": true,
+  "publication_or_next_sprint_started": false
+}

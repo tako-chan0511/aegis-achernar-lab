@@ -104,12 +104,12 @@ Trivy 0.77.0でCycloneDX 1.7の生成と、SBOMからの脆弱性23件（HIGH 8�
 2026-12-27に、既存原本を変更せず[Sprint 1のテスト計画・項目・結果を事後整理](docs/verification/sprint1-test-plan.md)した。今回は文書の体系化・計画レビューまでとし、追加実行はしていない。
 今後は[PoC検証標準](docs/guide/poc-verification.md)と[3文書のテンプレート](docs/guide/templates/index.md)を使用する。
 
-Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](docs/verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。実際のSprint 3はG4・ISS-03として正常系3・異常系5を実測済みで、所有者承認により正式Done（G4限定達成・ISS-03限定解決）です。次Sprintには未着手です。
+Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](docs/verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。実際のSprint 3はG4・ISS-03として正常系3・異常系5を実測済みで、所有者承認により正式Done（G4限定達成・ISS-03限定解決）です。Sprint 4は期待値改訂3の必須10/10合格・探索4/4完了を保存証跡から反映し、Done（所有者承認済み・限定達成）です。ISS-11は限定解決候補で、一般的完全性・OS別依存管理は未確認です。
 Achernar全体の[完了条件](docs/architecture/research-roadmap.md#achernar-completion)、今後のPoC・方式比較の[共通評価軸と研究活動の役割分担](docs/architecture/project-identity.md#共通評価軸)を追記した。
 
 ## 実機検証の実施方法
 
-前提: 既存のPython 3.12・Trivy 0.77.0を使う。以下のSprint 1手順はプロジェクトルートで実行し、追加依存は不要です。Sprint 2の厳密Schema用依存は、名称・版・理由を提示して所有者承認後に専用venvへ導入します。
+前提: 既存のPython 3.12・Trivy 0.77.0を使う。以下のSprint 1手順はプロジェクトルートで実行し、追加依存は不要です。Sprint 2の厳密Schema用固定6依存は所有者承認後に専用venvへ導入・検証済みです。新たな依存導入は別途相談します。
 
 ```bash
 # 初回・DB更新時（外部の公式DB配布先への通信が必要）
@@ -204,11 +204,19 @@ npm run docs:preview
 
 2026-12-28の第三者レビュー対応では、評価対象・検証方法別の内訳、参照と限定判定の根拠、G1の必須条件と補助証拠、Excel主要列と判定色、将来の検証候補を同じ管理データから表示するよう改善しました。50項目の期待結果・判定と過去証跡は維持しています。[管理方式](docs/guide/test-management.md#gemini-management-update)と[対応記録](docs/guide/test-management-review.md#gemini-review-implementation)を参照してください。
 
-Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](docs/verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。実際のSprint 3はG4・ISS-03として正常系3・異常系5を実測済みで、所有者承認により正式Done（G4限定達成・ISS-03限定解決）です。次Sprintには未着手です。
+Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](docs/verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。実際のSprint 3はG4・ISS-03として正常系3・異常系5を実測済みで、所有者承認により正式Done（G4限定達成・ISS-03限定解決）です。Sprint 4は期待値改訂3の必須10/10合格・探索4/4完了を保存証跡から反映し、Done（所有者承認済み・限定達成）です。ISS-11は限定解決候補で、一般的完全性・OS別依存管理は未確認です。
 
 Sprint 2は所有者承認によりDoneです。限定条件、Product Backlog、Retrospectiveと当時の次Sprint参考案（現行Sprint 3には未採用）は[検証報告](docs/verification/sprint2-report.md)を参照してください。
 
 Sprint 3はG4・ISS-03の正常系3・異常系5を実測し、[検証報告書](./docs/verification/sprint3-report.md)へ反映しました。同一WSL2専用キャッシュでの限定達成を所有者が承認し、正式Doneです。未検証事項はProduct Backlogへ引継ぎます。
+
+Sprint 4の[全14実行の結果・直接証跡・利用条件](docs/verification/sprint4-report.md)を正本から反映しました。循環依存は両形式5部品5辺一致。条件付き依存は両形式5部品4辺ですがsys_platform式が保持されず、OS別完全性は未確認です。
+
+改訂1/2の期待値・過去判定・全履歴を保持し、対象2 IDへ改訂3の限定合格を追記しました。正式Done・ISS-11解決確定・公開の判断は行っていません。
+
+Sprint 4の[第三者レビュー指摘反映](docs/verification/sprint4-review-update.md)を登録しました。改訂3の結果は登録済み。G2正式達成・Sprint正式Done・ISS-11限定解決の確定は所有者承認待ちです。ISS-13〜16はProduct Backlog・未着手とします。
+
+Sprint 4正式Done・ISS-11限定解決と公開を所有者が承認しました。既存の限定条件・ISS-13〜16を維持し、次Sprintには着手しません。G2正式達成は別判断です。
 
 ## 公開用Wikiについて
 

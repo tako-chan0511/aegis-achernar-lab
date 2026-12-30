@@ -35,7 +35,7 @@ Sprint 1ではSBOM生成と脆弱性検出を実機で確認しました。そ�
 
 ## 次回Sprint
 
-Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](../verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。実際のSprint 3はG4・ISS-03として正常系3・異常系5を実測済みで、所有者承認により正式Done（G4限定達成・ISS-03限定解決）です。次Sprintには未着手です。
+Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](../verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。実際のSprint 3はG4・ISS-03として正常系3・異常系5を実測済みで、所有者承認により正式Done（G4限定達成・ISS-03限定解決）です。Sprint 4は期待値改訂3の必須10/10合格・探索4/4完了を保存証跡から反映し、Done（所有者承認済み・限定達成）です。ISS-11は限定解決候補で、一般的完全性・OS別依存管理は未確認です。
 Sprint 3の限定検証結果と、Achernar全体・完全閉域の完了は区別します。追加実行・次Sprint・公開は未承認です。
 
 ## 技術調査テーマ
@@ -67,3 +67,11 @@ Sprint 3の限定検証結果と、Achernar全体・完全閉域の完了は区�
 Sprint 2は所有者承認によりDoneです。限定条件、Product Backlog、Retrospectiveと当時の次Sprint参考案（現行Sprint 3には未採用）は[検証報告](../verification/sprint2-report.md)を参照してください。
 
 Sprint 3はG4・ISS-03の正常系3・異常系5を実測し、[検証報告書](../verification/sprint3-report.md)へ反映しました。同一WSL2専用キャッシュでの限定達成を所有者が承認し、正式Doneです。未検証事項はProduct Backlogへ引継ぎます。
+
+Sprint 4の[全14実行の結果・直接証跡・利用条件](../verification/sprint4-report.md)を正本から反映しました。循環依存は両形式5部品5辺一致。条件付き依存は両形式5部品4辺ですがsys_platform式が保持されず、OS別完全性は未確認です。
+
+改訂1/2の期待値・過去判定・全履歴を保持し、対象2 IDへ改訂3の限定合格を追記しました。正式Done・ISS-11解決確定・公開の判断は行っていません。
+
+Sprint 4の[第三者レビュー指摘反映](../verification/sprint4-review-update.md)を登録しました。改訂3の結果は登録済み。G2正式達成・Sprint正式Done・ISS-11限定解決の確定は所有者承認待ちです。ISS-13〜16はProduct Backlog・未着手とします。
+
+Sprint 4正式Done・ISS-11限定解決と公開を所有者が承認しました。既存の限定条件・ISS-13〜16を維持し、次Sprintには着手しません。G2正式達成は別判断です。

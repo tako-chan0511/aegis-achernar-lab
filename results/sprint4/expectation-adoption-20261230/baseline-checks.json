@@ -1,0 +1,27 @@
+[
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "scripts/manage_poc.py",
+      "--check"
+    ],
+    "started_at": "2026-12-30T05:31:21.847107+00:00",
+    "completed_at": "2026-12-30T05:31:22.071924+00:00",
+    "exit_code": 0,
+    "stdout": "Checked: 50 cases, 48 observations, 18 Wiki/Excel outputs\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "samples/sprint4/verify.py"
+    ],
+    "started_at": "2026-12-30T05:31:22.071966+00:00",
+    "completed_at": "2026-12-30T05:31:22.156268+00:00",
+    "exit_code": 0,
+    "stdout": "{\n  \"status\": \"静的確認成功\",\n  \"case_count\": 7,\n  \"cases\": [\n    {\n      \"case\": \"poetry\",\n      \"libraries\": 5,\n      \"library_edges\": 4,\n      \"input_files\": 2\n    },\n    {\n      \"case\": \"npm-prod\",\n      \"libraries\": 5,\n      \"library_edges\": 4,\n      \"input_files\": 2\n    },\n    {\n      \"case\": \"npm-dev\",\n      \"libraries\": 6,\n      \"library_edges\": 4,\n      \"input_files\": 2\n    },\n    {\n      \"case\": \"requirements-direct\",\n      \"libraries\": 2,\n      \"library_edges\": 0,\n      \"input_files\": 2\n    },\n    {\n      \"case\": \"requirements-metadata\",\n      \"libraries\": 5,\n      \"library_edges\": 0,\n      \"input_files\": 6\n    },\n    {\n      \"case\": \"cycle\",\n      \"libraries\": 5,\n      \"library_edges\": 5,\n      \"input_files\": 2\n    },\n    {\n      \"case\": \"conditional\",\n      \"libraries\": 5,\n      \"library_edges\": 4,\n      \"input_files\": 2\n    }\n  ],\n  \"freeze_checked\": true,\n  \"trivy_executed\": false\n}\n",
+    "stderr": ""
+  }
+]

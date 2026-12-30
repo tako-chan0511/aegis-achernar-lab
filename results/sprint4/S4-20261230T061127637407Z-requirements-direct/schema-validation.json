@@ -1,0 +1,34 @@
+[
+  {
+    "case": "requirements-direct",
+    "file": "requirements-direct/requirements-direct.cdx.json",
+    "schema": "cyclonedx-1.7.schema.json",
+    "declaration_matched": true,
+    "errors": [],
+    "structural_passed": true
+  },
+  {
+    "case": "requirements-direct",
+    "file": "requirements-direct/requirements-direct.spdx.json",
+    "schema": "spdx-2.3.schema.json",
+    "declaration_matched": true,
+    "errors": [],
+    "structural_passed": true
+  },
+  {
+    "case": "requirements-metadata",
+    "file": "requirements-metadata/requirements-metadata.cdx.json",
+    "schema": "cyclonedx-1.7.schema.json",
+    "declaration_matched": true,
+    "errors": [],
+    "structural_passed": true
+  },
+  {
+    "case": "requirements-metadata",
+    "file": "requirements-metadata/requirements-metadata.spdx.json",
+    "schema": "spdx-2.3.schema.json",
+    "declaration_matched": true,
+    "errors": [],
+    "structural_passed": true
+  }
+]

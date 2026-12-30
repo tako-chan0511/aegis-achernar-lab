@@ -1,0 +1,34 @@
+[
+  {
+    "case": "cycle",
+    "file": "cycle/cycle.cdx.json",
+    "schema": "cyclonedx-1.7.schema.json",
+    "declaration_matched": true,
+    "errors": [],
+    "structural_passed": true
+  },
+  {
+    "case": "cycle",
+    "file": "cycle/cycle.spdx.json",
+    "schema": "spdx-2.3.schema.json",
+    "declaration_matched": true,
+    "errors": [],
+    "structural_passed": true
+  },
+  {
+    "case": "conditional",
+    "file": "conditional/conditional.cdx.json",
+    "schema": "cyclonedx-1.7.schema.json",
+    "declaration_matched": true,
+    "errors": [],
+    "structural_passed": true
+  },
+  {
+    "case": "conditional",
+    "file": "conditional/conditional.spdx.json",
+    "schema": "spdx-2.3.schema.json",
+    "declaration_matched": true,
+    "errors": [],
+    "structural_passed": true
+  }
+]

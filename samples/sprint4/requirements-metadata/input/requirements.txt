@@ -1,0 +1,6 @@
+# Own synthetic pins only. Never pip install.
+aegis-a==1.0.0
+aegis-b==2.0.0
+aegis-c==3.0.0
+aegis-d==1.2.0
+aegis-e==1.1.0

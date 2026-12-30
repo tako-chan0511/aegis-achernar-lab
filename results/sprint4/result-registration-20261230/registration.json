@@ -1,0 +1,33 @@
+{
+  "registered_at": "2026-12-30T06:24:40.713008+00:00",
+  "source_sha256": "ed751719facbe6caebcb5a1d8cbe2d09a7e6ae66c12fe295d038b7bf0f1aea08",
+  "review": {
+    "path": "results/sprint4/result-registration-20261230/comparison.json",
+    "sha256": "ebb3445d4ee1dfa42454ea0d21c5292655a14b2762f06acc573ec82373ade9f8"
+  },
+  "new_observation_ids": [
+    "OBS-0049",
+    "OBS-0050"
+  ],
+  "source_runs": [
+    "S4-20261230T055013186242Z-poetry",
+    "S4-20261230T060448511987Z-npm-prod",
+    "S4-20261230T061127637407Z-requirements-direct",
+    "S4-20261230T061503666766Z-cycle"
+  ],
+  "expected_revision": "3",
+  "summary": {
+    "required_passed": 10,
+    "required_total": 10,
+    "exploratory_completed": 4,
+    "exploratory_total": 4,
+    "generation_count": 14,
+    "schema_error_count": 0,
+    "reference_error_count": 0,
+    "cycle": "両形式5部品5辺一致",
+    "conditional": "両形式5部品4辺、sys_platform式未保持。OS別完全性未確認。"
+  },
+  "state": "第三者レビュー待ち",
+  "issue_state": "ISS-11限定解決候補",
+  "scope": "保存結果の反映と整合性検査のみ。再実行・追加調査・環境変更・公開・正式Done判断なし。"
+}

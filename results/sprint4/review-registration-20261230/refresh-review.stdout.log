@@ -1,0 +1,20 @@
+
+> aegis-achernar-lab@0.1.0 poc:refresh
+> python3 -B scripts/manage_poc.py --refresh
+
+
+> aegis-achernar-lab@0.1.0 docs:build
+> python3 -B scripts/manage_poc.py --check && vitepress build docs && npm run docs:check
+
+Checked: 50 cases, 50 observations, 19 Wiki/Excel outputs
+
+  vitepress v1.6.4
+
+build complete in 11.36s.
+
+> aegis-achernar-lab@0.1.0 docs:check
+> node scripts/check-docs.mjs && python3 -B scripts/check_poc_consistency.py --built
+
+docs:check OK: 62 HTMLページ、5078 ローカル参照・アンカー、428 元ファイル一致
+{"sheets": ["総合・個別テスト計画", "テスト項目・評価結果", "技術課題・制約・Tips"], "cases": 50, "plans": 4, "counts": {"total": 50, "合格": 25, "不合格": 0, "未検証": 25, "対象外": 0}, "preparations": [{"sprint": "Sprint 2", "cases": 3, "topics": 5, "execution_authorized": true}, {"sprint": "Sprint 3", "cases": 3, "topics": 3, "execution_authorized": true}, {"sprint": "Sprint 4", "cases": 2, "topics": 5, "execution_authorized": true}], "classifications": [{"id": "technology", "title": "対象技術・研究評価", "evaluation_target": "対象技術", "verification_method": "実機・設計評価", "total": 33, "合格": 14, "不合格": 0, "未検証": 19, "対象外": 0}, {"id": "unit", "title": "自作ツールの単体テスト", "evaluation_target": "自作ツール", "verification_method": "単体テスト", "total": 10, "合格": 7, "不合格": 0, "未検証": 3, "対象外": 0}, {"id": "integration", "title": "自作ツールのCLI・結合経路", "evaluation_target": "自作ツール", "verification_method": "CLI・結合試験", "total": 4, "合格": 1, "不合格": 0, "未検証": 3, "対象外": 0}, {"id": "evidence", "title": "環境・入力・証跡管理", "evaluation_target": "検証基盤", "verification_method": "保存証跡照合", "total": 3, "合格": 3, "不合格": 0, "未検証": 0, "対象外": 0}], "gate_roles_checked": true, "excel_presentation_checked": true, "db_retry_counted": 1, "old_ids_preserved": 41, "metadata_and_tips_checked": true, "built_html_checked": true, "result": "passed"}
+Generated: 50 cases, 50 observations, 19 Wiki/Excel outputs

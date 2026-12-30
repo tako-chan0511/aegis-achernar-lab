@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-30T04:51:13.357520+00:00",
+  "target_version": "Trivy 0.77.0",
+  "commit": "4443afacf0ed5869ea54462418ba06d9aaecdc0d",
+  "version_basis": "Sprint 2保存済みtrivy-tag.jsonのv0.77.0→commit対応をコード確認。今回Trivyの起動・版取得は行っていない。",
+  "references": [
+    {
+      "id": "REF-S4-PY",
+      "url": "https://github.com/aquasecurity/trivy/blob/v0.77.0/docs/guide/coverage/language/python.md",
+      "status": "公式資料で確認",
+      "checked_date": "2026-12-30",
+      "target_version": "v0.77.0",
+      "sections": [
+        "Package managers table",
+        "pip / Dependency detection",
+        "pip / License detection",
+        "Poetry"
+      ],
+      "facts": [
+        "Poetryは依存グラフに対応しlicense検出は非対応。",
+        "requirementsは列挙された部品が対象で、グラフは非対応。license取得にはsite-packagesのMETADATAを利用する。"
+      ],
+      "retrieval_note": "commit固定Raw URLは閲覧ツールで取得失敗。v0.77.0タグの本文を確認。"
+    },
+    {
+      "id": "REF-S4-NPM",
+      "url": "https://raw.githubusercontent.com/aquasecurity/trivy/v0.77.0/docs/guide/coverage/language/nodejs.md",
+      "status": "公式資料で確認",
+      "checked_date": "2026-12-30",
+      "target_version": "v0.77.0",
+      "sections": [
+        "Package managers table",
+        "npm",
+        "npm / Licenses"
+      ],
+      "facts": [
+        "npmは依存グラフとlicenseに対応。開発依存は既定で除外し、--include-dev-depsで追加する。",
+        "licenseはv2以降のlockに記録できる。本資材はlockfileVersion=3を使用。"
+      ],
+      "retrieval_note": "commit固定Raw URLとGitHub本文URLは取得失敗。v0.77.0タグのRaw本文を確認。"
+    }
+  ],
+  "not_established": [
+    "複合licenseの実出力表現",
+    "循環時の実動作",
+    "条件markerの評価・保持の実動作",
+    "本fixtureに対する公式仕様適合・実機成功"
+  ]
+}

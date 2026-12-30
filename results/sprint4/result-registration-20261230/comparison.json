@@ -1,0 +1,3372 @@
+{
+  "reviewed_at": "2026-12-30T06:22:23.027478+00:00",
+  "scope": "保存済み出力・実行記録・チェックサム・独立正解の整合照合のみ。Trivy/Schemaの再実行なし。",
+  "source_sha256_before_registration": "f5bafc504aa3e755e6b667923b7f85cde3115b6083c05765a0f68176839e6d52",
+  "review_source": {
+    "path": "results/sprint4/result-registration-20261230/review-source.py",
+    "sha256": "ab6318e04d12fd76377bca44b92197c36d135e7b63c0d17ced2831073db24624"
+  },
+  "source_file_hashes": {
+    "results/sprint4/S4-20261230T055013186242Z-poetry/cdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/sprint4/S4-20261230T055013186242Z-poetry/execution.json": "e60dd4a73ec920774e8059791066fb0114a635fd77de930ee042b68082f36323",
+    "results/sprint4/S4-20261230T055013186242Z-poetry/spdx.stderr.log": "4063903a8a42cdf7edf4eeaa38c622f5573d5383eb70875cd7e69da24ba33e54",
+    "results/sprint4/S4-20261230T055013186242Z-poetry/poetry.spdx.json": "1bfbcb37dd51f460cab9e099fb21a207d77f460aa6ab424dbfeed0a6934146b0",
+    "results/sprint4/S4-20261230T055013186242Z-poetry/plan-snapshot.json": "8117b51ae1d02174a4cf4eb0bff4d123b076db670fe78f187ed14d412a70be23",
+    "results/sprint4/S4-20261230T055013186242Z-poetry/poetry.cdx.json": "2410c1f777cdb43f33511f8316fff8484078f84792eae1932b758c52c209a25b",
+    "results/sprint4/S4-20261230T055013186242Z-poetry/trivy-version.txt": "64b2398a1191f37ec4021ba799444e1b7a31e0451f6ec7a2f4adb130b5934b00",
+    "results/sprint4/S4-20261230T055013186242Z-poetry/schema-validation.json": "399073b483c165ab2f2b35dc0c1a94349dda7e5486300b6511a150eb09009a06",
+    "results/sprint4/S4-20261230T055013186242Z-poetry/cdx.stderr.log": "4063903a8a42cdf7edf4eeaa38c622f5573d5383eb70875cd7e69da24ba33e54",
+    "results/sprint4/S4-20261230T055013186242Z-poetry/expected.json": "6a542b07b6342f9979d1b89f8b495c71b22a96977b1e94b9c9d09c1f8b207491",
+    "results/sprint4/S4-20261230T055013186242Z-poetry/checksums.json": "cb5fab8dedca9093483de5a633af7f96540dd5ba8bdb80babc12c99df401f1ac",
+    "results/sprint4/S4-20261230T055013186242Z-poetry/preservation.json": "8243835a2624d0d2c98230753b24a3175dfc0b6b632997e08540b376a4e811f6",
+    "results/sprint4/S4-20261230T055013186242Z-poetry/freeze.json": "85a15e012c1d0957d89c3f8fdb8142824c9a619868b830a20bb32aef40593da0",
+    "results/sprint4/S4-20261230T055013186242Z-poetry/spdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/execution.json": "10ff0b0def578803f652819aadf44af5258ee55abc4b9b080a3dd0948a7e3900",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/plan-snapshot.json": "628912f1a71196b3562d1f02a23ef5ee8ae27b43dea4a41b62be9a940f9a9d6f",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/trivy-version.txt": "64b2398a1191f37ec4021ba799444e1b7a31e0451f6ec7a2f4adb130b5934b00",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/schema-validation.json": "05537f462d8678280fe9f7335c5112c9ca2b2cc27b69c608fed7befa112b62d0",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/checksums.json": "e023197b8073c0927b5c8f70068e0cc3b24bd5a37394878045738dac8fcc9dc3",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/runner.py": "22020ed1904a19a47ef0be42407bebd7c5b0bd897da9cdbdb4745db2dc48b839",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/preservation.json": "8243835a2624d0d2c98230753b24a3175dfc0b6b632997e08540b376a4e811f6",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/freeze.json": "85a15e012c1d0957d89c3f8fdb8142824c9a619868b830a20bb32aef40593da0",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/cdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/spdx.stderr.log": "c15f5fc0ba9f3379f45522c982439efda00fa56e9877897115080888bd80d53d",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/npm-dev.spdx.json": "6c05ac5bd671312beeeb7e6317774a0dd3af6268b7e3f206db57ffa7c9726014",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/cdx.stderr.log": "9758b6058031c813c1c20cea635d9de1a1526553aac9e2d1135a9aa8063a3c36",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/npm-dev.cdx.json": "132f5b19bc3cd917cc3ece9c3853808c60bc730feffae769caea7300e25f70a4",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/expected.json": "7a568d05457ffa2d569c5b7f289b0ab834edd76c9682e4f0245a6089c44e955e",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/spdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/cdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/spdx.stderr.log": "9d6d328abe3fb74fb49edcbf7052f38b83b8ddd40dfa46a96ed1f8ba72ff7ed8",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/cdx.stderr.log": "9d6d328abe3fb74fb49edcbf7052f38b83b8ddd40dfa46a96ed1f8ba72ff7ed8",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/expected.json": "663c37ec9efaf455d01df5edf1707338bb12e146e7700465db739e62e0e13d5a",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/npm-prod.spdx.json": "93e83035b8d276f079dd019ce93b8e59f52e62d1211e243d350a35fee151523e",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/spdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/npm-prod.cdx.json": "50966d0d2f550bc11eb8c9a0c4228fdd653bbc76840d6c03f9527477a26dace7",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/execution.json": "f0415e1e405f97d55d6ca35ca86109d0a70ce1a18f1415feb2aeec24713907d7",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/plan-snapshot.json": "9c02f87807271d4eaa672aaf20a064536d72adab20e05db670de2e1408e0168e",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/trivy-version.txt": "64b2398a1191f37ec4021ba799444e1b7a31e0451f6ec7a2f4adb130b5934b00",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/schema-validation.json": "2ff0fdd33657e6f013f77444b545e5414565abe59e93ac67b5f6f252d23eb810",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/checksums.json": "1655f87aefc9e59309d2e124dc76c23f5f82973cf546da73c11dfcafb05404fb",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/runner.py": "22020ed1904a19a47ef0be42407bebd7c5b0bd897da9cdbdb4745db2dc48b839",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/preservation.json": "8243835a2624d0d2c98230753b24a3175dfc0b6b632997e08540b376a4e811f6",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/freeze.json": "85a15e012c1d0957d89c3f8fdb8142824c9a619868b830a20bb32aef40593da0",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/cdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/spdx.stderr.log": "49c432f088eac064160ca2565d2d27b24235be64fb17fa2bbd869d8b67642317",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/requirements-direct.cdx.json": "57b7ecdafc7e0c6efa4b10cccf3080033fd985c31ba55e4a763425aefe00157d",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/cdx.stderr.log": "49c432f088eac064160ca2565d2d27b24235be64fb17fa2bbd869d8b67642317",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/requirements-direct.spdx.json": "3758297eb7dc337dff66f07fac6102095d44a37a99f5bd3a1ded3b866b069d75",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/expected.json": "3834f78f3b19a7b012a2b66bfc9bad1a94212468ceab23acd1f47951f8ba3fa6",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/spdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/cdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/spdx.stderr.log": "f6b5b3e8bb44ad70d9f78d6dc99b7c64e76e9db055939db4ec009227e4b72ba3",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/requirements-metadata.spdx.json": "03d0006262f1bf46112d5294d2bac2129f9178da2d1eaf64e8b3e898354ec031",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/cdx.stderr.log": "f6b5b3e8bb44ad70d9f78d6dc99b7c64e76e9db055939db4ec009227e4b72ba3",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/expected.json": "383c8f8c7075d2cd5ceee75acb099ae8a015caf3c179b2b2832cd5f5be9167d5",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/requirements-metadata.cdx.json": "7820a1e238d8543ab9cc5d4710a8e2561e789ba5da9efb1ad0863f786a92dcc8",
+    "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/spdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/execution.json": "0d8019f150987f32b0f2b4c05003d38996b36f5258f0c3de05b986a4b29edf5b",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/plan-snapshot.json": "628e0a96841d25ed024e8d395e491d08350317b1075040b21811d99a2b6cae47",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/trivy-version.txt": "64b2398a1191f37ec4021ba799444e1b7a31e0451f6ec7a2f4adb130b5934b00",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/schema-validation.json": "f493bcb38fb823c20140c1a78adbb7bba381c68e59d652557a8a2ca8bce65c73",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/checksums.json": "b08ada51b040656d68b32eb37fb0a52aa95bf9c0baeba6d7416d1ce9c86443da",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/runner.py": "22020ed1904a19a47ef0be42407bebd7c5b0bd897da9cdbdb4745db2dc48b839",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/preservation.json": "8243835a2624d0d2c98230753b24a3175dfc0b6b632997e08540b376a4e811f6",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/freeze.json": "85a15e012c1d0957d89c3f8fdb8142824c9a619868b830a20bb32aef40593da0",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/cycle/cdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/cycle/cycle.spdx.json": "21b893c8666c6cb2a99bf2cd468dc55577bbb314a5d2d5525935de3e09ff93a1",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/cycle/spdx.stderr.log": "f8b4d22bea3d4852e98a130e646d689d52e108375cd2fc35a67ac20cbc0c9610",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/cycle/cdx.stderr.log": "f8b4d22bea3d4852e98a130e646d689d52e108375cd2fc35a67ac20cbc0c9610",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/cycle/expected.json": "aaf7712ce7291084d6bf10b86e5a2af773902806e143d8bd14adb4282dd8a75d",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/cycle/cycle.cdx.json": "0081fd30283cfd182cb936ea1a18fa1e1b56bf7d38ecc16c6ba8ac48b5ec8239",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/cycle/spdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/conditional/cdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/conditional/conditional.cdx.json": "d7eb9040fab6bc330e5ab3f04606d6d05a4bd66db25654db39448cb4b34e2f12",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/conditional/spdx.stderr.log": "89b767e073524dc00e0590ccf7971d89c74c7ac72b269d28ddbaca77bf027027",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/conditional/cdx.stderr.log": "89b767e073524dc00e0590ccf7971d89c74c7ac72b269d28ddbaca77bf027027",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/conditional/expected.json": "c5ff987bf2ad850e2d8328baa3b5e8642fade7a9de2d16441cead9099afeb843",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/conditional/conditional.spdx.json": "13bbd3362ebf2064ec7cba0369e84c1b16ea38453aa846033d814ee8cf716e84",
+    "results/sprint4/S4-20261230T061503666766Z-cycle/conditional/spdx.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "runs": [
+    {
+      "run_id": "S4-20261230T055013186242Z-poetry",
+      "plan_snapshot": {
+        "run_id": "S4-20261230T055013186242Z-poetry",
+        "case": "poetry",
+        "expectation_revision": 3,
+        "fixture_revision": 1,
+        "target_ids": [
+          "TP-A-02-02-002",
+          "TP-A-06-03-001"
+        ],
+        "management_sha256": "f5bafc504aa3e755e6b667923b7f85cde3115b6083c05765a0f68176839e6d52",
+        "freeze_sha256": "85a15e012c1d0957d89c3f8fdb8142824c9a619868b830a20bb32aef40593da0"
+      },
+      "execution": {
+        "path": "results/sprint4/S4-20261230T055013186242Z-poetry/execution.json",
+        "sha256": "e60dd4a73ec920774e8059791066fb0114a635fd77de930ee042b68082f36323"
+      },
+      "checksums": {
+        "path": "results/sprint4/S4-20261230T055013186242Z-poetry/checksums.json",
+        "sha256": "cb5fab8dedca9093483de5a633af7f96540dd5ba8bdb80babc12c99df401f1ac"
+      },
+      "schema_validation": {
+        "path": "results/sprint4/S4-20261230T055013186242Z-poetry/schema-validation.json",
+        "sha256": "399073b483c165ab2f2b35dc0c1a94349dda7e5486300b6511a150eb09009a06"
+      },
+      "runner_source": null
+    },
+    {
+      "run_id": "S4-20261230T060448511987Z-npm-prod",
+      "plan_snapshot": {
+        "run_id": "S4-20261230T060448511987Z-npm-prod",
+        "cases": [
+          "npm-prod",
+          "npm-dev"
+        ],
+        "expectation_revision": 3,
+        "fixture_revision": 1,
+        "target_ids": [
+          "TP-A-02-02-002",
+          "TP-A-06-03-001"
+        ],
+        "management_sha256": "f5bafc504aa3e755e6b667923b7f85cde3115b6083c05765a0f68176839e6d52",
+        "freeze_sha256": "85a15e012c1d0957d89c3f8fdb8142824c9a619868b830a20bb32aef40593da0"
+      },
+      "execution": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/execution.json",
+        "sha256": "10ff0b0def578803f652819aadf44af5258ee55abc4b9b080a3dd0948a7e3900"
+      },
+      "checksums": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/checksums.json",
+        "sha256": "e023197b8073c0927b5c8f70068e0cc3b24bd5a37394878045738dac8fcc9dc3"
+      },
+      "schema_validation": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/schema-validation.json",
+        "sha256": "05537f462d8678280fe9f7335c5112c9ca2b2cc27b69c608fed7befa112b62d0"
+      },
+      "runner_source": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/runner.py",
+        "sha256": "22020ed1904a19a47ef0be42407bebd7c5b0bd897da9cdbdb4745db2dc48b839"
+      }
+    },
+    {
+      "run_id": "S4-20261230T061127637407Z-requirements-direct",
+      "plan_snapshot": {
+        "run_id": "S4-20261230T061127637407Z-requirements-direct",
+        "cases": [
+          "requirements-direct",
+          "requirements-metadata"
+        ],
+        "expectation_revision": 3,
+        "fixture_revision": 1,
+        "target_ids": [
+          "TP-A-02-02-002",
+          "TP-A-06-03-001"
+        ],
+        "management_sha256": "f5bafc504aa3e755e6b667923b7f85cde3115b6083c05765a0f68176839e6d52",
+        "freeze_sha256": "85a15e012c1d0957d89c3f8fdb8142824c9a619868b830a20bb32aef40593da0"
+      },
+      "execution": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/execution.json",
+        "sha256": "f0415e1e405f97d55d6ca35ca86109d0a70ce1a18f1415feb2aeec24713907d7"
+      },
+      "checksums": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/checksums.json",
+        "sha256": "1655f87aefc9e59309d2e124dc76c23f5f82973cf546da73c11dfcafb05404fb"
+      },
+      "schema_validation": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/schema-validation.json",
+        "sha256": "2ff0fdd33657e6f013f77444b545e5414565abe59e93ac67b5f6f252d23eb810"
+      },
+      "runner_source": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/runner.py",
+        "sha256": "22020ed1904a19a47ef0be42407bebd7c5b0bd897da9cdbdb4745db2dc48b839"
+      }
+    },
+    {
+      "run_id": "S4-20261230T061503666766Z-cycle",
+      "plan_snapshot": {
+        "run_id": "S4-20261230T061503666766Z-cycle",
+        "cases": [
+          "cycle",
+          "conditional"
+        ],
+        "expectation_revision": 3,
+        "fixture_revision": 1,
+        "target_ids": [
+          "TP-A-02-02-002",
+          "TP-A-06-03-001"
+        ],
+        "management_sha256": "f5bafc504aa3e755e6b667923b7f85cde3115b6083c05765a0f68176839e6d52",
+        "freeze_sha256": "85a15e012c1d0957d89c3f8fdb8142824c9a619868b830a20bb32aef40593da0"
+      },
+      "execution": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/execution.json",
+        "sha256": "0d8019f150987f32b0f2b4c05003d38996b36f5258f0c3de05b986a4b29edf5b"
+      },
+      "checksums": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/checksums.json",
+        "sha256": "b08ada51b040656d68b32eb37fb0a52aa95bf9c0baeba6d7416d1ce9c86443da"
+      },
+      "schema_validation": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/schema-validation.json",
+        "sha256": "f493bcb38fb823c20140c1a78adbb7bba381c68e59d652557a8a2ca8bce65c73"
+      },
+      "runner_source": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/runner.py",
+        "sha256": "22020ed1904a19a47ef0be42407bebd7c5b0bd897da9cdbdb4745db2dc48b839"
+      }
+    }
+  ],
+  "summary": {
+    "required_passed": 10,
+    "required_total": 10,
+    "exploratory_completed": 4,
+    "exploratory_total": 4,
+    "generation_count": 14,
+    "schema_error_count": 0,
+    "reference_error_count": 0,
+    "cycle": "両形式5部品5辺一致",
+    "conditional": "両形式5部品4辺、sys_platform式未保持。OS別完全性未確認。"
+  },
+  "results": [
+    {
+      "id": "poetry-cdx",
+      "case": "poetry",
+      "classification": "必須",
+      "format": "cyclonedx",
+      "run_id": "S4-20261230T055013186242Z-poetry",
+      "started_at": "2026-12-30T05:50:13.653165+00:00",
+      "finished_at": "2026-12-30T05:50:13.768271+00:00",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T055013186242Z-poetry",
+        "--timeout",
+        "5m",
+        "fs",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--pkg-types",
+        "library",
+        "--scanners",
+        "license",
+        "--format",
+        "cyclonedx",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint4/S4-20261230T055013186242Z-poetry/poetry.cdx.json",
+        "samples/sprint4/poetry/input"
+      ],
+      "virtual_env": null,
+      "exit_code": 0,
+      "execution_record": {
+        "path": "results/sprint4/S4-20261230T055013186242Z-poetry/execution.json",
+        "sha256": "e60dd4a73ec920774e8059791066fb0114a635fd77de930ee042b68082f36323"
+      },
+      "execution_pointer": "/0",
+      "output": {
+        "path": "results/sprint4/S4-20261230T055013186242Z-poetry/poetry.cdx.json",
+        "sha256": "2410c1f777cdb43f33511f8316fff8484078f84792eae1932b758c52c209a25b"
+      },
+      "expected": {
+        "path": "results/sprint4/S4-20261230T055013186242Z-poetry/expected.json",
+        "sha256": "6a542b07b6342f9979d1b89f8b495c71b22a96977b1e94b9c9d09c1f8b207491"
+      },
+      "schema_record": {
+        "path": "results/sprint4/S4-20261230T055013186242Z-poetry/schema-validation.json",
+        "sha256": "399073b483c165ab2f2b35dc0c1a94349dda7e5486300b6511a150eb09009a06"
+      },
+      "schema_pointer": "/0",
+      "schema_errors": 0,
+      "reference_errors": [],
+      "counts": {
+        "libraries": 5,
+        "library_edges": 4
+      },
+      "difference_counts": {
+        "missing_components": 0,
+        "extra_components": 0,
+        "identity": 0,
+        "missing_edges": 0,
+        "extra_edges": 0
+      },
+      "licenses": [
+        {
+          "name": "aegis-a",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/1/licenses"
+        },
+        {
+          "name": "aegis-b",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/2/licenses"
+        },
+        {
+          "name": "aegis-c",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/3/licenses"
+        },
+        {
+          "name": "aegis-d",
+          "oracle_kind": "compound",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/4/licenses"
+        },
+        {
+          "name": "aegis-e",
+          "oracle_kind": "missing",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/5/licenses"
+        }
+      ],
+      "normalized": {
+        "libraries": {
+          "aegis-a": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-a@1.0.0"
+          },
+          "aegis-b": {
+            "version": "2.0.0",
+            "purl": "pkg:pypi/aegis-b@2.0.0"
+          },
+          "aegis-c": {
+            "version": "3.0.0",
+            "purl": "pkg:pypi/aegis-c@3.0.0"
+          },
+          "aegis-d": {
+            "version": "1.2.0",
+            "purl": "pkg:pypi/aegis-d@1.2.0"
+          },
+          "aegis-e": {
+            "version": "1.1.0",
+            "purl": "pkg:pypi/aegis-e@1.1.0"
+          }
+        },
+        "edges": [
+          [
+            "aegis-a",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-e"
+          ],
+          [
+            "aegis-c",
+            "aegis-d"
+          ]
+        ],
+        "direct_from_wrapper_relations": [
+          "aegis-a",
+          "aegis-b"
+        ],
+        "raw_licenses": {
+          "aegis-a": [],
+          "aegis-b": [],
+          "aegis-c": [],
+          "aegis-d": [],
+          "aegis-e": []
+        },
+        "json_pointers": {
+          "aegis-a": "/components/1",
+          "aegis-b": "/components/2",
+          "aegis-c": "/components/3",
+          "aegis-d": "/components/4",
+          "aegis-e": "/components/5"
+        },
+        "reference_errors": [],
+        "wrappers": [
+          {
+            "id": "68e637cc-c99a-4abf-8121-da2f572d3e61",
+            "name": "poetry.lock"
+          },
+          {
+            "id": "0484cd0d-b46f-4386-b13f-c7544165bc54",
+            "name": "samples/sprint4/poetry/input"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "0484cd0d-b46f-4386-b13f-c7544165bc54",
+            "to": "68e637cc-c99a-4abf-8121-da2f572d3e61",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "68e637cc-c99a-4abf-8121-da2f572d3e61",
+            "to": "pkg:pypi/aegis-a@1.0.0",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "68e637cc-c99a-4abf-8121-da2f572d3e61",
+            "to": "pkg:pypi/aegis-b@2.0.0",
+            "kind": "DEPENDS_ON"
+          }
+        ]
+      },
+      "conditional": null,
+      "verdict": "合格（必須・固定条件）"
+    },
+    {
+      "id": "poetry-spdx",
+      "case": "poetry",
+      "classification": "必須",
+      "format": "spdx-json",
+      "run_id": "S4-20261230T055013186242Z-poetry",
+      "started_at": "2026-12-30T05:50:13.778072+00:00",
+      "finished_at": "2026-12-30T05:50:13.894371+00:00",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T055013186242Z-poetry",
+        "--timeout",
+        "5m",
+        "fs",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--pkg-types",
+        "library",
+        "--scanners",
+        "license",
+        "--format",
+        "spdx-json",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint4/S4-20261230T055013186242Z-poetry/poetry.spdx.json",
+        "samples/sprint4/poetry/input"
+      ],
+      "virtual_env": null,
+      "exit_code": 0,
+      "execution_record": {
+        "path": "results/sprint4/S4-20261230T055013186242Z-poetry/execution.json",
+        "sha256": "e60dd4a73ec920774e8059791066fb0114a635fd77de930ee042b68082f36323"
+      },
+      "execution_pointer": "/1",
+      "output": {
+        "path": "results/sprint4/S4-20261230T055013186242Z-poetry/poetry.spdx.json",
+        "sha256": "1bfbcb37dd51f460cab9e099fb21a207d77f460aa6ab424dbfeed0a6934146b0"
+      },
+      "expected": {
+        "path": "results/sprint4/S4-20261230T055013186242Z-poetry/expected.json",
+        "sha256": "6a542b07b6342f9979d1b89f8b495c71b22a96977b1e94b9c9d09c1f8b207491"
+      },
+      "schema_record": {
+        "path": "results/sprint4/S4-20261230T055013186242Z-poetry/schema-validation.json",
+        "sha256": "399073b483c165ab2f2b35dc0c1a94349dda7e5486300b6511a150eb09009a06"
+      },
+      "schema_pointer": "/1",
+      "schema_errors": 0,
+      "reference_errors": [],
+      "counts": {
+        "libraries": 5,
+        "library_edges": 4
+      },
+      "difference_counts": {
+        "missing_components": 0,
+        "extra_components": 0,
+        "identity": 0,
+        "missing_edges": 0,
+        "extra_edges": 0
+      },
+      "licenses": [
+        {
+          "name": "aegis-a",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/1/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-b",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/2/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-c",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/3/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-d",
+          "oracle_kind": "compound",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/4/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-e",
+          "oracle_kind": "missing",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/5/licenseDeclared|licenseConcluded"
+        }
+      ],
+      "normalized": {
+        "libraries": {
+          "aegis-a": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-a@1.0.0"
+          },
+          "aegis-b": {
+            "version": "2.0.0",
+            "purl": "pkg:pypi/aegis-b@2.0.0"
+          },
+          "aegis-c": {
+            "version": "3.0.0",
+            "purl": "pkg:pypi/aegis-c@3.0.0"
+          },
+          "aegis-d": {
+            "version": "1.2.0",
+            "purl": "pkg:pypi/aegis-d@1.2.0"
+          },
+          "aegis-e": {
+            "version": "1.1.0",
+            "purl": "pkg:pypi/aegis-e@1.1.0"
+          }
+        },
+        "edges": [
+          [
+            "aegis-a",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-e"
+          ],
+          [
+            "aegis-c",
+            "aegis-d"
+          ]
+        ],
+        "direct_from_wrapper_relations": [
+          "aegis-a",
+          "aegis-b"
+        ],
+        "raw_licenses": {
+          "aegis-a": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "aegis-b": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "aegis-c": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "aegis-d": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "aegis-e": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          }
+        },
+        "json_pointers": {
+          "aegis-a": "/packages/1",
+          "aegis-b": "/packages/2",
+          "aegis-c": "/packages/3",
+          "aegis-d": "/packages/4",
+          "aegis-e": "/packages/5"
+        },
+        "reference_errors": [],
+        "wrappers": [
+          {
+            "id": "SPDXRef-DOCUMENT",
+            "name": "samples/sprint4/poetry/input"
+          },
+          {
+            "id": "SPDXRef-Application-2a715429fbdbac2b",
+            "name": "poetry.lock"
+          },
+          {
+            "id": "SPDXRef-Filesystem-c6953977efc91fac",
+            "name": "samples/sprint4/poetry/input"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "SPDXRef-Application-2a715429fbdbac2b",
+            "to": "SPDXRef-Package-2b6b92097483140f",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-Application-2a715429fbdbac2b",
+            "to": "SPDXRef-Package-ebc87d6a9e065462",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-DOCUMENT",
+            "to": "SPDXRef-Filesystem-c6953977efc91fac",
+            "kind": "DESCRIBES"
+          },
+          {
+            "from": "SPDXRef-Filesystem-c6953977efc91fac",
+            "to": "SPDXRef-Application-2a715429fbdbac2b",
+            "kind": "CONTAINS"
+          }
+        ]
+      },
+      "conditional": null,
+      "verdict": "合格（必須・固定条件）"
+    },
+    {
+      "id": "npm-prod-cdx",
+      "case": "npm-prod",
+      "classification": "必須",
+      "format": "cyclonedx",
+      "run_id": "S4-20261230T060448511987Z-npm-prod",
+      "started_at": "2026-12-30T06:04:48.667280+00:00",
+      "finished_at": "2026-12-30T06:04:48.782737+00:00",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T060448511987Z-npm-prod",
+        "--timeout",
+        "5m",
+        "fs",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--pkg-types",
+        "library",
+        "--scanners",
+        "license",
+        "--format",
+        "cyclonedx",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/npm-prod.cdx.json",
+        "samples/sprint4/npm-prod/input"
+      ],
+      "virtual_env": null,
+      "exit_code": 0,
+      "execution_record": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/execution.json",
+        "sha256": "10ff0b0def578803f652819aadf44af5258ee55abc4b9b080a3dd0948a7e3900"
+      },
+      "execution_pointer": "/0",
+      "output": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/npm-prod.cdx.json",
+        "sha256": "50966d0d2f550bc11eb8c9a0c4228fdd653bbc76840d6c03f9527477a26dace7"
+      },
+      "expected": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/expected.json",
+        "sha256": "663c37ec9efaf455d01df5edf1707338bb12e146e7700465db739e62e0e13d5a"
+      },
+      "schema_record": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/schema-validation.json",
+        "sha256": "05537f462d8678280fe9f7335c5112c9ca2b2cc27b69c608fed7befa112b62d0"
+      },
+      "schema_pointer": "/0",
+      "schema_errors": 0,
+      "reference_errors": [],
+      "counts": {
+        "libraries": 5,
+        "library_edges": 4
+      },
+      "difference_counts": {
+        "missing_components": 0,
+        "extra_components": 0,
+        "identity": 0,
+        "missing_edges": 0,
+        "extra_edges": 0
+      },
+      "licenses": [
+        {
+          "name": "aegis-a",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "MIT",
+          "raw": [
+            {
+              "license": {
+                "id": "MIT"
+              }
+            }
+          ],
+          "pointer": "/components/1/licenses"
+        },
+        {
+          "name": "aegis-b",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "Apache-2.0",
+          "raw": [
+            {
+              "license": {
+                "id": "Apache-2.0"
+              }
+            }
+          ],
+          "pointer": "/components/2/licenses"
+        },
+        {
+          "name": "aegis-c",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "BSD-3-Clause",
+          "raw": [
+            {
+              "license": {
+                "id": "BSD-3-Clause"
+              }
+            }
+          ],
+          "pointer": "/components/3/licenses"
+        },
+        {
+          "name": "aegis-d",
+          "oracle_kind": "compound",
+          "availability": "available",
+          "expected_expression": "MIT OR Apache-2.0",
+          "raw": [
+            {
+              "expression": "MIT OR Apache-2.0"
+            }
+          ],
+          "pointer": "/components/4/licenses"
+        },
+        {
+          "name": "aegis-e",
+          "oracle_kind": "missing",
+          "availability": "missing",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/5/licenses"
+        }
+      ],
+      "normalized": {
+        "libraries": {
+          "aegis-a": {
+            "version": "1.0.0",
+            "purl": "pkg:npm/aegis-a@1.0.0"
+          },
+          "aegis-b": {
+            "version": "2.0.0",
+            "purl": "pkg:npm/aegis-b@2.0.0"
+          },
+          "aegis-c": {
+            "version": "3.0.0",
+            "purl": "pkg:npm/aegis-c@3.0.0"
+          },
+          "aegis-d": {
+            "version": "1.2.0",
+            "purl": "pkg:npm/aegis-d@1.2.0"
+          },
+          "aegis-e": {
+            "version": "1.1.0",
+            "purl": "pkg:npm/aegis-e@1.1.0"
+          }
+        },
+        "edges": [
+          [
+            "aegis-a",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-e"
+          ],
+          [
+            "aegis-c",
+            "aegis-d"
+          ]
+        ],
+        "direct_from_wrapper_relations": [
+          "aegis-a",
+          "aegis-b"
+        ],
+        "raw_licenses": {
+          "aegis-a": [
+            {
+              "license": {
+                "id": "MIT"
+              }
+            }
+          ],
+          "aegis-b": [
+            {
+              "license": {
+                "id": "Apache-2.0"
+              }
+            }
+          ],
+          "aegis-c": [
+            {
+              "license": {
+                "id": "BSD-3-Clause"
+              }
+            }
+          ],
+          "aegis-d": [
+            {
+              "expression": "MIT OR Apache-2.0"
+            }
+          ],
+          "aegis-e": []
+        },
+        "json_pointers": {
+          "aegis-a": "/components/1",
+          "aegis-b": "/components/2",
+          "aegis-c": "/components/3",
+          "aegis-d": "/components/4",
+          "aegis-e": "/components/5"
+        },
+        "reference_errors": [],
+        "wrappers": [
+          {
+            "id": "8da50cc3-b878-4ad3-a4a9-a6dd8cbc77fe",
+            "name": "package-lock.json"
+          },
+          {
+            "id": "1460eea7-0cb8-4105-a1f4-2baa71f28d01",
+            "name": "samples/sprint4/npm-prod/input"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "1460eea7-0cb8-4105-a1f4-2baa71f28d01",
+            "to": "8da50cc3-b878-4ad3-a4a9-a6dd8cbc77fe",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "8da50cc3-b878-4ad3-a4a9-a6dd8cbc77fe",
+            "to": "pkg:npm/aegis-a@1.0.0",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "8da50cc3-b878-4ad3-a4a9-a6dd8cbc77fe",
+            "to": "pkg:npm/aegis-b@2.0.0",
+            "kind": "DEPENDS_ON"
+          }
+        ]
+      },
+      "conditional": null,
+      "verdict": "合格（必須・固定条件）"
+    },
+    {
+      "id": "npm-prod-spdx",
+      "case": "npm-prod",
+      "classification": "必須",
+      "format": "spdx-json",
+      "run_id": "S4-20261230T060448511987Z-npm-prod",
+      "started_at": "2026-12-30T06:04:48.787888+00:00",
+      "finished_at": "2026-12-30T06:04:48.903854+00:00",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T060448511987Z-npm-prod",
+        "--timeout",
+        "5m",
+        "fs",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--pkg-types",
+        "library",
+        "--scanners",
+        "license",
+        "--format",
+        "spdx-json",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/npm-prod.spdx.json",
+        "samples/sprint4/npm-prod/input"
+      ],
+      "virtual_env": null,
+      "exit_code": 0,
+      "execution_record": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/execution.json",
+        "sha256": "10ff0b0def578803f652819aadf44af5258ee55abc4b9b080a3dd0948a7e3900"
+      },
+      "execution_pointer": "/1",
+      "output": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/npm-prod.spdx.json",
+        "sha256": "93e83035b8d276f079dd019ce93b8e59f52e62d1211e243d350a35fee151523e"
+      },
+      "expected": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/expected.json",
+        "sha256": "663c37ec9efaf455d01df5edf1707338bb12e146e7700465db739e62e0e13d5a"
+      },
+      "schema_record": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/schema-validation.json",
+        "sha256": "05537f462d8678280fe9f7335c5112c9ca2b2cc27b69c608fed7befa112b62d0"
+      },
+      "schema_pointer": "/1",
+      "schema_errors": 0,
+      "reference_errors": [],
+      "counts": {
+        "libraries": 5,
+        "library_edges": 4
+      },
+      "difference_counts": {
+        "missing_components": 0,
+        "extra_components": 0,
+        "identity": 0,
+        "missing_edges": 0,
+        "extra_edges": 0
+      },
+      "licenses": [
+        {
+          "name": "aegis-a",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "MIT",
+          "raw": {
+            "licenseDeclared": "MIT",
+            "licenseConcluded": "MIT"
+          },
+          "pointer": "/packages/1/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-b",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "Apache-2.0",
+          "raw": {
+            "licenseDeclared": "Apache-2.0",
+            "licenseConcluded": "Apache-2.0"
+          },
+          "pointer": "/packages/2/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-c",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "BSD-3-Clause",
+          "raw": {
+            "licenseDeclared": "BSD-3-Clause",
+            "licenseConcluded": "BSD-3-Clause"
+          },
+          "pointer": "/packages/3/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-d",
+          "oracle_kind": "compound",
+          "availability": "available",
+          "expected_expression": "MIT OR Apache-2.0",
+          "raw": {
+            "licenseDeclared": "MIT OR Apache-2.0",
+            "licenseConcluded": "MIT OR Apache-2.0"
+          },
+          "pointer": "/packages/4/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-e",
+          "oracle_kind": "missing",
+          "availability": "missing",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/5/licenseDeclared|licenseConcluded"
+        }
+      ],
+      "normalized": {
+        "libraries": {
+          "aegis-a": {
+            "version": "1.0.0",
+            "purl": "pkg:npm/aegis-a@1.0.0"
+          },
+          "aegis-b": {
+            "version": "2.0.0",
+            "purl": "pkg:npm/aegis-b@2.0.0"
+          },
+          "aegis-c": {
+            "version": "3.0.0",
+            "purl": "pkg:npm/aegis-c@3.0.0"
+          },
+          "aegis-d": {
+            "version": "1.2.0",
+            "purl": "pkg:npm/aegis-d@1.2.0"
+          },
+          "aegis-e": {
+            "version": "1.1.0",
+            "purl": "pkg:npm/aegis-e@1.1.0"
+          }
+        },
+        "edges": [
+          [
+            "aegis-a",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-e"
+          ],
+          [
+            "aegis-c",
+            "aegis-d"
+          ]
+        ],
+        "direct_from_wrapper_relations": [
+          "aegis-a",
+          "aegis-b"
+        ],
+        "raw_licenses": {
+          "aegis-a": {
+            "licenseDeclared": "MIT",
+            "licenseConcluded": "MIT"
+          },
+          "aegis-b": {
+            "licenseDeclared": "Apache-2.0",
+            "licenseConcluded": "Apache-2.0"
+          },
+          "aegis-c": {
+            "licenseDeclared": "BSD-3-Clause",
+            "licenseConcluded": "BSD-3-Clause"
+          },
+          "aegis-d": {
+            "licenseDeclared": "MIT OR Apache-2.0",
+            "licenseConcluded": "MIT OR Apache-2.0"
+          },
+          "aegis-e": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          }
+        },
+        "json_pointers": {
+          "aegis-a": "/packages/1",
+          "aegis-b": "/packages/2",
+          "aegis-c": "/packages/3",
+          "aegis-d": "/packages/4",
+          "aegis-e": "/packages/5"
+        },
+        "reference_errors": [],
+        "wrappers": [
+          {
+            "id": "SPDXRef-DOCUMENT",
+            "name": "samples/sprint4/npm-prod/input"
+          },
+          {
+            "id": "SPDXRef-Application-6401eeaf7b6ee158",
+            "name": "package-lock.json"
+          },
+          {
+            "id": "SPDXRef-Filesystem-cc8dc7082eaddae0",
+            "name": "samples/sprint4/npm-prod/input"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "SPDXRef-Application-6401eeaf7b6ee158",
+            "to": "SPDXRef-Package-52a98598bcb5ab85",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-Application-6401eeaf7b6ee158",
+            "to": "SPDXRef-Package-92ff5ed5c6a2abdc",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-DOCUMENT",
+            "to": "SPDXRef-Filesystem-cc8dc7082eaddae0",
+            "kind": "DESCRIBES"
+          },
+          {
+            "from": "SPDXRef-Filesystem-cc8dc7082eaddae0",
+            "to": "SPDXRef-Application-6401eeaf7b6ee158",
+            "kind": "CONTAINS"
+          }
+        ]
+      },
+      "conditional": null,
+      "verdict": "合格（必須・固定条件）"
+    },
+    {
+      "id": "npm-dev-cdx",
+      "case": "npm-dev",
+      "classification": "必須",
+      "format": "cyclonedx",
+      "run_id": "S4-20261230T060448511987Z-npm-prod",
+      "started_at": "2026-12-30T06:04:48.906920+00:00",
+      "finished_at": "2026-12-30T06:04:49.022780+00:00",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T060448511987Z-npm-prod",
+        "--timeout",
+        "5m",
+        "fs",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--pkg-types",
+        "library",
+        "--scanners",
+        "license",
+        "--include-dev-deps",
+        "--format",
+        "cyclonedx",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/npm-dev.cdx.json",
+        "samples/sprint4/npm-dev/input"
+      ],
+      "virtual_env": null,
+      "exit_code": 0,
+      "execution_record": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/execution.json",
+        "sha256": "10ff0b0def578803f652819aadf44af5258ee55abc4b9b080a3dd0948a7e3900"
+      },
+      "execution_pointer": "/2",
+      "output": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/npm-dev.cdx.json",
+        "sha256": "132f5b19bc3cd917cc3ece9c3853808c60bc730feffae769caea7300e25f70a4"
+      },
+      "expected": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/expected.json",
+        "sha256": "7a568d05457ffa2d569c5b7f289b0ab834edd76c9682e4f0245a6089c44e955e"
+      },
+      "schema_record": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/schema-validation.json",
+        "sha256": "05537f462d8678280fe9f7335c5112c9ca2b2cc27b69c608fed7befa112b62d0"
+      },
+      "schema_pointer": "/2",
+      "schema_errors": 0,
+      "reference_errors": [],
+      "counts": {
+        "libraries": 6,
+        "library_edges": 4
+      },
+      "difference_counts": {
+        "missing_components": 0,
+        "extra_components": 0,
+        "identity": 0,
+        "missing_edges": 0,
+        "extra_edges": 0
+      },
+      "licenses": [
+        {
+          "name": "aegis-a",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "MIT",
+          "raw": [
+            {
+              "license": {
+                "id": "MIT"
+              }
+            }
+          ],
+          "pointer": "/components/1/licenses"
+        },
+        {
+          "name": "aegis-b",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "Apache-2.0",
+          "raw": [
+            {
+              "license": {
+                "id": "Apache-2.0"
+              }
+            }
+          ],
+          "pointer": "/components/2/licenses"
+        },
+        {
+          "name": "aegis-c",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "BSD-3-Clause",
+          "raw": [
+            {
+              "license": {
+                "id": "BSD-3-Clause"
+              }
+            }
+          ],
+          "pointer": "/components/3/licenses"
+        },
+        {
+          "name": "aegis-d",
+          "oracle_kind": "compound",
+          "availability": "available",
+          "expected_expression": "MIT OR Apache-2.0",
+          "raw": [
+            {
+              "expression": "MIT OR Apache-2.0"
+            }
+          ],
+          "pointer": "/components/4/licenses"
+        },
+        {
+          "name": "aegis-e",
+          "oracle_kind": "missing",
+          "availability": "missing",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/5/licenses"
+        },
+        {
+          "name": "aegis-f",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "MIT",
+          "raw": [
+            {
+              "license": {
+                "id": "MIT"
+              }
+            }
+          ],
+          "pointer": "/components/6/licenses"
+        }
+      ],
+      "normalized": {
+        "libraries": {
+          "aegis-a": {
+            "version": "1.0.0",
+            "purl": "pkg:npm/aegis-a@1.0.0"
+          },
+          "aegis-b": {
+            "version": "2.0.0",
+            "purl": "pkg:npm/aegis-b@2.0.0"
+          },
+          "aegis-c": {
+            "version": "3.0.0",
+            "purl": "pkg:npm/aegis-c@3.0.0"
+          },
+          "aegis-d": {
+            "version": "1.2.0",
+            "purl": "pkg:npm/aegis-d@1.2.0"
+          },
+          "aegis-e": {
+            "version": "1.1.0",
+            "purl": "pkg:npm/aegis-e@1.1.0"
+          },
+          "aegis-f": {
+            "version": "1.0.0",
+            "purl": "pkg:npm/aegis-f@1.0.0"
+          }
+        },
+        "edges": [
+          [
+            "aegis-a",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-e"
+          ],
+          [
+            "aegis-c",
+            "aegis-d"
+          ]
+        ],
+        "direct_from_wrapper_relations": [
+          "aegis-a",
+          "aegis-b",
+          "aegis-f"
+        ],
+        "raw_licenses": {
+          "aegis-a": [
+            {
+              "license": {
+                "id": "MIT"
+              }
+            }
+          ],
+          "aegis-b": [
+            {
+              "license": {
+                "id": "Apache-2.0"
+              }
+            }
+          ],
+          "aegis-c": [
+            {
+              "license": {
+                "id": "BSD-3-Clause"
+              }
+            }
+          ],
+          "aegis-d": [
+            {
+              "expression": "MIT OR Apache-2.0"
+            }
+          ],
+          "aegis-e": [],
+          "aegis-f": [
+            {
+              "license": {
+                "id": "MIT"
+              }
+            }
+          ]
+        },
+        "json_pointers": {
+          "aegis-a": "/components/1",
+          "aegis-b": "/components/2",
+          "aegis-c": "/components/3",
+          "aegis-d": "/components/4",
+          "aegis-e": "/components/5",
+          "aegis-f": "/components/6"
+        },
+        "reference_errors": [],
+        "wrappers": [
+          {
+            "id": "30b20630-236c-45b8-8c40-ad5156072d08",
+            "name": "package-lock.json"
+          },
+          {
+            "id": "bdf561c9-d912-4fb3-983b-832f86f295c4",
+            "name": "samples/sprint4/npm-dev/input"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "30b20630-236c-45b8-8c40-ad5156072d08",
+            "to": "pkg:npm/aegis-a@1.0.0",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "30b20630-236c-45b8-8c40-ad5156072d08",
+            "to": "pkg:npm/aegis-b@2.0.0",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "30b20630-236c-45b8-8c40-ad5156072d08",
+            "to": "pkg:npm/aegis-f@1.0.0",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "bdf561c9-d912-4fb3-983b-832f86f295c4",
+            "to": "30b20630-236c-45b8-8c40-ad5156072d08",
+            "kind": "DEPENDS_ON"
+          }
+        ]
+      },
+      "conditional": null,
+      "verdict": "合格（必須・固定条件）"
+    },
+    {
+      "id": "npm-dev-spdx",
+      "case": "npm-dev",
+      "classification": "必須",
+      "format": "spdx-json",
+      "run_id": "S4-20261230T060448511987Z-npm-prod",
+      "started_at": "2026-12-30T06:04:49.028223+00:00",
+      "finished_at": "2026-12-30T06:04:49.143638+00:00",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T060448511987Z-npm-prod",
+        "--timeout",
+        "5m",
+        "fs",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--pkg-types",
+        "library",
+        "--scanners",
+        "license",
+        "--include-dev-deps",
+        "--format",
+        "spdx-json",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/npm-dev.spdx.json",
+        "samples/sprint4/npm-dev/input"
+      ],
+      "virtual_env": null,
+      "exit_code": 0,
+      "execution_record": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/execution.json",
+        "sha256": "10ff0b0def578803f652819aadf44af5258ee55abc4b9b080a3dd0948a7e3900"
+      },
+      "execution_pointer": "/3",
+      "output": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/npm-dev.spdx.json",
+        "sha256": "6c05ac5bd671312beeeb7e6317774a0dd3af6268b7e3f206db57ffa7c9726014"
+      },
+      "expected": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/expected.json",
+        "sha256": "7a568d05457ffa2d569c5b7f289b0ab834edd76c9682e4f0245a6089c44e955e"
+      },
+      "schema_record": {
+        "path": "results/sprint4/S4-20261230T060448511987Z-npm-prod/schema-validation.json",
+        "sha256": "05537f462d8678280fe9f7335c5112c9ca2b2cc27b69c608fed7befa112b62d0"
+      },
+      "schema_pointer": "/3",
+      "schema_errors": 0,
+      "reference_errors": [],
+      "counts": {
+        "libraries": 6,
+        "library_edges": 4
+      },
+      "difference_counts": {
+        "missing_components": 0,
+        "extra_components": 0,
+        "identity": 0,
+        "missing_edges": 0,
+        "extra_edges": 0
+      },
+      "licenses": [
+        {
+          "name": "aegis-a",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "MIT",
+          "raw": {
+            "licenseDeclared": "MIT",
+            "licenseConcluded": "MIT"
+          },
+          "pointer": "/packages/1/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-b",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "Apache-2.0",
+          "raw": {
+            "licenseDeclared": "Apache-2.0",
+            "licenseConcluded": "Apache-2.0"
+          },
+          "pointer": "/packages/2/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-c",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "BSD-3-Clause",
+          "raw": {
+            "licenseDeclared": "BSD-3-Clause",
+            "licenseConcluded": "BSD-3-Clause"
+          },
+          "pointer": "/packages/3/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-d",
+          "oracle_kind": "compound",
+          "availability": "available",
+          "expected_expression": "MIT OR Apache-2.0",
+          "raw": {
+            "licenseDeclared": "MIT OR Apache-2.0",
+            "licenseConcluded": "MIT OR Apache-2.0"
+          },
+          "pointer": "/packages/4/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-e",
+          "oracle_kind": "missing",
+          "availability": "missing",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/5/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-f",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "MIT",
+          "raw": {
+            "licenseDeclared": "MIT",
+            "licenseConcluded": "MIT"
+          },
+          "pointer": "/packages/6/licenseDeclared|licenseConcluded"
+        }
+      ],
+      "normalized": {
+        "libraries": {
+          "aegis-a": {
+            "version": "1.0.0",
+            "purl": "pkg:npm/aegis-a@1.0.0"
+          },
+          "aegis-b": {
+            "version": "2.0.0",
+            "purl": "pkg:npm/aegis-b@2.0.0"
+          },
+          "aegis-c": {
+            "version": "3.0.0",
+            "purl": "pkg:npm/aegis-c@3.0.0"
+          },
+          "aegis-d": {
+            "version": "1.2.0",
+            "purl": "pkg:npm/aegis-d@1.2.0"
+          },
+          "aegis-e": {
+            "version": "1.1.0",
+            "purl": "pkg:npm/aegis-e@1.1.0"
+          },
+          "aegis-f": {
+            "version": "1.0.0",
+            "purl": "pkg:npm/aegis-f@1.0.0"
+          }
+        },
+        "edges": [
+          [
+            "aegis-a",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-e"
+          ],
+          [
+            "aegis-c",
+            "aegis-d"
+          ]
+        ],
+        "direct_from_wrapper_relations": [
+          "aegis-a",
+          "aegis-b",
+          "aegis-f"
+        ],
+        "raw_licenses": {
+          "aegis-a": {
+            "licenseDeclared": "MIT",
+            "licenseConcluded": "MIT"
+          },
+          "aegis-b": {
+            "licenseDeclared": "Apache-2.0",
+            "licenseConcluded": "Apache-2.0"
+          },
+          "aegis-c": {
+            "licenseDeclared": "BSD-3-Clause",
+            "licenseConcluded": "BSD-3-Clause"
+          },
+          "aegis-d": {
+            "licenseDeclared": "MIT OR Apache-2.0",
+            "licenseConcluded": "MIT OR Apache-2.0"
+          },
+          "aegis-e": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "aegis-f": {
+            "licenseDeclared": "MIT",
+            "licenseConcluded": "MIT"
+          }
+        },
+        "json_pointers": {
+          "aegis-a": "/packages/1",
+          "aegis-b": "/packages/2",
+          "aegis-c": "/packages/3",
+          "aegis-d": "/packages/4",
+          "aegis-e": "/packages/5",
+          "aegis-f": "/packages/6"
+        },
+        "reference_errors": [],
+        "wrappers": [
+          {
+            "id": "SPDXRef-DOCUMENT",
+            "name": "samples/sprint4/npm-dev/input"
+          },
+          {
+            "id": "SPDXRef-Application-6401eeaf7b6ee158",
+            "name": "package-lock.json"
+          },
+          {
+            "id": "SPDXRef-Filesystem-402ea8f2bdedbf16",
+            "name": "samples/sprint4/npm-dev/input"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "SPDXRef-Application-6401eeaf7b6ee158",
+            "to": "SPDXRef-Package-151ce0df3c4b4d92",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-Application-6401eeaf7b6ee158",
+            "to": "SPDXRef-Package-52a98598bcb5ab85",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-Application-6401eeaf7b6ee158",
+            "to": "SPDXRef-Package-92ff5ed5c6a2abdc",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-DOCUMENT",
+            "to": "SPDXRef-Filesystem-402ea8f2bdedbf16",
+            "kind": "DESCRIBES"
+          },
+          {
+            "from": "SPDXRef-Filesystem-402ea8f2bdedbf16",
+            "to": "SPDXRef-Application-6401eeaf7b6ee158",
+            "kind": "CONTAINS"
+          }
+        ]
+      },
+      "conditional": null,
+      "verdict": "合格（必須・固定条件）"
+    },
+    {
+      "id": "requirements-direct-cdx",
+      "case": "requirements-direct",
+      "classification": "必須",
+      "format": "cyclonedx",
+      "run_id": "S4-20261230T061127637407Z-requirements-direct",
+      "started_at": "2026-12-30T06:11:27.748344+00:00",
+      "finished_at": "2026-12-30T06:11:27.864146+00:00",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061127637407Z-requirements-direct",
+        "--timeout",
+        "5m",
+        "fs",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--pkg-types",
+        "library",
+        "--scanners",
+        "license",
+        "--format",
+        "cyclonedx",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/requirements-direct.cdx.json",
+        "samples/sprint4/requirements-direct/input"
+      ],
+      "virtual_env": "${PROJECT_ROOT}/samples/sprint4/requirements-direct/metadata-empty",
+      "exit_code": 0,
+      "execution_record": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/execution.json",
+        "sha256": "f0415e1e405f97d55d6ca35ca86109d0a70ce1a18f1415feb2aeec24713907d7"
+      },
+      "execution_pointer": "/0",
+      "output": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/requirements-direct.cdx.json",
+        "sha256": "57b7ecdafc7e0c6efa4b10cccf3080033fd985c31ba55e4a763425aefe00157d"
+      },
+      "expected": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/expected.json",
+        "sha256": "3834f78f3b19a7b012a2b66bfc9bad1a94212468ceab23acd1f47951f8ba3fa6"
+      },
+      "schema_record": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/schema-validation.json",
+        "sha256": "2ff0fdd33657e6f013f77444b545e5414565abe59e93ac67b5f6f252d23eb810"
+      },
+      "schema_pointer": "/0",
+      "schema_errors": 0,
+      "reference_errors": [],
+      "counts": {
+        "libraries": 2,
+        "library_edges": 0
+      },
+      "difference_counts": {
+        "missing_components": 0,
+        "extra_components": 0,
+        "identity": 0,
+        "missing_edges": 0,
+        "extra_edges": 0
+      },
+      "licenses": [
+        {
+          "name": "aegis-a",
+          "oracle_kind": "single",
+          "availability": "input_absent",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/1/licenses"
+        },
+        {
+          "name": "aegis-b",
+          "oracle_kind": "single",
+          "availability": "input_absent",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/2/licenses"
+        }
+      ],
+      "normalized": {
+        "libraries": {
+          "aegis-a": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-a@1.0.0"
+          },
+          "aegis-b": {
+            "version": "2.0.0",
+            "purl": "pkg:pypi/aegis-b@2.0.0"
+          }
+        },
+        "edges": [],
+        "direct_from_wrapper_relations": [
+          "aegis-a",
+          "aegis-b"
+        ],
+        "raw_licenses": {
+          "aegis-a": [],
+          "aegis-b": []
+        },
+        "json_pointers": {
+          "aegis-a": "/components/1",
+          "aegis-b": "/components/2"
+        },
+        "reference_errors": [],
+        "wrappers": [
+          {
+            "id": "2cf26d6b-0e7a-4991-9765-5353cb32acf9",
+            "name": "requirements.txt"
+          },
+          {
+            "id": "d4944c42-6956-450b-8456-c8d165129eb7",
+            "name": "samples/sprint4/requirements-direct/input"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "2cf26d6b-0e7a-4991-9765-5353cb32acf9",
+            "to": "pkg:pypi/aegis-a@1.0.0",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "2cf26d6b-0e7a-4991-9765-5353cb32acf9",
+            "to": "pkg:pypi/aegis-b@2.0.0",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "d4944c42-6956-450b-8456-c8d165129eb7",
+            "to": "2cf26d6b-0e7a-4991-9765-5353cb32acf9",
+            "kind": "DEPENDS_ON"
+          }
+        ]
+      },
+      "conditional": null,
+      "verdict": "合格（必須・固定条件）"
+    },
+    {
+      "id": "requirements-direct-spdx",
+      "case": "requirements-direct",
+      "classification": "必須",
+      "format": "spdx-json",
+      "run_id": "S4-20261230T061127637407Z-requirements-direct",
+      "started_at": "2026-12-30T06:11:27.868018+00:00",
+      "finished_at": "2026-12-30T06:11:27.983681+00:00",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061127637407Z-requirements-direct",
+        "--timeout",
+        "5m",
+        "fs",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--pkg-types",
+        "library",
+        "--scanners",
+        "license",
+        "--format",
+        "spdx-json",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/requirements-direct.spdx.json",
+        "samples/sprint4/requirements-direct/input"
+      ],
+      "virtual_env": "${PROJECT_ROOT}/samples/sprint4/requirements-direct/metadata-empty",
+      "exit_code": 0,
+      "execution_record": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/execution.json",
+        "sha256": "f0415e1e405f97d55d6ca35ca86109d0a70ce1a18f1415feb2aeec24713907d7"
+      },
+      "execution_pointer": "/1",
+      "output": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/requirements-direct.spdx.json",
+        "sha256": "3758297eb7dc337dff66f07fac6102095d44a37a99f5bd3a1ded3b866b069d75"
+      },
+      "expected": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/expected.json",
+        "sha256": "3834f78f3b19a7b012a2b66bfc9bad1a94212468ceab23acd1f47951f8ba3fa6"
+      },
+      "schema_record": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/schema-validation.json",
+        "sha256": "2ff0fdd33657e6f013f77444b545e5414565abe59e93ac67b5f6f252d23eb810"
+      },
+      "schema_pointer": "/1",
+      "schema_errors": 0,
+      "reference_errors": [],
+      "counts": {
+        "libraries": 2,
+        "library_edges": 0
+      },
+      "difference_counts": {
+        "missing_components": 0,
+        "extra_components": 0,
+        "identity": 0,
+        "missing_edges": 0,
+        "extra_edges": 0
+      },
+      "licenses": [
+        {
+          "name": "aegis-a",
+          "oracle_kind": "single",
+          "availability": "input_absent",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/1/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-b",
+          "oracle_kind": "single",
+          "availability": "input_absent",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/2/licenseDeclared|licenseConcluded"
+        }
+      ],
+      "normalized": {
+        "libraries": {
+          "aegis-a": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-a@1.0.0"
+          },
+          "aegis-b": {
+            "version": "2.0.0",
+            "purl": "pkg:pypi/aegis-b@2.0.0"
+          }
+        },
+        "edges": [],
+        "direct_from_wrapper_relations": [
+          "aegis-a",
+          "aegis-b"
+        ],
+        "raw_licenses": {
+          "aegis-a": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "aegis-b": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          }
+        },
+        "json_pointers": {
+          "aegis-a": "/packages/1",
+          "aegis-b": "/packages/2"
+        },
+        "reference_errors": [],
+        "wrappers": [
+          {
+            "id": "SPDXRef-DOCUMENT",
+            "name": "samples/sprint4/requirements-direct/input"
+          },
+          {
+            "id": "SPDXRef-Application-243836e57ed785a5",
+            "name": "requirements.txt"
+          },
+          {
+            "id": "SPDXRef-Filesystem-d3e338bbe6585c57",
+            "name": "samples/sprint4/requirements-direct/input"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "SPDXRef-Application-243836e57ed785a5",
+            "to": "SPDXRef-Package-46559676fdad94a0",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-Application-243836e57ed785a5",
+            "to": "SPDXRef-Package-f8627380e3627c0",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-DOCUMENT",
+            "to": "SPDXRef-Filesystem-d3e338bbe6585c57",
+            "kind": "DESCRIBES"
+          },
+          {
+            "from": "SPDXRef-Filesystem-d3e338bbe6585c57",
+            "to": "SPDXRef-Application-243836e57ed785a5",
+            "kind": "CONTAINS"
+          }
+        ]
+      },
+      "conditional": null,
+      "verdict": "合格（必須・固定条件）"
+    },
+    {
+      "id": "requirements-metadata-cdx",
+      "case": "requirements-metadata",
+      "classification": "必須",
+      "format": "cyclonedx",
+      "run_id": "S4-20261230T061127637407Z-requirements-direct",
+      "started_at": "2026-12-30T06:11:27.986146+00:00",
+      "finished_at": "2026-12-30T06:11:28.102086+00:00",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061127637407Z-requirements-direct",
+        "--timeout",
+        "5m",
+        "fs",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--pkg-types",
+        "library",
+        "--scanners",
+        "license",
+        "--format",
+        "cyclonedx",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/requirements-metadata.cdx.json",
+        "samples/sprint4/requirements-metadata/input"
+      ],
+      "virtual_env": "${PROJECT_ROOT}/samples/sprint4/requirements-metadata/metadata",
+      "exit_code": 0,
+      "execution_record": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/execution.json",
+        "sha256": "f0415e1e405f97d55d6ca35ca86109d0a70ce1a18f1415feb2aeec24713907d7"
+      },
+      "execution_pointer": "/2",
+      "output": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/requirements-metadata.cdx.json",
+        "sha256": "7820a1e238d8543ab9cc5d4710a8e2561e789ba5da9efb1ad0863f786a92dcc8"
+      },
+      "expected": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/expected.json",
+        "sha256": "383c8f8c7075d2cd5ceee75acb099ae8a015caf3c179b2b2832cd5f5be9167d5"
+      },
+      "schema_record": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/schema-validation.json",
+        "sha256": "2ff0fdd33657e6f013f77444b545e5414565abe59e93ac67b5f6f252d23eb810"
+      },
+      "schema_pointer": "/2",
+      "schema_errors": 0,
+      "reference_errors": [],
+      "counts": {
+        "libraries": 5,
+        "library_edges": 0
+      },
+      "difference_counts": {
+        "missing_components": 0,
+        "extra_components": 0,
+        "identity": 0,
+        "missing_edges": 0,
+        "extra_edges": 0
+      },
+      "licenses": [
+        {
+          "name": "aegis-a",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "MIT",
+          "raw": [
+            {
+              "license": {
+                "id": "MIT"
+              }
+            }
+          ],
+          "pointer": "/components/1/licenses"
+        },
+        {
+          "name": "aegis-b",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "Apache-2.0",
+          "raw": [
+            {
+              "license": {
+                "id": "Apache-2.0"
+              }
+            }
+          ],
+          "pointer": "/components/2/licenses"
+        },
+        {
+          "name": "aegis-c",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "BSD-3-Clause",
+          "raw": [
+            {
+              "license": {
+                "id": "BSD-3-Clause"
+              }
+            }
+          ],
+          "pointer": "/components/3/licenses"
+        },
+        {
+          "name": "aegis-d",
+          "oracle_kind": "compound",
+          "availability": "available",
+          "expected_expression": "MIT OR Apache-2.0",
+          "raw": [
+            {
+              "expression": "MIT OR Apache-2.0"
+            }
+          ],
+          "pointer": "/components/4/licenses"
+        },
+        {
+          "name": "aegis-e",
+          "oracle_kind": "missing",
+          "availability": "missing",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/5/licenses"
+        }
+      ],
+      "normalized": {
+        "libraries": {
+          "aegis-a": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-a@1.0.0"
+          },
+          "aegis-b": {
+            "version": "2.0.0",
+            "purl": "pkg:pypi/aegis-b@2.0.0"
+          },
+          "aegis-c": {
+            "version": "3.0.0",
+            "purl": "pkg:pypi/aegis-c@3.0.0"
+          },
+          "aegis-d": {
+            "version": "1.2.0",
+            "purl": "pkg:pypi/aegis-d@1.2.0"
+          },
+          "aegis-e": {
+            "version": "1.1.0",
+            "purl": "pkg:pypi/aegis-e@1.1.0"
+          }
+        },
+        "edges": [],
+        "direct_from_wrapper_relations": [
+          "aegis-a",
+          "aegis-b",
+          "aegis-c",
+          "aegis-d",
+          "aegis-e"
+        ],
+        "raw_licenses": {
+          "aegis-a": [
+            {
+              "license": {
+                "id": "MIT"
+              }
+            }
+          ],
+          "aegis-b": [
+            {
+              "license": {
+                "id": "Apache-2.0"
+              }
+            }
+          ],
+          "aegis-c": [
+            {
+              "license": {
+                "id": "BSD-3-Clause"
+              }
+            }
+          ],
+          "aegis-d": [
+            {
+              "expression": "MIT OR Apache-2.0"
+            }
+          ],
+          "aegis-e": []
+        },
+        "json_pointers": {
+          "aegis-a": "/components/1",
+          "aegis-b": "/components/2",
+          "aegis-c": "/components/3",
+          "aegis-d": "/components/4",
+          "aegis-e": "/components/5"
+        },
+        "reference_errors": [],
+        "wrappers": [
+          {
+            "id": "c04a20f8-5abc-45d4-b45e-eacfbaf5ba8c",
+            "name": "requirements.txt"
+          },
+          {
+            "id": "6c580a77-860b-45a0-82f0-51c4c54f1a63",
+            "name": "samples/sprint4/requirements-metadata/input"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "6c580a77-860b-45a0-82f0-51c4c54f1a63",
+            "to": "c04a20f8-5abc-45d4-b45e-eacfbaf5ba8c",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "c04a20f8-5abc-45d4-b45e-eacfbaf5ba8c",
+            "to": "pkg:pypi/aegis-a@1.0.0",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "c04a20f8-5abc-45d4-b45e-eacfbaf5ba8c",
+            "to": "pkg:pypi/aegis-b@2.0.0",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "c04a20f8-5abc-45d4-b45e-eacfbaf5ba8c",
+            "to": "pkg:pypi/aegis-c@3.0.0",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "c04a20f8-5abc-45d4-b45e-eacfbaf5ba8c",
+            "to": "pkg:pypi/aegis-d@1.2.0",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "c04a20f8-5abc-45d4-b45e-eacfbaf5ba8c",
+            "to": "pkg:pypi/aegis-e@1.1.0",
+            "kind": "DEPENDS_ON"
+          }
+        ]
+      },
+      "conditional": null,
+      "verdict": "合格（必須・固定条件）"
+    },
+    {
+      "id": "requirements-metadata-spdx",
+      "case": "requirements-metadata",
+      "classification": "必須",
+      "format": "spdx-json",
+      "run_id": "S4-20261230T061127637407Z-requirements-direct",
+      "started_at": "2026-12-30T06:11:28.106504+00:00",
+      "finished_at": "2026-12-30T06:11:28.222450+00:00",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061127637407Z-requirements-direct",
+        "--timeout",
+        "5m",
+        "fs",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--pkg-types",
+        "library",
+        "--scanners",
+        "license",
+        "--format",
+        "spdx-json",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/requirements-metadata.spdx.json",
+        "samples/sprint4/requirements-metadata/input"
+      ],
+      "virtual_env": "${PROJECT_ROOT}/samples/sprint4/requirements-metadata/metadata",
+      "exit_code": 0,
+      "execution_record": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/execution.json",
+        "sha256": "f0415e1e405f97d55d6ca35ca86109d0a70ce1a18f1415feb2aeec24713907d7"
+      },
+      "execution_pointer": "/3",
+      "output": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/requirements-metadata.spdx.json",
+        "sha256": "03d0006262f1bf46112d5294d2bac2129f9178da2d1eaf64e8b3e898354ec031"
+      },
+      "expected": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/expected.json",
+        "sha256": "383c8f8c7075d2cd5ceee75acb099ae8a015caf3c179b2b2832cd5f5be9167d5"
+      },
+      "schema_record": {
+        "path": "results/sprint4/S4-20261230T061127637407Z-requirements-direct/schema-validation.json",
+        "sha256": "2ff0fdd33657e6f013f77444b545e5414565abe59e93ac67b5f6f252d23eb810"
+      },
+      "schema_pointer": "/3",
+      "schema_errors": 0,
+      "reference_errors": [],
+      "counts": {
+        "libraries": 5,
+        "library_edges": 0
+      },
+      "difference_counts": {
+        "missing_components": 0,
+        "extra_components": 0,
+        "identity": 0,
+        "missing_edges": 0,
+        "extra_edges": 0
+      },
+      "licenses": [
+        {
+          "name": "aegis-a",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "MIT",
+          "raw": {
+            "licenseDeclared": "MIT",
+            "licenseConcluded": "MIT"
+          },
+          "pointer": "/packages/1/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-b",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "Apache-2.0",
+          "raw": {
+            "licenseDeclared": "Apache-2.0",
+            "licenseConcluded": "Apache-2.0"
+          },
+          "pointer": "/packages/2/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-c",
+          "oracle_kind": "single",
+          "availability": "available",
+          "expected_expression": "BSD-3-Clause",
+          "raw": {
+            "licenseDeclared": "BSD-3-Clause",
+            "licenseConcluded": "BSD-3-Clause"
+          },
+          "pointer": "/packages/3/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-d",
+          "oracle_kind": "compound",
+          "availability": "available",
+          "expected_expression": "MIT OR Apache-2.0",
+          "raw": {
+            "licenseDeclared": "MIT OR Apache-2.0",
+            "licenseConcluded": "MIT OR Apache-2.0"
+          },
+          "pointer": "/packages/4/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-e",
+          "oracle_kind": "missing",
+          "availability": "missing",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/5/licenseDeclared|licenseConcluded"
+        }
+      ],
+      "normalized": {
+        "libraries": {
+          "aegis-a": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-a@1.0.0"
+          },
+          "aegis-b": {
+            "version": "2.0.0",
+            "purl": "pkg:pypi/aegis-b@2.0.0"
+          },
+          "aegis-c": {
+            "version": "3.0.0",
+            "purl": "pkg:pypi/aegis-c@3.0.0"
+          },
+          "aegis-d": {
+            "version": "1.2.0",
+            "purl": "pkg:pypi/aegis-d@1.2.0"
+          },
+          "aegis-e": {
+            "version": "1.1.0",
+            "purl": "pkg:pypi/aegis-e@1.1.0"
+          }
+        },
+        "edges": [],
+        "direct_from_wrapper_relations": [
+          "aegis-a",
+          "aegis-b",
+          "aegis-c",
+          "aegis-d",
+          "aegis-e"
+        ],
+        "raw_licenses": {
+          "aegis-a": {
+            "licenseDeclared": "MIT",
+            "licenseConcluded": "MIT"
+          },
+          "aegis-b": {
+            "licenseDeclared": "Apache-2.0",
+            "licenseConcluded": "Apache-2.0"
+          },
+          "aegis-c": {
+            "licenseDeclared": "BSD-3-Clause",
+            "licenseConcluded": "BSD-3-Clause"
+          },
+          "aegis-d": {
+            "licenseDeclared": "MIT OR Apache-2.0",
+            "licenseConcluded": "MIT OR Apache-2.0"
+          },
+          "aegis-e": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          }
+        },
+        "json_pointers": {
+          "aegis-a": "/packages/1",
+          "aegis-b": "/packages/2",
+          "aegis-c": "/packages/3",
+          "aegis-d": "/packages/4",
+          "aegis-e": "/packages/5"
+        },
+        "reference_errors": [],
+        "wrappers": [
+          {
+            "id": "SPDXRef-DOCUMENT",
+            "name": "samples/sprint4/requirements-metadata/input"
+          },
+          {
+            "id": "SPDXRef-Application-243836e57ed785a5",
+            "name": "requirements.txt"
+          },
+          {
+            "id": "SPDXRef-Filesystem-83c6eec3e1619e33",
+            "name": "samples/sprint4/requirements-metadata/input"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "SPDXRef-Application-243836e57ed785a5",
+            "to": "SPDXRef-Package-45029d6c8a51ad2c",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-Application-243836e57ed785a5",
+            "to": "SPDXRef-Package-5e42f74c056540c7",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-Application-243836e57ed785a5",
+            "to": "SPDXRef-Package-6fed1c1e8ebf277e",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-Application-243836e57ed785a5",
+            "to": "SPDXRef-Package-7465b177505f5ba0",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-Application-243836e57ed785a5",
+            "to": "SPDXRef-Package-e9e1b370ce6008d4",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-DOCUMENT",
+            "to": "SPDXRef-Filesystem-83c6eec3e1619e33",
+            "kind": "DESCRIBES"
+          },
+          {
+            "from": "SPDXRef-Filesystem-83c6eec3e1619e33",
+            "to": "SPDXRef-Application-243836e57ed785a5",
+            "kind": "CONTAINS"
+          }
+        ]
+      },
+      "conditional": null,
+      "verdict": "合格（必須・固定条件）"
+    },
+    {
+      "id": "cycle-cdx",
+      "case": "cycle",
+      "classification": "探索",
+      "format": "cyclonedx",
+      "run_id": "S4-20261230T061503666766Z-cycle",
+      "started_at": "2026-12-30T06:15:03.760301+00:00",
+      "finished_at": "2026-12-30T06:15:03.875952+00:00",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061503666766Z-cycle",
+        "--timeout",
+        "5m",
+        "fs",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--pkg-types",
+        "library",
+        "--scanners",
+        "license",
+        "--format",
+        "cyclonedx",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint4/S4-20261230T061503666766Z-cycle/cycle/cycle.cdx.json",
+        "samples/sprint4/cycle/input"
+      ],
+      "virtual_env": null,
+      "exit_code": 0,
+      "execution_record": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/execution.json",
+        "sha256": "0d8019f150987f32b0f2b4c05003d38996b36f5258f0c3de05b986a4b29edf5b"
+      },
+      "execution_pointer": "/0",
+      "output": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/cycle/cycle.cdx.json",
+        "sha256": "0081fd30283cfd182cb936ea1a18fa1e1b56bf7d38ecc16c6ba8ac48b5ec8239"
+      },
+      "expected": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/cycle/expected.json",
+        "sha256": "aaf7712ce7291084d6bf10b86e5a2af773902806e143d8bd14adb4282dd8a75d"
+      },
+      "schema_record": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/schema-validation.json",
+        "sha256": "f493bcb38fb823c20140c1a78adbb7bba381c68e59d652557a8a2ca8bce65c73"
+      },
+      "schema_pointer": "/0",
+      "schema_errors": 0,
+      "reference_errors": [],
+      "counts": {
+        "libraries": 5,
+        "library_edges": 5
+      },
+      "difference_counts": {
+        "missing_components": 0,
+        "extra_components": 0,
+        "identity": 0,
+        "missing_edges": 0,
+        "extra_edges": 0
+      },
+      "licenses": [
+        {
+          "name": "aegis-a",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/1/licenses"
+        },
+        {
+          "name": "aegis-b",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/2/licenses"
+        },
+        {
+          "name": "aegis-c",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/3/licenses"
+        },
+        {
+          "name": "aegis-d",
+          "oracle_kind": "compound",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/4/licenses"
+        },
+        {
+          "name": "aegis-e",
+          "oracle_kind": "missing",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/5/licenses"
+        }
+      ],
+      "normalized": {
+        "libraries": {
+          "aegis-a": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-a@1.0.0"
+          },
+          "aegis-b": {
+            "version": "2.0.0",
+            "purl": "pkg:pypi/aegis-b@2.0.0"
+          },
+          "aegis-c": {
+            "version": "3.0.0",
+            "purl": "pkg:pypi/aegis-c@3.0.0"
+          },
+          "aegis-d": {
+            "version": "1.2.0",
+            "purl": "pkg:pypi/aegis-d@1.2.0"
+          },
+          "aegis-e": {
+            "version": "1.1.0",
+            "purl": "pkg:pypi/aegis-e@1.1.0"
+          }
+        },
+        "edges": [
+          [
+            "aegis-a",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-e"
+          ],
+          [
+            "aegis-c",
+            "aegis-d"
+          ],
+          [
+            "aegis-d",
+            "aegis-a"
+          ]
+        ],
+        "direct_from_wrapper_relations": [
+          "aegis-a",
+          "aegis-b"
+        ],
+        "raw_licenses": {
+          "aegis-a": [],
+          "aegis-b": [],
+          "aegis-c": [],
+          "aegis-d": [],
+          "aegis-e": []
+        },
+        "json_pointers": {
+          "aegis-a": "/components/1",
+          "aegis-b": "/components/2",
+          "aegis-c": "/components/3",
+          "aegis-d": "/components/4",
+          "aegis-e": "/components/5"
+        },
+        "reference_errors": [],
+        "wrappers": [
+          {
+            "id": "2539e6e7-77e6-4bea-9c14-0860b8143894",
+            "name": "poetry.lock"
+          },
+          {
+            "id": "7d9427d1-81c2-4e3d-87b2-661b619e6da3",
+            "name": "samples/sprint4/cycle/input"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "2539e6e7-77e6-4bea-9c14-0860b8143894",
+            "to": "pkg:pypi/aegis-a@1.0.0",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "2539e6e7-77e6-4bea-9c14-0860b8143894",
+            "to": "pkg:pypi/aegis-b@2.0.0",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "7d9427d1-81c2-4e3d-87b2-661b619e6da3",
+            "to": "2539e6e7-77e6-4bea-9c14-0860b8143894",
+            "kind": "DEPENDS_ON"
+          }
+        ]
+      },
+      "conditional": null,
+      "verdict": "探索完了・循環構造一致"
+    },
+    {
+      "id": "cycle-spdx",
+      "case": "cycle",
+      "classification": "探索",
+      "format": "spdx-json",
+      "run_id": "S4-20261230T061503666766Z-cycle",
+      "started_at": "2026-12-30T06:15:03.880534+00:00",
+      "finished_at": "2026-12-30T06:15:03.997110+00:00",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061503666766Z-cycle",
+        "--timeout",
+        "5m",
+        "fs",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--pkg-types",
+        "library",
+        "--scanners",
+        "license",
+        "--format",
+        "spdx-json",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint4/S4-20261230T061503666766Z-cycle/cycle/cycle.spdx.json",
+        "samples/sprint4/cycle/input"
+      ],
+      "virtual_env": null,
+      "exit_code": 0,
+      "execution_record": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/execution.json",
+        "sha256": "0d8019f150987f32b0f2b4c05003d38996b36f5258f0c3de05b986a4b29edf5b"
+      },
+      "execution_pointer": "/1",
+      "output": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/cycle/cycle.spdx.json",
+        "sha256": "21b893c8666c6cb2a99bf2cd468dc55577bbb314a5d2d5525935de3e09ff93a1"
+      },
+      "expected": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/cycle/expected.json",
+        "sha256": "aaf7712ce7291084d6bf10b86e5a2af773902806e143d8bd14adb4282dd8a75d"
+      },
+      "schema_record": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/schema-validation.json",
+        "sha256": "f493bcb38fb823c20140c1a78adbb7bba381c68e59d652557a8a2ca8bce65c73"
+      },
+      "schema_pointer": "/1",
+      "schema_errors": 0,
+      "reference_errors": [],
+      "counts": {
+        "libraries": 5,
+        "library_edges": 5
+      },
+      "difference_counts": {
+        "missing_components": 0,
+        "extra_components": 0,
+        "identity": 0,
+        "missing_edges": 0,
+        "extra_edges": 0
+      },
+      "licenses": [
+        {
+          "name": "aegis-a",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/1/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-b",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/2/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-c",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/3/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-d",
+          "oracle_kind": "compound",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/4/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-e",
+          "oracle_kind": "missing",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/5/licenseDeclared|licenseConcluded"
+        }
+      ],
+      "normalized": {
+        "libraries": {
+          "aegis-a": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-a@1.0.0"
+          },
+          "aegis-b": {
+            "version": "2.0.0",
+            "purl": "pkg:pypi/aegis-b@2.0.0"
+          },
+          "aegis-c": {
+            "version": "3.0.0",
+            "purl": "pkg:pypi/aegis-c@3.0.0"
+          },
+          "aegis-d": {
+            "version": "1.2.0",
+            "purl": "pkg:pypi/aegis-d@1.2.0"
+          },
+          "aegis-e": {
+            "version": "1.1.0",
+            "purl": "pkg:pypi/aegis-e@1.1.0"
+          }
+        },
+        "edges": [
+          [
+            "aegis-a",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-e"
+          ],
+          [
+            "aegis-c",
+            "aegis-d"
+          ],
+          [
+            "aegis-d",
+            "aegis-a"
+          ]
+        ],
+        "direct_from_wrapper_relations": [
+          "aegis-a",
+          "aegis-b"
+        ],
+        "raw_licenses": {
+          "aegis-a": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "aegis-b": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "aegis-c": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "aegis-d": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "aegis-e": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          }
+        },
+        "json_pointers": {
+          "aegis-a": "/packages/1",
+          "aegis-b": "/packages/2",
+          "aegis-c": "/packages/3",
+          "aegis-d": "/packages/4",
+          "aegis-e": "/packages/5"
+        },
+        "reference_errors": [],
+        "wrappers": [
+          {
+            "id": "SPDXRef-DOCUMENT",
+            "name": "samples/sprint4/cycle/input"
+          },
+          {
+            "id": "SPDXRef-Application-2a715429fbdbac2b",
+            "name": "poetry.lock"
+          },
+          {
+            "id": "SPDXRef-Filesystem-a9f38ffe282fb587",
+            "name": "samples/sprint4/cycle/input"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "SPDXRef-Application-2a715429fbdbac2b",
+            "to": "SPDXRef-Package-2b6b92097483140f",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-Application-2a715429fbdbac2b",
+            "to": "SPDXRef-Package-ebc87d6a9e065462",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-DOCUMENT",
+            "to": "SPDXRef-Filesystem-a9f38ffe282fb587",
+            "kind": "DESCRIBES"
+          },
+          {
+            "from": "SPDXRef-Filesystem-a9f38ffe282fb587",
+            "to": "SPDXRef-Application-2a715429fbdbac2b",
+            "kind": "CONTAINS"
+          }
+        ]
+      },
+      "conditional": null,
+      "verdict": "探索完了・循環構造一致"
+    },
+    {
+      "id": "conditional-cdx",
+      "case": "conditional",
+      "classification": "探索",
+      "format": "cyclonedx",
+      "run_id": "S4-20261230T061503666766Z-cycle",
+      "started_at": "2026-12-30T06:15:04.000284+00:00",
+      "finished_at": "2026-12-30T06:15:04.115449+00:00",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061503666766Z-cycle",
+        "--timeout",
+        "5m",
+        "fs",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--pkg-types",
+        "library",
+        "--scanners",
+        "license",
+        "--format",
+        "cyclonedx",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint4/S4-20261230T061503666766Z-cycle/conditional/conditional.cdx.json",
+        "samples/sprint4/conditional/input"
+      ],
+      "virtual_env": null,
+      "exit_code": 0,
+      "execution_record": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/execution.json",
+        "sha256": "0d8019f150987f32b0f2b4c05003d38996b36f5258f0c3de05b986a4b29edf5b"
+      },
+      "execution_pointer": "/2",
+      "output": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/conditional/conditional.cdx.json",
+        "sha256": "d7eb9040fab6bc330e5ab3f04606d6d05a4bd66db25654db39448cb4b34e2f12"
+      },
+      "expected": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/conditional/expected.json",
+        "sha256": "c5ff987bf2ad850e2d8328baa3b5e8642fade7a9de2d16441cead9099afeb843"
+      },
+      "schema_record": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/schema-validation.json",
+        "sha256": "f493bcb38fb823c20140c1a78adbb7bba381c68e59d652557a8a2ca8bce65c73"
+      },
+      "schema_pointer": "/2",
+      "schema_errors": 0,
+      "reference_errors": [],
+      "counts": {
+        "libraries": 5,
+        "library_edges": 4
+      },
+      "difference_counts": {
+        "missing_components": 0,
+        "extra_components": 0,
+        "identity": 0,
+        "missing_edges": 0,
+        "extra_edges": 0
+      },
+      "licenses": [
+        {
+          "name": "aegis-a",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/1/licenses"
+        },
+        {
+          "name": "aegis-b",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/2/licenses"
+        },
+        {
+          "name": "aegis-c",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/3/licenses"
+        },
+        {
+          "name": "aegis-d",
+          "oracle_kind": "compound",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/4/licenses"
+        },
+        {
+          "name": "aegis-e",
+          "oracle_kind": "missing",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": [],
+          "pointer": "/components/5/licenses"
+        }
+      ],
+      "normalized": {
+        "libraries": {
+          "aegis-a": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-a@1.0.0"
+          },
+          "aegis-b": {
+            "version": "2.0.0",
+            "purl": "pkg:pypi/aegis-b@2.0.0"
+          },
+          "aegis-c": {
+            "version": "3.0.0",
+            "purl": "pkg:pypi/aegis-c@3.0.0"
+          },
+          "aegis-d": {
+            "version": "1.2.0",
+            "purl": "pkg:pypi/aegis-d@1.2.0"
+          },
+          "aegis-e": {
+            "version": "1.1.0",
+            "purl": "pkg:pypi/aegis-e@1.1.0"
+          }
+        },
+        "edges": [
+          [
+            "aegis-a",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-e"
+          ],
+          [
+            "aegis-c",
+            "aegis-d"
+          ]
+        ],
+        "direct_from_wrapper_relations": [
+          "aegis-a",
+          "aegis-b"
+        ],
+        "raw_licenses": {
+          "aegis-a": [],
+          "aegis-b": [],
+          "aegis-c": [],
+          "aegis-d": [],
+          "aegis-e": []
+        },
+        "json_pointers": {
+          "aegis-a": "/components/1",
+          "aegis-b": "/components/2",
+          "aegis-c": "/components/3",
+          "aegis-d": "/components/4",
+          "aegis-e": "/components/5"
+        },
+        "reference_errors": [],
+        "wrappers": [
+          {
+            "id": "bd1c832b-f69a-4594-8db9-6d9e8682a19c",
+            "name": "poetry.lock"
+          },
+          {
+            "id": "4529e05a-6149-4580-85fb-0db94df7239e",
+            "name": "samples/sprint4/conditional/input"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "4529e05a-6149-4580-85fb-0db94df7239e",
+            "to": "bd1c832b-f69a-4594-8db9-6d9e8682a19c",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "bd1c832b-f69a-4594-8db9-6d9e8682a19c",
+            "to": "pkg:pypi/aegis-a@1.0.0",
+            "kind": "DEPENDS_ON"
+          },
+          {
+            "from": "bd1c832b-f69a-4594-8db9-6d9e8682a19c",
+            "to": "pkg:pypi/aegis-b@2.0.0",
+            "kind": "DEPENDS_ON"
+          }
+        ]
+      },
+      "conditional": {
+        "input_marker": "sys_platform == 'win32'",
+        "expression_preserved": false,
+        "raw_lock_counts_matched": true,
+        "os_specific_completeness": "未確認",
+        "source_input": {
+          "path": "samples/sprint4/conditional/input/poetry.lock",
+          "sha256": "fe3ab8194ffaaab9274f9c535bec84ee2e630b164f3154f09674674bc5e0bc60"
+        },
+        "meaning": "5部品4辺の無条件グラフはlinux/win32別の完全性の証明ではない。内部原因は追加調査していない。"
+      },
+      "verdict": "探索完了・条件式欠落／OS別完全性未確認"
+    },
+    {
+      "id": "conditional-spdx",
+      "case": "conditional",
+      "classification": "探索",
+      "format": "spdx-json",
+      "run_id": "S4-20261230T061503666766Z-cycle",
+      "started_at": "2026-12-30T06:15:04.119145+00:00",
+      "finished_at": "2026-12-30T06:15:04.235161+00:00",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061503666766Z-cycle",
+        "--timeout",
+        "5m",
+        "fs",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--offline-scan",
+        "--skip-db-update",
+        "--skip-java-db-update",
+        "--pkg-types",
+        "library",
+        "--scanners",
+        "license",
+        "--format",
+        "spdx-json",
+        "--output",
+        "${PROJECT_ROOT}/results/sprint4/S4-20261230T061503666766Z-cycle/conditional/conditional.spdx.json",
+        "samples/sprint4/conditional/input"
+      ],
+      "virtual_env": null,
+      "exit_code": 0,
+      "execution_record": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/execution.json",
+        "sha256": "0d8019f150987f32b0f2b4c05003d38996b36f5258f0c3de05b986a4b29edf5b"
+      },
+      "execution_pointer": "/3",
+      "output": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/conditional/conditional.spdx.json",
+        "sha256": "13bbd3362ebf2064ec7cba0369e84c1b16ea38453aa846033d814ee8cf716e84"
+      },
+      "expected": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/conditional/expected.json",
+        "sha256": "c5ff987bf2ad850e2d8328baa3b5e8642fade7a9de2d16441cead9099afeb843"
+      },
+      "schema_record": {
+        "path": "results/sprint4/S4-20261230T061503666766Z-cycle/schema-validation.json",
+        "sha256": "f493bcb38fb823c20140c1a78adbb7bba381c68e59d652557a8a2ca8bce65c73"
+      },
+      "schema_pointer": "/3",
+      "schema_errors": 0,
+      "reference_errors": [],
+      "counts": {
+        "libraries": 5,
+        "library_edges": 4
+      },
+      "difference_counts": {
+        "missing_components": 0,
+        "extra_components": 0,
+        "identity": 0,
+        "missing_edges": 0,
+        "extra_edges": 0
+      },
+      "licenses": [
+        {
+          "name": "aegis-a",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/1/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-b",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/2/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-c",
+          "oracle_kind": "single",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/3/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-d",
+          "oracle_kind": "compound",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/4/licenseDeclared|licenseConcluded"
+        },
+        {
+          "name": "aegis-e",
+          "oracle_kind": "missing",
+          "availability": "officially_unsupported",
+          "expected_expression": null,
+          "raw": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "pointer": "/packages/5/licenseDeclared|licenseConcluded"
+        }
+      ],
+      "normalized": {
+        "libraries": {
+          "aegis-a": {
+            "version": "1.0.0",
+            "purl": "pkg:pypi/aegis-a@1.0.0"
+          },
+          "aegis-b": {
+            "version": "2.0.0",
+            "purl": "pkg:pypi/aegis-b@2.0.0"
+          },
+          "aegis-c": {
+            "version": "3.0.0",
+            "purl": "pkg:pypi/aegis-c@3.0.0"
+          },
+          "aegis-d": {
+            "version": "1.2.0",
+            "purl": "pkg:pypi/aegis-d@1.2.0"
+          },
+          "aegis-e": {
+            "version": "1.1.0",
+            "purl": "pkg:pypi/aegis-e@1.1.0"
+          }
+        },
+        "edges": [
+          [
+            "aegis-a",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-c"
+          ],
+          [
+            "aegis-b",
+            "aegis-e"
+          ],
+          [
+            "aegis-c",
+            "aegis-d"
+          ]
+        ],
+        "direct_from_wrapper_relations": [
+          "aegis-a",
+          "aegis-b"
+        ],
+        "raw_licenses": {
+          "aegis-a": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "aegis-b": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "aegis-c": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "aegis-d": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          },
+          "aegis-e": {
+            "licenseDeclared": "NOASSERTION",
+            "licenseConcluded": "NOASSERTION"
+          }
+        },
+        "json_pointers": {
+          "aegis-a": "/packages/1",
+          "aegis-b": "/packages/2",
+          "aegis-c": "/packages/3",
+          "aegis-d": "/packages/4",
+          "aegis-e": "/packages/5"
+        },
+        "reference_errors": [],
+        "wrappers": [
+          {
+            "id": "SPDXRef-DOCUMENT",
+            "name": "samples/sprint4/conditional/input"
+          },
+          {
+            "id": "SPDXRef-Application-2a715429fbdbac2b",
+            "name": "poetry.lock"
+          },
+          {
+            "id": "SPDXRef-Filesystem-6442dc7046d01161",
+            "name": "samples/sprint4/conditional/input"
+          }
+        ],
+        "other_relationships": [
+          {
+            "from": "SPDXRef-Application-2a715429fbdbac2b",
+            "to": "SPDXRef-Package-2b6b92097483140f",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-Application-2a715429fbdbac2b",
+            "to": "SPDXRef-Package-ebc87d6a9e065462",
+            "kind": "CONTAINS"
+          },
+          {
+            "from": "SPDXRef-DOCUMENT",
+            "to": "SPDXRef-Filesystem-6442dc7046d01161",
+            "kind": "DESCRIBES"
+          },
+          {
+            "from": "SPDXRef-Filesystem-6442dc7046d01161",
+            "to": "SPDXRef-Application-2a715429fbdbac2b",
+            "kind": "CONTAINS"
+          }
+        ]
+      },
+      "conditional": {
+        "input_marker": "sys_platform == 'win32'",
+        "expression_preserved": false,
+        "raw_lock_counts_matched": true,
+        "os_specific_completeness": "未確認",
+        "source_input": {
+          "path": "samples/sprint4/conditional/input/poetry.lock",
+          "sha256": "fe3ab8194ffaaab9274f9c535bec84ee2e630b164f3154f09674674bc5e0bc60"
+        },
+        "meaning": "5部品4辺の無条件グラフはlinux/win32別の完全性の証明ではない。内部原因は追加調査していない。"
+      },
+      "verdict": "探索完了・条件式欠落／OS別完全性未確認"
+    }
+  ],
+  "limits": [
+    "Schemaエラー0は保存済みschema-validation.jsonの結果の照合。今回Schema検証器を起動していない。",
+    "Poetry単独runにはrunnerソース本体が保存されていない。各runの実行時に読み込まれたSchema補助モジュールの厳密なコード版はこの記録だけでは完全に追跡できない。",
+    "OS別依存管理、任意入力・任意規模の一般的完全性、物理遮断、法的な利用権は未確認。"
+  ]
+}

@@ -1,0 +1,85 @@
+[
+  {
+    "label": "refresh-initial",
+    "argv": [
+      "npm",
+      "run",
+      "poc:refresh"
+    ],
+    "started_at": "2026-12-30T05:10:41.650913+00:00",
+    "completed_at": "2026-12-30T05:10:56.666224+00:00",
+    "exit_code": 1,
+    "stdout": "refresh-initial.stdout.log",
+    "stderr": "refresh-initial.stderr.log"
+  },
+  {
+    "label": "refresh-retry",
+    "argv": [
+      "npm",
+      "run",
+      "poc:refresh"
+    ],
+    "started_at": "2026-12-30T05:11:28.368411+00:00",
+    "completed_at": "2026-12-30T05:11:40.873451+00:00",
+    "exit_code": 0,
+    "stdout": "refresh-retry.stdout.log",
+    "stderr": "refresh-retry.stderr.log"
+  },
+  {
+    "label": "management-tests",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "tests.test_poc_management",
+      "-v"
+    ],
+    "started_at": "2026-12-30T05:11:40.873956+00:00",
+    "completed_at": "2026-12-30T05:11:46.706685+00:00",
+    "exit_code": 0,
+    "stdout": "management-tests.stdout.log",
+    "stderr": "management-tests.stderr.log"
+  },
+  {
+    "label": "source-generated-check",
+    "argv": [
+      "python3",
+      "-B",
+      "scripts/manage_poc.py",
+      "--check"
+    ],
+    "started_at": "2026-12-30T05:11:46.707170+00:00",
+    "completed_at": "2026-12-30T05:11:46.939167+00:00",
+    "exit_code": 0,
+    "stdout": "source-generated-check.stdout.log",
+    "stderr": "source-generated-check.stderr.log"
+  },
+  {
+    "label": "built-consistency",
+    "argv": [
+      "python3",
+      "-B",
+      "scripts/check_poc_consistency.py",
+      "--built"
+    ],
+    "started_at": "2026-12-30T05:11:46.939431+00:00",
+    "completed_at": "2026-12-30T05:11:47.046504+00:00",
+    "exit_code": 0,
+    "stdout": "built-consistency.stdout.log",
+    "stderr": "built-consistency.stderr.log"
+  },
+  {
+    "label": "fixture-check",
+    "argv": [
+      "python3",
+      "-B",
+      "samples/sprint4/verify.py"
+    ],
+    "started_at": "2026-12-30T05:11:47.046853+00:00",
+    "completed_at": "2026-12-30T05:11:47.135309+00:00",
+    "exit_code": 0,
+    "stdout": "fixture-check.stdout.log",
+    "stderr": "fixture-check.stderr.log"
+  }
+]

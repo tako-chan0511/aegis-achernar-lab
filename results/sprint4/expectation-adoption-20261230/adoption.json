@@ -1,0 +1,78 @@
+{
+  "recorded_at": "2026-12-30T05:32:45.915222+00:00",
+  "classification": "所有者承認・期待値採用の管理記録（実機結果ではない）",
+  "approval_basis": "所有者の本依頼で、Sprint 4の新期待値採用と必須10回・探索4回の計14回の実機検証を明示承認。事前確認は全件成功との所有者報告。実機検証は研究オーナーとChatGPTが担当し、Codexの今回の範囲は反映・整合性検査のみ。承認の正確な時刻・事前確認の個別ログは本依頼に未提示。",
+  "status": "所有者承認済み・新期待値改訂3採用・実機結果未登録",
+  "preflight_confirmation": {
+    "status": "全件成功（所有者報告）",
+    "basis": "本依頼の「事前確認も全件成功です」",
+    "recorded_at": "2026-12-30T05:32:45.915222+00:00",
+    "reported_execution_time": null,
+    "commands": null,
+    "evidence_files": [],
+    "verification_scope": "所有者報告として受領。Codexは事前確認を再実行せず、成功した個別コマンド・日時・証跡を推定登録しない。実機14回の結果とは分離。"
+  },
+  "adopted_expectation_revisions": {
+    "TP-A-02-02-002": "3",
+    "TP-A-06-03-001": "3"
+  },
+  "required_runs": 10,
+  "exploratory_runs": 4,
+  "total_runs": 14,
+  "actual_results_registered": 0,
+  "previous_states": {
+    "TP-A-02-02-002": {
+      "revision": "2",
+      "final_status": "合格",
+      "final_reason": "改訂2・OBS-0043：両形式のI-LOCKは3library・2辺が独立正解と一致、余分なlibrary間依存なし。I-LICENSEは4library、既知3件MIT/Apache-2.0/BSD-3-Clause一致。欠落対照はCDX空欄、SPDX licenseDeclared/Concluded=NOASSERTIONで取得成功に数えていない。",
+      "selected_observation": "OBS-0043",
+      "observation_ids": [
+        "OBS-0006",
+        "OBS-0043"
+      ],
+      "availability": "条件付き利用可。自作Poetry固定グラフの列挙・依存辺、pip requirements＋一致するmetadataによるlicense取得に限定。一般の依存解決精度・全ライセンス・利用権の認定は未検証。"
+    },
+    "TP-A-06-03-001": {
+      "revision": "2",
+      "final_status": "合格",
+      "final_reason": "改訂2・OBS-0044：CLI4工程すべて終了0。SPDX-2.3/dataLicense=CC0-1.0を確認し、SPDX 2.3 Schemaエラー0・参照不整合0。両形式のname/version/purl・2依存辺・既知3license・欠落状態を独立正解と照合し保持を確認。",
+      "selected_observation": "OBS-0044",
+      "observation_ids": [
+        "OBS-0037",
+        "OBS-0044"
+      ],
+      "availability": "条件付き利用可。Trivy 0.77.0の同一自作入力に対するネイティブ出力比較に限定。CDXの厳密Schema適合は別IDで未達。相互変換、任意入力の完全性は未検証。"
+    }
+  },
+  "new_states": {
+    "TP-A-02-02-002": {
+      "revision": "3",
+      "final_status": "未検証",
+      "selected_observation": null,
+      "observation_ids": [
+        "OBS-0006",
+        "OBS-0043"
+      ]
+    },
+    "TP-A-06-03-001": {
+      "revision": "3",
+      "final_status": "未検証",
+      "selected_observation": null,
+      "observation_ids": [
+        "OBS-0037",
+        "OBS-0044"
+      ]
+    }
+  },
+  "preserved_fixture_freeze": {
+    "path": "samples/sprint4/freeze.json",
+    "sha256": "85a15e012c1d0957d89c3f8fdb8142824c9a619868b830a20bb32aef40593da0",
+    "frozen_at": "2026-12-30T04:53:19.897936+00:00"
+  },
+  "preserved_official_evidence": {
+    "manifest": "results/sprint4/official/trivy-0.77.0/sources.json",
+    "sha256": "cefedd4e3915d45e7a1ecdd4e6f8fc74b5ec9533c31c331ad881542625a5ffb8",
+    "commit": "4443afacf0ed5869ea54462418ba06d9aaecdc0d"
+  },
+  "execution_scope": "研究オーナーとChatGPTが実機検証を担当。Codexは整合性検査のみ。Trivy・依存導入・DB取得・公開は行わない。"
+}

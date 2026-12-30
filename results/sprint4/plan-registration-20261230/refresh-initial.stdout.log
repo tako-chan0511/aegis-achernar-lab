@@ -1,0 +1,18 @@
+
+> aegis-achernar-lab@0.1.0 poc:refresh
+> python3 -B scripts/manage_poc.py --refresh
+
+
+> aegis-achernar-lab@0.1.0 docs:build
+> python3 -B scripts/manage_poc.py --check && vitepress build docs && npm run docs:check
+
+Checked: 50 cases, 48 observations, 18 Wiki/Excel outputs
+
+  vitepress v1.6.4
+
+build complete in 12.36s.
+
+> aegis-achernar-lab@0.1.0 docs:check
+> node scripts/check-docs.mjs && python3 -B scripts/check_poc_consistency.py --built
+
+docs:check OK: 60 HTMLページ、4790 ローカル参照・アンカー、300 元ファイル一致

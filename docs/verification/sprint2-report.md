@@ -1,6 +1,6 @@
 # Sprint 2：実機検証結果・DRIVE分析
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `f25a2be52e760c025b669ee1b5dd961fc2ab1d4872b9a4d52c6df4923e67bb3a`。Sprint 2 Doneを維持。Sprint 3は同一WSL2専用キャッシュでの限定合格・第三者レビュー指摘反映済み・所有者承認済み（限定達成）。Sprint 3正式Done・公開承認済み。次Sprintには未着手。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `f3cc8303172507a7b4bb829cbd9237488c98f72c385649027bd71951ac8cecab`。Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。。生成処理はPoCを実行しません。
 
 | 項目 | 実行状況 |
 | --- | --- |
@@ -21,9 +21,9 @@
 
 | テストID | 現在判定 | 適用期待値改訂 | 判定根拠・利用条件 |
 | --- | --- | --- | --- |
-| TP-A-02-02-002 | 合格 | 2 | 改訂2・OBS-0043：両形式のI-LOCKは3library・2辺が独立正解と一致、余分なlibrary間依存なし。I-LICENSEは4library、既知3件MIT/Apache-2.0/BSD-3-Clause一致。欠落対照はCDX空欄、SPDX licenseDeclared/Concluded=NOASSERTIONで取得成功に数えていない。 条件付き利用可。自作Poetry固定グラフの列挙・依存辺、pip requirements＋一致するmetadataによるlicense取得に限定。一般の依存解決精度・全ライセンス・利用権の認定は未検証。 |
+| TP-A-02-02-002 | 合格 | 3 | 改訂3・OBS-0049：固定必須5ケースの部品・library間辺の欠落/余分0、版/purl一致。npm-prod=5/4、npm-dev=6/4、Poetry=5/4、requirements-direct=2/0、全5pin＋METADATA=5/0。npmと隔離METADATAではDのMIT OR Apache-2.0を保持し、Eの欠落、Poetry公式非対応、requirementsの入力不足を区別。 必須10/10合格、探索4/4実行完了（必須合否と別集計）。全14生成物の保存Schemaエラー0・参照不整合0。循環は両形式5部品5辺一致。条件付き依存は両形式5部品4辺だがsys_platform式が保持されず、OS別完全性は未確認。 合格は固定した必須10回の条件に限り、探索の条件式欠落・OS別完全性は合格範囲外。 条件付き利用可（固定必須5ケース・改訂3）。部品/辺・版/purl・既知license/OR式の確認範囲に限定。条件式が保持されずOS別依存管理には利用未判断。一般的完全性も未確認。 |
 | TP-A-02-03-001 | 合格 | 2 | 改訂2・OBS-0045：専用venvの承認済み固定6依存とpip check成功。5種類のformat登録、正常1・異常5のSchema対照、各formatの正常／異常対照が全成功。保存CDX3件・SPDX2件の正式Schemaエラー0。初回と同一freeze・期待値改訂2、Trivy生成の再実行なし。 条件付き利用可。固定CycloneDX 1.7 Schema閉包とDraft7Validator/FormatChecker、承認済み専用venvの範囲で正式適合を確認。Schema適合は部品・依存・licenseの一般的な完全性を保証しない。 |
-| TP-A-06-03-001 | 合格 | 2 | 改訂2・OBS-0044：CLI4工程すべて終了0。SPDX-2.3/dataLicense=CC0-1.0を確認し、SPDX 2.3 Schemaエラー0・参照不整合0。両形式のname/version/purl・2依存辺・既知3license・欠落状態を独立正解と照合し保持を確認。 条件付き利用可。Trivy 0.77.0の同一自作入力に対するネイティブ出力比較に限定。CDXの厳密Schema適合は別IDで未達。相互変換、任意入力の完全性は未検証。 |
+| TP-A-06-03-001 | 合格 | 3 | 改訂3・OBS-0050：CDX 1.7／SPDX 2.3のネイティブ14出力は保存Schemaエラー0・参照不整合0。必須10出力を各expected.jsonへ個別照合し、部品・辺の欠落/余分0、版/purl一致、取得対象licenseとOR式保持を確認。SPDX declared/concluded、CDX expression、root/file関係を分離。 必須10/10合格、探索4/4実行完了（必須合否と別集計）。全14生成物の保存Schemaエラー0・参照不整合0。循環は両形式5部品5辺一致。条件付き依存は両形式5部品4辺だがsys_platform式が保持されず、OS別完全性は未確認。 合格は固定した必須10回の条件に限り、探索の条件式欠落・OS別完全性は合格範囲外。 条件付き利用可（固定必須5ケース・改訂3）。部品/辺・版/purl・既知license/OR式の確認範囲に限定。条件式が保持されずOS別依存管理には利用未判断。一般的完全性も未確認。 |
 
 ## 所有者承認・Sprint 2 Done
 

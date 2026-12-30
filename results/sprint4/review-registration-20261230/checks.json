@@ -1,0 +1,94 @@
+[
+  {
+    "label": "refresh-review",
+    "argv": [
+      "npm",
+      "run",
+      "poc:refresh"
+    ],
+    "started_at": "2026-12-30T08:32:13.467614+00:00",
+    "completed_at": "2026-12-30T08:32:27.928416+00:00",
+    "exit_code": 0,
+    "stdout": "refresh-review.stdout.log",
+    "stderr": "refresh-review.stderr.log"
+  },
+  {
+    "label": "management-tests",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "tests.test_poc_management",
+      "-v"
+    ],
+    "started_at": "2026-12-30T08:32:27.928789+00:00",
+    "completed_at": "2026-12-30T08:32:35.628957+00:00",
+    "exit_code": 0,
+    "stdout": "management-tests.stdout.log",
+    "stderr": "management-tests.stderr.log"
+  },
+  {
+    "label": "projection-tests",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      ".publication",
+      "-p",
+      "test_projection.py",
+      "-v"
+    ],
+    "started_at": "2026-12-30T08:32:35.629408+00:00",
+    "completed_at": "2026-12-30T08:32:42.591665+00:00",
+    "exit_code": 0,
+    "stdout": "projection-tests.stdout.log",
+    "stderr": "projection-tests.stderr.log"
+  },
+  {
+    "label": "public-projection",
+    "argv": [
+      "python3",
+      "-B",
+      ".publication/check_sprint4_projection.py",
+      "--output",
+      ".cache/sprint4-third-party-review/projection-initial"
+    ],
+    "started_at": "2026-12-30T08:32:42.592093+00:00",
+    "completed_at": "2026-12-30T08:32:45.659094+00:00",
+    "exit_code": 0,
+    "stdout": "public-projection.stdout.log",
+    "stderr": "public-projection.stderr.log"
+  },
+  {
+    "label": "generated-check",
+    "argv": [
+      "python3",
+      "-B",
+      "scripts/manage_poc.py",
+      "--check"
+    ],
+    "started_at": "2026-12-30T08:32:45.659564+00:00",
+    "completed_at": "2026-12-30T08:32:45.932674+00:00",
+    "exit_code": 0,
+    "stdout": "generated-check.stdout.log",
+    "stderr": "generated-check.stderr.log"
+  },
+  {
+    "label": "built-consistency",
+    "argv": [
+      "python3",
+      "-B",
+      "scripts/check_poc_consistency.py",
+      "--built"
+    ],
+    "started_at": "2026-12-30T08:32:45.933084+00:00",
+    "completed_at": "2026-12-30T08:32:46.699007+00:00",
+    "exit_code": 0,
+    "stdout": "built-consistency.stdout.log",
+    "stderr": "built-consistency.stderr.log"
+  }
+]

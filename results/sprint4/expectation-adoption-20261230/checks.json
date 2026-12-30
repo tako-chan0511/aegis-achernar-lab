@@ -1,0 +1,72 @@
+[
+  {
+    "label": "refresh-adoption",
+    "argv": [
+      "npm",
+      "run",
+      "poc:refresh"
+    ],
+    "started_at": "2026-12-30T05:34:06.725727+00:00",
+    "completed_at": "2026-12-30T05:34:20.810962+00:00",
+    "exit_code": 0,
+    "stdout": "refresh-adoption.stdout.log",
+    "stderr": "refresh-adoption.stderr.log"
+  },
+  {
+    "label": "management-consistency-tests",
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "tests.test_poc_management",
+      "-v"
+    ],
+    "started_at": "2026-12-30T05:34:20.811214+00:00",
+    "completed_at": "2026-12-30T05:34:27.933201+00:00",
+    "exit_code": 0,
+    "stdout": "management-consistency-tests.stdout.log",
+    "stderr": "management-consistency-tests.stderr.log"
+  },
+  {
+    "label": "generated-check",
+    "argv": [
+      "python3",
+      "-B",
+      "scripts/manage_poc.py",
+      "--check"
+    ],
+    "started_at": "2026-12-30T05:34:27.933661+00:00",
+    "completed_at": "2026-12-30T05:34:28.261901+00:00",
+    "exit_code": 0,
+    "stdout": "generated-check.stdout.log",
+    "stderr": "generated-check.stderr.log"
+  },
+  {
+    "label": "built-consistency",
+    "argv": [
+      "python3",
+      "-B",
+      "scripts/check_poc_consistency.py",
+      "--built"
+    ],
+    "started_at": "2026-12-30T05:34:28.262376+00:00",
+    "completed_at": "2026-12-30T05:34:29.037630+00:00",
+    "exit_code": 0,
+    "stdout": "built-consistency.stdout.log",
+    "stderr": "built-consistency.stderr.log"
+  },
+  {
+    "label": "fixture-check",
+    "argv": [
+      "python3",
+      "-B",
+      "samples/sprint4/verify.py"
+    ],
+    "started_at": "2026-12-30T05:34:29.037937+00:00",
+    "completed_at": "2026-12-30T05:34:29.145617+00:00",
+    "exit_code": 0,
+    "stdout": "fixture-check.stdout.log",
+    "stderr": "fixture-check.stderr.log"
+  }
+]

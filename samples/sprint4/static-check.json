@@ -1,0 +1,116 @@
+{
+  "recorded_at": "2026-12-30T04:53:19.886944+00:00",
+  "scope": "入力作成時の静的確認。Trivy機能試験・テスト判定・Sprint完了ではない。",
+  "environment": {
+    "python": "3.12.3",
+    "additional_dependencies": []
+  },
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "samples/sprint4/verify.py",
+        "--content-only"
+      ],
+      "exit_code": 0,
+      "result": {
+        "status": "静的確認成功",
+        "case_count": 7,
+        "cases": [
+          {
+            "case": "poetry",
+            "libraries": 5,
+            "library_edges": 4,
+            "input_files": 2
+          },
+          {
+            "case": "npm-prod",
+            "libraries": 5,
+            "library_edges": 4,
+            "input_files": 2
+          },
+          {
+            "case": "npm-dev",
+            "libraries": 6,
+            "library_edges": 4,
+            "input_files": 2
+          },
+          {
+            "case": "requirements-direct",
+            "libraries": 2,
+            "library_edges": 0,
+            "input_files": 2
+          },
+          {
+            "case": "requirements-metadata",
+            "libraries": 5,
+            "library_edges": 0,
+            "input_files": 6
+          },
+          {
+            "case": "cycle",
+            "libraries": 5,
+            "library_edges": 5,
+            "input_files": 2
+          },
+          {
+            "case": "conditional",
+            "libraries": 5,
+            "library_edges": 4,
+            "input_files": 2
+          }
+        ],
+        "freeze_checked": false,
+        "trivy_executed": false
+      },
+      "stderr": ""
+    },
+    {
+      "method": "SHA-256で作成前に記録した既存ファイルを比較。Gitの全既存状態行を保持し、新規untrackedがsamples/sprint4配下だけであることを確認。",
+      "preexisting_file_count": 465,
+      "preexisting_file_changes": [],
+      "preexisting_git_status_lines_preserved": true,
+      "new_paths_confined_to": "samples/sprint4/",
+      "preservation_scope": "node_modules、.cache、.exchange、dist、__pycache__を除く既存ファイルと.git内部。除外領域へ書き込む処理は実施していない。"
+    },
+    {
+      "method": "READMEのローカル相対リンク先確認",
+      "relative_links": [
+        "./oracle.json",
+        "../sprint2/oracle.json",
+        "../sprint2/freeze-v2.json",
+        "./poetry/expected.json",
+        "./npm-prod/expected.json",
+        "./npm-dev/expected.json",
+        "./requirements-direct/expected.json",
+        "./requirements-metadata/expected.json",
+        "./cycle/expected.json",
+        "./conditional/expected.json",
+        "./references.json",
+        "./freeze.json",
+        "./static-check.json",
+        "./verify.py"
+      ],
+      "result": "成功。freezeと本記録はこの確認直後に作成。"
+    }
+  ],
+  "facts": [
+    "必須5ケース・探索2ケースを新規作成。",
+    "両npmケースの入力は同一バイト列。",
+    "DのOR式、Eの欠落、Poetryの公式非対応、requirementsの入力不足を分離。"
+  ],
+  "not_executed": [
+    "Trivy",
+    "DB取得",
+    "依存導入",
+    "Wiki・Excel更新",
+    "公開",
+    "Git add/commit/push"
+  ],
+  "limitations": [
+    "静的確認は対象技術の実動作・Schema適合・利用可否の証明ではない。",
+    "複合式・循環・条件markerの実出力は未検証。"
+  ],
+  "next_step_proposal": "所有者が別途実行を指示した後、正本の計画・期待条件をレビューしてから実機証跡を新規保存する。今回その作業は行わない。"
+}

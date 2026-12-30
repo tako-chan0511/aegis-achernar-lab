@@ -1,0 +1,29 @@
+- building client + server bundles...
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[32m✓[0m building client + server bundles...
+- rendering pages...
+[32m✓[0m rendering pages...
+Traceback (most recent call last):
+  File "${PROJECT_ROOT}/scripts/check_poc_consistency.py", line 408, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "${PROJECT_ROOT}/scripts/check_poc_consistency.py", line 405, in main
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--built',action='store_true');args=p.parse_args();print(json.dumps(check(args.built),ensure_ascii=False))
+                                                                                                                                      ^^^^^^^^^^^^^^^^^
+  File "${PROJECT_ROOT}/scripts/check_poc_consistency.py", line 342, in check
+    if missing is not None:raise ValueError('Built preparation content mismatch: '+prep['sprint']+' / '+str(missing)[:300])
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Built preparation content mismatch: Sprint 4 / [ケース別独立正解](../../samples/sprint4/poetry/expected.json)：5部品／4辺。domain_oracleとexpected_detectionを分離。root/fileは部品・library間辺の件数から分離。
+Traceback (most recent call last):
+  File "${PROJECT_ROOT}/scripts/manage_poc.py", line 673, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "${PROJECT_ROOT}/scripts/manage_poc.py", line 669, in main
+    subprocess.run(['npm','run','docs:build'],cwd=ROOT,check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['npm', 'run', 'docs:build']' returned non-zero exit status 1.
