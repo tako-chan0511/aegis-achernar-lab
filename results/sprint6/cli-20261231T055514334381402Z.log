@@ -1,0 +1,11 @@
+test_tp_a_05_04_001_empty_database (test_sprint6_cli.Sprint6CLITests.test_tp_a_05_04_001_empty_database) ... TP-A-05-04-001 証跡: ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728
+ok
+test_tp_a_05_04_002_timeout (test_sprint6_cli.Sprint6CLITests.test_tp_a_05_04_002_timeout) ... TP-A-05-04-002 証跡: ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1
+ok
+test_tp_a_05_04_003_malformed_json (test_sprint6_cli.Sprint6CLITests.test_tp_a_05_04_003_malformed_json) ... TP-A-05-04-003 証跡: ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 59.015s
+
+OK

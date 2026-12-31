@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { repositoryAssets } from './repository-assets.mjs'
 
 // VitePress 1.6.4の追加拡張子指定。ExcelリンクをHTMLページに変換しない。
-process.env.VITE_EXTRA_EXTENSIONS = [process.env.VITE_EXTRA_EXTENSIONS, 'xlsx'].filter(Boolean).join(',')
+process.env.VITE_EXTRA_EXTENSIONS = [process.env.VITE_EXTRA_EXTENSIONS, 'xlsx', 'strace'].filter(Boolean).join(',')
 
 const evaluationData = JSON.parse(readFileSync(new URL('./components/evaluation-data.json', import.meta.url), 'utf8'))
 const evaluationPlans = evaluationData.plans

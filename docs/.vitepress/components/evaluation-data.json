@@ -1,5 +1,5 @@
 {
-  "source_sha256": "41ec854596eff65c1201f77182b67dfc5187f384a06c4ef374f11501b1f2d921",
+  "source_sha256": "338c0131bda8aab009935d69ad75677bc4c88a9ce816a670a06439872bfd0828",
   "plans": [
     {
       "id": "TP-A",
@@ -5415,29 +5415,34 @@
         "TP-D"
       ],
       "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
+      "executed_sprints": [
+        "Sprint 6"
+      ],
+      "planned_sprints": [
+        "Sprint 6"
+      ],
       "scope": "移行項目",
       "observation_ids": [
-        "OBS-0028"
+        "OBS-0028",
+        "OBS-0053"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0028",
+      "final_status": "合格",
+      "final_reason": "ValueErrorによるbom-ref重複拒否成功。 限定合格。具体的な重複参照値・箇所は未識別。",
+      "selected_observation": "OBS-0053",
       "purpose": "実装の存在だけで負の試験済みとしない。機能性。",
       "reference_locator": "L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3）",
       "preconditions": "自作SBOMのlibraryまたはrootのbom-refを重複させる。",
       "procedure": "提案（未実行）: 独立した自作データでinspectを呼び出し、期待例外をassertするテストを追加して実行する。",
       "expected": "ValueErrorとなり重複箇所を識別できる。",
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
-      "availability": "当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。",
-      "notes": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。",
+      "availability": "限定合格。具体的な重複参照値・箇所は未識別。",
+      "notes": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。\n所有者提供のTerminal実行結果：10/10 PASS、0.003秒。observed_atは登録日時。実行ログ未保存・実行ID事後付与。[owner-reported-result.json](../../results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json)；[test_sprint1.py](../../results/sprint6/S6-UNIT-20261231-01/test_sprint1.py)\n2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。",
       "evaluation_target": "自作ツール",
       "verification_method": "単体テスト",
       "function_major": "A-05 検証ツール管理",
       "function_middle": "入出力の拒否",
       "function_minor": "bom-ref重複",
-      "actual_result": "`len(set(refs)) != len(refs)`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。",
+      "actual_result": "ValueErrorによるbom-ref重複拒否成功。 限定合格。具体的な重複参照値・箇所は未識別。",
       "history": [
         {
           "id": "OBS-0028",
@@ -5456,6 +5461,36 @@
           "success_conditions": "",
           "expectation_revision": "1",
           "organized_in": "Sprint 1の2026-12-27事後整理"
+        },
+        {
+          "id": "OBS-0053",
+          "case_id": "TP-A-05-03-006",
+          "legacy_id": null,
+          "observed_at": "2026-12-31T06:16:24.894407+00:00",
+          "sprint": "Sprint 6",
+          "kind": "所有者提供単体テスト結果・登録記録",
+          "status": "合格",
+          "result": "ValueErrorによるbom-ref重複拒否成功。 限定合格。具体的な重複参照値・箇所は未識別。",
+          "evidence": "所有者提供のTerminal実行結果：10/10 PASS、0.003秒。observed_atは登録日時。実行ログ未保存・実行ID事後付与。[owner-reported-result.json](../../results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json)；[test_sprint1.py](../../results/sprint6/S6-UNIT-20261231-01/test_sprint1.py)",
+          "run_ids": [
+            "S6-UNIT-20261231-01"
+          ],
+          "cause_type": "固定条件の異常系評価",
+          "cause": "既存期待値と実測結果の比較",
+          "change": "検証結果・保存証跡の登録のみ",
+          "success_conditions": "ValueErrorによるbom-ref重複拒否成功。",
+          "expectation_revision": "1",
+          "expected_snapshot": "ValueErrorとなり重複箇所を識別できる。",
+          "evidence_files": [
+            {
+              "path": "results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json",
+              "sha256": "927fc7437f5751b238c41aea169da7c5f7a71c04bfc385b333216b1c65ef5ec8"
+            },
+            {
+              "path": "results/sprint6/S6-UNIT-20261231-01/test_sprint1.py",
+              "sha256": "21a80c8d216ac458af2dd6386375110ca4698d9fd6b9a1652fb1ddc310daa835"
+            }
+          ]
         }
       ]
     },
@@ -5476,29 +5511,34 @@
         "TP-D"
       ],
       "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
+      "executed_sprints": [
+        "Sprint 6"
+      ],
+      "planned_sprints": [
+        "Sprint 6"
+      ],
       "scope": "移行項目",
       "observation_ids": [
-        "OBS-0029"
+        "OBS-0029",
+        "OBS-0054"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0029",
+      "final_status": "合格",
+      "final_reason": "ValueErrorによるpurl欠落拒否成功。 固定入力で合格。",
+      "selected_observation": "OBS-0054",
       "purpose": "実装の存在だけで負の試験済みとしない。機能性。",
       "reference_locator": "L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3）",
       "preconditions": "対象libraryからpurlを削除する。",
       "procedure": "提案（未実行）: 独立した自作データでinspectを呼び出し、期待例外をassertするテストを追加して実行する。",
       "expected": "ValueErrorとなる。",
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
-      "availability": "当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。",
-      "notes": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。",
+      "availability": "固定入力で合格。",
+      "notes": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。\n所有者提供のTerminal実行結果：10/10 PASS、0.003秒。observed_atは登録日時。実行ログ未保存・実行ID事後付与。[owner-reported-result.json](../../results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json)；[test_sprint1.py](../../results/sprint6/S6-UNIT-20261231-01/test_sprint1.py)\n2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。",
       "evaluation_target": "自作ツール",
       "verification_method": "単体テスト",
       "function_major": "A-05 検証ツール管理",
       "function_middle": "入出力の拒否",
       "function_minor": "purl欠落",
-      "actual_result": "対象名の`not c.get(\"purl\")`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。",
+      "actual_result": "ValueErrorによるpurl欠落拒否成功。 固定入力で合格。",
       "history": [
         {
           "id": "OBS-0029",
@@ -5517,6 +5557,36 @@
           "success_conditions": "",
           "expectation_revision": "1",
           "organized_in": "Sprint 1の2026-12-27事後整理"
+        },
+        {
+          "id": "OBS-0054",
+          "case_id": "TP-A-05-03-007",
+          "legacy_id": null,
+          "observed_at": "2026-12-31T06:16:24.894407+00:00",
+          "sprint": "Sprint 6",
+          "kind": "所有者提供単体テスト結果・登録記録",
+          "status": "合格",
+          "result": "ValueErrorによるpurl欠落拒否成功。 固定入力で合格。",
+          "evidence": "所有者提供のTerminal実行結果：10/10 PASS、0.003秒。observed_atは登録日時。実行ログ未保存・実行ID事後付与。[owner-reported-result.json](../../results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json)；[test_sprint1.py](../../results/sprint6/S6-UNIT-20261231-01/test_sprint1.py)",
+          "run_ids": [
+            "S6-UNIT-20261231-01"
+          ],
+          "cause_type": "固定条件の異常系評価",
+          "cause": "既存期待値と実測結果の比較",
+          "change": "検証結果・保存証跡の登録のみ",
+          "success_conditions": "ValueErrorによるpurl欠落拒否成功。",
+          "expectation_revision": "1",
+          "expected_snapshot": "ValueErrorとなる。",
+          "evidence_files": [
+            {
+              "path": "results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json",
+              "sha256": "927fc7437f5751b238c41aea169da7c5f7a71c04bfc385b333216b1c65ef5ec8"
+            },
+            {
+              "path": "results/sprint6/S6-UNIT-20261231-01/test_sprint1.py",
+              "sha256": "21a80c8d216ac458af2dd6386375110ca4698d9fd6b9a1652fb1ddc310daa835"
+            }
+          ]
         }
       ]
     },
@@ -5537,29 +5607,34 @@
         "TP-D"
       ],
       "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
+      "executed_sprints": [
+        "Sprint 6"
+      ],
+      "planned_sprints": [
+        "Sprint 6"
+      ],
       "scope": "移行項目",
       "observation_ids": [
-        "OBS-0030"
+        "OBS-0030",
+        "OBS-0055"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0030",
+      "final_status": "合格",
+      "final_reason": "ValueErrorによるspecVersion欠落拒否成功。 固定入力で合格。版値の正当性は対象外。",
+      "selected_observation": "OBS-0055",
       "purpose": "実装の存在だけで負の試験済みとしない。機能性。",
       "reference_locator": "L-CODE・L-UNIT（Sprint 1の自作スクリプト・単体テスト、Python 3.12.3）",
       "preconditions": "自作SBOMのspecVersionを削除または空にする。",
       "procedure": "提案（未実行）: 独立した自作データでinspectを呼び出し、期待例外をassertするテストを追加して実行する。",
       "expected": "ValueErrorとなる。版値の正当性検査とは区別する。",
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
-      "availability": "当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。",
-      "notes": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。",
+      "availability": "固定入力で合格。版値の正当性は対象外。",
+      "notes": "[実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。\n所有者提供のTerminal実行結果：10/10 PASS、0.003秒。observed_atは登録日時。実行ログ未保存・実行ID事後付与。[owner-reported-result.json](../../results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json)；[test_sprint1.py](../../results/sprint6/S6-UNIT-20261231-01/test_sprint1.py)\n2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。",
       "evaluation_target": "自作ツール",
       "verification_method": "単体テスト",
       "function_major": "A-05 検証ツール管理",
       "function_middle": "入出力の拒否",
       "function_minor": "specVersion欠落",
-      "actual_result": "`not sbom.get(\"specVersion\")`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。",
+      "actual_result": "ValueErrorによるspecVersion欠落拒否成功。 固定入力で合格。版値の正当性は対象外。",
       "history": [
         {
           "id": "OBS-0030",
@@ -5578,6 +5653,36 @@
           "success_conditions": "",
           "expectation_revision": "1",
           "organized_in": "Sprint 1の2026-12-27事後整理"
+        },
+        {
+          "id": "OBS-0055",
+          "case_id": "TP-A-05-03-008",
+          "legacy_id": null,
+          "observed_at": "2026-12-31T06:16:24.894407+00:00",
+          "sprint": "Sprint 6",
+          "kind": "所有者提供単体テスト結果・登録記録",
+          "status": "合格",
+          "result": "ValueErrorによるspecVersion欠落拒否成功。 固定入力で合格。版値の正当性は対象外。",
+          "evidence": "所有者提供のTerminal実行結果：10/10 PASS、0.003秒。observed_atは登録日時。実行ログ未保存・実行ID事後付与。[owner-reported-result.json](../../results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json)；[test_sprint1.py](../../results/sprint6/S6-UNIT-20261231-01/test_sprint1.py)",
+          "run_ids": [
+            "S6-UNIT-20261231-01"
+          ],
+          "cause_type": "固定条件の異常系評価",
+          "cause": "既存期待値と実測結果の比較",
+          "change": "検証結果・保存証跡の登録のみ",
+          "success_conditions": "ValueErrorによるspecVersion欠落拒否成功。",
+          "expectation_revision": "1",
+          "expected_snapshot": "ValueErrorとなる。版値の正当性検査とは区別する。",
+          "evidence_files": [
+            {
+              "path": "results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json",
+              "sha256": "927fc7437f5751b238c41aea169da7c5f7a71c04bfc385b333216b1c65ef5ec8"
+            },
+            {
+              "path": "results/sprint6/S6-UNIT-20261231-01/test_sprint1.py",
+              "sha256": "21a80c8d216ac458af2dd6386375110ca4698d9fd6b9a1652fb1ddc310daa835"
+            }
+          ]
         }
       ]
     },
@@ -5598,29 +5703,34 @@
         "TP-D"
       ],
       "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
+      "executed_sprints": [
+        "Sprint 6"
+      ],
+      "planned_sprints": [
+        "Sprint 6"
+      ],
       "scope": "移行項目",
       "observation_ids": [
-        "OBS-0031"
+        "OBS-0031",
+        "OBS-0056"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0031",
+      "final_status": "合格",
+      "final_reason": "SBOM生成0、脆弱性照合1、上位終了1。外部通信試行0、分類不能0、対照通信観測成功。 限定合格。固定環境・観測範囲に限定。物理遮断は未検証。時刻逆転約14.6msあり。",
+      "selected_observation": "OBS-0056",
       "purpose": "DBなしでのCLI・スクリプトの挙動を確認する。運用性・閉域網適合性。",
       "reference_locator": "L-CODE；T-CLI・T-AIR（Trivy 0.77.0、当時参照）",
       "preconditions": "本番キャッシュを変更しない独立したDB未配置領域と通信観測手段が必要。",
       "procedure": "提案（未実行）: 独立キャッシュでoffline経路を実行し、失敗理由・外部取得有無・ログを記録する。",
       "expected": "DB未配置が明確な失敗となり、自動取得せず、途中の証跡が保存される。",
       "spec_difference": "コード確認に限る。対象CLI版での実際の失敗挙動・通信との差異は未判定。",
-      "availability": "DB未配置時の運用制御は未判断。",
-      "notes": "[実装](../../scripts/run_sprint1.py)；[DBありC](../../results/sprint1/20261226T080916.554433Z/commands.json)。F-02。",
+      "availability": "限定合格。固定環境・観測範囲に限定。物理遮断は未検証。時刻逆転約14.6msあり。",
+      "notes": "[実装](../../scripts/run_sprint1.py)；[DBありC](../../results/sprint1/20261226T080916.554433Z/commands.json)。F-02。\n[test-result.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/sha256sums.txt)；[network-observation.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network-observation.json)；[network.strace](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network.strace)；[commands.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/commands.json)；[generate.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/generate.stderr.log)；[generate.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/generate.stdout.log)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/requirements.input.txt)；[sbom.cdx.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/sbom.cdx.json)；[scan.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/scan.stderr.log)；[scan.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/scan.stdout.log)；[version.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/version.stdout.log)\n2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。",
       "evaluation_target": "自作ツール",
       "verification_method": "CLI・結合試験",
       "function_major": "A-05 検証ツール管理",
       "function_middle": "CLI例外処理",
       "function_minor": "DB欠落・自動取得抑止",
-      "actual_result": "コードはofflineでdownload-dbを呼ばずskip系を指定。CはDBありなので、DBなしの失敗と通信抑止の実機証跡にはならない。",
+      "actual_result": "SBOM生成0、脆弱性照合1、上位終了1。外部通信試行0、分類不能0、対照通信観測成功。 限定合格。固定環境・観測範囲に限定。物理遮断は未検証。時刻逆転約14.6msあり。",
       "history": [
         {
           "id": "OBS-0031",
@@ -5641,6 +5751,80 @@
           "success_conditions": "",
           "expectation_revision": "1",
           "organized_in": "Sprint 1の2026-12-27事後整理"
+        },
+        {
+          "id": "OBS-0056",
+          "case_id": "TP-A-05-04-001",
+          "legacy_id": null,
+          "observed_at": "2026-12-31T05:55:36.866273+00:00",
+          "sprint": "Sprint 6",
+          "kind": "実機結果・所有者承認",
+          "status": "合格",
+          "result": "SBOM生成0、脆弱性照合1、上位終了1。外部通信試行0、分類不能0、対照通信観測成功。 限定合格。固定環境・観測範囲に限定。物理遮断は未検証。時刻逆転約14.6msあり。",
+          "evidence": "[test-result.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/sha256sums.txt)；[network-observation.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network-observation.json)；[network.strace](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network.strace)；[commands.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/commands.json)；[generate.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/generate.stderr.log)；[generate.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/generate.stdout.log)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/requirements.input.txt)；[sbom.cdx.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/sbom.cdx.json)；[scan.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/scan.stderr.log)；[scan.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/scan.stdout.log)；[version.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/version.stdout.log)",
+          "run_ids": [
+            "TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728"
+          ],
+          "cause_type": "固定条件の異常系評価",
+          "cause": "既存期待値と実測結果の比較",
+          "change": "検証結果・保存証跡の登録のみ",
+          "success_conditions": "SBOM生成0、脆弱性照合1、上位終了1。外部通信試行0、分類不能0、対照通信観測成功。",
+          "expectation_revision": "1",
+          "expected_snapshot": "DB未配置が明確な失敗となり、自動取得せず、途中の証跡が保存される。",
+          "evidence_files": [
+            {
+              "path": "results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/test-result.json",
+              "sha256": "1d391861df04bef802b44e968b02e79cb603d4f297a64ab2707a61740152d9fa"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/sha256sums.txt",
+              "sha256": "ae041f91e54a2da7c4a2fb96453bae8f65d5ebc621c1db8a20aea585880a18c5"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network-observation.json",
+              "sha256": "242dd4ed8bef444bdb4ff0686ebd746fdb804fd1ccdca2c30665575977d8b528"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network.strace",
+              "sha256": "91d0ed5f4933b7954af8bcfc21aac5c8006a822044e5bf12cf2cd6aa14ceff56"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/commands.json",
+              "sha256": "9cbe497ba5eee68db26dd3ad09005974b3f92bbace85b161bac9c143e371ad55"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/generate.stderr.log",
+              "sha256": "a14bad2dbdb81f9a1c6ac011f67f4437e11a92dc50df2df206f64061c1fb3398"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/generate.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/requirements.input.txt",
+              "sha256": "e5f917d9ec294be36c56b636d4daf4a7774092cbe57a84edf3372f1083e0aa9b"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/sbom.cdx.json",
+              "sha256": "7245ad46e3d75696485645e9189b8b26d46cfbf6df185bed9086964fa40e5227"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/scan.stderr.log",
+              "sha256": "7bff671970b50959e4cc14e6197090b35107511dadc81f943b219fb6d18ad1c9"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/scan.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/version.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/version.stdout.log",
+              "sha256": "64b2398a1191f37ec4021ba799444e1b7a31e0451f6ec7a2f4adb130b5934b00"
+            }
+          ]
         }
       ]
     },
@@ -5661,29 +5845,34 @@
         "TP-D"
       ],
       "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
+      "executed_sprints": [
+        "Sprint 6"
+      ],
+      "planned_sprints": [
+        "Sprint 6"
+      ],
       "scope": "移行項目",
       "observation_ids": [
-        "OBS-0032"
+        "OBS-0032",
+        "OBS-0057"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0032",
+      "final_status": "合格",
+      "final_reason": "TimeoutExpired発生、上位終了1、commands.jsonへのerror保存成功。 限定合格。模擬CLI・1秒試験。製品設定360秒。部分ログはテスト側のみ保存。",
+      "selected_observation": "OBS-0057",
       "purpose": "失敗時の監査記録の限界を確認する。運用性。",
       "reference_locator": "L-CODE（Python 3.12.3）；T-CLI（Trivy 0.77.0）",
       "preconditions": "スクリプトのsubprocess timeout=360秒、CLI timeout=5m。安全な模擬プロセス・独立作業領域を使う計画が必要。",
       "procedure": "提案（未実行）: 許可された模擬でタイムアウトを発生させ、上位終了・commandsのerror・stdout/stderrの保存有無を確認する。",
       "expected": "異常中断と残った証跡、記録できない出力・終了コードを明確にする。",
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
-      "availability": "タイムアウト時の完全なログ保存は未判断。コード上の制約を踏まえ、無条件の証跡保存保証はしない。",
-      "notes": "[run関数](../../scripts/run_sprint1.py)；[既存ケース](../../tests/test_sprint1.py)。今回は実装修正しない。F-02。",
+      "availability": "限定合格。模擬CLI・1秒試験。製品設定360秒。部分ログはテスト側のみ保存。",
+      "notes": "[run関数](../../scripts/run_sprint1.py)；[既存ケース](../../tests/test_sprint1.py)。今回は実装修正しない。F-02。\n[test-result.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/sha256sums.txt)；[exception-observed.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/exception-observed.json)；[commands.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/commands.json)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/requirements.input.txt)；[version.stderr.log](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/version.stdout.log)\n2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。",
       "evaluation_target": "自作ツール",
       "verification_method": "CLI・結合試験",
       "function_major": "A-05 検証ツール管理",
       "function_middle": "CLI例外処理",
       "function_minor": "タイムアウト・中断・保存",
-      "actual_result": "例外処理はコード上にある。実タイムアウトの実行IDなし。コードではTimeoutExpired時にerrorを保存するが、通常時と同じstdout/stderr保存やexit_codeが保証される形ではない。",
+      "actual_result": "TimeoutExpired発生、上位終了1、commands.jsonへのerror保存成功。 限定合格。模擬CLI・1秒試験。製品設定360秒。部分ログはテスト側のみ保存。",
       "history": [
         {
           "id": "OBS-0032",
@@ -5702,6 +5891,56 @@
           "success_conditions": "",
           "expectation_revision": "1",
           "organized_in": "Sprint 1の2026-12-27事後整理"
+        },
+        {
+          "id": "OBS-0057",
+          "case_id": "TP-A-05-04-002",
+          "legacy_id": null,
+          "observed_at": "2026-12-31T05:55:52.665979+00:00",
+          "sprint": "Sprint 6",
+          "kind": "実機結果・所有者承認",
+          "status": "合格",
+          "result": "TimeoutExpired発生、上位終了1、commands.jsonへのerror保存成功。 限定合格。模擬CLI・1秒試験。製品設定360秒。部分ログはテスト側のみ保存。",
+          "evidence": "[test-result.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/sha256sums.txt)；[exception-observed.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/exception-observed.json)；[commands.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/commands.json)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/requirements.input.txt)；[version.stderr.log](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/version.stdout.log)",
+          "run_ids": [
+            "TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1"
+          ],
+          "cause_type": "固定条件の異常系評価",
+          "cause": "既存期待値と実測結果の比較",
+          "change": "検証結果・保存証跡の登録のみ",
+          "success_conditions": "TimeoutExpired発生、上位終了1、commands.jsonへのerror保存成功。",
+          "expectation_revision": "1",
+          "expected_snapshot": "異常中断と残った証跡、記録できない出力・終了コードを明確にする。",
+          "evidence_files": [
+            {
+              "path": "results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/test-result.json",
+              "sha256": "0de0f1b511c6c7f195f36f0553171e5222612df20ef20f8b0cb891aab0c18cd3"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/sha256sums.txt",
+              "sha256": "5b52a8c967d22732207e2b4cab7ba91b032569614e90de770ecc04cb5773c98e"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/exception-observed.json",
+              "sha256": "e4e2832605466dd694e5ac20268db54c8219261a200b3b7a6c93f9a0bf9e61fe"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/commands.json",
+              "sha256": "1535e69ed1a448c7e80b0bf3023d8c02645910ccf0c355fcf62e24bca0eff8d4"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/requirements.input.txt",
+              "sha256": "e5f917d9ec294be36c56b636d4daf4a7774092cbe57a84edf3372f1083e0aa9b"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/version.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/version.stdout.log",
+              "sha256": "db418eb153ee1fbea5b208af1128799fffaf0e7e4b75745f0d399b17d7403491"
+            }
+          ]
         }
       ]
     },
@@ -5722,29 +5961,34 @@
         "TP-D"
       ],
       "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
+      "executed_sprints": [
+        "Sprint 6"
+      ],
+      "planned_sprints": [
+        "Sprint 6"
+      ],
       "scope": "移行項目",
       "observation_ids": [
-        "OBS-0033"
+        "OBS-0033",
+        "OBS-0058"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0033",
+      "final_status": "合格",
+      "final_reason": "JSONDecodeError発生、上位終了1、途中のCLI実行履歴保存成功。 限定合格。解析例外はcommands.jsonに保存されず、上位stderrとsidecarで確認。",
+      "selected_observation": "OBS-0058",
       "purpose": "パーサー失敗を期待どおり扱えるか確認する。機能性・運用性。",
       "reference_locator": "L-CODE（Python 3.12.3）；CycloneDX 1.7は正常出力の観測版",
       "preconditions": "安全な自作の構文不正JSONと独立した作業領域。",
       "procedure": "提案（未実行）: read_json／呼出経路に構文不正データを与え、例外・上位終了・途中ログを確認する。",
       "expected": "構文不正を成功扱いせず、エラーと証跡の不足が明示される。",
       "spec_difference": "公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。",
-      "availability": "不正JSONのエラー処理の実行保証は未判断。",
-      "notes": "[read_json・main](../../scripts/run_sprint1.py)；[辞書ベースの単体試験](../../tests/test_sprint1.py)。F-02。",
+      "availability": "限定合格。解析例外はcommands.jsonに保存されず、上位stderrとsidecarで確認。",
+      "notes": "[read_json・main](../../scripts/run_sprint1.py)；[辞書ベースの単体試験](../../tests/test_sprint1.py)。F-02。\n[test-result.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/sha256sums.txt)；[exception-observed.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/exception-observed.json)；[commands.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/commands.json)；[generate.stderr.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/generate.stderr.log)；[generate.stdout.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/generate.stdout.log)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/requirements.input.txt)；[sbom.cdx.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/sbom.cdx.json)；[version.stderr.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/version.stdout.log)\n2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。",
       "evaluation_target": "自作ツール",
       "verification_method": "CLI・結合試験",
       "function_major": "A-05 検証ツール管理",
       "function_middle": "CLI例外処理",
       "function_minor": "不正JSONの読取失敗",
-      "actual_result": "保存SBOMは正常JSONであり、7単体テストも辞書入力のみ。壊れたJSON読取の実行記録なし。",
+      "actual_result": "JSONDecodeError発生、上位終了1、途中のCLI実行履歴保存成功。 限定合格。解析例外はcommands.jsonに保存されず、上位stderrとsidecarで確認。",
       "history": [
         {
           "id": "OBS-0033",
@@ -5763,6 +6007,68 @@
           "success_conditions": "",
           "expectation_revision": "1",
           "organized_in": "Sprint 1の2026-12-27事後整理"
+        },
+        {
+          "id": "OBS-0058",
+          "case_id": "TP-A-05-04-003",
+          "legacy_id": null,
+          "observed_at": "2026-12-31T05:56:06.085552+00:00",
+          "sprint": "Sprint 6",
+          "kind": "実機結果・所有者承認",
+          "status": "合格",
+          "result": "JSONDecodeError発生、上位終了1、途中のCLI実行履歴保存成功。 限定合格。解析例外はcommands.jsonに保存されず、上位stderrとsidecarで確認。",
+          "evidence": "[test-result.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/sha256sums.txt)；[exception-observed.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/exception-observed.json)；[commands.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/commands.json)；[generate.stderr.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/generate.stderr.log)；[generate.stdout.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/generate.stdout.log)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/requirements.input.txt)；[sbom.cdx.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/sbom.cdx.json)；[version.stderr.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/version.stdout.log)",
+          "run_ids": [
+            "TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595"
+          ],
+          "cause_type": "固定条件の異常系評価",
+          "cause": "既存期待値と実測結果の比較",
+          "change": "検証結果・保存証跡の登録のみ",
+          "success_conditions": "JSONDecodeError発生、上位終了1、途中のCLI実行履歴保存成功。",
+          "expectation_revision": "1",
+          "expected_snapshot": "構文不正を成功扱いせず、エラーと証跡の不足が明示される。",
+          "evidence_files": [
+            {
+              "path": "results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/test-result.json",
+              "sha256": "f1bff7560c43b972a6f79491f85e6690ba957791f3f1dd18237b29c4d8e93d2e"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/sha256sums.txt",
+              "sha256": "9b48cc3f5177a9012ecc8136c9ae8ae3e87c36311b1527a0d856894b612bd4a5"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/exception-observed.json",
+              "sha256": "ee4db8bebdfc0e432a649e7ee8a0133fc7344927fa5ef6ca69be85d625bca44e"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/commands.json",
+              "sha256": "6d405c4b777d1337c6746df3e6fc3b8a17eea97fcc445bef5551a1d0fe1ecd63"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/generate.stderr.log",
+              "sha256": "3cd96c51fbe82147ebac3d0226a40b95bcce3073654cc895d19482939cf0cfbe"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/generate.stdout.log",
+              "sha256": "40bfaac0fa20deefcbb7466ee7a279302bc2df9081a148ffa36a45ed7ce46896"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/requirements.input.txt",
+              "sha256": "e5f917d9ec294be36c56b636d4daf4a7774092cbe57a84edf3372f1083e0aa9b"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/sbom.cdx.json",
+              "sha256": "f1dec6e9ee608550bd1c39ff2b90134059bac5d02e4e78f6410aed2fbd870bd0"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/version.stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/version.stdout.log",
+              "sha256": "db418eb153ee1fbea5b208af1128799fffaf0e7e4b75745f0d399b17d7403491"
+            }
+          ]
         }
       ]
     },
@@ -7962,9 +8268,9 @@
                 "minor": "bom-ref重複",
                 "case_id": "TP-A-05-03-006",
                 "total": 1,
-                "合格": 0,
+                "合格": 1,
                 "不合格": 0,
-                "未検証": 1,
+                "未検証": 0,
                 "対象外": 0
               },
               {
@@ -7972,9 +8278,9 @@
                 "minor": "purl欠落",
                 "case_id": "TP-A-05-03-007",
                 "total": 1,
-                "合格": 0,
+                "合格": 1,
                 "不合格": 0,
-                "未検証": 1,
+                "未検証": 0,
                 "対象外": 0
               },
               {
@@ -7982,16 +8288,16 @@
                 "minor": "specVersion欠落",
                 "case_id": "TP-A-05-03-008",
                 "total": 1,
-                "合格": 0,
+                "合格": 1,
                 "不合格": 0,
-                "未検証": 1,
+                "未検証": 0,
                 "対象外": 0
               }
             ],
             "total": 8,
-            "合格": 5,
+            "合格": 8,
             "不合格": 0,
-            "未検証": 3,
+            "未検証": 0,
             "対象外": 0
           },
           {
@@ -8002,9 +8308,9 @@
                 "minor": "DB欠落・自動取得抑止",
                 "case_id": "TP-A-05-04-001",
                 "total": 1,
-                "合格": 0,
+                "合格": 1,
                 "不合格": 0,
-                "未検証": 1,
+                "未検証": 0,
                 "対象外": 0
               },
               {
@@ -8012,9 +8318,9 @@
                 "minor": "タイムアウト・中断・保存",
                 "case_id": "TP-A-05-04-002",
                 "total": 1,
-                "合格": 0,
+                "合格": 1,
                 "不合格": 0,
-                "未検証": 1,
+                "未検証": 0,
                 "対象外": 0
               },
               {
@@ -8022,23 +8328,23 @@
                 "minor": "不正JSONの読取失敗",
                 "case_id": "TP-A-05-04-003",
                 "total": 1,
-                "合格": 0,
+                "合格": 1,
                 "不合格": 0,
-                "未検証": 1,
+                "未検証": 0,
                 "対象外": 0
               }
             ],
             "total": 3,
-            "合格": 0,
+            "合格": 3,
             "不合格": 0,
-            "未検証": 3,
+            "未検証": 0,
             "対象外": 0
           }
         ],
         "total": 14,
-        "合格": 8,
+        "合格": 14,
         "不合格": 0,
-        "未検証": 6,
+        "未検証": 0,
         "対象外": 0
       },
       {
@@ -15957,6 +16263,306 @@
           }
         ]
       }
+    },
+    {
+      "sprint": "Sprint 6",
+      "plan_id": "TP-A",
+      "theme": "ISS-02：自作ツールの異常系・CLI例外処理",
+      "prepared_at": "2026-12-31",
+      "status": "Done（所有者承認済み・限定達成）",
+      "execution_authorized": true,
+      "expectations_adopted": false,
+      "goal": "自作SBOM判定処理の異常入力拒否、およびCLI実行時の例外処理について、実際の挙動と証跡保存の限界を明確にする。",
+      "case_ids": [
+        "TP-A-05-03-006",
+        "TP-A-05-03-007",
+        "TP-A-05-03-008",
+        "TP-A-05-04-001",
+        "TP-A-05-04-002",
+        "TP-A-05-04-003"
+      ],
+      "supporting_case_ids": [],
+      "expectation_policy": "既存Revision 1と全観測履歴を保持する。受入条件案は所有者レビュー後に確定する。",
+      "scope": "拒否系単体3件・CLI結合3件。製品コード変更・物理遮断・追加依存導入なし。",
+      "versions": "Trivy 0.77.0・Python標準ライブラリ。",
+      "environment": {
+        "checked_at": "2026-12-31",
+        "finding": "単体10/10・CLI結合3/3成功。新規6件は合格2件・限定合格4件。CLI証跡チェックサム3/3一致。保護対象5ファイルの実行前後ハッシュ一致。",
+        "os": "所有者のUbuntu",
+        "available": "既存Ubuntu環境・strace 6.8",
+        "limitation": "限定合格。具体的な重複参照値・箇所は未識別。 固定入力で合格。 固定入力で合格。版値の正当性は対象外。 限定合格。固定環境・観測範囲に限定。物理遮断は未検証。時刻逆転約14.6msあり。 限定合格。模擬CLI・1秒試験。製品設定360秒。部分ログはテスト側のみ保存。 限定合格。解析例外はcommands.jsonに保存されず、上位stderrとsidecarで確認。",
+        "decision": "正式Done・限定達成",
+        "approval": "所有者承認済み"
+      },
+      "inputs": [
+        {
+          "id": "S6-01",
+          "title": "重複bom-refの拒否",
+          "design": "正常SBOMのlibraryのbom-refを重複させる。",
+          "oracle": "ValueErrorとなり重複箇所を識別できる。",
+          "readiness": "実行・所有者レビュー完了"
+        },
+        {
+          "id": "S6-02",
+          "title": "purl欠落の拒否",
+          "design": "正常SBOMのrequestsからpurlを削除する。",
+          "oracle": "ValueErrorとなる。",
+          "readiness": "実行・所有者レビュー完了"
+        },
+        {
+          "id": "S6-03",
+          "title": "specVersion欠落の拒否",
+          "design": "正常SBOMからspecVersionを削除する。",
+          "oracle": "ValueErrorとなる。版値の正当性検査とは区別する。",
+          "readiness": "実行・所有者レビュー完了"
+        },
+        {
+          "id": "S6-04",
+          "title": "DB未配置時のoffline失敗・自動取得抑止",
+          "design": "独立作業領域・空キャッシュで実Trivyをoffline実行。",
+          "oracle": "DB未配置が明確な失敗となり、自動取得せず、途中の証跡が保存される。",
+          "readiness": "実行・所有者レビュー完了"
+        },
+        {
+          "id": "S6-05",
+          "title": "CLIタイムアウト時の中断・証跡保存",
+          "design": "模擬CLIと短縮待機時間で実TimeoutExpiredを発生。",
+          "oracle": "異常中断と残った証跡、記録できない出力・終了コードを明確にする。",
+          "readiness": "実行・所有者レビュー完了"
+        },
+        {
+          "id": "S6-06",
+          "title": "壊れたJSONの読み取り失敗",
+          "design": "模擬CLIから構文不正のSBOMを出力。",
+          "oracle": "構文不正を成功扱いせず、エラーと証跡の不足が明示される。",
+          "readiness": "実行・所有者レビュー完了"
+        }
+      ],
+      "targets": [
+        {
+          "topic": "s6-01",
+          "title": "重複bom-refの拒否",
+          "case_id": "TP-A-05-03-006",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-LOCAL"
+          ],
+          "input_ids": [
+            "S6-01"
+          ],
+          "tools": "Python標準ライブラリ・unittest",
+          "steps": [
+            "正常SBOMのlibraryのbom-refを重複させる。",
+            "既存実装を変更せず検証する。",
+            "実測と期待値を比較し証跡を保存する。"
+          ],
+          "acceptance": [
+            "ValueErrorとbom-ref重複の拒否理由を確認。",
+            "具体的な重複参照値を出力しない制約を記録。"
+          ],
+          "start_condition": "所有者の計画承認・実行指示後。",
+          "assessment": {
+            "status": "合格",
+            "result": "ValueErrorによるbom-ref重複拒否成功。 限定合格。具体的な重複参照値・箇所は未識別。"
+          }
+        },
+        {
+          "topic": "s6-02",
+          "title": "purl欠落の拒否",
+          "case_id": "TP-A-05-03-007",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-LOCAL"
+          ],
+          "input_ids": [
+            "S6-02"
+          ],
+          "tools": "Python標準ライブラリ・unittest",
+          "steps": [
+            "正常SBOMのrequestsからpurlを削除する。",
+            "既存実装を変更せず検証する。",
+            "実測と期待値を比較し証跡を保存する。"
+          ],
+          "acceptance": [
+            "ValueErrorとpurl欠落の拒否理由を確認。"
+          ],
+          "start_condition": "所有者の計画承認・実行指示後。",
+          "assessment": {
+            "status": "合格",
+            "result": "ValueErrorによるpurl欠落拒否成功。 固定入力で合格。"
+          }
+        },
+        {
+          "topic": "s6-03",
+          "title": "specVersion欠落の拒否",
+          "case_id": "TP-A-05-03-008",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-LOCAL"
+          ],
+          "input_ids": [
+            "S6-03"
+          ],
+          "tools": "Python標準ライブラリ・unittest",
+          "steps": [
+            "正常SBOMからspecVersionを削除する。",
+            "既存実装を変更せず検証する。",
+            "実測と期待値を比較し証跡を保存する。"
+          ],
+          "acceptance": [
+            "ValueErrorとspecVersion欠落の拒否理由を確認。",
+            "版値の正当性検査とは区別する。"
+          ],
+          "start_condition": "所有者の計画承認・実行指示後。",
+          "assessment": {
+            "status": "合格",
+            "result": "ValueErrorによるspecVersion欠落拒否成功。 固定入力で合格。版値の正当性は対象外。"
+          }
+        },
+        {
+          "topic": "s6-04",
+          "title": "DB未配置時のoffline失敗・自動取得抑止",
+          "case_id": "TP-A-05-04-001",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-LOCAL"
+          ],
+          "input_ids": [
+            "S6-04"
+          ],
+          "tools": "Trivy 0.77.0・Python標準ライブラリ",
+          "steps": [
+            "独立作業領域・空キャッシュで実Trivyをoffline実行。",
+            "既存実装を変更せず検証する。",
+            "実測と期待値を比較し証跡を保存する。"
+          ],
+          "acceptance": [
+            "DB未配置による異常終了と終了コード1。",
+            "通信観測による自動取得試行有無の確認。",
+            "commands.json保存・summary.json不存在。",
+            "既存DBを変更しない。",
+            "通信観測不能の場合は抑止を未確認とする。"
+          ],
+          "start_condition": "所有者の計画承認・実行指示後。",
+          "assessment": {
+            "status": "合格",
+            "result": "SBOM生成0、脆弱性照合1、上位終了1。外部通信試行0、分類不能0、対照通信観測成功。 限定合格。固定環境・観測範囲に限定。物理遮断は未検証。時刻逆転約14.6msあり。"
+          }
+        },
+        {
+          "topic": "s6-05",
+          "title": "CLIタイムアウト時の中断・証跡保存",
+          "case_id": "TP-A-05-04-002",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-LOCAL"
+          ],
+          "input_ids": [
+            "S6-05"
+          ],
+          "tools": "Python標準ライブラリ・模擬CLI",
+          "steps": [
+            "模擬CLIと短縮待機時間で実TimeoutExpiredを発生。",
+            "既存実装を変更せず検証する。",
+            "実測と期待値を比較し証跡を保存する。"
+          ],
+          "acceptance": [
+            "上位終了コード1とcommands.jsonのerror。",
+            "summary.jsonが生成されないこと。",
+            "stdout/stderr・CLI終了コードの保存限界を記録。"
+          ],
+          "start_condition": "所有者の計画承認・実行指示後。",
+          "assessment": {
+            "status": "合格",
+            "result": "TimeoutExpired発生、上位終了1、commands.jsonへのerror保存成功。 限定合格。模擬CLI・1秒試験。製品設定360秒。部分ログはテスト側のみ保存。"
+          }
+        },
+        {
+          "topic": "s6-06",
+          "title": "壊れたJSONの読み取り失敗",
+          "case_id": "TP-A-05-04-003",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-LOCAL"
+          ],
+          "input_ids": [
+            "S6-06"
+          ],
+          "tools": "Python標準ライブラリ・模擬CLI",
+          "steps": [
+            "模擬CLIから構文不正のSBOMを出力。",
+            "既存実装を変更せず検証する。",
+            "実測と期待値を比較し証跡を保存する。"
+          ],
+          "acceptance": [
+            "JSONDecodeErrorと上位終了コード1。",
+            "途中のcommands.jsonとCLIログを確認。",
+            "summary.jsonが生成されないこと。"
+          ],
+          "start_condition": "所有者の計画承認・実行指示後。",
+          "assessment": {
+            "status": "合格",
+            "result": "JSONDecodeError発生、上位終了1、途中のCLI実行履歴保存成功。 限定合格。解析例外はcommands.jsonに保存されず、上位stderrとsidecarで確認。"
+          }
+        }
+      ],
+      "command_templates": [
+        "python3 -B -m unittest discover -s tests -p test_sprint1.py -v",
+        "python3 -B -m unittest discover -s tests -p test_sprint6_cli.py -v"
+      ],
+      "start_gates": [
+        "所有者の計画承認と実行指示。",
+        "既存実装・DB・管理正本を保護する。",
+        "通信観測手段とCLI結合テストの確認。"
+      ],
+      "completion_criteria": [
+        "対象6件の実測と期待値を比較する。",
+        "既存7件の単体テストを維持する。",
+        "失敗・未確認事項・証跡保存限界を明記する。",
+        "正式判定とDoneは所有者レビュー後。"
+      ],
+      "drive_application": {
+        "D": "既存6 ID・ISS-02に範囲を固定。",
+        "I": "異常入力・CLI例外の検証を計画。",
+        "V": "単体10/10・CLI結合3/3成功。新規6件は合格2件・限定合格4件。CLI証跡チェックサム3/3一致。保護対象5ファイルの実行前後ハッシュ一致。",
+        "E": "限定合格。具体的な重複参照値・箇所は未識別。 固定入力で合格。 固定入力で合格。版値の正当性は対象外。 限定合格。固定環境・観測範囲に限定。物理遮断は未検証。時刻逆転約14.6msあり。 限定合格。模擬CLI・1秒試験。製品設定360秒。部分ログはテスト側のみ保存。 限定合格。解析例外はcommands.jsonに保存されず、上位stderrとsidecarで確認。",
+        "R": "2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。"
+      },
+      "evaluation_axes": {
+        "機能性": "異常入力拒否・例外処理。",
+        "精度": "期待例外・拒否理由との一致。",
+        "性能": "対象外：性能測定はSprint 7。",
+        "リソース": "対象外：負荷測定なし。",
+        "セキュリティ": "異常入力の誤成功防止。",
+        "閉域網適合性": "DB自動取得抑止。物理遮断とは区別。",
+        "拡張性": "対象外：機能追加なし。",
+        "運用性": "異常終了・証跡保存とその限界。",
+        "再現性": "固定入力・実行ログ・SHA-256。"
+      },
+      "preparation_checks": "単体・CLI結合テスト実装、構文確認、正式実行、証跡レビュー完了。",
+      "approved_at": "2026-12-31",
+      "approval_basis": "所有者がSprint 6検証計画を承認。CLI結合テストの実装準備を許可。正式検証の実行許可は別途記録する。 2026-12-31 所有者が正式検証13件の実行を承認。 2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。",
+      "goal_assessment": {
+        "status": "達成",
+        "reason": "限定達成。 単体10/10・CLI結合3/3成功。新規6件は合格2件・限定合格4件。CLI証跡チェックサム3/3一致。保護対象5ファイルの実行前後ハッシュ一致。 限定合格。具体的な重複参照値・箇所は未識別。 固定入力で合格。 固定入力で合格。版値の正当性は対象外。 限定合格。固定環境・観測範囲に限定。物理遮断は未検証。時刻逆転約14.6msあり。 限定合格。模擬CLI・1秒試験。製品設定360秒。部分ログはテスト側のみ保存。 限定合格。解析例外はcommands.jsonに保存されず、上位stderrとsidecarで確認。",
+        "owner_decision": "2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。"
+      },
+      "execution_report": {
+        "sections": [
+          {
+            "heading": "実機結果と証跡",
+            "body": "単体10/10・CLI結合3/3成功。新規6件は合格2件・限定合格4件。CLI証跡チェックサム3/3一致。保護対象5ファイルの実行前後ハッシュ一致。\n\nTP-A-05-03-006：ValueErrorによるbom-ref重複拒否成功。\n\nTP-A-05-03-007：ValueErrorによるpurl欠落拒否成功。\n\nTP-A-05-03-008：ValueErrorによるspecVersion欠落拒否成功。\n\nTP-A-05-04-001：SBOM生成0、脆弱性照合1、上位終了1。外部通信試行0、分類不能0、対照通信観測成功。\n\nTP-A-05-04-002：TimeoutExpired発生、上位終了1、commands.jsonへのerror保存成功。\n\nTP-A-05-04-003：JSONDecodeError発生、上位終了1、途中のCLI実行履歴保存成功。"
+          },
+          {
+            "heading": "環境変更と制約",
+            "body": "通信観測用strace 6.8を導入。製品コード・既存DB変更なし。単体テスト実行結果は所有者提供。生ログ未保存・登録日時を明記。限定合格。具体的な重複参照値・箇所は未識別。 固定入力で合格。 固定入力で合格。版値の正当性は対象外。 限定合格。固定環境・観測範囲に限定。物理遮断は未検証。時刻逆転約14.6msあり。 限定合格。模擬CLI・1秒試験。製品設定360秒。部分ログはテスト側のみ保存。 限定合格。解析例外はcommands.jsonに保存されず、上位stderrとsidecarで確認。"
+          },
+          {
+            "heading": "所有者承認",
+            "body": "2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。"
+          }
+        ]
+      }
     }
   ],
   "categories": [
@@ -16003,9 +16609,9 @@
       "evaluation_target": "自作ツール",
       "verification_method": "単体テスト",
       "total": 10,
-      "合格": 7,
+      "合格": 10,
       "不合格": 0,
-      "未検証": 3,
+      "未検証": 0,
       "対象外": 0
     },
     {
@@ -16014,9 +16620,9 @@
       "evaluation_target": "自作ツール",
       "verification_method": "CLI・結合試験",
       "total": 4,
-      "合格": 1,
+      "合格": 4,
       "不合格": 0,
-      "未検証": 3,
+      "未検証": 0,
       "対象外": 0
     },
     {
@@ -16050,9 +16656,9 @@
         "evaluation_target": "自作ツール",
         "verification_method": "単体テスト",
         "total": 10,
-        "合格": 7,
+        "合格": 10,
         "不合格": 0,
-        "未検証": 3,
+        "未検証": 0,
         "対象外": 0
       },
       {
@@ -16061,9 +16667,9 @@
         "evaluation_target": "自作ツール",
         "verification_method": "CLI・結合試験",
         "total": 4,
-        "合格": 1,
+        "合格": 4,
         "不合格": 0,
-        "未検証": 3,
+        "未検証": 0,
         "対象外": 0
       },
       {
@@ -16222,9 +16828,9 @@
       "TP-A",
       "SBOM・サプライチェーン管理",
       37,
-      27,
+      33,
       0,
-      10,
+      4,
       0,
       "Sprint 2/3の正式Doneを維持。Sprint 4は所有者承認済み・正式Done、ISS-11限定解決。固定条件・残課題を保持。計画全域とG2正式達成は別判断。"
     ],
@@ -16287,11 +16893,35 @@
         "TP-A-05-04-003"
       ],
       "priority": "高",
-      "status": "未解決",
-      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
+      "status": "限定解決（所有者承認済み）",
+      "reason": "単体10/10・CLI結合3/3成功。新規6件は合格2件・限定合格4件。CLI証跡チェックサム3/3一致。保護対象5ファイルの実行前後ハッシュ一致。 限定合格。具体的な重複参照値・箇所は未識別。 固定入力で合格。 固定入力で合格。版値の正当性は対象外。 限定合格。固定環境・観測範囲に限定。物理遮断は未検証。時刻逆転約14.6msあり。 限定合格。模擬CLI・1秒試験。製品設定360秒。部分ログはテスト側のみ保存。 限定合格。解析例外はcommands.jsonに保存されず、上位stderrとsidecarで確認。",
       "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
       "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。",
-      "required_approval": "追加実行は研究オーナーの明示指示後。追加ツール導入・設定変更は事前相談。"
+      "required_approval": "2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。",
+      "status_history": [
+        {
+          "recorded_at": "2026-12-31T06:16:24.894407+00:00",
+          "previous_state": {
+            "id": "ISS-02",
+            "title": "未実行の拒否・CLI例外系",
+            "case_ids": [
+              "TP-A-05-03-006",
+              "TP-A-05-03-007",
+              "TP-A-05-03-008",
+              "TP-A-05-04-001",
+              "TP-A-05-04-002",
+              "TP-A-05-04-003"
+            ],
+            "priority": "高",
+            "status": "未解決",
+            "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。",
+            "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
+            "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。",
+            "required_approval": "追加実行は研究オーナーの明示指示後。追加ツール導入・設定変更は事前相談。"
+          },
+          "reason": "2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。"
+        }
+      ]
     },
     {
       "id": "ISS-03",
@@ -17184,9 +17814,9 @@
   "review_status": "Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。",
   "counts": {
     "total": 50,
-    "合格": 27,
+    "合格": 33,
     "不合格": 0,
-    "未検証": 23,
+    "未検証": 17,
     "対象外": 0
   },
   "migration": {

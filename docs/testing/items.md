@@ -2,7 +2,7 @@
 
 > 過去判定は履歴です。現在の機能評価は[総合評価](./index.md)・各計画ページを参照してください。DB初回取得の現在の判定は合格です。再試験を含め同一目的の1項目として集計します。
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `41ec854596eff65c1201f77182b67dfc5187f384a06c4ef374f11501b1f2d921`。Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `338c0131bda8aab009935d69ad75677bc4c88a9ce816a670a06439872bfd0828`。Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。。生成処理はPoCを実行しません。
 
 | 計画 | 機能大分類 | 機能中分類 | 機能小分類 | 既存テストID | 最終判定 |
 | --- | --- | --- | --- | --- | --- |
@@ -32,12 +32,12 @@
 | TP-A | A-05 検証ツール管理 | 入出力の拒否 | 入力ライブラリ欠落 | [TP-A-05-03-003](#tp-a-05-03-003) | 合格 |
 | TP-A | A-05 検証ツール管理 | 入出力の拒否 | 未定義依存参照 | [TP-A-05-03-004](#tp-a-05-03-004) | 合格 |
 | TP-A | A-05 検証ツール管理 | 入出力の拒否 | 非CycloneDX | [TP-A-05-03-005](#tp-a-05-03-005) | 合格 |
-| TP-A | A-05 検証ツール管理 | 入出力の拒否 | bom-ref重複 | [TP-A-05-03-006](#tp-a-05-03-006) | 未検証 |
-| TP-A | A-05 検証ツール管理 | 入出力の拒否 | purl欠落 | [TP-A-05-03-007](#tp-a-05-03-007) | 未検証 |
-| TP-A | A-05 検証ツール管理 | 入出力の拒否 | specVersion欠落 | [TP-A-05-03-008](#tp-a-05-03-008) | 未検証 |
-| TP-A | A-05 検証ツール管理 | CLI例外処理 | DB欠落・自動取得抑止 | [TP-A-05-04-001](#tp-a-05-04-001) | 未検証 |
-| TP-A | A-05 検証ツール管理 | CLI例外処理 | タイムアウト・中断・保存 | [TP-A-05-04-002](#tp-a-05-04-002) | 未検証 |
-| TP-A | A-05 検証ツール管理 | CLI例外処理 | 不正JSONの読取失敗 | [TP-A-05-04-003](#tp-a-05-04-003) | 未検証 |
+| TP-A | A-05 検証ツール管理 | 入出力の拒否 | bom-ref重複 | [TP-A-05-03-006](#tp-a-05-03-006) | 合格 |
+| TP-A | A-05 検証ツール管理 | 入出力の拒否 | purl欠落 | [TP-A-05-03-007](#tp-a-05-03-007) | 合格 |
+| TP-A | A-05 検証ツール管理 | 入出力の拒否 | specVersion欠落 | [TP-A-05-03-008](#tp-a-05-03-008) | 合格 |
+| TP-A | A-05 検証ツール管理 | CLI例外処理 | DB欠落・自動取得抑止 | [TP-A-05-04-001](#tp-a-05-04-001) | 合格 |
+| TP-A | A-05 検証ツール管理 | CLI例外処理 | タイムアウト・中断・保存 | [TP-A-05-04-002](#tp-a-05-04-002) | 合格 |
+| TP-A | A-05 検証ツール管理 | CLI例外処理 | 不正JSONの読取失敗 | [TP-A-05-04-003](#tp-a-05-04-003) | 合格 |
 | TP-A | A-06 非機能・運用品質 | 証跡 | 成功時証跡・チェックサム | [TP-A-06-01-001](#tp-a-06-01-001) | 合格 |
 | TP-A | A-06 非機能・運用品質 | 性能・資源 | 処理時間・スループット | [TP-A-06-02-001](#tp-a-06-02-001) | 未検証 |
 | TP-A | A-06 非機能・運用品質 | 性能・資源 | CPU・メモリ | [TP-A-06-02-002](#tp-a-06-02-002) | 未検証 |
@@ -85,12 +85,12 @@
 | TP-A | 05 自作判定処理 | 03 拒否系単体 | [TP-A-05-03-003：入力ライブラリ欠落の拒否](#tp-a-05-03-003) | 合格 |
 | TP-A | 05 自作判定処理 | 03 拒否系単体 | [TP-A-05-03-004：未定義の依存参照の拒否](#tp-a-05-03-004) | 合格 |
 | TP-A | 05 自作判定処理 | 03 拒否系単体 | [TP-A-05-03-005：非CycloneDX形式の拒否](#tp-a-05-03-005) | 合格 |
-| TP-A | 05 自作判定処理 | 03 拒否系単体 | [TP-A-05-03-006：重複bom-refの拒否](#tp-a-05-03-006) | 未検証 |
-| TP-A | 05 自作判定処理 | 03 拒否系単体 | [TP-A-05-03-007：purl欠落の拒否](#tp-a-05-03-007) | 未検証 |
-| TP-A | 05 自作判定処理 | 03 拒否系単体 | [TP-A-05-03-008：specVersion欠落の拒否](#tp-a-05-03-008) | 未検証 |
-| TP-A | 05 自作判定処理 | 04 CLI例外経路 | [TP-A-05-04-001：DB未配置時のoffline失敗・自動取得抑止](#tp-a-05-04-001) | 未検証 |
-| TP-A | 05 自作判定処理 | 04 CLI例外経路 | [TP-A-05-04-002：CLIタイムアウト時の中断・証跡保存](#tp-a-05-04-002) | 未検証 |
-| TP-A | 05 自作判定処理 | 04 CLI例外経路 | [TP-A-05-04-003：壊れたJSONの読み取り失敗](#tp-a-05-04-003) | 未検証 |
+| TP-A | 05 自作判定処理 | 03 拒否系単体 | [TP-A-05-03-006：重複bom-refの拒否](#tp-a-05-03-006) | 合格 |
+| TP-A | 05 自作判定処理 | 03 拒否系単体 | [TP-A-05-03-007：purl欠落の拒否](#tp-a-05-03-007) | 合格 |
+| TP-A | 05 自作判定処理 | 03 拒否系単体 | [TP-A-05-03-008：specVersion欠落の拒否](#tp-a-05-03-008) | 合格 |
+| TP-A | 05 自作判定処理 | 04 CLI例外経路 | [TP-A-05-04-001：DB未配置時のoffline失敗・自動取得抑止](#tp-a-05-04-001) | 合格 |
+| TP-A | 05 自作判定処理 | 04 CLI例外経路 | [TP-A-05-04-002：CLIタイムアウト時の中断・証跡保存](#tp-a-05-04-002) | 合格 |
+| TP-A | 05 自作判定処理 | 04 CLI例外経路 | [TP-A-05-04-003：壊れたJSONの読み取り失敗](#tp-a-05-04-003) | 合格 |
 | TP-A | 06 証跡・非機能・連携 | 01 証跡 | [TP-A-06-01-001：成功runの証跡・チェックサム](#tp-a-06-01-001) | 合格 |
 | TP-A | 06 証跡・非機能・連携 | 02 性能・資源 | [TP-A-06-02-001：処理時間・スループット](#tp-a-06-02-001) | 未検証 |
 | TP-A | 06 証跡・非機能・連携 | 02 性能・資源 | [TP-A-06-02-002：CPU・メモリ使用量](#tp-a-06-02-002) | 未検証 |
@@ -953,18 +953,19 @@
 | 実行手順 | 提案（未実行）: 独立した自作データでinspectを呼び出し、期待例外をassertするテストを追加して実行する。 |
 | 期待結果 | ValueErrorとなり重複箇所を識別できる。 |
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
-| 利用可否・制約 | 当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。 |
-| 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。 |
+| 利用可否・制約 | 限定合格。具体的な重複参照値・箇所は未識別。 |
+| 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。<br>所有者提供のTerminal実行結果：10/10 PASS、0.003秒。observed_atは登録日時。実行ログ未保存・実行ID事後付与。[owner-reported-result.json](../../results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json)；[test_sprint1.py](../../results/sprint6/S6-UNIT-20261231-01/test_sprint1.py)<br>2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。 |
 | 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
-| 実施Sprint | 未実施 |
-| 候補Sprint | 未割当 |
-| 最終判定 | 未検証 |
-| 判定根拠・選択履歴 | 保存証跡に基づく限定判定。公式仕様への全面適合ではない。 OBS-0028 |
+| 実施Sprint | Sprint 6 |
+| 候補Sprint | Sprint 6 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | ValueErrorによるbom-ref重複拒否成功。 限定合格。具体的な重複参照値・箇所は未識別。 OBS-0053 |
 | 関連計画 | TP-D |
 
 | 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
 | --- | --- | --- | --- | --- |
 | OBS-0028 / S1-05-03-006 | `len(set(refs)) != len(refs)`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。 | 未検証 |  /  /  | [実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。 |
+| OBS-0053 / 新規実行 | ValueErrorによるbom-ref重複拒否成功。 限定合格。具体的な重複参照値・箇所は未識別。 | 合格 | 既存期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / ValueErrorによるbom-ref重複拒否成功。 | 所有者提供のTerminal実行結果：10/10 PASS、0.003秒。observed_atは登録日時。実行ログ未保存・実行ID事後付与。[owner-reported-result.json](../../results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json)；[test_sprint1.py](../../results/sprint6/S6-UNIT-20261231-01/test_sprint1.py) |
 
 ## TP-A-05-03-007：purl欠落の拒否 {#tp-a-05-03-007}
 
@@ -982,18 +983,19 @@
 | 実行手順 | 提案（未実行）: 独立した自作データでinspectを呼び出し、期待例外をassertするテストを追加して実行する。 |
 | 期待結果 | ValueErrorとなる。 |
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
-| 利用可否・制約 | 当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。 |
-| 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。 |
+| 利用可否・制約 | 固定入力で合格。 |
+| 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。<br>所有者提供のTerminal実行結果：10/10 PASS、0.003秒。observed_atは登録日時。実行ログ未保存・実行ID事後付与。[owner-reported-result.json](../../results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json)；[test_sprint1.py](../../results/sprint6/S6-UNIT-20261231-01/test_sprint1.py)<br>2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。 |
 | 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
-| 実施Sprint | 未実施 |
-| 候補Sprint | 未割当 |
-| 最終判定 | 未検証 |
-| 判定根拠・選択履歴 | 保存証跡に基づく限定判定。公式仕様への全面適合ではない。 OBS-0029 |
+| 実施Sprint | Sprint 6 |
+| 候補Sprint | Sprint 6 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | ValueErrorによるpurl欠落拒否成功。 固定入力で合格。 OBS-0054 |
 | 関連計画 | TP-D |
 
 | 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
 | --- | --- | --- | --- | --- |
 | OBS-0029 / S1-05-03-007 | 対象名の`not c.get("purl")`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。 | 未検証 |  /  /  | [実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。 |
+| OBS-0054 / 新規実行 | ValueErrorによるpurl欠落拒否成功。 固定入力で合格。 | 合格 | 既存期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / ValueErrorによるpurl欠落拒否成功。 | 所有者提供のTerminal実行結果：10/10 PASS、0.003秒。observed_atは登録日時。実行ログ未保存・実行ID事後付与。[owner-reported-result.json](../../results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json)；[test_sprint1.py](../../results/sprint6/S6-UNIT-20261231-01/test_sprint1.py) |
 
 ## TP-A-05-03-008：specVersion欠落の拒否 {#tp-a-05-03-008}
 
@@ -1011,18 +1013,19 @@
 | 実行手順 | 提案（未実行）: 独立した自作データでinspectを呼び出し、期待例外をassertするテストを追加して実行する。 |
 | 期待結果 | ValueErrorとなる。版値の正当性検査とは区別する。 |
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
-| 利用可否・制約 | 当該拒否機能の実行保証は未判断。通常出力が検査を通ったことは負の試験を代替しない。 |
-| 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。 |
+| 利用可否・制約 | 固定入力で合格。版値の正当性は対象外。 |
+| 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。<br>所有者提供のTerminal実行結果：10/10 PASS、0.003秒。observed_atは登録日時。実行ログ未保存・実行ID事後付与。[owner-reported-result.json](../../results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json)；[test_sprint1.py](../../results/sprint6/S6-UNIT-20261231-01/test_sprint1.py)<br>2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。 |
 | 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
-| 実施Sprint | 未実施 |
-| 候補Sprint | 未割当 |
-| 最終判定 | 未検証 |
-| 判定根拠・選択履歴 | 保存証跡に基づく限定判定。公式仕様への全面適合ではない。 OBS-0030 |
+| 実施Sprint | Sprint 6 |
+| 候補Sprint | Sprint 6 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | ValueErrorによるspecVersion欠落拒否成功。 固定入力で合格。版値の正当性は対象外。 OBS-0055 |
 | 関連計画 | TP-D |
 
 | 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
 | --- | --- | --- | --- | --- |
 | OBS-0030 / S1-05-03-008 | `not sbom.get("specVersion")`の分岐はコードにあるが、保存された7テストに対応するケース・実行ログがない。 | 未検証 |  /  /  | [実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。 |
+| OBS-0055 / 新規実行 | ValueErrorによるspecVersion欠落拒否成功。 固定入力で合格。版値の正当性は対象外。 | 合格 | 既存期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / ValueErrorによるspecVersion欠落拒否成功。 | 所有者提供のTerminal実行結果：10/10 PASS、0.003秒。observed_atは登録日時。実行ログ未保存・実行ID事後付与。[owner-reported-result.json](../../results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json)；[test_sprint1.py](../../results/sprint6/S6-UNIT-20261231-01/test_sprint1.py) |
 
 ## TP-A-05-04-001：DB未配置時のoffline失敗・自動取得抑止 {#tp-a-05-04-001}
 
@@ -1040,18 +1043,19 @@
 | 実行手順 | 提案（未実行）: 独立キャッシュでoffline経路を実行し、失敗理由・外部取得有無・ログを記録する。 |
 | 期待結果 | DB未配置が明確な失敗となり、自動取得せず、途中の証跡が保存される。 |
 | 公式仕様との差異 | コード確認に限る。対象CLI版での実際の失敗挙動・通信との差異は未判定。 |
-| 利用可否・制約 | DB未配置時の運用制御は未判断。 |
-| 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[DBありC](../../results/sprint1/20261226T080916.554433Z/commands.json)。F-02。 |
+| 利用可否・制約 | 限定合格。固定環境・観測範囲に限定。物理遮断は未検証。時刻逆転約14.6msあり。 |
+| 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[DBありC](../../results/sprint1/20261226T080916.554433Z/commands.json)。F-02。<br>[test-result.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/sha256sums.txt)；[network-observation.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network-observation.json)；[network.strace](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network.strace)；[commands.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/commands.json)；[generate.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/generate.stderr.log)；[generate.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/generate.stdout.log)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/requirements.input.txt)；[sbom.cdx.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/sbom.cdx.json)；[scan.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/scan.stderr.log)；[scan.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/scan.stdout.log)；[version.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/version.stdout.log)<br>2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。 |
 | 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
-| 実施Sprint | 未実施 |
-| 候補Sprint | 未割当 |
-| 最終判定 | 未検証 |
-| 判定根拠・選択履歴 | 保存証跡に基づく限定判定。公式仕様への全面適合ではない。 OBS-0031 |
+| 実施Sprint | Sprint 6 |
+| 候補Sprint | Sprint 6 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | SBOM生成0、脆弱性照合1、上位終了1。外部通信試行0、分類不能0、対照通信観測成功。 限定合格。固定環境・観測範囲に限定。物理遮断は未検証。時刻逆転約14.6msあり。 OBS-0056 |
 | 関連計画 | TP-D |
 
 | 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
 | --- | --- | --- | --- | --- |
 | OBS-0031 / S1-05-04-001 | コードはofflineでdownload-dbを呼ばずskip系を指定。CはDBありなので、DBなしの失敗と通信抑止の実機証跡にはならない。 | 未検証 |  /  /  | [実装](../../scripts/run_sprint1.py)；[DBありC](../../results/sprint1/20261226T080916.554433Z/commands.json)。F-02。 |
+| OBS-0056 / 新規実行 | SBOM生成0、脆弱性照合1、上位終了1。外部通信試行0、分類不能0、対照通信観測成功。 限定合格。固定環境・観測範囲に限定。物理遮断は未検証。時刻逆転約14.6msあり。 | 合格 | 既存期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / SBOM生成0、脆弱性照合1、上位終了1。外部通信試行0、分類不能0、対照通信観測成功。 | [test-result.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/sha256sums.txt)；[network-observation.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network-observation.json)；[network.strace](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network.strace)；[commands.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/commands.json)；[generate.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/generate.stderr.log)；[generate.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/generate.stdout.log)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/requirements.input.txt)；[sbom.cdx.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/sbom.cdx.json)；[scan.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/scan.stderr.log)；[scan.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/scan.stdout.log)；[version.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/version.stdout.log) |
 
 ## TP-A-05-04-002：CLIタイムアウト時の中断・証跡保存 {#tp-a-05-04-002}
 
@@ -1069,18 +1073,19 @@
 | 実行手順 | 提案（未実行）: 許可された模擬でタイムアウトを発生させ、上位終了・commandsのerror・stdout/stderrの保存有無を確認する。 |
 | 期待結果 | 異常中断と残った証跡、記録できない出力・終了コードを明確にする。 |
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
-| 利用可否・制約 | タイムアウト時の完全なログ保存は未判断。コード上の制約を踏まえ、無条件の証跡保存保証はしない。 |
-| 備考・技術Tips | [run関数](../../scripts/run_sprint1.py)；[既存ケース](../../tests/test_sprint1.py)。今回は実装修正しない。F-02。 |
+| 利用可否・制約 | 限定合格。模擬CLI・1秒試験。製品設定360秒。部分ログはテスト側のみ保存。 |
+| 備考・技術Tips | [run関数](../../scripts/run_sprint1.py)；[既存ケース](../../tests/test_sprint1.py)。今回は実装修正しない。F-02。<br>[test-result.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/sha256sums.txt)；[exception-observed.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/exception-observed.json)；[commands.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/commands.json)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/requirements.input.txt)；[version.stderr.log](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/version.stdout.log)<br>2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。 |
 | 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
-| 実施Sprint | 未実施 |
-| 候補Sprint | 未割当 |
-| 最終判定 | 未検証 |
-| 判定根拠・選択履歴 | 保存証跡に基づく限定判定。公式仕様への全面適合ではない。 OBS-0032 |
+| 実施Sprint | Sprint 6 |
+| 候補Sprint | Sprint 6 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | TimeoutExpired発生、上位終了1、commands.jsonへのerror保存成功。 限定合格。模擬CLI・1秒試験。製品設定360秒。部分ログはテスト側のみ保存。 OBS-0057 |
 | 関連計画 | TP-D |
 
 | 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
 | --- | --- | --- | --- | --- |
 | OBS-0032 / S1-05-04-002 | 例外処理はコード上にある。実タイムアウトの実行IDなし。コードではTimeoutExpired時にerrorを保存するが、通常時と同じstdout/stderr保存やexit_codeが保証される形ではない。 | 未検証 |  /  /  | [run関数](../../scripts/run_sprint1.py)；[既存ケース](../../tests/test_sprint1.py)。今回は実装修正しない。F-02。 |
+| OBS-0057 / 新規実行 | TimeoutExpired発生、上位終了1、commands.jsonへのerror保存成功。 限定合格。模擬CLI・1秒試験。製品設定360秒。部分ログはテスト側のみ保存。 | 合格 | 既存期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / TimeoutExpired発生、上位終了1、commands.jsonへのerror保存成功。 | [test-result.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/sha256sums.txt)；[exception-observed.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/exception-observed.json)；[commands.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/commands.json)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/requirements.input.txt)；[version.stderr.log](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/version.stdout.log) |
 
 ## TP-A-05-04-003：壊れたJSONの読み取り失敗 {#tp-a-05-04-003}
 
@@ -1098,18 +1103,19 @@
 | 実行手順 | 提案（未実行）: read_json／呼出経路に構文不正データを与え、例外・上位終了・途中ログを確認する。 |
 | 期待結果 | 構文不正を成功扱いせず、エラーと証跡の不足が明示される。 |
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
-| 利用可否・制約 | 不正JSONのエラー処理の実行保証は未判断。 |
-| 備考・技術Tips | [read_json・main](../../scripts/run_sprint1.py)；[辞書ベースの単体試験](../../tests/test_sprint1.py)。F-02。 |
+| 利用可否・制約 | 限定合格。解析例外はcommands.jsonに保存されず、上位stderrとsidecarで確認。 |
+| 備考・技術Tips | [read_json・main](../../scripts/run_sprint1.py)；[辞書ベースの単体試験](../../tests/test_sprint1.py)。F-02。<br>[test-result.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/sha256sums.txt)；[exception-observed.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/exception-observed.json)；[commands.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/commands.json)；[generate.stderr.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/generate.stderr.log)；[generate.stdout.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/generate.stdout.log)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/requirements.input.txt)；[sbom.cdx.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/sbom.cdx.json)；[version.stderr.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/version.stdout.log)<br>2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。 |
 | 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
-| 実施Sprint | 未実施 |
-| 候補Sprint | 未割当 |
-| 最終判定 | 未検証 |
-| 判定根拠・選択履歴 | 保存証跡に基づく限定判定。公式仕様への全面適合ではない。 OBS-0033 |
+| 実施Sprint | Sprint 6 |
+| 候補Sprint | Sprint 6 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | JSONDecodeError発生、上位終了1、途中のCLI実行履歴保存成功。 限定合格。解析例外はcommands.jsonに保存されず、上位stderrとsidecarで確認。 OBS-0058 |
 | 関連計画 | TP-D |
 
 | 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
 | --- | --- | --- | --- | --- |
 | OBS-0033 / S1-05-04-003 | 保存SBOMは正常JSONであり、7単体テストも辞書入力のみ。壊れたJSON読取の実行記録なし。 | 未検証 |  /  /  | [read_json・main](../../scripts/run_sprint1.py)；[辞書ベースの単体試験](../../tests/test_sprint1.py)。F-02。 |
+| OBS-0058 / 新規実行 | JSONDecodeError発生、上位終了1、途中のCLI実行履歴保存成功。 限定合格。解析例外はcommands.jsonに保存されず、上位stderrとsidecarで確認。 | 合格 | 既存期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / JSONDecodeError発生、上位終了1、途中のCLI実行履歴保存成功。 | [test-result.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/sha256sums.txt)；[exception-observed.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/exception-observed.json)；[commands.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/commands.json)；[generate.stderr.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/generate.stderr.log)；[generate.stdout.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/generate.stdout.log)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/requirements.input.txt)；[sbom.cdx.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/sbom.cdx.json)；[version.stderr.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/version.stdout.log) |
 
 ## TP-A-06-01-001：成功runの証跡・チェックサム {#tp-a-06-01-001}
 

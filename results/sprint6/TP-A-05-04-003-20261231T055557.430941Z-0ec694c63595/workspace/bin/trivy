@@ -1,0 +1,17 @@
+#!/usr/bin/python3
+
+import os, sys, time
+from pathlib import Path
+if '--version' in sys.argv:
+    print('Version: MOCK (not Trivy)')
+    raise SystemExit(0)
+if 'fs' not in sys.argv:
+    raise SystemExit('Unexpected mock command')
+if os.environ['S6_SCENARIO'] == 'timeout':
+    print('mock partial stdout', flush=True)
+    print('mock partial stderr', file=sys.stderr, flush=True)
+    time.sleep(30)
+else:
+    Path(sys.argv[sys.argv.index('--output') + 1]).write_text('{not-json', encoding='utf-8')
+    print('mock wrote malformed SBOM', flush=True)
+    print('mock CLI stderr retained', file=sys.stderr, flush=True)

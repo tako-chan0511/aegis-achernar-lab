@@ -1,0 +1,23 @@
+{
+  "run_id": "S6-UNIT-20261231-01",
+  "recorded_at": "2026-12-31T06:16:24.894407+00:00",
+  "executed_on": "2026-12-31",
+  "source": "所有者提供Terminal実行結果",
+  "command": "python3 -B -m unittest discover -s tests -p test_sprint1.py -v",
+  "tests": 10,
+  "passed": 10,
+  "failed": 0,
+  "elapsed_seconds": 0.003,
+  "new_tests": [
+    "test_duplicate_bom_ref_is_rejected",
+    "test_missing_purl_is_rejected",
+    "test_missing_spec_version_is_rejected"
+  ],
+  "limitations": [
+    "実行時の生ログファイルは未保存。",
+    "正確な実行時刻は未記録。",
+    "recorded_atは実行時刻ではなく登録時刻。",
+    "run_idは管理用に事後付与。",
+    "テストソースは登録時点のコピー。"
+  ]
+}

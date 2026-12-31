@@ -76,15 +76,15 @@ class ManagementTests(unittest.TestCase):
     def test_unit_and_cli_results_are_counted_separately(self):
         from scripts.manage_poc import category_summary
         rows={r['id']:r for r in category_summary(self.data)}
-        self.assertEqual((rows['unit']['total'],rows['unit']['合格']),(10,7))
-        self.assertEqual((rows['integration']['total'],rows['integration']['合格']),(4,1))
+        self.assertEqual((rows['unit']['total'],rows['unit']['合格']),(10,10))
+        self.assertEqual((rows['integration']['total'],rows['integration']['合格']),(4,4))
         self.assertEqual(sum(r['total'] for r in rows.values()),len(self.data['cases']))
 
     def test_function_assignments_and_live_counts(self):
         from scripts.manage_poc import function_assignments, function_summary
         self.assertEqual(set(function_assignments(self.data)),{c['id'] for c in self.data['cases']})
         self.assertEqual([(r['total'],r['合格'],r['未検証']) for r in function_summary(self.data,'TP-A')],
-                         [(2,2,0),(6,6,0),(5,5,0),(5,5,0),(14,8,6),(3,1,2),(2,0,2)])
+                         [(2,2,0),(6,6,0),(5,5,0),(5,5,0),(14,14,0),(3,1,2),(2,0,2)])
         self.assertEqual([sum(g['total'] for g in function_summary(self.data,p['id'])) for p in self.data['plans']],[37,4,3,6])
         case=next(c for c in self.data['cases'] if c['id']=='TP-A-06-03-001')
         case['final_status']='不合格'

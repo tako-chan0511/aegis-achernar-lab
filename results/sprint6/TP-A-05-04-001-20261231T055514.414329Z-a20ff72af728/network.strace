@@ -1,0 +1,203 @@
+114581 socket(AF_INET, SOCK_DGRAM|SOCK_CLOEXEC, IPPROTO_IP) = 3
+114581 connect(3, {sa_family=AF_INET, sin_port=htons(9), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114592 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114593 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114590 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114594 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114591 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114593 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114590 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114591 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114592 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114591 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114593 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114590 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114594 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114591 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114596 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114594 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114586 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114595 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114593 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114592 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114591 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114590 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114592 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114590 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114597 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114594 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114586, si_uid=1000} ---
+114592 ???( <unfinished ...>
+114599 +++ exited with 0 +++
+114597 +++ exited with 0 +++
+114596 +++ exited with 0 +++
+114595 +++ exited with 0 +++
+114594 +++ exited with 0 +++
+114593 +++ exited with 0 +++
+114592 +++ exited with 0 +++
+114591 +++ exited with 0 +++
+114590 +++ exited with 0 +++
+114589 +++ exited with 0 +++
+114598 +++ exited with 0 +++
+114586 +++ exited with 0 +++
+114581 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=114586, si_uid=1000, si_status=0, si_utime=14 /* 0.14 s */, si_stime=19 /* 0.19 s */} ---
+114581 sendfile(4, 3, [0] => [230], 8388608) = 230
+114581 sendfile(4, 3, [230], 8388608)   = 0
+114603 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114603 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114604 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114605 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114605 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114605 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114603 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114607 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114607 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114602 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114605 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114605 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114607 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114603 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114600 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114606 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114605 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114605 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114610 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114607 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114606 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114610 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114610 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114610 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114607 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114600, si_uid=1000} ---
+114610 +++ exited with 0 +++
+114609 +++ exited with 0 +++
+114608 +++ exited with 0 +++
+114607 +++ exited with 0 +++
+114606 +++ exited with 0 +++
+114605 +++ exited with 0 +++
+114604 +++ exited with 0 +++
+114603 +++ exited with 0 +++
+114602 +++ exited with 0 +++
+114601 +++ exited with 0 +++
+114600 +++ exited with 0 +++
+114581 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=114600, si_uid=1000, si_status=0, si_utime=10 /* 0.10 s */, si_stime=14 /* 0.14 s */} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114616 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114613 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114613 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114613 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114618 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114613 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114618 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114613 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114615 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114613 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114615 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114611 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114616 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114615 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114615 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114618 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114615 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114621 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114621 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=114611, si_uid=1000} ---
+114621 +++ exited with 1 +++
+114620 +++ exited with 1 +++
+114619 +++ exited with 1 +++
+114618 +++ exited with 1 +++
+114617 +++ exited with 1 +++
+114616 +++ exited with 1 +++
+114615 +++ exited with 1 +++
+114614 +++ exited with 1 +++
+114613 +++ exited with 1 +++
+114612 +++ exited with 1 +++
+114611 +++ exited with 1 +++
+114581 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=114611, si_uid=1000, si_status=1, si_utime=8 /* 0.08 s */, si_stime=12 /* 0.12 s */} ---
+114581 +++ exited with 1 +++

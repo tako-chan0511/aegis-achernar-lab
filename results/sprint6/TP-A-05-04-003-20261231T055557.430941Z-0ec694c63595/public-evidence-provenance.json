@@ -1,0 +1,6 @@
+{
+  "original_manifest_sha256": "4643c603b6b7e2bed81939f32608073f5643fae2b2f8180261474411285a4d03",
+  "public_manifest_sha256": "9b48cc3f5177a9012ecc8136c9ae8ae3e87c36311b1527a0d856894b612bd4a5",
+  "public_files": 17,
+  "note": "公開対象ファイルに限定し、匿名化後のSHA-256を再計算。研究側の原本証跡は変更していない。"
+}
