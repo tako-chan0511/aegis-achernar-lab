@@ -46,7 +46,7 @@
       "executive": {
         "decision": "確認範囲で条件付き利用可",
         "headline": "構成台帳・SBOM連携、脆弱性調査とDB更新影響の比較・復元手順の業務設計に活用できる見通しを得ました。",
-        "confirmed": "過去のSBOM/DB運用の限定結果を保持。Sprint 4改訂3の必須10/10合格・探索4/4完了、全14保存Schema/参照エラー0を確認。npm/隔離METADATAのOR式保持を確認。 対象2 IDの改訂3結果は登録済み。第三者レビュー指摘は反映し所有者承認待ち。",
+        "confirmed": "過去のSBOM/DB運用の限定結果を保持。Sprint 4改訂3の必須10/10合格・探索4/4完了、全14保存Schema/参照エラー0を確認。npm/隔離METADATAのOR式保持を確認。 対象2 IDの改訂3結果は登録済み。第三者レビュー指摘反映済み。Sprint 4正式Done・ISS-11限定解決は所有者承認済み。",
         "business_value": "構成棚卸し、脆弱性調査、固定DBの更新影響レビューと復元手順の設計を支援します。工数削減効果は未測定です。",
         "limitations": "Sprint 4は所有者承認済み（Sprint 4限定達成）。条件付き依存のsys_platform式が未保持でOS別完全性は未確認。任意入力・任意規模の一般的完全性、別端末・完全閉域・署名真正性も未確認。Sprint 3の限定承認は維持。 G2は固定範囲の技術確認済みだが正式達成は所有者未判断。SPDX異常系対照とSchema実行時証跡の完全保存は未確認。",
         "conditions": "Trivy 0.77.0・検証済み入力・固定DB A/B・同一WSL2専用キャッシュに限定。形式適合・内容の網羅性・完全閉域運用は別評価。",
@@ -318,7 +318,7 @@
         "issue_impacts": [
           {
             "issue_id": "ISS-11",
-            "impact": "固定必須10/10合格により限定解決候補。一般的完全性とOS別依存管理は未確認で、完全な任意入力台帳としては利用判断できない。"
+            "impact": "必須5ケース・10実行合格、探索2ケース・4実行完了。固定必須条件の範囲でISS-11は限定解決（所有者承認済み）。一般的完全性とOS別依存管理は未確認で、完全な任意入力台帳としては利用判断できない。"
           },
           {
             "issue_id": "ISS-03",
@@ -346,7 +346,7 @@
           },
           {
             "issue_id": "ISS-13",
-            "impact": "固定7ケースの必須成功を任意入力・規模へ一般化できない。ISS-11の限定範囲を越える残課題。"
+            "impact": "必須5ケース・10実行合格、探索2ケース・4実行完了の結果を任意入力・規模へ一般化できない。ISS-11の限定範囲を越える残課題。"
           },
           {
             "issue_id": "ISS-14",
@@ -1346,7 +1346,238 @@
           }
         ],
         "roles_title": "trivy fs と trivy sbom の違い"
-      }
+      },
+      "generation": "Achernar",
+      "product_goal": "SBOMを活用したソフトウェア構成管理・脆弱性管理・ライセンス管理の業務適用可能性と利用条件を明確にする",
+      "function_groups": [
+        {
+          "id": "A-01",
+          "title": "環境・入力管理",
+          "items": [
+            {
+              "middle": "環境",
+              "minor": "対象環境・ツール版",
+              "case_id": "TP-A-01-01-001"
+            },
+            {
+              "middle": "入力",
+              "minor": "固定入力管理",
+              "case_id": "TP-A-01-02-001"
+            }
+          ]
+        },
+        {
+          "id": "A-02",
+          "title": "SBOM管理",
+          "items": [
+            {
+              "middle": "生成・部品情報",
+              "minor": "CycloneDX生成・JSON読取",
+              "case_id": "TP-A-02-01-001"
+            },
+            {
+              "middle": "生成・部品情報",
+              "minor": "部品名・版・purl",
+              "case_id": "TP-A-02-01-002"
+            },
+            {
+              "middle": "依存・ライセンス",
+              "minor": "基本依存関係",
+              "case_id": "TP-A-02-02-001"
+            },
+            {
+              "middle": "依存・ライセンス",
+              "minor": "推移依存・ライセンス網羅性",
+              "case_id": "TP-A-02-02-002"
+            },
+            {
+              "middle": "形式・相互運用",
+              "minor": "正式JSON Schema",
+              "case_id": "TP-A-02-03-001"
+            },
+            {
+              "middle": "形式・相互運用",
+              "minor": "SPDX形式比較",
+              "case_id": "TP-A-06-03-001"
+            }
+          ]
+        },
+        {
+          "id": "A-03",
+          "title": "脆弱性管理",
+          "items": [
+            {
+              "middle": "脆弱性照合",
+              "minor": "保存DBによる検出",
+              "case_id": "TP-A-03-01-001"
+            },
+            {
+              "middle": "脆弱性照合",
+              "minor": "SBOM生成と照合の分離",
+              "case_id": "TP-A-03-01-002"
+            },
+            {
+              "middle": "精度・対応判断",
+              "minor": "採点元・CVSS・修正版情報",
+              "case_id": "TP-A-03-02-001"
+            },
+            {
+              "middle": "精度・対応判断",
+              "minor": "偽陽性・偽陰性",
+              "case_id": "TP-A-03-02-002"
+            },
+            {
+              "middle": "精度・対応判断",
+              "minor": "対応優先度・修正版の解消と互換性",
+              "case_id": "TP-A-03-02-003"
+            }
+          ]
+        },
+        {
+          "id": "A-04",
+          "title": "脆弱性DB管理",
+          "items": [
+            {
+              "middle": "DB取得",
+              "minor": "初回取得・版記録",
+              "case_id": "TP-A-04-01-001"
+            },
+            {
+              "middle": "再現性",
+              "minor": "同一DB・入力による再評価",
+              "case_id": "TP-A-04-02-001"
+            },
+            {
+              "middle": "DB運用",
+              "minor": "搬入・照合",
+              "case_id": "TP-A-04-03-001"
+            },
+            {
+              "middle": "DB運用",
+              "minor": "更新差分",
+              "case_id": "TP-A-04-03-002"
+            },
+            {
+              "middle": "DB運用",
+              "minor": "旧版復元",
+              "case_id": "TP-A-04-03-003"
+            }
+          ]
+        },
+        {
+          "id": "A-05",
+          "title": "検証ツール管理",
+          "items": [
+            {
+              "middle": "実行・集計",
+              "minor": "生成モードの実機経路",
+              "case_id": "TP-A-05-01-001"
+            },
+            {
+              "middle": "実行・集計",
+              "minor": "件数・ID・深刻度集計",
+              "case_id": "TP-A-05-02-001"
+            },
+            {
+              "middle": "実行・集計",
+              "minor": "生成専用として照合を省略",
+              "case_id": "TP-A-05-02-002"
+            },
+            {
+              "middle": "入出力の拒否",
+              "minor": "空の照合結果",
+              "case_id": "TP-A-05-03-001"
+            },
+            {
+              "middle": "入出力の拒否",
+              "minor": "無関係な版だけの検出",
+              "case_id": "TP-A-05-03-002"
+            },
+            {
+              "middle": "入出力の拒否",
+              "minor": "入力ライブラリ欠落",
+              "case_id": "TP-A-05-03-003"
+            },
+            {
+              "middle": "入出力の拒否",
+              "minor": "未定義依存参照",
+              "case_id": "TP-A-05-03-004"
+            },
+            {
+              "middle": "入出力の拒否",
+              "minor": "非CycloneDX",
+              "case_id": "TP-A-05-03-005"
+            },
+            {
+              "middle": "入出力の拒否",
+              "minor": "bom-ref重複",
+              "case_id": "TP-A-05-03-006"
+            },
+            {
+              "middle": "入出力の拒否",
+              "minor": "purl欠落",
+              "case_id": "TP-A-05-03-007"
+            },
+            {
+              "middle": "入出力の拒否",
+              "minor": "specVersion欠落",
+              "case_id": "TP-A-05-03-008"
+            },
+            {
+              "middle": "CLI例外処理",
+              "minor": "DB欠落・自動取得抑止",
+              "case_id": "TP-A-05-04-001"
+            },
+            {
+              "middle": "CLI例外処理",
+              "minor": "タイムアウト・中断・保存",
+              "case_id": "TP-A-05-04-002"
+            },
+            {
+              "middle": "CLI例外処理",
+              "minor": "不正JSONの読取失敗",
+              "case_id": "TP-A-05-04-003"
+            }
+          ]
+        },
+        {
+          "id": "A-06",
+          "title": "非機能・運用品質",
+          "items": [
+            {
+              "middle": "証跡",
+              "minor": "成功時証跡・チェックサム",
+              "case_id": "TP-A-06-01-001"
+            },
+            {
+              "middle": "性能・資源",
+              "minor": "処理時間・スループット",
+              "case_id": "TP-A-06-02-001"
+            },
+            {
+              "middle": "性能・資源",
+              "minor": "CPU・メモリ",
+              "case_id": "TP-A-06-02-002"
+            }
+          ]
+        },
+        {
+          "id": "A-07",
+          "title": "拡張機能",
+          "items": [
+            {
+              "middle": "脆弱性情報拡張",
+              "minor": "VEXの用途・根拠",
+              "case_id": "TP-A-10-01-001"
+            },
+            {
+              "middle": "AI資産台帳",
+              "minor": "AIBOM・モデル由来台帳",
+              "case_id": "TP-A-10-01-002"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "TP-B",
@@ -1378,7 +1609,67 @@
       },
       "result_summary": "設計・探索段階。推論の実機評価は未実施。",
       "can_use": "現時点で実機確認済みの推論機能はない。",
-      "limitations": "モデル・版・用途・正解データ・閾値の選定が必要。"
+      "limitations": "モデル・版・用途・正解データ・閾値の選定が必要。",
+      "generation": "Sirius",
+      "product_goal": "AIモデルと推論基盤の業務適用可能性・品質・性能・運用条件を明確にする",
+      "function_groups": [
+        {
+          "id": "B-01",
+          "title": "モデル管理",
+          "items": [
+            {
+              "middle": "モデル選択・構造",
+              "minor": "規模、用途、Dense/MoE、量子化（候補）",
+              "case_id": null
+            }
+          ]
+        },
+        {
+          "id": "B-02",
+          "title": "推論基盤",
+          "items": [
+            {
+              "middle": "推論方式",
+              "minor": "エンジン方式・CPU資源・性能比較",
+              "case_id": "TP-B-10-01-004"
+            }
+          ]
+        },
+        {
+          "id": "B-03",
+          "title": "AI回答品質",
+          "items": [
+            {
+              "middle": "用途適合・品質",
+              "minor": "モデル品質と用途適合",
+              "case_id": "TP-B-10-01-003"
+            }
+          ]
+        },
+        {
+          "id": "B-04",
+          "title": "推論性能・資源",
+          "items": [
+            {
+              "middle": "GPU資源",
+              "minor": "GPU負荷評価",
+              "case_id": "TP-B-06-03-003"
+            }
+          ]
+        },
+        {
+          "id": "B-05",
+          "title": "モデル運用",
+          "items": [
+            {
+              "middle": "資材管理",
+              "minor": "モデル資材の閉域搬入",
+              "case_id": "TP-B-10-01-005"
+            }
+          ]
+        }
+      ],
+      "detail_candidates": "推論エンジン比較（llama.cpp、vLLM、ONNX Runtime等は候補）、CPU/GPU、日本語回答・要約・Q&A、幻覚・一貫性、TTFT・生成速度・同時実行・メモリ、資材更新・復元・障害復帰。"
     },
     {
       "id": "TP-C",
@@ -1410,7 +1701,78 @@
       },
       "result_summary": "API化方式と連携の設計段階。API・エージェントの実機評価は未実施。",
       "can_use": "v0.1の対象はAPI化方式の整理。実装の合格とは区別する。",
-      "limitations": "API/MCP・エージェント実装、入力制限・認可・障害制御は未検証。"
+      "limitations": "API/MCP・エージェント実装、入力制限・認可・障害制御は未検証。",
+      "generation": "Vega",
+      "product_goal": "API・MCP・エージェントによる業務連携と自動化の適用条件を明確にする",
+      "function_groups": [
+        {
+          "id": "C-01",
+          "title": "API連携基盤",
+          "items": [
+            {
+              "middle": "API設計",
+              "minor": "API化方式比較・設計",
+              "case_id": "TP-C-10-01-006"
+            }
+          ]
+        },
+        {
+          "id": "C-02",
+          "title": "MCP連携",
+          "items": [
+            {
+              "middle": "ツール連携",
+              "minor": "API・MCP・エージェント連携",
+              "case_id": "TP-C-06-03-002"
+            }
+          ]
+        },
+        {
+          "id": "C-03",
+          "title": "エージェント制御",
+          "items": [
+            {
+              "middle": "タスク処理",
+              "minor": "MCPによるエージェントタスク実行",
+              "case_id": "TP-C-10-01-007"
+            }
+          ]
+        },
+        {
+          "id": "C-04",
+          "title": "LLM連携",
+          "items": [
+            {
+              "middle": "モデル接続",
+              "minor": "ローカル接続・モデル切替（候補）",
+              "case_id": null
+            }
+          ]
+        },
+        {
+          "id": "C-05",
+          "title": "業務連携",
+          "items": [
+            {
+              "middle": "SBOM業務",
+              "minor": "生成・診断・報告の連携（候補）",
+              "case_id": null
+            }
+          ]
+        },
+        {
+          "id": "C-06",
+          "title": "運用品質",
+          "items": [
+            {
+              "middle": "タスク品質",
+              "minor": "成功率、誤実行、履歴（候補）",
+              "case_id": null
+            }
+          ]
+        }
+      ],
+      "detail_candidates": "API入出力・例外、MCP登録・発見・選択・呼出し、タスク分解・実行順・条件分岐、タイムアウト・再試行・停止再開、LLM接続、業務フロー・実行品質。"
     },
     {
       "id": "TP-D",
@@ -1443,7 +1805,78 @@
       },
       "result_summary": "共通規範・閉域・信頼性の設計段階。各制御の実機評価は未実施。",
       "can_use": "証跡・比較・再検証の管理方式を設計。制御機能の実機合格はない。",
-      "limitations": "物理遮断・認証認可・ガバナンス制御・費用比較は未検証。"
+      "limitations": "物理遮断・認証認可・ガバナンス制御・費用比較は未検証。",
+      "generation": "Altair",
+      "product_goal": "閉域環境で安全・信頼性を確保して運用するための条件を明確にする",
+      "function_groups": [
+        {
+          "id": "D-01",
+          "title": "閉域網管理",
+          "items": [
+            {
+              "middle": "物理遮断",
+              "minor": "通信遮断・観測",
+              "case_id": "TP-D-04-04-001"
+            }
+          ]
+        },
+        {
+          "id": "D-02",
+          "title": "セキュリティ",
+          "items": [
+            {
+              "middle": "認証・認可",
+              "minor": "アクセス・情報保護",
+              "case_id": "TP-D-06-03-004"
+            }
+          ]
+        },
+        {
+          "id": "D-03",
+          "title": "ガバナンス",
+          "items": [
+            {
+              "middle": "ポリシー",
+              "minor": "承認・監査",
+              "case_id": "TP-D-10-01-008"
+            }
+          ]
+        },
+        {
+          "id": "D-04",
+          "title": "信頼性",
+          "items": [
+            {
+              "middle": "再現性・証跡",
+              "minor": "共通再現性・真正性",
+              "case_id": "TP-D-10-01-009"
+            }
+          ]
+        },
+        {
+          "id": "D-05",
+          "title": "運用管理",
+          "items": [
+            {
+              "middle": "継続運用",
+              "minor": "保守・費用",
+              "case_id": "TP-D-06-03-005"
+            }
+          ]
+        },
+        {
+          "id": "D-06",
+          "title": "共通技術評価",
+          "items": [
+            {
+              "middle": "評価基準",
+              "minor": "共通比較・判断",
+              "case_id": "TP-D-10-01-010"
+            }
+          ]
+        }
+      ],
+      "detail_candidates": "閉域観測・搬入資材の完全性と真正性、RBAC・最小権限・情報保護・プロンプトインジェクション、ポリシー・人の承認・監査、ハッシュ・署名・来歴、障害復旧・監視・保守費用、共通評価基準。"
     }
   ],
   "references": [
@@ -6957,8 +7390,8 @@
       ],
       "priority": "高",
       "status": "限定解決（所有者承認済み）",
-      "reason": "必須10/10合格、探索4/4実行完了（必須合否と別集計）。全14生成物の保存Schemaエラー0・参照不整合0。循環は両形式5部品5辺一致。条件付き依存は両形式5部品4辺だがsys_platform式が保持されず、OS別完全性は未確認。 固定必須5ケースの範囲で限定解決候補。任意入力・任意規模の一般的完全性、OS別依存管理を残課題とする。 第三者レビュー指摘反映済み。一般的完全性・OS別依存管理はISS-13/14のProduct Backlogで継続。 所有者が固定範囲の限定解決を承認。残課題ISS-13/14は維持。",
-      "start_condition": "所有者が固定条件の限定解決候補を判断する段階。追加の一般的完全性・OS別管理はISS-13/14で条件を事前固定し、別途指示後に着手する。",
+      "reason": "必須10/10合格、探索4/4実行完了（必須合否と別集計）。全14生成物の保存Schemaエラー0・参照不整合0。循環は両形式5部品5辺一致。条件付き依存は両形式5部品4辺だがsys_platform式が保持されず、OS別完全性は未確認。 固定必須5ケースの範囲で限定解決（所有者承認済み）。任意入力・任意規模の一般的完全性、OS別依存管理を残課題とする。 第三者レビュー指摘反映済み。一般的完全性・OS別依存管理はISS-13/14のProduct Backlogで継続。 所有者が固定範囲の限定解決を承認。残課題ISS-13/14は維持。",
+      "start_condition": "固定必須条件の範囲で限定解決を所有者承認済み。追加の一般的完全性・OS別管理はISS-13/14で条件を事前固定し、別途指示後に着手する。",
       "required_approval": "固定必須条件の限定解決と公開は所有者承認済み。追加調査・再検証・次Sprintは別途指示後。",
       "required_evidence": "全14保存実行のargv・日時・終了コード・raw CDX/SPDX・Schema記録・checksumsと独立正解照合を登録済み。残課題の追加証跡は、入力/版/正解/SHA-256・条件式保持・OS別比較・欠落/余分と原因の記録。",
       "status_history": [
@@ -7086,7 +7519,7 @@
       ],
       "priority": "高",
       "status": "Product Backlog・未着手",
-      "reason": "固定7ケースの必須成功を任意入力・規模へ一般化できない。ISS-11の限定範囲を越える残課題。",
+      "reason": "必須5ケース・10実行合格、探索2ケース・4実行完了の結果を任意入力・規模へ一般化できない。ISS-11の限定範囲を越える残課題。",
       "start_condition": "代表入力・規模・独立正解・指標・許容差を事前固定する。",
       "required_approval": "登録は今回の依頼範囲。追加調査・設計採用・実装・実機検証・必要な環境変更は所有者の別途明示指示後。次Sprintへ自動着手しない。",
       "required_evidence": "版・入力/正解SHA-256・部品/辺の欠落/余分・license区分・形式別比較と実行来歴。",
@@ -14783,6 +15216,84 @@
       }
     }
   ],
+  "management_view": {
+    "active_plan_id": "TP-A",
+    "goal_rule": "運用中のProduct Goalは一つ。現在はAchernar＝計画A。B〜Dは将来の順序付けされたバックログで、対象世代に着手した時点で所有者とChatGPTが詳細化する。",
+    "sprint_rule": "Product Goal → 複数のSprint Goal（各Sprintは一つ）→ Sprint Backlog。Sprint Goalには検証すべき受入条件を置き、共通のDefinition of Doneは成果物の品質条件とする。単純な合格数でProduct Goalの達成を認定せず、残課題・利用条件を含め所有者が判断する。",
+    "gate_policy": "G1〜G6は過去に用いた管理条件・判断履歴として原記録を保持する。G1/G2の未承認状態、G3/G5/G6の未確認部分、G4の限定達成を変更しない。G5の物理遮断・共通再現性は計画D、G6のAPIは計画Cの将来課題として参照し、Aの完了をC/Dの実施で拘束しない。Aの閉域適用を保証したものではない。",
+    "outlook_note": "実績4 Sprint＋残り3 Sprint候補（全7 Sprint）の見通し。1〜4は説明用の成果要約であり原Sprint Goal・受入条件・判断・限定条件を置き換えない。Sprint 4公開済み（5fc8f39）。Sprint 5は未着手。今後の正式な着手承認・期待値・検証方法・日程はSprint Planningで決める。候補10項目がすべて合格した場合でも35/37という仮定に留め、現行判定を変更しない。VEX/AIBOMは探索として別判断し、物理遮断・API化をAの次Sprintへ無条件に追加しない。",
+    "future_integration": "Polarisは将来の統合段階の名称。今回の計画・項目数に含めない。",
+    "sprint_outlook": [
+      {
+        "sprint": "Sprint 1",
+        "summary": "最小構成のSBOM生成・保存DB照合・同条件再評価",
+        "kind": "実績要約",
+        "case_ids": [],
+        "record": "../sprints/sprint-01.md"
+      },
+      {
+        "sprint": "Sprint 2",
+        "summary": "形式比較・正式Schema・依存とライセンスの限定確認",
+        "kind": "実績要約",
+        "case_ids": [],
+        "record": "../sprints/sprint-02.md"
+      },
+      {
+        "sprint": "Sprint 3",
+        "summary": "DB搬入・更新・復元と異常拒否（同一WSL2専用キャッシュの限定条件）",
+        "kind": "実績要約",
+        "case_ids": [],
+        "record": "../sprints/sprint-03.md"
+      },
+      {
+        "sprint": "Sprint 4",
+        "summary": "代表入力の部品・依存・ライセンスを独立正解と照合",
+        "kind": "実績要約",
+        "case_ids": [],
+        "record": "../sprints/sprint-04.md"
+      },
+      {
+        "sprint": "Sprint 5（案）",
+        "summary": "脆弱性検出の精度・対応判断を評価できる",
+        "kind": "未着手・計画レビュー前",
+        "case_ids": [
+          "TP-A-03-02-002",
+          "TP-A-03-02-003"
+        ]
+      },
+      {
+        "sprint": "Sprint 6（案）",
+        "summary": "自作ツールの未検証例外系を評価できる",
+        "kind": "未着手・計画レビュー前",
+        "case_ids": [
+          "TP-A-05-03-006",
+          "TP-A-05-03-007",
+          "TP-A-05-03-008",
+          "TP-A-05-04-001",
+          "TP-A-05-04-002",
+          "TP-A-05-04-003"
+        ]
+      },
+      {
+        "sprint": "Sprint 7（案）",
+        "summary": "処理時間・資源使用量を把握できる",
+        "kind": "未着手・計画レビュー前",
+        "case_ids": [
+          "TP-A-06-02-001",
+          "TP-A-06-02-002"
+        ]
+      },
+      {
+        "sprint": "将来探索",
+        "summary": "VEX・AIBOM",
+        "kind": "未着手",
+        "case_ids": [
+          "TP-A-10-01-001",
+          "TP-A-10-01-002"
+        ]
+      }
+    ]
+  },
   "publication_projection": {
     "scope": "公開用コピーの匿名化。研究原本・過去判定は保持する。",
     "hash_policy": "現行のファイル参照・チェックサム・freezeは公開バイト列へ再計算。実行時のmanagement_sha256や本文の研究原本ハッシュは当時の履歴値として保持し、公開コピーの現行ハッシュと区別する。"

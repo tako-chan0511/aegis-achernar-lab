@@ -132,6 +132,25 @@ def validate(d):
         if len(ids)!=len(set(ids)): raise ValueError('Duplicate ID: '+key)
         return {r['id']:r for r in records}
     plans=indexed('plans');cases=indexed('cases');obs=indexed('observations');refs=indexed('references')
+    assigned=[];group_ids=[]
+    for p in plans.values():
+        if not p.get('generation') or not p.get('product_goal'):raise ValueError('Missing Product Goal')
+        for g in p['function_groups']:
+            group_ids.append(g['id'])
+            if not re.fullmatch(p['id'][-1]+r'-\d{2}',g['id']) or not g['title'] or not g['items']:raise ValueError('Invalid function group')
+            for item in g['items']:
+                if not item['middle'] or not item['minor']:raise ValueError('Missing function hierarchy')
+                id=item['case_id']
+                if id is None:
+                    if p['id']=='TP-A' or '候補' not in item['minor']:raise ValueError('Invalid function candidate')
+                elif id not in cases or cases[id]['plan_id']!=p['id']:raise ValueError('Invalid function assignment')
+                else:assigned.append(id)
+    if len(group_ids)!=len(set(group_ids)) or len(assigned)!=len(set(assigned)) or set(assigned)!=set(cases):raise ValueError('Incomplete or duplicate function assignment')
+    view=d['management_view']
+    if view['active_plan_id'] not in plans:raise ValueError('Invalid active Product Goal')
+    for item in view['sprint_outlook']:
+        if set(item['case_ids'])-cases.keys():raise ValueError('Unknown outlook case')
+        if any(cases[id]['plan_id']!=view['active_plan_id'] for id in item['case_ids']):raise ValueError('Invalid outlook plan')
     categories=indexed('evaluation_categories')
     pairs=[(r.get('evaluation_target'),r.get('verification_method')) for r in categories.values()]
     if not categories or len(set(pairs))!=len(pairs) or any(not all([r.get('title'),*pair]) for r,pair in zip(categories.values(),pairs)):
@@ -329,6 +348,32 @@ def category_summary(d,plan_id=None):
     return result
 
 
+def function_assignments(d):
+    return {i['case_id']:{'function_major':g['id']+' '+g['title'],'function_middle':i['middle'],'function_minor':i['minor']}
+            for p in d['plans'] for g in p['function_groups'] for i in g['items'] if i['case_id'] is not None}
+
+
+def function_summary(d,plan_id):
+    cases={c['id']:c for c in d['cases']};p=next(p for p in d['plans'] if p['id']==plan_id)
+    def counts(ids):
+        return {'total':len(ids),**{s:sum(cases[id]['final_status']==s for id in ids) for s in ['合格','不合格','未検証','対象外']}}
+    result=[]
+    for g in p['function_groups']:
+        items=[{**i,**counts([i['case_id']] if i['case_id'] else [])} for i in g['items']]
+        middles=[]
+        for title in dict.fromkeys(i['middle'] for i in items):
+            leaves=[i for i in items if i['middle']==title]
+            middles.append({'title':title,'items':leaves,**counts([i['case_id'] for i in leaves if i['case_id']])})
+        result.append({'id':g['id'],'title':g['title'],'middles':middles,**counts([i['case_id'] for i in items if i['case_id']])})
+    return result
+
+
+def sprint_outlook(d):
+    preparations={p['sprint']:p for p in d.get('sprint_preparations',[])}
+    return [{**s,'status':preparations[s['sprint']]['status'] if s['sprint'] in preparations else 'Done' if s['kind']=='実績要約' else s['kind']}
+            for s in d['management_view']['sprint_outlook']]
+
+
 def classification_table(d):
     return table(['評価区分','評価対象','検証方法（計画）','項目数','合格','不合格','未検証','対象外'],[[r[k] for k in ['title','evaluation_target','verification_method','total','合格','不合格','未検証','対象外']] for r in category_summary(d)])
 
@@ -399,16 +444,19 @@ def preparation_markdown(prep):
 def evaluation_rows(d):
     """WikiとExcelに共通する現在の評価行。履歴と選択された現在値を分離する。"""
     observations={o['id']:o for o in d['observations']}
+    functions=function_assignments(d)
     rows=[]
     for c in d['cases']:
         selected=observations.get(c['selected_observation'])
-        rows.append({**c, 'actual_result':selected['result'] if selected else ('評価対象の実行履歴が未選択です。' if c['observation_ids'] else '未実施。実機結果なし。'),
+        rows.append({**c, **functions[c['id']], 'actual_result':selected['result'] if selected else ('評価対象の実行履歴が未選択です。' if c['observation_ids'] else '未実施。実機結果なし。'),
                      'history':[observations[i] for i in c['observation_ids']]})
     return rows
 
 
 def evaluation_payload(d,digest):
     return {'source_sha256':digest,'plans':d['plans'],'rows':evaluation_rows(d),
+            'management_view':d['management_view'],'sprint_outlook':sprint_outlook(d),
+            'function_by_plan':{p['id']:function_summary(d,p['id']) for p in d['plans']},
             'learning_commands':{p['id']:learning_commands(p) for p in d['plans'] if p.get('learning')},
             'preparations':d.get('sprint_preparations',[]),
             'categories':d['evaluation_categories'],'category_summary':category_summary(d),
@@ -420,15 +468,15 @@ def evaluation_payload(d,digest):
 
 
 SHEET_NAMES = ('総合・個別テスト計画','テスト項目・評価結果','技術課題・制約・Tips')
-PLAN_COLUMNS=[('計画ID','id'),('名称','title'),('研究課題','research_question'),('検証目的','purpose'),('対象技術','technologies'),('検証範囲','scope'),('評価基準','evaluation_criteria'),('完了条件','completion'),('位置付け','phase'),('主管と境界','boundary'),('9評価軸','evaluation_axes'),('状態','review_status'),('評価要約','result_summary'),('利用できる範囲','can_use'),('残課題・制約','limitations')]
-CASE_COLUMNS=[('項目ID','id'),('計画ID','plan_id'),('項目名','title'),('評価対象','evaluation_target'),('検証方法（計画）','verification_method'),('期待結果','expected'),('実機結果','actual_result'),('最終判定','final_status'),('利用可否・制約','availability'),('大項目','major_name'),('中項目','middle_name'),('小項目','minor'),('検証目的','purpose'),('判定根拠','final_reason'),('期待値根拠','expectation_basis'),('公式文書・対象版','reference_locator'),('前提条件','preconditions'),('手順','procedure'),('仕様差異','spec_difference'),('備考・Tips','notes'),('選択履歴','selected_observation'),('実施Sprint','executed_sprints'),('候補Sprint','planned_sprints'),('期待値改訂','revision')]
+PLAN_COLUMNS=[('計画ID','id'),('名称','title'),('開発世代','generation'),('Product Goal（業務目的）','product_goal'),('開発世代','generation'),('Product Goal（業務目的）','product_goal'),('研究課題','research_question'),('検証目的','purpose'),('対象技術','technologies'),('検証範囲','scope'),('評価基準','evaluation_criteria'),('完了条件','completion'),('位置付け','phase'),('主管と境界','boundary'),('9評価軸','evaluation_axes'),('状態','review_status'),('評価要約','result_summary'),('利用できる範囲','can_use'),('残課題・制約','limitations')]
+CASE_COLUMNS=[('項目ID','id'),('計画ID','plan_id'),('機能大分類','function_major'),('機能中分類','function_middle'),('機能小分類','function_minor'),('項目名','title'),('評価対象','evaluation_target'),('検証方法（計画）','verification_method'),('期待結果','expected'),('実機結果','actual_result'),('最終判定','final_status'),('利用可否・制約','availability'),('大項目','major_name'),('中項目','middle_name'),('小項目','minor'),('検証目的','purpose'),('判定根拠','final_reason'),('期待値根拠','expectation_basis'),('公式文書・対象版','reference_locator'),('前提条件','preconditions'),('手順','procedure'),('仕様差異','spec_difference'),('備考・Tips','notes'),('選択履歴','selected_observation'),('実施Sprint','executed_sprints'),('候補Sprint','planned_sprints'),('期待値改訂','revision')]
 
 
 # Excel表示専用。管理JSONやWiki本文の値は変更しない。
 EXCEL_LABELS={'id':'参照ID','url':'公式URL','section':'該当箇所','version':'対象バージョン','checked_at':'確認日','local':'保存資料','title':'資料名','sha256':'SHA-256','path':'証跡パス','finding':'確認範囲','os':'環境','available':'既存ツール','limitation':'制約','decision':'実施可否','approval':'必要な承認'}
 EXCEL_PRIORITY=(
- ['区分','計画ID','名称','計画優先度','評価対象','検証方法（計画）','検証目的','評価要約','状態','項目数','合格','不合格','未検証','対象外','利用できる範囲','残課題・制約','業務上の活用価値','関連課題ID','関連項目ID','補助証拠ID','対応範囲'],
- ['項目ID','評価対象','検証方法（計画）','準備計画','計画優先度','大項目','中項目','小項目','項目名','期待結果','実機結果','最終判定','利用可否・制約','公式文書・対象版','期待値根拠','公式参照URL・版・該当箇所','備考・Tips'],
+ ['区分','計画ID','名称','開発世代','Product Goal（業務目的）','計画優先度','評価対象','検証方法（計画）','検証目的','評価要約','状態','項目数','合格','不合格','未検証','対象外','利用できる範囲','残課題・制約','業務上の活用価値','関連課題ID','関連項目ID','補助証拠ID','対応範囲'],
+ ['項目ID','機能大分類','機能中分類','機能小分類','項目名','評価対象','検証方法（計画）','準備計画','計画優先度','期待結果','実機結果','最終判定','利用可否・制約','公式文書・対象版','期待値根拠','公式参照URL・版・該当箇所','備考・Tips'],
  ['区分','ID','名称','優先度','状態','理由・原因','変更・対処','成功条件','残課題・制約','開始条件','必要な承認'])
 
 def excel_text(value):
@@ -463,7 +511,14 @@ def excel_tables(d,digest):
     headers=['区分']+[h for h,k in PLAN_COLUMNS]+['評価対象','検証方法（計画）','項目数','合格','不合格','未検証','対象外','関連項目ID','補助証拠ID','対応範囲','資料・版・出典','計画優先度','準備手順','開始条件','業務上の活用価値','関連課題ID']
     def plan_record(kind,values):return [kind]+[excel_text(values.get(h,'')) for h in headers[1:]]
     plans=[headers,plan_record('総合',{'計画ID':'Achernar','名称':d['title'],'検証目的':d['principles'],'状態':d['review_status'],'項目数':len(d['cases']),**{s:counts[s] for s in ['合格','不合格','未検証','対象外']},'資料・版・出典':'management/poc/achernar.json SHA-256: '+digest})]
+    for key,value in d['management_view'].items():
+        if key!='sprint_outlook':plans.append(plan_record('管理方針',{'計画ID':key,'評価要約':value}))
+    for s in sprint_outlook(d):
+        plans.append(plan_record('Sprint見通し',{'計画ID':s['sprint'],'名称':s['summary'],'状態':s['status'],'対応範囲':s['kind'],'関連項目ID':s['case_ids'],'資料・版・出典':s.get('record','')}))
     for p in d['plans']:
+        for g in function_summary(d,p['id']):
+            plans.append(plan_record('機能分類集計',{'計画ID':g['id'],'名称':g['title'],'項目数':g['total'],**{s:g[s] for s in ['合格','不合格','未検証','対象外']}}))
+        if p.get('detail_candidates'):plans.append(plan_record('詳細化候補',{'計画ID':p['id'],'評価要約':p['detail_candidates'],'状態':'方向性のみ・新規項目に含めない'}))
         row={h:p[k] for h,k in PLAN_COLUMNS};row.update(dict(zip(['項目数','合格','不合格','未検証','対象外'],sums[p['id']][2:7])))
         plans.append(plan_record('個別計画',row))
         for kind,values in executive_records(p):plans.append(plan_record(kind,values))
@@ -577,9 +632,9 @@ def outputs(d,digest):
          '## 完了条件との対応\n\n'+table(['条件ID','Achernar完了条件','対応項目','判断'],[[g['id'],g['title'],g['case_ids'],g['decision']] for g in d['completion_gates']])+
          '\n## レビュー用資料\n\n- [個別テスト計画](./plans.md)\n- [大中小項目・詳細](./items.md)\n- [計画別評価サマリー](./summary.md)\n- [旧41項目との対応](./migration.md)\n- [検証課題・技術Tips](./issues.md)\n- [Sprint対応表](./sprints.md)\n- [共通データ・Excel/Wiki運用](../guide/test-management.md)\n- [Excel出力](/downloads/achernar-tests.xlsx)\n\n'+
          '## 実行前の条件\n\n公式版・該当箇所・正解データ・閾値・手順が未定の項目は実行可能な計画として完了扱いしません。9評価軸について機能・精度・性能・リソース・セキュリティ・閉域網・拡張性・運用性・再現性の対象と対象外を実行前に明記します。実行は設計レビュー後の別途指示が必要です。\n')
-    body=''
+    body='## 業務目的とSprint見通し\n\n<ManagementOutlook />\n\n'
     for p in d['plans']:
-        body+=f"## {p['id']}：{p['title']}\n\n"+table(['項目','内容'],[[k,p[v]] for k,v in [('研究課題','research_question'),('検証目的','purpose'),('対象技術','technologies'),('検証範囲','scope'),('評価基準','evaluation_criteria'),('完了条件','completion'),('位置付け','phase'),('主管と境界','boundary'),('9評価軸','evaluation_axes'),('状態','review_status')]])+'\n'
+        body+=f"## {p['id']}：{p['title']}\n\n"+table(['項目','内容'],[[k,p[v]] for k,v in [('開発世代','generation'),('Product Goal（業務目的）','product_goal'),('研究課題','research_question'),('検証目的','purpose'),('対象技術','technologies'),('検証範囲','scope'),('評価基準','evaluation_criteria'),('完了条件','completion'),('位置付け','phase'),('主管と境界','boundary'),('9評価軸','evaluation_axes'),('状態','review_status')]])+'\n'
     for prep in d.get('sprint_preparations',[]):
         selected_refs={id for t in prep['targets'] for id in t['reference_ids']}
         body+=preparation_markdown({**prep,'_references':[r for r in d['references'] if r['id'] in selected_refs]})+'\n'
@@ -612,11 +667,12 @@ def outputs(d,digest):
     migrated=len({m['case_id'] for m in d['legacy_mapping']})
     migration_note=f"旧{len(d['legacy_mapping'])}項目は{migrated}評価目的へ統合、将来課題{len(d['cases'])-migrated}項目を追加し計{len(d['cases'])}項目です。"
     page('summary','テスト計画別評価サマリー',table(sh,summary(d))+'\n集計単位は主管計画の一意な項目IDです。履歴回数・関連計画には加算しません。'+migration_note+'旧Sprint対象外'+str(sum(m['old_status']=='対象外' for m in d['legacy_mapping']))+'項目は今後の技術計画の対象として管理します。\n\n'+str(stats['合格'])+'件の合格は保存証跡の限定判定です。計画全体・公式仕様全面適合・Achernar完了の合格ではありません。設計レビューと計画別の利用判断は未完了です。\n\n## 評価対象・検証方法別の内訳\n\n分類は計画上の検証方法です。実施済みかどうかは実機結果・判定・履歴で確認し、自作単体テストの合格を対象技術のCLI試験合格へ拡張しません。\n\n'+classification_table(d)+'\n## 完了条件の必須条件と補助証拠\n\n補助証拠は必須条件に追加せず、項目数・合格数にも重複加算しません。\n\n'+gates_table(d))
-    body=table(['計画','大項目','中項目','小項目ID・名称','最終判定'],[[c['plan_id'],c['major']+' '+c['major_name'],c['middle']+' '+c['middle_name'],f"[{c['id']}：{c['title']}](#{c['id'].lower()})",c['final_status']] for c in d['cases']])+'\n'
+    functions=function_assignments(d)
+    body=table(['計画','機能大分類','機能中分類','機能小分類','既存テストID','最終判定'],[[c['plan_id'],*[functions[c['id']][k] for k in ['function_major','function_middle','function_minor']],f"[{c['id']}](#{c['id'].lower()})",c['final_status']] for c in d['cases']])+'\n'+table(['計画','大項目','中項目','小項目ID・名称','最終判定'],[[c['plan_id'],c['major']+' '+c['major_name'],c['middle']+' '+c['middle_name'],f"[{c['id']}：{c['title']}](#{c['id'].lower()})",c['final_status']] for c in d['cases']])+'\n'
     obs={o['id']:o for o in d['observations']};refs={r['id']:r for r in d['references']}
     for c in d['cases']:
         body+=f"## {c['id']}：{c['title']} {{#{c['id'].lower()}}}\n\n"
-        rows=[['計画・分類',f"{c['plan_id']} / {c['major']} {c['major_name']} / {c['middle']} {c['middle_name']} / {c['minor']}"],['評価対象',c['evaluation_target']],['検証方法（計画）',c['verification_method']],['期待値改訂',c['revision']]]+[[h,c[k]] for h,k in FIELDS]
+        rows=[['機能分類',' / '.join(functions[c['id']].values())],['計画・分類（ID発行時の分類）',f"{c['plan_id']} / {c['major']} {c['major_name']} / {c['middle']} {c['middle_name']} / {c['minor']}"],['評価対象',c['evaluation_target']],['検証方法（計画）',c['verification_method']],['期待値改訂',c['revision']]]+[[h,c[k]] for h,k in FIELDS]
         for rid in c['reference_ids']:
             r=refs[rid];rows.append(['参照 '+rid,(f"[公式文書]({r['url']}) " if r['url'] else '公式URL未選定／自作資料 ')+r['section']+'；'+r['version']+'；確認日 '+r['checked_at']+(f"；[保存参照]({r['local']})" if r['local'] else '')])
         rows += [['実施Sprint',c['executed_sprints'] or '未実施'],['候補Sprint',c['planned_sprints'] or '未割当'],['最終判定',c['final_status']],['判定根拠・選択履歴',c['final_reason']+' '+flat(c['selected_observation'])],['関連計画',c['related_plan_ids']]]
@@ -626,7 +682,7 @@ def outputs(d,digest):
     page('items','大中小分類・テスト項目と実行履歴',body)
     page('migration','旧41項目と新IDの対応', '旧版の文書・判定・証跡は変更しません。DB初回失敗と再試行成功だけを同じ目的へ統合し、他の項目を削除していません。\n\n'+table(['旧ID','新項目ID','履歴ID','旧判定','原本'],[[m['old_id'],m['case_id'],m['observation_id'],m['old_status'],f"[旧項目]({m['source']})"] for m in d['legacy_mapping']]))
     page('issues','検証課題・技術Tips', '## 検証課題\n\n候補登録と実行承認は別です。期待値改訂・実機履歴・選択証跡に基づく現在判定を管理し、過去の期待値と証跡を保持します。\n\n'+table(['課題ID','課題・理由','対象ID','優先度・状態','開始条件','必要な承認','必要証跡'],[[i['id'],i['title']+'：'+i['reason'],i['case_ids'],i['priority']+'・'+i['status'],i['start_condition'],i['required_approval'],i['required_evidence']] for i in d['issues']])+'\n## 技術Tips\n\n'+table(['Tips ID','対象ID','原因種別・原因','変更','成功条件','制約・証跡'],[[f"<span id=\"{t['id'].lower()}\">{t['id']}</span>",t['case_ids'],t['kind']+'／'+t['cause_type']+'：'+t['cause'],t['change'],t['success_condition'],t['limitation']+f" [証跡]({t['evidence']})"+(' 関連Tips：'+'、'.join(f'[{id}](#'+id.lower()+')' for id in t['related_tip_ids']) if t.get('related_tip_ids') else '')+(' 公式参照：'+'／'.join('['+id+']('+(refs[id]['url'] or refs[id]['local'])+') '+refs[id]['version']+'；'+refs[id]['checked_at'] for id in t['reference_ids']) if t.get('reference_ids') else '')] for t in d['tips']]))
-    page('sprints','Sprintとテスト計画の対応',table(['Sprint','計画ID','関係','状態'],[[s['sprint'],s['plan_id'],s['relation'],s['status']] for s in d['sprint_links']])+'\nSprint 1のA/B/C/Dへの関連は、旧対象外項目の整理を含みます。B/C/Dの新規実行を意味しません。項目ごとの実施Sprintは実行履歴、候補Sprintは別欄で管理します。未割当は着手の許可ではありません。\n')
+    page('sprints','Sprintとテスト計画の対応','<ManagementOutlook />\n\n'+table(['Sprint','計画ID','関係','状態'],[[s['sprint'],s['plan_id'],s['relation'],s['status']] for s in d['sprint_links']])+'\nSprint 1のA/B/C/Dへの関連は、旧対象外項目の整理を含みます。B/C/Dの新規実行を意味しません。項目ごとの実施Sprintは実行履歴、候補Sprintは別欄で管理します。未割当は着手の許可ではありません。\n')
     result['public/downloads/achernar-tests.xlsx']=workbook(excel_tables(d,digest))
     payload=evaluation_payload(d,digest)
     result['docs/.vitepress/components/evaluation-data.json']=(json.dumps(payload,ensure_ascii=False,indent=2)+'\n').encode()

@@ -80,6 +80,26 @@ class ManagementTests(unittest.TestCase):
         self.assertEqual((rows['integration']['total'],rows['integration']['合格']),(4,1))
         self.assertEqual(sum(r['total'] for r in rows.values()),len(self.data['cases']))
 
+    def test_function_assignments_and_live_counts(self):
+        from scripts.manage_poc import function_assignments, function_summary
+        self.assertEqual(set(function_assignments(self.data)),{c['id'] for c in self.data['cases']})
+        self.assertEqual([(r['total'],r['合格'],r['未検証']) for r in function_summary(self.data,'TP-A')],
+                         [(2,2,0),(6,6,0),(5,3,2),(5,5,0),(14,8,6),(3,1,2),(2,0,2)])
+        self.assertEqual([sum(g['total'] for g in function_summary(self.data,p['id'])) for p in self.data['plans']],[37,4,3,6])
+        case=next(c for c in self.data['cases'] if c['id']=='TP-A-06-03-001')
+        case['final_status']='不合格'
+        group=next(g for g in function_summary(self.data,'TP-A') if g['id']=='A-02')
+        self.assertEqual((group['合格'],group['不合格']),(5,1))
+
+    def test_missing_duplicate_and_cross_plan_function_assignments_are_rejected(self):
+        for kind in ['missing','duplicate','cross_plan']:
+            with self.subTest(kind=kind):
+                data=copy.deepcopy(self.data);items=data['plans'][0]['function_groups'][0]['items']
+                if kind=='missing':items.pop()
+                elif kind=='duplicate':items.append(copy.deepcopy(items[0]))
+                else:items[0]['case_id']='TP-B-10-01-004'
+                with self.assertRaisesRegex(ValueError,'function assignment'):validate(data)
+
     def test_status_cells_have_distinct_colors_and_keep_verdict_text(self):
         ns={'s':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
         verdicts=['合格','不合格','未検証','対象外']
