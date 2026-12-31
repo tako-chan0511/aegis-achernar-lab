@@ -1,0 +1,83 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:f4b15760-4992-4994-a546-e6339231e7c3",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-31T00:41:14+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.77.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "0bf05500-037d-4df9-ab5c-18689736f10d",
+      "type": "application",
+      "name": "${PROJECT_ROOT}/results/sprint5/S5-20261231T004022077265Z/1.26.18/input",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "4d0f1302-2705-4366-bc22-1362ea9682c7",
+      "type": "application",
+      "name": "requirements.txt",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "pip"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:pypi/urllib3@1.26.18",
+      "type": "library",
+      "name": "urllib3",
+      "version": "1.26.18",
+      "purl": "pkg:pypi/urllib3@1.26.18",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "pip"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "0bf05500-037d-4df9-ab5c-18689736f10d",
+      "dependsOn": [
+        "4d0f1302-2705-4366-bc22-1362ea9682c7"
+      ]
+    },
+    {
+      "ref": "4d0f1302-2705-4366-bc22-1362ea9682c7",
+      "dependsOn": [
+        "pkg:pypi/urllib3@1.26.18"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/urllib3@1.26.18",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

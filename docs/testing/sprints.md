@@ -2,7 +2,7 @@
 
 > 過去判定は履歴です。現在の機能評価は[総合評価](./index.md)・各計画ページを参照してください。DB初回取得の現在の判定は合格です。再試験を含め同一目的の1項目として集計します。
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `2b7b81e355526dbd1c69e1e0b64762eac93f7add1f6c200daecf5bc1182a14ed`。Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `41ec854596eff65c1201f77182b67dfc5187f384a06c4ef374f11501b1f2d921`。Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。。生成処理はPoCを実行しません。
 
 <ManagementOutlook />
 
@@ -15,5 +15,6 @@
 | Sprint 2 | TP-A | CycloneDX・SPDX・依存関係管理の比較検証（既存3 ID・5観点） | Done（所有者承認済み） |
 | Sprint 3 | TP-A | G4・ISS-03：同一WSL2専用キャッシュのDB搬入・更新・復元（正常系3・異常系5実測済み、限定合格） | Done（所有者承認済み・限定達成） |
 | Sprint 4 | TP-A | ISS-11：固定7ケース・CDX/SPDX計14生成の実行計画（必須10／探索4、対象2 ID） | Done（所有者承認済み・限定達成） |
+| Sprint 5 | TP-A | ISS-05：固定6判定一致・基本互換性18/18合格 | Done（所有者承認済み・限定達成） |
 
 Sprint 1のA/B/C/Dへの関連は、旧対象外項目の整理を含みます。B/C/Dの新規実行を意味しません。項目ごとの実施Sprintは実行履歴、候補Sprintは別欄で管理します。未割当は着手の許可ではありません。

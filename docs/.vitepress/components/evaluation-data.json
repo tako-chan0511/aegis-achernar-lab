@@ -1,5 +1,5 @@
 {
-  "source_sha256": "2b7b81e355526dbd1c69e1e0b64762eac93f7add1f6c200daecf5bc1182a14ed",
+  "source_sha256": "41ec854596eff65c1201f77182b67dfc5187f384a06c4ef374f11501b1f2d921",
   "plans": [
     {
       "id": "TP-A",
@@ -193,10 +193,10 @@
           {
             "id": "precision",
             "title": "検出精度・修正判断の自動化",
-            "availability": "利用判断保留",
-            "result": "独立正解による偽陽性・偽陰性、修正版の解消・互換性は未検証。",
-            "business_value": "自動判断の採用可否は追加検証後に判断。",
-            "conditions": "検出件数・深刻度だけで安全性や修正方針を確定しない。",
+            "availability": "条件付き利用可",
+            "result": "固定3版・2 CVEの6判定一致。TP=3/TN=3/FP=0/FN=0。生成3回・照合3回成功。 対象2 CVEの修正境界1.26.18/1.26.19一致。全検出9→8→7。優先度3条件は机上評価。基本HTTP互換性18/18合格。",
+            "business_value": "固定条件で検出・修正境界・基本互換性を比較できる。",
+            "conditions": "固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
             "case_ids": [
               "TP-A-03-02-002",
               "TP-A-03-02-003"
@@ -206,14 +206,14 @@
             ],
             "evidence_basis": {
               "TP-A-03-02-002": {
-                "revision": "1",
-                "selected_observation": "OBS-0011",
-                "final_status": "未検証"
+                "revision": "2",
+                "selected_observation": "OBS-0051",
+                "final_status": "合格"
               },
               "TP-A-03-02-003": {
-                "revision": "1",
-                "selected_observation": "OBS-0012",
-                "final_status": "未検証"
+                "revision": "2",
+                "selected_observation": "OBS-0052",
+                "final_status": "合格"
               }
             }
           },
@@ -364,11 +364,11 @@
           {
             "id": "precision",
             "title": "脆弱性対応の判断に使う",
-            "reason": "偽陽性・偽陰性、優先度、修正版の解消・互換性を計画する。",
+            "reason": "固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
             "issue_ids": [
               "ISS-05"
             ],
-            "status": "計画レビュー・明示実行指示待ち"
+            "status": "限定達成"
           },
           {
             "id": "offline",
@@ -3483,38 +3483,66 @@
       "middle_name": "精度・影響判断",
       "minor": "002",
       "title": "検出精度（偽陽性・偽陰性）",
-      "revision": "1",
+      "revision": "2",
       "reference_ids": [
+        "REF-S5-PLAN",
+        "REF-S5-U3-45803",
+        "REF-S5-GHSA-45803",
+        "REF-S5-U3-37891",
+        "REF-S5-GHSA-37891",
         "REF-TRIVY",
         "REF-CLI"
       ],
       "related_plan_ids": [
         "TP-D"
       ],
-      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
-      "scope": "移行項目",
-      "observation_ids": [
-        "OBS-0011"
+      "expectation_basis": "所有者・ChatGPT合意の2026-12-31仕様と今回の計画反映指示による実行前改訂2。公式資料の確認日は提供記録を転記、Codexの追加調査なし。元ページ全文は未保存で版固定本文の仕様適合は未判定。改訂1はexpectation_revisionsへ保持。",
+      "executed_sprints": [
+        "Sprint 5"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0011",
+      "planned_sprints": [
+        "Sprint 5"
+      ],
+      "scope": "Sprint 5限定実機評価（改訂2）",
+      "observation_ids": [
+        "OBS-0011",
+        "OBS-0051"
+      ],
+      "final_status": "合格",
+      "final_reason": "固定3版・2 CVEの6判定一致。TP=3/TN=3/FP=0/FN=0。生成3回・照合3回成功。 固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
+      "selected_observation": "OBS-0051",
       "purpose": "検出件数から精度を推定しない。精度。",
-      "reference_locator": "T-SBOM・T-PY（当時latest、2026-12-26）；Trivy 0.77.0、正解データ版は未定",
-      "preconditions": "独立した正解データ・陰性例・影響判定がない。",
-      "procedure": "提案（未実行）: 判定根拠を確認した公開・自作の陽性／陰性データで照合し、FP・FNと分母を記録する。実体のインストールや悪用実証は行わない。",
-      "expected": "独立した正解との対応と精度指標・適用範囲が説明できる。",
+      "reference_locator": "REF-S5-PLAN、REF-S5-U3-45803、REF-S5-GHSA-45803、REF-S5-U3-37891、REF-S5-GHSA-37891、REF-TRIVY、REF-CLI。対象Trivy 0.77.0／urllib3 1.26.17・1.26.18・1.26.19／指定2 CVE。公式告知は2026-12-31の提供確認記録。Codex未アクセス、全文未保存。",
+      "preconditions": "Trivy 0.77.0・Python標準ライブラリのみ。仕様提供値であり版・フラグ・実DBの今回の実機確認はしていない。DB B保存元：.cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache/db/；trivy.db SHA-256=36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431；metadata.json SHA-256=54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d。保存元を変更せず専用キャッシュへコピーし、新規取得・自動更新・物理遮断試験を行わない。 3入力は1版1 requirements.txt。固定正解は出力から作らない。実ライブラリのインストール・実行、追加依存、DB取得/更新、正式Schema再試験、物理遮断試験、公開は禁止。1.26.19は安全な最新版・本番推奨版を意味しない。非検出は他CVE解消・互換性・総合安全性・任意入力の検出精度を保証しない。",
+      "procedure": "【未実行】所有者がUbuntuで python3 -B sprint5_runner.py --check を実行し、版・利用フラグ・保存元DB/metadataのSHA-256を確認。結果をChatGPTへ共有し、期待値との不一致は実行前に報告して所有者承認を待つ。Codexは--checkも実行しない。\n【未実行・別途明示後】所有者が --run を明示する。3入力・独立正解6判定・CVE/GHSA対応・比較規則を実行前固定し、専用キャッシュ .cache/sprint5-execution/<新規実行ID>/ のDBコピーを使用する。\n生成3回＋照合3回を分離し、生成CDXの宣言とurllib3のPyPI purl/版、照合結果のパッケージ一覧の同一対象、後段照合に使用したSBOMの同一SHA-256を確認する。\n全検出の生JSONを保存し、6判定に含める対象は指定2 CVEと確認済みGHSA別名のみ。空結果・対象パッケージ未確認・コマンド失敗・DB不一致は評価不能としTNへ算入しない。差異を実測のまま保存し、正解・入力・DBを事後変更しない。\nresults/sprint5/<新規実行ID>/ に入力・独立正解（URL/確認日）・freeze・実行スクリプト・argv/時刻/終了コード/stdout/stderr・CDX/照合生JSON・比較・生値・checksumsを追記保存する。失敗も上書きしない。原本/正本SHA-256の不変を確認し、レビューtar.gzは証跡だけ（DB本体なし）。",
+      "expected": "Trivy 0.77.0・保存DB B・urllib3 1.26.17/1.26.18/1.26.19の3入力で生成3回＋照合3回が全て終了0。生成物と照合結果に対象PyPIパッケージ/版が正しく存在し、同一SBOMの後段照合を証跡化する。公式開発元告知を独立正解とする固定2 CVE×3版の6判定に対してTP=3/TN=3/FP=0/FN=0。指定CVEと確認済みGHSA別名だけを正規化し、他検出を母集団に加えない。空結果・パッケージ未確認・コマンド失敗・DB不一致は評価不能でTNではない。差異は実測のまま保存する。この限定精度の適用範囲・情報源重複可能性を明示し、正式判定は所有者レビュー後。",
       "spec_difference": "公式仕様との精度差は未判定。件数一致は精度保証ではない。",
-      "availability": "精度を条件とする自動判断への利用可否は未判断。",
-      "notes": "[観測した検出](../../results/sprint1/20261226T080728.845966Z/scan.json)。正解データ・指標の設計が先行条件。F-05。",
+      "availability": "限定条件付き利用可。固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
+      "notes": "[comparison.json](../../results/sprint5/S5-20261231T004022077265Z/comparison.json)；[execution.json](../../results/sprint5/S5-20261231T004022077265Z/execution.json)。2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。",
       "evaluation_target": "対象技術",
       "verification_method": "実機・設計評価",
+      "expectation_revisions": [
+        {
+          "revision": "1",
+          "expected": "独立した正解との対応と精度指標・適用範囲が説明できる。",
+          "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+          "preconditions": "独立した正解データ・陰性例・影響判定がない。",
+          "procedure": "提案（未実行）: 判定根拠を確認した公開・自作の陽性／陰性データで照合し、FP・FNと分母を記録する。実体のインストールや悪用実証は行わない。",
+          "reference_ids": [
+            "REF-TRIVY",
+            "REF-CLI"
+          ],
+          "reference_locator": "T-SBOM・T-PY（当時latest、2026-12-26）；Trivy 0.77.0、正解データ版は未定",
+          "scope": "移行項目",
+          "notes": "[観測した検出](../../results/sprint1/20261226T080728.845966Z/scan.json)。正解データ・指標の設計が先行条件。F-05。",
+          "recorded_at": "2026-12-31T00:31:35.115973+00:00",
+          "reason": "AEGIS_SPRINT5_PLAN.mdに基づく実行前の改訂2登録。改訂1の期待値・過去の観察結果/判定・証跡は保持。計画/期待値採用と実行許可は別。"
+        }
+      ],
       "function_major": "A-03 脆弱性管理",
       "function_middle": "精度・対応判断",
       "function_minor": "偽陽性・偽陰性",
-      "actual_result": "23件検出と保存のみ。再現一致はあるが、精度評価の実行ID・終了コード・正解表はない。",
+      "actual_result": "固定3版・2 CVEの6判定一致。TP=3/TN=3/FP=0/FN=0。生成3回・照合3回成功。",
       "history": [
         {
           "id": "OBS-0011",
@@ -3535,6 +3563,144 @@
           "success_conditions": "",
           "expectation_revision": "1",
           "organized_in": "Sprint 1の2026-12-27事後整理"
+        },
+        {
+          "id": "OBS-0051",
+          "case_id": "TP-A-03-02-002",
+          "legacy_id": null,
+          "observed_at": "2026-12-31T00:40:22.077265+00:00",
+          "sprint": "Sprint 5",
+          "kind": "保存済み実機結果・所有者承認",
+          "status": "合格",
+          "result": "固定3版・2 CVEの6判定一致。TP=3/TN=3/FP=0/FN=0。生成3回・照合3回成功。",
+          "evidence": "[comparison.json](../../results/sprint5/S5-20261231T004022077265Z/comparison.json)；[execution.json](../../results/sprint5/S5-20261231T004022077265Z/execution.json)",
+          "run_ids": [
+            "S5-20261231T004022077265Z"
+          ],
+          "cause_type": "固定条件の限定評価",
+          "cause": "事前固定正解との比較",
+          "change": "保存証跡の登録のみ",
+          "success_conditions": "固定3版・2 CVEの6判定一致。TP=3/TN=3/FP=0/FN=0。生成3回・照合3回成功。",
+          "expectation_revision": "2",
+          "expected_snapshot": "Trivy 0.77.0・保存DB B・urllib3 1.26.17/1.26.18/1.26.19の3入力で生成3回＋照合3回が全て終了0。生成物と照合結果に対象PyPIパッケージ/版が正しく存在し、同一SBOMの後段照合を証跡化する。公式開発元告知を独立正解とする固定2 CVE×3版の6判定に対してTP=3/TN=3/FP=0/FN=0。指定CVEと確認済みGHSA別名だけを正規化し、他検出を母集団に加えない。空結果・パッケージ未確認・コマンド失敗・DB不一致は評価不能でTNではない。差異は実測のまま保存する。この限定精度の適用範囲・情報源重複可能性を明示し、正式判定は所有者レビュー後。",
+          "evidence_files": [
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.17/generate.stderr.log",
+              "sha256": "1bcfb75747e4ebda2eda47564e5a511c00fef7a14dd83a0a5f0988aa69e7233f"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.17/generate.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.17/input/requirements.txt",
+              "sha256": "08a697ac96b94b28b02f8029aa306d957a4e14edb15698254ee4a810b35542a9"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.17/sbom.cdx.json",
+              "sha256": "fda826597d0048afecec449c41b1bb1340340f663290192084b762534792bfa5"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.17/scan.stderr.log",
+              "sha256": "cd9e1ddbd96367ab3c506fa5497d0fa7405aef6d22173a55c8ed696ce6001092"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.17/scan.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.17/vulnerabilities.json",
+              "sha256": "292235852d58a501ef7c5dbaf46f285f792b4951a0ef0c64f2cc295dbf1858eb"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.18/generate.stderr.log",
+              "sha256": "5126088f0fdfeae8aa6856a598edd652e610ac6ee5b86666345f14dca94ca55f"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.18/generate.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.18/input/requirements.txt",
+              "sha256": "00e9299dbc26f93c4130cc5400e18a4c06ba80e7870506bc5b6ca9e0a714afff"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.18/sbom.cdx.json",
+              "sha256": "50df11777ec597a1ccb99a883fcb50430ab391d1ce6f92ee88ae3d5f359843b4"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.18/scan.stderr.log",
+              "sha256": "67efc5c471cda010ac0dc0c9cb5f77093aa9a25ef5d9b12d5ee43409d68001f9"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.18/scan.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.18/vulnerabilities.json",
+              "sha256": "a007c249595b16ab54b80a743f3bf42af24d4e0723eb6c74989f62f2e4acf8d6"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.19/generate.stderr.log",
+              "sha256": "5126088f0fdfeae8aa6856a598edd652e610ac6ee5b86666345f14dca94ca55f"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.19/generate.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.19/input/requirements.txt",
+              "sha256": "590a68b3907d857a68b9d8d26439d273f4a67269fcd0bca29f305544310401db"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.19/sbom.cdx.json",
+              "sha256": "29a3306647c21c8399302a3fac388862513069822cfb326a23143a548cf90997"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.19/scan.stderr.log",
+              "sha256": "67efc5c471cda010ac0dc0c9cb5f77093aa9a25ef5d9b12d5ee43409d68001f9"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.19/scan.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.19/vulnerabilities.json",
+              "sha256": "1aff03c5820c99523e88cbe1d389b317e996e08c1702770a96ff3cb6a75b88c5"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/AEGIS_SPRINT5_PLAN.md",
+              "sha256": "84d2f6c16ea9e6376f799d963351e0a741f62148c6dd9901451ede3b038ba3a0"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/checksums.json",
+              "sha256": "532b6b93bb5d74ff743fa21f696dc61d96163f9ec5dca121ff2f606e233bfa6c"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/comparison.json",
+              "sha256": "a9ed379807702b032ad907ded238689c294fb4aaa267a6c00d65b350f84a48a8"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/empty.trivyignore",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/execution.json",
+              "sha256": "ed35513d09a8ee4978996d9dacf79876e9b95fcf7c4dc57cd9ff7a023543b346"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/freeze.json",
+              "sha256": "9f7d6f0e948507835d117dd763fc097fc38bff048d8bbbf44416555278ec47b4"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/oracle.json",
+              "sha256": "5a3dc91862bff9e4bda71aa1dd9a2e4daac4486a1c01a463e3cc19db456df212"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/sprint5_runner.py",
+              "sha256": "3a49b95a8ca5c91b7040e187fced88a39f566de4d2e70ce5766768e7e5778f4a"
+            }
+          ]
         }
       ]
     },
@@ -3547,38 +3713,66 @@
       "middle_name": "精度・影響判断",
       "minor": "003",
       "title": "対応優先度と修正版の解消・互換性",
-      "revision": "1",
+      "revision": "2",
       "reference_ids": [
+        "REF-S5-PLAN",
+        "REF-S5-U3-45803",
+        "REF-S5-GHSA-45803",
+        "REF-S5-U3-37891",
+        "REF-S5-GHSA-37891",
         "REF-TRIVY",
         "REF-CLI"
       ],
       "related_plan_ids": [
         "TP-D"
       ],
-      "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
-      "scope": "移行項目",
-      "observation_ids": [
-        "OBS-0012"
+      "expectation_basis": "所有者・ChatGPT合意の2026-12-31仕様と今回の計画反映指示による実行前改訂2。公式資料の確認日は提供記録を転記、Codexの追加調査なし。元ページ全文は未保存で版固定本文の仕様適合は未判定。改訂1はexpectation_revisionsへ保持。",
+      "executed_sprints": [
+        "Sprint 5"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0012",
+      "planned_sprints": [
+        "Sprint 5"
+      ],
+      "scope": "Sprint 5限定実機評価（改訂2）",
+      "observation_ids": [
+        "OBS-0012",
+        "OBS-0052"
+      ],
+      "final_status": "合格",
+      "final_reason": "対象2 CVEの修正境界1.26.18/1.26.19一致。全検出9→8→7。優先度3条件は机上評価。基本HTTP互換性18/18合格。 固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
+      "selected_observation": "OBS-0052",
       "purpose": "検出結果を対処方針へ結び付ける。セキュリティ・運用性。",
-      "reference_locator": "R5・T-SBOM（当時参照）；対象ライブラリは入力3種、更新候補版は未選定",
-      "preconditions": "利用状況・到達性・影響度・互換性の独立評価なし。脆弱な検証用実体は導入・実行しない。",
-      "procedure": "提案（未実行）: 採点元・影響条件・修正版候補を文書で確認し、優先度基準と、安全な別計画での解消・互換性確認を定義する。",
-      "expected": "各判断の根拠・適用範囲・未確認事項を残せる。導入試験は別途許可された範囲だけ。",
+      "reference_locator": "REF-S5-PLAN、REF-S5-U3-45803、REF-S5-GHSA-45803、REF-S5-U3-37891、REF-S5-GHSA-37891、REF-TRIVY、REF-CLI。対象Trivy 0.77.0／urllib3 1.26.17・1.26.18・1.26.19／指定2 CVE。公式告知は2026-12-31の提供確認記録。Codex未アクセス、全文未保存。",
+      "preconditions": "Trivy 0.77.0・Python標準ライブラリのみ。仕様提供値であり版・フラグ・実DBの今回の実機確認はしていない。DB B保存元：.cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache/db/；trivy.db SHA-256=36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431；metadata.json SHA-256=54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d。保存元を変更せず専用キャッシュへコピーし、新規取得・自動更新・物理遮断試験を行わない。 3入力は1版1 requirements.txt。固定正解は出力から作らない。実ライブラリのインストール・実行、追加依存、DB取得/更新、正式Schema再試験、物理遮断試験、公開は禁止。1.26.19は安全な最新版・本番推奨版を意味しない。非検出は他CVE解消・互換性・総合安全性・任意入力の検出精度を保証しない。",
+      "procedure": "【未実行】所有者がUbuntuで python3 -B sprint5_runner.py --check を実行し、版・利用フラグ・保存元DB/metadataのSHA-256を確認。結果をChatGPTへ共有し、期待値との不一致は実行前に報告して所有者承認を待つ。Codexは--checkも実行しない。\n【未実行・別途明示後】所有者が --run を明示する。3入力・独立正解6判定・CVE/GHSA対応・比較規則を実行前固定し、専用キャッシュ .cache/sprint5-execution/<新規実行ID>/ のDBコピーを使用する。\n生成3回＋照合3回を分離し、生成CDXの宣言とurllib3のPyPI purl/版、照合結果のパッケージ一覧の同一対象、後段照合に使用したSBOMの同一SHA-256を確認する。\n全検出の生JSONを保存し、6判定に含める対象は指定2 CVEと確認済みGHSA別名のみ。空結果・対象パッケージ未確認・コマンド失敗・DB不一致は評価不能としTNへ算入しない。差異を実測のまま保存し、正解・入力・DBを事後変更しない。\nresults/sprint5/<新規実行ID>/ に入力・独立正解（URL/確認日）・freeze・実行スクリプト・argv/時刻/終了コード/stdout/stderr・CDX/照合生JSON・比較・生値・checksumsを追記保存する。失敗も上書きしない。原本/正本SHA-256の不変を確認し、レビューtar.gzは証跡だけ（DB本体なし）。 修正版・採点元の生値と説明用優先度3条件を比較。互換性は別承認後の別手順。",
+      "expected": "対象2 CVEのInstalledVersion、FixedVersion、Severity、SeveritySource、DataSource、CVSS、VendorSeverityを生値（欠落は欠落）で保存する。1.26.17→1.26.18→1.26.19での対象CVEの消失と同一1.26系列の公式修正境界1.26.18/1.26.19を比較し、表記差・別系列・欠落を残す。優先度はCVSSだけで決めず、該当かつ利用影響あり＝優先調査、該当だが利用状況不明＝判断保留・影響調査、非該当＝当該CVEの対処不要の説明用3条件を比較し、採点元・版・実際の利用影響を分ける。本番リスク判定/自動修正実装ではない。互換性は未確認で、安全な隔離環境・対象アプリ/依存・基本動作試験を後続レビューで具体化し別途承認後に実施する。互換性等が未確認のまま無条件合格にせず、正式判定・Sprint Goal達成・ISS-05解決は所有者レビュー後。",
       "spec_difference": "DBのFixedVersionは観測値。安全な推奨版や環境別の修正保証との差異は未判定。",
-      "availability": "自動修正・本番への適用判断は未判断。",
-      "notes": "[修正版情報](../../results/sprint1/20261226T080728.845966Z/scan.json)；[残課題](../verification/sprint1-report.md#_7-問題点・制約事項・残課題)。F-05。",
+      "availability": "限定条件付き利用可。固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
+      "notes": "[comparison.json](../../results/sprint5/S5-20261231T004022077265Z/comparison.json)；[execution.json](../../results/sprint5/S5-20261231T004022077265Z/execution.json)；[summary.json](../../results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/summary.json)。2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。",
       "evaluation_target": "対象技術",
       "verification_method": "実機・設計評価",
+      "expectation_revisions": [
+        {
+          "revision": "1",
+          "expected": "各判断の根拠・適用範囲・未確認事項を残せる。導入試験は別途許可された範囲だけ。",
+          "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
+          "preconditions": "利用状況・到達性・影響度・互換性の独立評価なし。脆弱な検証用実体は導入・実行しない。",
+          "procedure": "提案（未実行）: 採点元・影響条件・修正版候補を文書で確認し、優先度基準と、安全な別計画での解消・互換性確認を定義する。",
+          "reference_ids": [
+            "REF-TRIVY",
+            "REF-CLI"
+          ],
+          "reference_locator": "R5・T-SBOM（当時参照）；対象ライブラリは入力3種、更新候補版は未選定",
+          "scope": "移行項目",
+          "notes": "[修正版情報](../../results/sprint1/20261226T080728.845966Z/scan.json)；[残課題](../verification/sprint1-report.md#_7-問題点・制約事項・残課題)。F-05。",
+          "recorded_at": "2026-12-31T00:31:35.115973+00:00",
+          "reason": "AEGIS_SPRINT5_PLAN.mdに基づく実行前の改訂2登録。改訂1の期待値・過去の観察結果/判定・証跡は保持。計画/期待値採用と実行許可は別。"
+        }
+      ],
       "function_major": "A-03 脆弱性管理",
       "function_middle": "精度・対応判断",
       "function_minor": "対応優先度・修正版の解消と互換性",
-      "actual_result": "HIGH/MEDIUMの整理まで。環境別優先順位・修正版導入・解消・互換性の試験記録なし。",
+      "actual_result": "対象2 CVEの修正境界1.26.18/1.26.19一致。全検出9→8→7。優先度3条件は机上評価。基本HTTP互換性18/18合格。",
       "history": [
         {
           "id": "OBS-0012",
@@ -3599,6 +3793,193 @@
           "success_conditions": "",
           "expectation_revision": "1",
           "organized_in": "Sprint 1の2026-12-27事後整理"
+        },
+        {
+          "id": "OBS-0052",
+          "case_id": "TP-A-03-02-003",
+          "legacy_id": null,
+          "observed_at": "2026-12-31T01:02:16.053285+00:00",
+          "sprint": "Sprint 5",
+          "kind": "保存済み実機結果・所有者承認",
+          "status": "合格",
+          "result": "対象2 CVEの修正境界1.26.18/1.26.19一致。全検出9→8→7。優先度3条件は机上評価。基本HTTP互換性18/18合格。",
+          "evidence": "[comparison.json](../../results/sprint5/S5-20261231T004022077265Z/comparison.json)；[execution.json](../../results/sprint5/S5-20261231T004022077265Z/execution.json)；[summary.json](../../results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/summary.json)",
+          "run_ids": [
+            "S5-20261231T004022077265Z",
+            "S5-COMPAT-20261231T010216053285Z"
+          ],
+          "cause_type": "固定条件の限定評価",
+          "cause": "事前固定正解との比較",
+          "change": "保存証跡の登録のみ",
+          "success_conditions": "対象2 CVEの修正境界1.26.18/1.26.19一致。全検出9→8→7。優先度3条件は机上評価。基本HTTP互換性18/18合格。",
+          "expectation_revision": "2",
+          "expected_snapshot": "対象2 CVEのInstalledVersion、FixedVersion、Severity、SeveritySource、DataSource、CVSS、VendorSeverityを生値（欠落は欠落）で保存する。1.26.17→1.26.18→1.26.19での対象CVEの消失と同一1.26系列の公式修正境界1.26.18/1.26.19を比較し、表記差・別系列・欠落を残す。優先度はCVSSだけで決めず、該当かつ利用影響あり＝優先調査、該当だが利用状況不明＝判断保留・影響調査、非該当＝当該CVEの対処不要の説明用3条件を比較し、採点元・版・実際の利用影響を分ける。本番リスク判定/自動修正実装ではない。互換性は未確認で、安全な隔離環境・対象アプリ/依存・基本動作試験を後続レビューで具体化し別途承認後に実施する。互換性等が未確認のまま無条件合格にせず、正式判定・Sprint Goal達成・ISS-05解決は所有者レビュー後。",
+          "evidence_files": [
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.17/generate.stderr.log",
+              "sha256": "1bcfb75747e4ebda2eda47564e5a511c00fef7a14dd83a0a5f0988aa69e7233f"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.17/generate.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.17/input/requirements.txt",
+              "sha256": "08a697ac96b94b28b02f8029aa306d957a4e14edb15698254ee4a810b35542a9"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.17/sbom.cdx.json",
+              "sha256": "fda826597d0048afecec449c41b1bb1340340f663290192084b762534792bfa5"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.17/scan.stderr.log",
+              "sha256": "cd9e1ddbd96367ab3c506fa5497d0fa7405aef6d22173a55c8ed696ce6001092"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.17/scan.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.17/vulnerabilities.json",
+              "sha256": "292235852d58a501ef7c5dbaf46f285f792b4951a0ef0c64f2cc295dbf1858eb"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.18/generate.stderr.log",
+              "sha256": "5126088f0fdfeae8aa6856a598edd652e610ac6ee5b86666345f14dca94ca55f"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.18/generate.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.18/input/requirements.txt",
+              "sha256": "00e9299dbc26f93c4130cc5400e18a4c06ba80e7870506bc5b6ca9e0a714afff"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.18/sbom.cdx.json",
+              "sha256": "50df11777ec597a1ccb99a883fcb50430ab391d1ce6f92ee88ae3d5f359843b4"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.18/scan.stderr.log",
+              "sha256": "67efc5c471cda010ac0dc0c9cb5f77093aa9a25ef5d9b12d5ee43409d68001f9"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.18/scan.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.18/vulnerabilities.json",
+              "sha256": "a007c249595b16ab54b80a743f3bf42af24d4e0723eb6c74989f62f2e4acf8d6"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.19/generate.stderr.log",
+              "sha256": "5126088f0fdfeae8aa6856a598edd652e610ac6ee5b86666345f14dca94ca55f"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.19/generate.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.19/input/requirements.txt",
+              "sha256": "590a68b3907d857a68b9d8d26439d273f4a67269fcd0bca29f305544310401db"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.19/sbom.cdx.json",
+              "sha256": "29a3306647c21c8399302a3fac388862513069822cfb326a23143a548cf90997"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.19/scan.stderr.log",
+              "sha256": "67efc5c471cda010ac0dc0c9cb5f77093aa9a25ef5d9b12d5ee43409d68001f9"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.19/scan.stdout.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/1.26.19/vulnerabilities.json",
+              "sha256": "1aff03c5820c99523e88cbe1d389b317e996e08c1702770a96ff3cb6a75b88c5"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/AEGIS_SPRINT5_PLAN.md",
+              "sha256": "84d2f6c16ea9e6376f799d963351e0a741f62148c6dd9901451ede3b038ba3a0"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/checksums.json",
+              "sha256": "532b6b93bb5d74ff743fa21f696dc61d96163f9ec5dca121ff2f606e233bfa6c"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/comparison.json",
+              "sha256": "a9ed379807702b032ad907ded238689c294fb4aaa267a6c00d65b350f84a48a8"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/empty.trivyignore",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/execution.json",
+              "sha256": "ed35513d09a8ee4978996d9dacf79876e9b95fcf7c4dc57cd9ff7a023543b346"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/freeze.json",
+              "sha256": "9f7d6f0e948507835d117dd763fc097fc38bff048d8bbbf44416555278ec47b4"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/oracle.json",
+              "sha256": "5a3dc91862bff9e4bda71aa1dd9a2e4daac4486a1c01a463e3cc19db456df212"
+            },
+            {
+              "path": "results/sprint5/S5-20261231T004022077265Z/sprint5_runner.py",
+              "sha256": "3a49b95a8ca5c91b7040e187fced88a39f566de4d2e70ce5766768e7e5778f4a"
+            },
+            {
+              "path": "results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/1.26.17-install.log",
+              "sha256": "fc4e63c9a2e5da4c99dd018e8330036d26aeb698afa28f9fb344667a6fd50291"
+            },
+            {
+              "path": "results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/1.26.17-stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/1.26.17-stdout.log",
+              "sha256": "be1ecdcdb66c21000efa279afb0784162d91113c1e1c6d3cb1afc0ac26c0eb0d"
+            },
+            {
+              "path": "results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/1.26.18-install.log",
+              "sha256": "9305b9952fd1740a5aa8820ad64ee3c8214cfc0e70e0cf9201182f820fc95ca1"
+            },
+            {
+              "path": "results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/1.26.18-stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/1.26.18-stdout.log",
+              "sha256": "8349c245c502c61d80b8699db40c5925113a3cb0836685bf5c665080487fae15"
+            },
+            {
+              "path": "results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/1.26.19-install.log",
+              "sha256": "f1a5d307e86fce08b27ed5c25ab49ac8ca6d8e7e361cbe12e4f25ac419b5749b"
+            },
+            {
+              "path": "results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/1.26.19-stderr.log",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/1.26.19-stdout.log",
+              "sha256": "157c8c82aa03515ab2d81019c0660e4f5afe1bdcfb13363e7e295ee1faf6a8fd"
+            },
+            {
+              "path": "results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/checksums.json",
+              "sha256": "3fdc388b9c5b0e4703ac1e0153652f21a06f1c70338c71119b824f35f39ba054"
+            },
+            {
+              "path": "results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/sprint5_compat.py",
+              "sha256": "2c02c6f6f9680133119c89f6abfd01d683d62201cae029a6e86209d70f755792"
+            },
+            {
+              "path": "results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/summary.json",
+              "sha256": "0c78655565205cce7ee8667a28b20daa6857857d299eb01de7a4388c22350892"
+            }
+          ]
         }
       ]
     },
@@ -6923,7 +7304,7 @@
     "goal_rule": "運用中のProduct Goalは一つ。現在はAchernar＝計画A。B〜Dは将来の順序付けされたバックログで、対象世代に着手した時点で所有者とChatGPTが詳細化する。",
     "sprint_rule": "Product Goal → 複数のSprint Goal（各Sprintは一つ）→ Sprint Backlog。Sprint Goalには検証すべき受入条件を置き、共通のDefinition of Doneは成果物の品質条件とする。単純な合格数でProduct Goalの達成を認定せず、残課題・利用条件を含め所有者が判断する。",
     "gate_policy": "G1〜G6は過去に用いた管理条件・判断履歴として原記録を保持する。G1/G2の未承認状態、G3/G5/G6の未確認部分、G4の限定達成を変更しない。G5の物理遮断・共通再現性は計画D、G6のAPIは計画Cの将来課題として参照し、Aの完了をC/Dの実施で拘束しない。Aの閉域適用を保証したものではない。",
-    "outlook_note": "実績4 Sprint＋残り3 Sprint候補（全7 Sprint）の見通し。1〜4は説明用の成果要約であり原Sprint Goal・受入条件・判断・限定条件を置き換えない。Sprint 4公開済み（5fc8f39）。Sprint 5は未着手。今後の正式な着手承認・期待値・検証方法・日程はSprint Planningで決める。候補10項目がすべて合格した場合でも35/37という仮定に留め、現行判定を変更しない。VEX/AIBOMは探索として別判断し、物理遮断・API化をAの次Sprintへ無条件に追加しない。",
+    "outlook_note": "実績4 Sprint＋残り3 Sprint（Sprint 5計画登録済み、6/7は候補、全7 Sprint）の見通し。1〜4は説明用要約で原Sprint Goal・受入条件・判断・限定条件を置き換えない。Sprint 4公開済み（5fc8f39）。Sprint 5はAEGIS_SPRINT5_PLAN.mdの合意済み範囲・既存2 IDを実行前計画へ登録した段階で実機未実行。6/7の着手承認・期待値・検証方法・日程はSprint Planningで決める。候補10項目がすべて合格した場合でも35/37という仮定に留め、現行判定は変更しない。VEX/AIBOMは別判断、物理遮断/API化をAの次Sprintへ無条件に追加しない。",
     "future_integration": "Polarisは将来の統合段階の名称。今回の計画・項目数に含めない。",
     "sprint_outlook": [
       {
@@ -6955,13 +7336,14 @@
         "record": "../sprints/sprint-04.md"
       },
       {
-        "sprint": "Sprint 5（案）",
-        "summary": "脆弱性検出の精度・対応判断を評価できる",
-        "kind": "未着手・計画レビュー前",
+        "sprint": "Sprint 5",
+        "summary": "SBOMから検出した脆弱性の精度、対応優先度、修正版への更新効果と互換性の確認範囲を、証跡で説明できるようにする。",
+        "kind": "Done（所有者承認済み・限定達成）",
         "case_ids": [
           "TP-A-03-02-002",
           "TP-A-03-02-003"
-        ]
+        ],
+        "record": "../sprints/sprint-05.md"
       },
       {
         "sprint": "Sprint 6（案）",
@@ -6993,6 +7375,83 @@
           "TP-A-10-01-001",
           "TP-A-10-01-002"
         ]
+      }
+    ],
+    "outlook_history": [
+      {
+        "recorded_at": "2026-12-31T00:31:35.115973+00:00",
+        "previous_sprint_outlook": [
+          {
+            "sprint": "Sprint 1",
+            "summary": "最小構成のSBOM生成・保存DB照合・同条件再評価",
+            "kind": "実績要約",
+            "case_ids": [],
+            "record": "../sprints/sprint-01.md"
+          },
+          {
+            "sprint": "Sprint 2",
+            "summary": "形式比較・正式Schema・依存とライセンスの限定確認",
+            "kind": "実績要約",
+            "case_ids": [],
+            "record": "../sprints/sprint-02.md"
+          },
+          {
+            "sprint": "Sprint 3",
+            "summary": "DB搬入・更新・復元と異常拒否（同一WSL2専用キャッシュの限定条件）",
+            "kind": "実績要約",
+            "case_ids": [],
+            "record": "../sprints/sprint-03.md"
+          },
+          {
+            "sprint": "Sprint 4",
+            "summary": "代表入力の部品・依存・ライセンスを独立正解と照合",
+            "kind": "実績要約",
+            "case_ids": [],
+            "record": "../sprints/sprint-04.md"
+          },
+          {
+            "sprint": "Sprint 5（案）",
+            "summary": "脆弱性検出の精度・対応判断を評価できる",
+            "kind": "未着手・計画レビュー前",
+            "case_ids": [
+              "TP-A-03-02-002",
+              "TP-A-03-02-003"
+            ]
+          },
+          {
+            "sprint": "Sprint 6（案）",
+            "summary": "自作ツールの未検証例外系を評価できる",
+            "kind": "未着手・計画レビュー前",
+            "case_ids": [
+              "TP-A-05-03-006",
+              "TP-A-05-03-007",
+              "TP-A-05-03-008",
+              "TP-A-05-04-001",
+              "TP-A-05-04-002",
+              "TP-A-05-04-003"
+            ]
+          },
+          {
+            "sprint": "Sprint 7（案）",
+            "summary": "処理時間・資源使用量を把握できる",
+            "kind": "未着手・計画レビュー前",
+            "case_ids": [
+              "TP-A-06-02-001",
+              "TP-A-06-02-002"
+            ]
+          },
+          {
+            "sprint": "将来探索",
+            "summary": "VEX・AIBOM",
+            "kind": "未着手",
+            "case_ids": [
+              "TP-A-10-01-001",
+              "TP-A-10-01-002"
+            ]
+          }
+        ],
+        "previous_outlook_note": "実績4 Sprint＋残り3 Sprint候補（全7 Sprint）の見通し。1〜4は説明用の成果要約であり原Sprint Goal・受入条件・判断・限定条件を置き換えない。Sprint 4公開済み（5fc8f39）。Sprint 5は未着手。今後の正式な着手承認・期待値・検証方法・日程はSprint Planningで決める。候補10項目がすべて合格した場合でも35/37という仮定に留め、現行判定を変更しない。VEX/AIBOMは探索として別判断し、物理遮断・API化をAの次Sprintへ無条件に追加しない。",
+        "reason": "Sprint 5の合意済み計画登録。過去の候補見通しを保持。"
       }
     ]
   },
@@ -7030,14 +7489,15 @@
       "status": "Done（所有者承認済み・限定達成）"
     },
     {
-      "sprint": "Sprint 5（案）",
-      "summary": "脆弱性検出の精度・対応判断を評価できる",
-      "kind": "未着手・計画レビュー前",
+      "sprint": "Sprint 5",
+      "summary": "SBOMから検出した脆弱性の精度、対応優先度、修正版への更新効果と互換性の確認範囲を、証跡で説明できるようにする。",
+      "kind": "Done（所有者承認済み・限定達成）",
       "case_ids": [
         "TP-A-03-02-002",
         "TP-A-03-02-003"
       ],
-      "status": "未着手・計画レビュー前"
+      "record": "../sprints/sprint-05.md",
+      "status": "Done（所有者承認済み・限定達成）"
     },
     {
       "sprint": "Sprint 6（案）",
@@ -7280,9 +7740,9 @@
                 "minor": "偽陽性・偽陰性",
                 "case_id": "TP-A-03-02-002",
                 "total": 1,
-                "合格": 0,
+                "合格": 1,
                 "不合格": 0,
-                "未検証": 1,
+                "未検証": 0,
                 "対象外": 0
               },
               {
@@ -7290,23 +7750,23 @@
                 "minor": "対応優先度・修正版の解消と互換性",
                 "case_id": "TP-A-03-02-003",
                 "total": 1,
-                "合格": 0,
+                "合格": 1,
                 "不合格": 0,
-                "未検証": 1,
+                "未検証": 0,
                 "対象外": 0
               }
             ],
             "total": 3,
-            "合格": 1,
+            "合格": 3,
             "不合格": 0,
-            "未検証": 2,
+            "未検証": 0,
             "対象外": 0
           }
         ],
         "total": 5,
-        "合格": 3,
+        "合格": 5,
         "不合格": 0,
-        "未検証": 2,
+        "未検証": 0,
         "対象外": 0
       },
       {
@@ -15248,6 +15708,255 @@
         "publication_authorized": true,
         "next_sprint_execution_authorized": false
       }
+    },
+    {
+      "sprint": "Sprint 5",
+      "plan_id": "TP-A",
+      "theme": "ISS-05：脆弱性検出の精度・対応優先度・修正版比較",
+      "prepared_at": "2026-12-31",
+      "status": "Done（所有者承認済み・限定達成）",
+      "execution_authorized": true,
+      "expectations_adopted": true,
+      "approved_at": "2026-12-31",
+      "approval_basis": "所有者がAEGIS_SPRINT5_PLAN.mdに従う計画反映を明示指示。合意済み範囲を改訂2へ登録する承認であり、Codexの実機実行・追加調査・依存導入・DB更新・公開の許可ではない。 2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。",
+      "goal": "SBOMから検出した脆弱性の精度、対応優先度、修正版への更新効果と互換性の確認範囲を、証跡で説明できるようにする。",
+      "case_ids": [
+        "TP-A-03-02-002",
+        "TP-A-03-02-003"
+      ],
+      "supporting_case_ids": [],
+      "expectation_policy": "既存002/003の期待値の大枠と整合。対象2 IDへ合意済み限定条件を実行前改訂2として登録し、改訂1・全観察履歴・選択履歴・現在判定を保持する。期待値採用と実行許可は別。互換性は未確認・別承認で、003を無条件合格にしない。正式判定・Sprint Goal達成・ISS-05解決は所有者レビュー後。不一致があれば実行前に報告して承認を待つ。",
+      "scope": "当初の照合試験と別承認の基本互換性試験。固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
+      "versions": "Trivy 0.77.0・Python標準ライブラリのみ。仕様提供値であり版・フラグ・実DBの今回の実機確認はしていない。DB B保存元：.cache/sprint3-db/S3-DB-PREP-20261228T235054.024280Z/download-cache/db/；trivy.db SHA-256=36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431；metadata.json SHA-256=54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d。保存元を変更せず専用キャッシュへコピーし、新規取得・自動更新・物理遮断試験を行わない。 追加互換性：Python 3.12.3、urllib3指定3版。",
+      "environment": {
+        "checked_at": "今回の実機確認は未実施（計画登録日2026-12-31）",
+        "finding": "Trivy版・DB Bハッシュ確認成功。Python 3.12.3。",
+        "os": "所有者のUbuntuで実行予定。今回OSを再確認していない。",
+        "available": "仕様指定：Trivy 0.77.0とPython標準ライブラリ。既存Sprint 2用Schema環境を変更・再導入しない。",
+        "limitation": "固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
+        "decision": "実機検証・基本互換性完了。",
+        "approval": "2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。"
+      },
+      "inputs": [
+        {
+          "id": "S5-01",
+          "title": "PyPI urllib3 1.26.17",
+          "design": "1版1ファイルのrequirements.txtを用いる。固定入力本文：urllib3==1.26.17（改行付き）。インストール・実行しない。",
+          "oracle": "CVE-2023-45803=該当、CVE-2024-37891=該当。公式開発元告知を正解としスキャン結果から生成しない。DBとの情報源重複可能性を明記。",
+          "readiness": "固定入力で実行済み。comparison.json参照。"
+        },
+        {
+          "id": "S5-02",
+          "title": "PyPI urllib3 1.26.18",
+          "design": "1版1ファイルのrequirements.txtを用いる。固定入力本文：urllib3==1.26.18（改行付き）。インストール・実行しない。",
+          "oracle": "CVE-2023-45803=非該当、CVE-2024-37891=該当。公式開発元告知を正解としスキャン結果から生成しない。DBとの情報源重複可能性を明記。",
+          "readiness": "固定入力で実行済み。comparison.json参照。"
+        },
+        {
+          "id": "S5-03",
+          "title": "PyPI urllib3 1.26.19",
+          "design": "1版1ファイルのrequirements.txtを用いる。固定入力本文：urllib3==1.26.19（改行付き）。インストール・実行しない。",
+          "oracle": "CVE-2023-45803=非該当、CVE-2024-37891=非該当。公式開発元告知を正解としスキャン結果から生成しない。DBとの情報源重複可能性を明記。",
+          "readiness": "固定入力で実行済み。comparison.json参照。"
+        }
+      ],
+      "targets": [
+        {
+          "topic": "precision",
+          "title": "固定6判定による偽陽性・偽陰性の限定評価",
+          "case_id": "TP-A-03-02-002",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-S5-PLAN",
+            "REF-S5-U3-45803",
+            "REF-S5-GHSA-45803",
+            "REF-S5-U3-37891",
+            "REF-S5-GHSA-37891",
+            "REF-TRIVY",
+            "REF-CLI"
+          ],
+          "input_ids": [
+            "S5-01",
+            "S5-02",
+            "S5-03"
+          ],
+          "tools": "Trivy 0.77.0、Python標準ライブラリ、保存DB Bの専用コピー。正式Schema再試験なし。",
+          "steps": [
+            "【未実行】所有者がUbuntuで python3 -B sprint5_runner.py --check を実行し、版・利用フラグ・保存元DB/metadataのSHA-256を確認。結果をChatGPTへ共有し、期待値との不一致は実行前に報告して所有者承認を待つ。Codexは--checkも実行しない。",
+            "【未実行・別途明示後】所有者が --run を明示する。3入力・独立正解6判定・CVE/GHSA対応・比較規則を実行前固定し、専用キャッシュ .cache/sprint5-execution/<新規実行ID>/ のDBコピーを使用する。",
+            "生成3回＋照合3回を分離し、生成CDXの宣言とurllib3のPyPI purl/版、照合結果のパッケージ一覧の同一対象、後段照合に使用したSBOMの同一SHA-256を確認する。",
+            "全検出の生JSONを保存し、6判定に含める対象は指定2 CVEと確認済みGHSA別名のみ。空結果・対象パッケージ未確認・コマンド失敗・DB不一致は評価不能としTNへ算入しない。差異を実測のまま保存し、正解・入力・DBを事後変更しない。",
+            "results/sprint5/<新規実行ID>/ に入力・独立正解（URL/確認日）・freeze・実行スクリプト・argv/時刻/終了コード/stdout/stderr・CDX/照合生JSON・比較・生値・checksumsを追記保存する。失敗も上書きしない。原本/正本SHA-256の不変を確認し、レビューtar.gzは証跡だけ（DB本体なし）。"
+          ],
+          "acceptance": [
+            "生成3回＋照合3回が全て終了0。CDX宣言・urllib3のPyPI purl/版・照合結果の同一対象パッケージ・同一SBOMの後段使用を確認し、ログ・SHA-256・正解・比較結果を保存する。",
+            "指定2 CVE×3版の6判定に対しTP=3/TN=3/FP=0/FN=0。CVE-2023-45803⇔GHSA-g4mx-q9vg-27p4、CVE-2024-37891⇔GHSA-34jh-p97f-mpxfのみ正規化。その他の検出は全保存するが分母に追加しない。",
+            "空の照合結果・対象パッケージ未確認・コマンド失敗・DB不一致は評価不能でTNではない。差異を隠さず保存し、正解・入力・DBを事後変更しない。"
+          ],
+          "start_condition": "Codexは実機実行しない。所有者の--check結果をChatGPTへ共有後、所有者の--run明示を待つ。期待値不一致は実行前に報告し所有者承認待ち。",
+          "assessment": {
+            "status": "合格",
+            "result": "固定3版・2 CVEの6判定一致。TP=3/TN=3/FP=0/FN=0。生成3回・照合3回成功。"
+          }
+        },
+        {
+          "topic": "fixed-version",
+          "title": "対象2 CVEの修正境界と修正版・採点元の生値",
+          "case_id": "TP-A-03-02-003",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-S5-PLAN",
+            "REF-S5-U3-45803",
+            "REF-S5-GHSA-45803",
+            "REF-S5-U3-37891",
+            "REF-S5-GHSA-37891",
+            "REF-TRIVY",
+            "REF-CLI"
+          ],
+          "input_ids": [
+            "S5-01",
+            "S5-02",
+            "S5-03"
+          ],
+          "tools": "同じ6回のCLI出力と公式開発元告知の提供記録を使用。追加実行を加算しない。",
+          "steps": [
+            "同じ3入力の照合生JSONからInstalledVersion、FixedVersion、Severity、SeveritySource、DataSource、CVSS、VendorSeverityを欠落も含めて保存。",
+            "1.26.17→1.26.18→1.26.19の指定2 CVE消失と、同じ1.26系列の修正境界1.26.18/1.26.19を比較。表記差・別系列・欠落を記録。"
+          ],
+          "acceptance": [
+            "生値・採点元・CVSS版と欠落を説明できる。該当2 CVEの修正境界と消失を比較し、差異を保存する。",
+            "1.26.19を安全な最新版・本番推奨版とせず、非検出を他CVE解消・総合安全性・互換性へ拡張しない。"
+          ],
+          "start_condition": "Codexは実機実行しない。所有者の--check結果をChatGPTへ共有後、所有者の--run明示を待つ。期待値不一致は実行前に報告し所有者承認待ち。",
+          "assessment": {
+            "status": "合格",
+            "result": "修正境界一致、全検出9→8→7。"
+          }
+        },
+        {
+          "topic": "priority",
+          "title": "説明用3条件による対応優先度の比較",
+          "case_id": "TP-A-03-02-003",
+          "priority": "P1",
+          "reference_ids": [
+            "REF-S5-PLAN",
+            "REF-S5-U3-45803",
+            "REF-S5-GHSA-45803",
+            "REF-S5-U3-37891",
+            "REF-S5-GHSA-37891",
+            "REF-TRIVY",
+            "REF-CLI"
+          ],
+          "input_ids": [
+            "S5-01",
+            "S5-02",
+            "S5-03"
+          ],
+          "tools": "Python標準ライブラリと説明用条件。実資産の利用影響は未調査。",
+          "steps": [
+            "該当かつ利用影響あり、該当だが利用状況不明、非該当の3条件を説明用として比較する。",
+            "採点元・版・実際の利用影響を別々に記録する。"
+          ],
+          "acceptance": [
+            "該当かつ利用影響あり＝優先調査、該当だが利用状況不明＝判断保留・影響調査、非該当＝当該CVEの対処不要。CVSSのみで自動決定しない。",
+            "PoCの判断ルール候補であり、本番リスク判定や自動修正実装として扱わない。"
+          ],
+          "start_condition": "Codexは実機実行しない。所有者の--check結果をChatGPTへ共有後、所有者の--run明示を待つ。期待値不一致は実行前に報告し所有者承認待ち。",
+          "assessment": {
+            "status": "合格",
+            "result": "該当かつ影響あり＝優先調査、影響不明＝調査・保留、非該当＝当該CVE対処不要。机上評価。"
+          }
+        },
+        {
+          "topic": "compatibility",
+          "title": "互換性の未確認範囲と別承認条件",
+          "case_id": "TP-A-03-02-003",
+          "priority": "P2",
+          "reference_ids": [
+            "REF-S5-PLAN"
+          ],
+          "input_ids": [
+            "S5-01",
+            "S5-02",
+            "S5-03"
+          ],
+          "tools": "今回のCLIでは実ライブラリを導入しない。安全な隔離環境・対象アプリ/依存・基本動作試験は後続レビューで定義。",
+          "steps": [
+            "互換性を未確認として明示し、後続レビューで必要な範囲と別承認を具体化する。"
+          ],
+          "acceptance": [
+            "互換性の未確認を合格扱いしない。TP-A-03-02-003を無条件合格にせず、正式判定・Sprint Goal達成・ISS-05解決は所有者レビュー後。",
+            "互換性の実機確認は別承認後に実施し、今回の6 CLI実行へ混入させない。"
+          ],
+          "start_condition": "互換性の実機確認は、安全な隔離環境・対象アプリ/依存・基本動作試験の定義と所有者の別途明示承認後。今回未承認・未実施。",
+          "assessment": {
+            "status": "合格",
+            "result": "別承認のlocalhost基本HTTP試験18/18合格。"
+          }
+        }
+      ],
+      "command_templates": [
+        "# 所有者が実施予定（Codexは実行禁止）\npython3 -B sprint5_runner.py --check",
+        "# --check結果をChatGPTへ共有し、所有者が--runを明示した後のみ\npython3 -B sprint5_runner.py --run"
+      ],
+      "start_gates": [
+        "Codexは実機実行しない。所有者の--check結果をChatGPTへ共有後、所有者の--run明示を待つ。期待値不一致は実行前に報告し所有者承認待ち。",
+        "3入力・2 CVE・6判定・別名対応・比較規則を実行前に固定。スキャン結果から正解を生成しない。",
+        "Trivy 0.77.0・利用フラグ・保存元DB/metadataのハッシュ一致を確認。保存元不変、専用コピーだけ使用。新規取得・自動更新・導入を行わない。"
+      ],
+      "completion_criteria": [
+        "生成3回＋照合3回、対象パッケージ/版と同一SBOM使用の確認、固定6判定と生値/修正境界/優先度3条件の比較を証跡で説明する。",
+        "失敗・評価不能・予期しない差異を保持し、入力・正解・DBを事後に変更しない。",
+        "実行ID・日時・コマンド・終了コード・JSONフィールド・stdout/stderr・全検出・比較・checksums・原本/正本不変を保存。DB本体をtar.gzへ含めない。",
+        "002は限定条件で評価、003は互換性等の未確認を明記して無条件合格にしない。正式判定・Sprint Goal達成・ISS-05解決は所有者レビュー後。"
+      ],
+      "drive_application": {
+        "D": "合意済みSprint Goalと既存2 ID・ISS-05に範囲を固定。",
+        "I": "計画上の6実行・比較・証跡保存を定義。自動化の存在を実行成功にしない。",
+        "V": "固定3版・2 CVEの6判定一致。TP=3/TN=3/FP=0/FN=0。生成3回・照合3回成功。 対象2 CVEの修正境界1.26.18/1.26.19一致。全検出9→8→7。優先度3条件は机上評価。基本HTTP互換性18/18合格。",
+        "E": "固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
+        "R": "2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。"
+      },
+      "evaluation_axes": {
+        "機能性": "固定3版・2 CVEの6判定一致。TP=3/TN=3/FP=0/FN=0。生成3回・照合3回成功。",
+        "精度": "固定3版・2 CVEの6判定一致。TP=3/TN=3/FP=0/FN=0。生成3回・照合3回成功。 固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
+        "性能": "対象外：今回の目的は検出・版比較。反復時間/性能閾値の別計画承認時に見直す。",
+        "リソース": "対象外：CPU/メモリ/GPU負荷は測定しない。必要な資源評価の別計画承認時に見直す。",
+        "セキュリティ": "優先度は机上評価。固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
+        "閉域網適合性": "対象外：保存DBの専用コピー・オフライン指定のみ。物理遮断の成功と混同しない。計画Dの別承認時に見直す。",
+        "拡張性": "対象外：今回API/MCP・VEX・他形式を拡張しない。別計画の合意と承認時に見直す。",
+        "運用性": "対象2 CVEの修正境界1.26.18/1.26.19一致。全検出9→8→7。優先度3条件は机上評価。基本HTTP互換性18/18合格。",
+        "再現性": "保存証跡・ハッシュを記録。"
+      },
+      "preparation_checks": "固定3版・2 CVEの6判定一致。TP=3/TN=3/FP=0/FN=0。生成3回・照合3回成功。 対象2 CVEの修正境界1.26.18/1.26.19一致。全検出9→8→7。優先度3条件は机上評価。基本HTTP互換性18/18合格。 2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。",
+      "goal_assessment": {
+        "status": "達成",
+        "reason": "固定3版・2 CVEの6判定一致。TP=3/TN=3/FP=0/FN=0。生成3回・照合3回成功。 対象2 CVEの修正境界1.26.18/1.26.19一致。全検出9→8→7。優先度3条件は机上評価。基本HTTP互換性18/18合格。 固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
+        "owner_decision": "2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。"
+      },
+      "owner_approval": {
+        "recorded_at": "2026-12-31",
+        "decision": "2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。",
+        "publication_authorized": false,
+        "next_sprint_execution_authorized": false
+      },
+      "report_link": "../verification/sprint5-report.md",
+      "execution_report": {
+        "sections": [
+          {
+            "heading": "実機結果と証跡",
+            "body": "固定3版・2 CVEの6判定一致。TP=3/TN=3/FP=0/FN=0。生成3回・照合3回成功。\n\n対象2 CVEの修正境界1.26.18/1.26.19一致。全検出9→8→7。優先度3条件は机上評価。基本HTTP互換性18/18合格。\n\n[comparison.json](../../results/sprint5/S5-20261231T004022077265Z/comparison.json)／[execution.json](../../results/sprint5/S5-20261231T004022077265Z/execution.json)／[summary.json](../../results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/summary.json)"
+          },
+          {
+            "heading": "環境変更と制約",
+            "body": "python3.12-venv、python3-pip-whl、python3-setuptools-whlを追加。仮想環境でlocalhost基本HTTP試験。固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。"
+          },
+          {
+            "heading": "所有者承認",
+            "body": "2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。"
+          }
+        ]
+      }
     }
   ],
   "categories": [
@@ -15283,9 +15992,9 @@
       "evaluation_target": "対象技術",
       "verification_method": "実機・設計評価",
       "total": 33,
-      "合格": 14,
+      "合格": 16,
       "不合格": 0,
-      "未検証": 19,
+      "未検証": 17,
       "対象外": 0
     },
     {
@@ -15330,9 +16039,9 @@
         "evaluation_target": "対象技術",
         "verification_method": "実機・設計評価",
         "total": 20,
-        "合格": 14,
+        "合格": 16,
         "不合格": 0,
-        "未検証": 6,
+        "未検証": 4,
         "対象外": 0
       },
       {
@@ -15513,9 +16222,9 @@
       "TP-A",
       "SBOM・サプライチェーン管理",
       37,
-      25,
+      27,
       0,
-      12,
+      10,
       0,
       "Sprint 2/3の正式Doneを維持。Sprint 4は所有者承認済み・正式Done、ISS-11限定解決。固定条件・残課題を保持。計画全域とG2正式達成は別判断。"
     ],
@@ -15620,11 +16329,49 @@
         "TP-A-03-02-003"
       ],
       "priority": "中",
-      "status": "Product Backlog・未着手",
-      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。 Sprint 3の任意入力の検出精度と採点元属性変更の判断根拠は未確認。",
-      "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
-      "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。",
-      "required_approval": "追加実行は研究オーナーの明示指示後。追加ツール導入・設定変更は事前相談。"
+      "status": "限定解決（所有者承認済み）",
+      "reason": "固定3版・2 CVEの6判定一致。TP=3/TN=3/FP=0/FN=0。生成3回・照合3回成功。 対象2 CVEの修正境界1.26.18/1.26.19一致。全検出9→8→7。優先度3条件は机上評価。基本HTTP互換性18/18合格。 固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
+      "start_condition": "Codexは実機実行しない。所有者の--check結果をChatGPTへ共有後、所有者の--run明示を待つ。期待値不一致は実行前に報告し所有者承認待ち。 互換性は安全な別手順のレビューと別承認後。",
+      "required_evidence": "指定3入力/2 CVE/6判定、DB B/版/入力/正解/freezeのSHA-256、6回のargv/日時/終了コード/stdout/stderr、CDX/照合生JSON・比較・修正版等の生値・優先度根拠・checksums・失敗/評価不能・未確認条件。DB本体をレビュー資料に含めない。",
+      "required_approval": "2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。",
+      "status_history": [
+        {
+          "recorded_at": "2026-12-31T00:31:35.115973+00:00",
+          "previous_state": {
+            "id": "ISS-05",
+            "title": "独立正解・優先度",
+            "case_ids": [
+              "TP-A-03-02-002",
+              "TP-A-03-02-003"
+            ],
+            "priority": "中",
+            "status": "Product Backlog・未着手",
+            "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。 Sprint 3の任意入力の検出精度と採点元属性変更の判断根拠は未確認。",
+            "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
+            "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。",
+            "required_approval": "追加実行は研究オーナーの明示指示後。追加ツール導入・設定変更は事前相談。"
+          },
+          "reason": "Sprint 5実行前計画登録。問題解決・実機評価ではない。"
+        },
+        {
+          "recorded_at": "2026-12-31T01:02:16+00:00",
+          "previous_state": {
+            "id": "ISS-05",
+            "title": "独立正解・優先度",
+            "case_ids": [
+              "TP-A-03-02-002",
+              "TP-A-03-02-003"
+            ],
+            "priority": "中",
+            "status": "Sprint 5計画登録済み・未解決（実機未実行）",
+            "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。 Sprint 3の任意入力の検出精度と採点元属性変更の判断根拠は未確認。",
+            "start_condition": "Codexは実機実行しない。所有者の--check結果をChatGPTへ共有後、所有者の--run明示を待つ。期待値不一致は実行前に報告し所有者承認待ち。 互換性は安全な別手順のレビューと別承認後。",
+            "required_evidence": "指定3入力/2 CVE/6判定、DB B/版/入力/正解/freezeのSHA-256、6回のargv/日時/終了コード/stdout/stderr、CDX/照合生JSON・比較・修正版等の生値・優先度根拠・checksums・失敗/評価不能・未確認条件。DB本体をレビュー資料に含めない。",
+            "required_approval": "今回の承認は計画/期待値登録のみ。所有者の--check結果をChatGPTへ共有後、--run明示を待つ。Codexの実機実行・追加調査・導入・DB更新・公開は禁止。互換性は別承認、正式判定/Goal達成/ISS-05解決は所有者レビュー後。"
+          },
+          "reason": "2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。"
+        }
+      ]
     },
     {
       "id": "ISS-06",
@@ -16312,6 +17059,47 @@
       "checked_at": "2026-12-30（提供本文・保存公式treeと照合。今回のネットワーク再取得なし）",
       "local": "../../results/sprint4/official/trivy-0.77.0/sources.json",
       "sha256": "717fd0a27480617de04a8033a0b989c43c1107dd1c54ed1cb835765a30caa70a"
+    },
+    {
+      "id": "REF-S5-U3-45803",
+      "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-g4mx-q9vg-27p4",
+      "section": "CVE-2023-45803／GHSA-g4mx-q9vg-27p4。1.26.17は該当、1.26.18/19は非該当。 所有者・ChatGPT提供仕様の記録を転記。Codexによる追加アクセスなし、元ページ全文未保存。Trivy DBと情報源が重複する可能性がある。",
+      "version": "urllib3 1.26系・修正境界1.26.18",
+      "checked_at": "2026-12-31（所有者・ChatGPT提供記録。Codex未確認）",
+      "local": ""
+    },
+    {
+      "id": "REF-S5-GHSA-45803",
+      "url": "https://github.com/advisories/GHSA-g4mx-q9vg-27p4",
+      "section": "上記GHSAの集約ページ。開発元告知と別の独立正解として重複計上しない。 所有者・ChatGPT提供仕様の記録を転記。Codexによる追加アクセスなし、元ページ全文未保存。Trivy DBと情報源が重複する可能性がある。",
+      "version": "urllib3 1.26系・修正境界1.26.18",
+      "checked_at": "2026-12-31（所有者・ChatGPT提供記録。Codex未確認）",
+      "local": ""
+    },
+    {
+      "id": "REF-S5-U3-37891",
+      "url": "https://github.com/urllib3/urllib3/security/advisories/GHSA-34jh-p97f-mpxf",
+      "section": "CVE-2024-37891／GHSA-34jh-p97f-mpxf。1.26.17/18は該当、1.26.19は非該当。 所有者・ChatGPT提供仕様の記録を転記。Codexによる追加アクセスなし、元ページ全文未保存。Trivy DBと情報源が重複する可能性がある。",
+      "version": "urllib3 1.26系・修正境界1.26.19",
+      "checked_at": "2026-12-31（所有者・ChatGPT提供記録。Codex未確認）",
+      "local": ""
+    },
+    {
+      "id": "REF-S5-GHSA-37891",
+      "url": "https://github.com/advisories/GHSA-34jh-p97f-mpxf",
+      "section": "上記GHSAの集約ページ。開発元告知と別の独立正解として重複計上しない。 所有者・ChatGPT提供仕様の記録を転記。Codexによる追加アクセスなし、元ページ全文未保存。Trivy DBと情報源が重複する可能性がある。",
+      "version": "urllib3 1.26系・修正境界1.26.19",
+      "checked_at": "2026-12-31（所有者・ChatGPT提供記録。Codex未確認）",
+      "local": ""
+    },
+    {
+      "id": "REF-S5-PLAN",
+      "url": "",
+      "section": "所有者・ChatGPT合意のSprint 5検証仕様。今回の計画登録指示。Codexによる実機実行・追加調査・導入・DB更新・公開を許可しない。",
+      "version": "2026-12-31／Trivy 0.77.0／urllib3 1.26.17・1.26.18・1.26.19",
+      "checked_at": "2026-12-31（提供仕様の読取り）",
+      "local": "../../AEGIS_SPRINT5_PLAN.md",
+      "sha256": "84d2f6c16ea9e6376f799d963351e0a741f62148c6dd9901451ede3b038ba3a0"
     }
   ],
   "gates": [
@@ -16396,9 +17184,9 @@
   "review_status": "Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。",
   "counts": {
     "total": 50,
-    "合格": 25,
+    "合格": 27,
     "不合格": 0,
-    "未検証": 25,
+    "未検証": 23,
     "対象外": 0
   },
   "migration": {

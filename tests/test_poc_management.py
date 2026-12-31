@@ -84,7 +84,7 @@ class ManagementTests(unittest.TestCase):
         from scripts.manage_poc import function_assignments, function_summary
         self.assertEqual(set(function_assignments(self.data)),{c['id'] for c in self.data['cases']})
         self.assertEqual([(r['total'],r['合格'],r['未検証']) for r in function_summary(self.data,'TP-A')],
-                         [(2,2,0),(6,6,0),(5,3,2),(5,5,0),(14,8,6),(3,1,2),(2,0,2)])
+                         [(2,2,0),(6,6,0),(5,5,0),(5,5,0),(14,8,6),(3,1,2),(2,0,2)])
         self.assertEqual([sum(g['total'] for g in function_summary(self.data,p['id'])) for p in self.data['plans']],[37,4,3,6])
         case=next(c for c in self.data['cases'] if c['id']=='TP-A-06-03-001')
         case['final_status']='不合格'

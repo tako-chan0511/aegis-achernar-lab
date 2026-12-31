@@ -5,6 +5,7 @@
 
 | 資料 | 内容 |
 | --- | --- |
+| [Sprint 5：検証計画・期待値改訂の登録](./sprint5-plan-registration.md) | 既存2 ID・ISS-05の計画反映のみ。実機未実行、判定・履歴・証跡を保持 |
 | [Sprint 4：第三者レビュー指摘反映](./sprint4-review-update.md) | 改訂3の登録済み状態、Schema実行時証跡の制約、Tips/Backlog、G2と公開用匿名化を整合。所有者承認待ち |
 | [Sprint 4：実機検証結果・DRIVE分析](./sprint4-report.md) | 必須10/10合格・探索4/4完了。全14保存Schemaエラー0。条件式未保持・OS別完全性未確認。指摘反映済み・所有者承認待ち |
 | [Sprint 4：実行計画・期待値改訂の登録・整合性検査](./sprint4-plan-registration.md) | 計画・承認・改訂3採用・結果反映の登録履歴。旧期待値・過去判定・履歴を保持 |

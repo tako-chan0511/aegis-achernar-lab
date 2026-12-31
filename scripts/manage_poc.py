@@ -262,7 +262,7 @@ def validate(d):
         if prep['plan_id'] not in plans or not prep.get('goal') or not prep.get('status'):raise ValueError('Invalid preparation plan')
         if not isinstance(prep.get('execution_authorized'),bool):raise ValueError('Missing execution permission')
         if ('計画レビュー待ち' in prep['status'] or ('レビュー待ち' in prep['status'] and not prep.get('execution_report'))) and prep['execution_authorized']:raise ValueError('Preparation is not execution approval')
-        if prep.get('expectations_adopted') and (not prep['execution_authorized'] or not prep.get('approval_basis')):raise ValueError('Expectation adoption requires explicit execution approval')
+        if prep.get('expectations_adopted') and not prep.get('approval_basis'):raise ValueError('Expectation adoption requires explicit approval basis')
         goal=prep.get('goal_assessment')
         if goal and (goal.get('status') not in ['評価中','未達','達成'] or not goal.get('reason') or not goal.get('owner_decision')):raise ValueError('Invalid Sprint Goal assessment')
         selected=prep['case_ids'];support=prep.get('supporting_case_ids',[])

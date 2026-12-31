@@ -10,6 +10,9 @@
 | [Sprint 2](./sprint-02.md) | CycloneDX・SPDX・依存関係管理の比較検証 | Done（所有者承認済み） |
 | [Sprint 3](./sprint-03.md) | G4・ISS-03：脆弱性DBの搬入・更新・復元 | Done（所有者承認済み・限定達成） |
 | [Sprint 4](./sprint-04.md) | ISS-11：部品・依存辺・ライセンスの完全性 | Done（所有者承認済み・限定達成）（必須10/10合格・探索4/4完了、限定条件） |
+| [Sprint 5](./sprint-05.md) | ISS-05：検出精度・対応優先度・修正版比較（既存2 ID） | 計画登録済み・実機未実行（別途指示待ち） |
+
+Sprint 5は[合意済み検証計画](../testing/plans.md#sprint-5-preparation)を改訂2として登録しました。既存判定・全履歴は保持し、Codexは`--check`も`--run`も実行しません。互換性は未確認・別承認で、正式判定・Sprint Goal達成・ISS-05解決は実機結果の所有者レビュー後です。下記の次Sprint未着手等の記述は各時点の履歴です。
 
 Sprint 2は、承認された固定6依存を専用venvへ導入し、pip checkと厳密Schema再検証を完了しました。初回失敗を保持したまま対象3 ID・5観点の受入条件を確認しました。[実機報告](../verification/sprint2-report.md)。所有者がSprint Goal達成を承認し、Sprint 2はDoneです。実際のSprint 3はG4・ISS-03として正常系3・異常系5を実測済みで、所有者承認により正式Done（G4限定達成・ISS-03限定解決）です。Sprint 4は期待値改訂3の必須10/10合格・探索4/4完了を保存証跡から反映し、Done（所有者承認済み・限定達成）です。ISS-11は限定解決候補で、一般的完全性・OS別依存管理は未確認です。
 

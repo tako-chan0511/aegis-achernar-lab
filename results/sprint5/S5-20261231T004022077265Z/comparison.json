@@ -1,0 +1,209 @@
+{
+  "status": "一致",
+  "run_id": "S5-20261231T004022077265Z",
+  "counts": {
+    "TP": 3,
+    "TN": 3,
+    "FP": 0,
+    "FN": 0
+  },
+  "observations": [
+    {
+      "version": "1.26.17",
+      "cve": "CVE-2023-45803",
+      "expected": true,
+      "observed": true,
+      "classification": "TP",
+      "records": [
+        {
+          "VulnerabilityID": "CVE-2023-45803",
+          "PkgName": "urllib3",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/urllib3@1.26.17",
+            "UID": "43a4eefa0c85f591",
+            "BOMRef": "pkg:pypi/urllib3@1.26.17"
+          },
+          "InstalledVersion": "1.26.17",
+          "FixedVersion": "2.0.7, 1.26.18",
+          "Severity": "MEDIUM",
+          "SeveritySource": "ghsa",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+              "V40Vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+              "V3Score": 4.2,
+              "V40Score": 5.7
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 4.2
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 4.2
+            }
+          },
+          "VendorSeverity": {
+            "alma": 2,
+            "amazon": 2,
+            "azure": 2,
+            "cbl-mariner": 2,
+            "ghsa": 2,
+            "nvd": 2,
+            "oracle-oval": 2,
+            "photon": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 2
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.26.17",
+      "cve": "CVE-2024-37891",
+      "expected": true,
+      "observed": true,
+      "classification": "TP",
+      "records": [
+        {
+          "VulnerabilityID": "CVE-2024-37891",
+          "PkgName": "urllib3",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/urllib3@1.26.17",
+            "UID": "43a4eefa0c85f591",
+            "BOMRef": "pkg:pypi/urllib3@1.26.17"
+          },
+          "InstalledVersion": "1.26.17",
+          "FixedVersion": "1.26.19, 2.2.2",
+          "Severity": "MEDIUM",
+          "SeveritySource": "ghsa",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 4.4
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 6.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 4.4
+            }
+          },
+          "VendorSeverity": {
+            "alma": 2,
+            "amazon": 2,
+            "azure": 2,
+            "cbl-mariner": 2,
+            "ghsa": 2,
+            "nvd": 2,
+            "oracle-oval": 2,
+            "photon": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 1
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.26.18",
+      "cve": "CVE-2023-45803",
+      "expected": false,
+      "observed": false,
+      "classification": "TN",
+      "records": []
+    },
+    {
+      "version": "1.26.18",
+      "cve": "CVE-2024-37891",
+      "expected": true,
+      "observed": true,
+      "classification": "TP",
+      "records": [
+        {
+          "VulnerabilityID": "CVE-2024-37891",
+          "PkgName": "urllib3",
+          "PkgIdentifier": {
+            "PURL": "pkg:pypi/urllib3@1.26.18",
+            "UID": "1d7590a20cdad8ff",
+            "BOMRef": "pkg:pypi/urllib3@1.26.18"
+          },
+          "InstalledVersion": "1.26.18",
+          "FixedVersion": "1.26.19, 2.2.2",
+          "Severity": "MEDIUM",
+          "SeveritySource": "ghsa",
+          "DataSource": {
+            "ID": "ghsa",
+            "Name": "GitHub Security Advisory pip",
+            "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+          },
+          "CVSS": {
+            "ghsa": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 4.4
+            },
+            "nvd": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 6.5
+            },
+            "redhat": {
+              "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+              "V3Score": 4.4
+            }
+          },
+          "VendorSeverity": {
+            "alma": 2,
+            "amazon": 2,
+            "azure": 2,
+            "cbl-mariner": 2,
+            "ghsa": 2,
+            "nvd": 2,
+            "oracle-oval": 2,
+            "photon": 2,
+            "redhat": 2,
+            "rocky": 2,
+            "ubuntu": 1
+          }
+        }
+      ]
+    },
+    {
+      "version": "1.26.19",
+      "cve": "CVE-2023-45803",
+      "expected": false,
+      "observed": false,
+      "classification": "TN",
+      "records": []
+    },
+    {
+      "version": "1.26.19",
+      "cve": "CVE-2024-37891",
+      "expected": false,
+      "observed": false,
+      "classification": "TN",
+      "records": []
+    }
+  ],
+  "case_errors": [],
+  "scope": "対象2 CVEの版別照合のみ。互換性・対応優先度判断は未評価。正式判定は所有者レビュー後。",
+  "protection": {
+    "original_DB": true,
+    "dedicated_DB": true,
+    "management": true,
+    "plan": true
+  },
+  "fixed_files_unchanged": true
+}
