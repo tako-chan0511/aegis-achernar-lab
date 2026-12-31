@@ -2,7 +2,7 @@
 
 > 過去判定は履歴です。現在の機能評価は[総合評価](./index.md)・各計画ページを参照してください。DB初回取得の現在の判定は合格です。再試験を含め同一目的の1項目として集計します。
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `338c0131bda8aab009935d69ad75677bc4c88a9ce816a670a06439872bfd0828`。Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `0bba8c19c24bb49c4f1b6da8151dce78e115359f2bfc2bb5bda73d50b1be5e68`。Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。。生成処理はPoCを実行しません。
 
 <ManagementOutlook />
 
@@ -17,5 +17,6 @@
 | Sprint 4 | TP-A | ISS-11：固定7ケース・CDX/SPDX計14生成の実行計画（必須10／探索4、対象2 ID） | Done（所有者承認済み・限定達成） |
 | Sprint 5 | TP-A | ISS-05：固定6判定一致・基本互換性18/18合格 | Done（所有者承認済み・限定達成） |
 | Sprint 6 | TP-A | ISS-02：拒否系3件・CLI例外系3件 | Done（所有者承認済み・限定達成） |
+| Sprint 7 | TP-A | ISS-06：性能・資源測定2件 | Done（所有者承認済み・限定達成） |
 
 Sprint 1のA/B/C/Dへの関連は、旧対象外項目の整理を含みます。B/C/Dの新規実行を意味しません。項目ごとの実施Sprintは実行履歴、候補Sprintは別欄で管理します。未割当は着手の許可ではありません。

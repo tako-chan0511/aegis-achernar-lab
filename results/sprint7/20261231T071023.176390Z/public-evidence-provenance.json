@@ -1,0 +1,6 @@
+{
+  "original_manifest_sha256": "4042e300338f433fad0055a2d135ad24a32fde6b86bc65eaac8c380f85e35f70",
+  "public_manifest_sha256": "bac7708274dd8ab91904bf9d25ac508f677a31446c49a566bd89973313c00c98",
+  "public_files": 74,
+  "note": "公開用匿名化後の証跡。研究側の原本・チェックサムは変更していない。来歴JSON自身は公開マニフェストの対象外。"
+}

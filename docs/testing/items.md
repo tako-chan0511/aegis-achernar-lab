@@ -2,7 +2,7 @@
 
 > 過去判定は履歴です。現在の機能評価は[総合評価](./index.md)・各計画ページを参照してください。DB初回取得の現在の判定は合格です。再試験を含め同一目的の1項目として集計します。
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `338c0131bda8aab009935d69ad75677bc4c88a9ce816a670a06439872bfd0828`。Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `0bba8c19c24bb49c4f1b6da8151dce78e115359f2bfc2bb5bda73d50b1be5e68`。Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。。生成処理はPoCを実行しません。
 
 | 計画 | 機能大分類 | 機能中分類 | 機能小分類 | 既存テストID | 最終判定 |
 | --- | --- | --- | --- | --- | --- |
@@ -39,8 +39,8 @@
 | TP-A | A-05 検証ツール管理 | CLI例外処理 | タイムアウト・中断・保存 | [TP-A-05-04-002](#tp-a-05-04-002) | 合格 |
 | TP-A | A-05 検証ツール管理 | CLI例外処理 | 不正JSONの読取失敗 | [TP-A-05-04-003](#tp-a-05-04-003) | 合格 |
 | TP-A | A-06 非機能・運用品質 | 証跡 | 成功時証跡・チェックサム | [TP-A-06-01-001](#tp-a-06-01-001) | 合格 |
-| TP-A | A-06 非機能・運用品質 | 性能・資源 | 処理時間・スループット | [TP-A-06-02-001](#tp-a-06-02-001) | 未検証 |
-| TP-A | A-06 非機能・運用品質 | 性能・資源 | CPU・メモリ | [TP-A-06-02-002](#tp-a-06-02-002) | 未検証 |
+| TP-A | A-06 非機能・運用品質 | 性能・資源 | 処理時間・スループット | [TP-A-06-02-001](#tp-a-06-02-001) | 合格 |
+| TP-A | A-06 非機能・運用品質 | 性能・資源 | CPU・メモリ | [TP-A-06-02-002](#tp-a-06-02-002) | 合格 |
 | TP-A | A-02 SBOM管理 | 形式・相互運用 | SPDX形式比較 | [TP-A-06-03-001](#tp-a-06-03-001) | 合格 |
 | TP-C | C-02 MCP連携 | ツール連携 | API・MCP・エージェント連携 | [TP-C-06-03-002](#tp-c-06-03-002) | 未検証 |
 | TP-B | B-04 推論性能・資源 | GPU資源 | GPU負荷評価 | [TP-B-06-03-003](#tp-b-06-03-003) | 未検証 |
@@ -92,8 +92,8 @@
 | TP-A | 05 自作判定処理 | 04 CLI例外経路 | [TP-A-05-04-002：CLIタイムアウト時の中断・証跡保存](#tp-a-05-04-002) | 合格 |
 | TP-A | 05 自作判定処理 | 04 CLI例外経路 | [TP-A-05-04-003：壊れたJSONの読み取り失敗](#tp-a-05-04-003) | 合格 |
 | TP-A | 06 証跡・非機能・連携 | 01 証跡 | [TP-A-06-01-001：成功runの証跡・チェックサム](#tp-a-06-01-001) | 合格 |
-| TP-A | 06 証跡・非機能・連携 | 02 性能・資源 | [TP-A-06-02-001：処理時間・スループット](#tp-a-06-02-001) | 未検証 |
-| TP-A | 06 証跡・非機能・連携 | 02 性能・資源 | [TP-A-06-02-002：CPU・メモリ使用量](#tp-a-06-02-002) | 未検証 |
+| TP-A | 06 証跡・非機能・連携 | 02 性能・資源 | [TP-A-06-02-001：処理時間・スループット](#tp-a-06-02-001) | 合格 |
+| TP-A | 06 証跡・非機能・連携 | 02 性能・資源 | [TP-A-06-02-002：CPU・メモリ使用量](#tp-a-06-02-002) | 合格 |
 | TP-A | 06 証跡・非機能・連携 | 03 将来の評価領域 | [TP-A-06-03-001：SPDX比較](#tp-a-06-03-001) | 合格 |
 | TP-C | 06 証跡・非機能・連携 | 03 将来の評価領域 | [TP-C-06-03-002：API・MCP・エージェント連携](#tp-c-06-03-002) | 未検証 |
 | TP-B | 06 証跡・非機能・連携 | 03 将来の評価領域 | [TP-B-06-03-003：GPU負荷の評価](#tp-b-06-03-003) | 未検証 |
@@ -1163,19 +1163,20 @@
 | 実行手順 | 提案（未実行）: 準備済み資材で処理時間・スループットを反復測定し、DB取得時間を分けて報告する。 |
 | 期待結果 | 比較条件・分母・ばらつきと測定値が記録される。 |
 | 公式仕様との差異 | 性能に関する版固定仕様や受入閾値との比較は未判定。 |
-| 利用可否・制約 | 性能要件を前提とする利用可否は未判断。 |
-| 備考・技術Tips | [時刻記録](../../results/sprint1/20261226T080728.845966Z/commands.json)；[完了時刻](../../results/sprint1/20261226T080728.845966Z/summary.json)。時刻差を正式なベンチマーク値へ読み替えない。F-06。 |
+| 利用可否・制約 | 限定合格。固定小規模入力・保存DB・WSL2環境。スループットはSBOM出力部品数基準の参考値。性能閾値・大規模入力・DB取得更新性能は未評価。 |
+| 備考・技術Tips | [時刻記録](../../results/sprint1/20261226T080728.845966Z/commands.json)；[完了時刻](../../results/sprint1/20261226T080728.845966Z/summary.json)。時刻差を正式なベンチマーク値へ読み替えない。F-06。；[20261231T071023.176390Z/summary.json](../../results/sprint7/20261231T071023.176390Z/summary.json)；[20261231T071023.176390Z/conditions.json](../../results/sprint7/20261231T071023.176390Z/conditions.json)；[20261231T071023.176390Z/environment.json](../../results/sprint7/20261231T071023.176390Z/environment.json)；[20261231T071023.176390Z/commands.json](../../results/sprint7/20261231T071023.176390Z/commands.json)；[20261231T071023.176390Z/measurements.csv](../../results/sprint7/20261231T071023.176390Z/measurements.csv)；[20261231T071023.176390Z/sha256sums.txt](../../results/sprint7/20261231T071023.176390Z/sha256sums.txt)；[20261231T071023.176390Z/run_sprint7.py](../../results/sprint7/20261231T071023.176390Z/run_sprint7.py)；[20261231T070644.560708Z/commands.json](../../results/sprint7/20261231T070644.560708Z/commands.json)；[20261231T070644.560708Z/summary.json](../../results/sprint7/20261231T070644.560708Z/summary.json)；[run-00/scan.stderr.log](../../results/sprint7/20261231T070644.560708Z/run-00/scan.stderr.log)；[20261231T070644.560708Z/sha256sums.txt](../../results/sprint7/20261231T070644.560708Z/sha256sums.txt)；2026-12-31 所有者が2件の限定合格、ISS-06限定解決、Sprint Goal限定達成、正式Done、追加測定なしを承認。公開は別途確認。 |
 | 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
-| 実施Sprint | 未実施 |
-| 候補Sprint | 未割当 |
-| 最終判定 | 未検証 |
-| 判定根拠・選択履歴 | 保存証跡に基づく限定判定。公式仕様への全面適合ではない。 OBS-0035 |
+| 実施Sprint | Sprint 7 |
+| 候補Sprint | Sprint 7 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 正式測定各5回、SBOM部品数4。平均時間は生成195.84ms、照合182.36ms。標準偏差は44.96ms、59.85ms。平均スループットは21.20、23.73部品/秒。 限定合格。固定小規模入力・保存DB・WSL2環境。スループットはSBOM出力部品数基準の参考値。性能閾値・大規模入力・DB取得更新性能は未評価。 OBS-0059 |
 | 関連計画 | TP-D |
 
 | 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
 | --- | --- | --- | --- | --- |
 | OBS-0035 / S1-06-02-001 | commandsにstarted_at、summaryにcompleted_atはあるが、段階別の終了日時・反復負荷・スループット測定はない。 | 未検証 |  /  /  | [時刻記録](../../results/sprint1/20261226T080728.845966Z/commands.json)；[完了時刻](../../results/sprint1/20261226T080728.845966Z/summary.json)。時刻差を正式なベンチマーク値へ読み替えない。F-06。 |
+| OBS-0059 / 新規実行 | 正式測定各5回、SBOM部品数4。平均時間は生成195.84ms、照合182.36ms。標準偏差は44.96ms、59.85ms。平均スループットは21.20、23.73部品/秒。 限定合格。固定小規模入力・保存DB・WSL2環境。スループットはSBOM出力部品数基準の参考値。性能閾値・大規模入力・DB取得更新性能は未評価。 | 合格 | 既存期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / 正式測定各5回、SBOM部品数4。平均時間は生成195.84ms、照合182.36ms。標準偏差は44.96ms、59.85ms。平均スループットは21.20、23.73部品/秒。 | [20261231T071023.176390Z/summary.json](../../results/sprint7/20261231T071023.176390Z/summary.json)；[20261231T071023.176390Z/conditions.json](../../results/sprint7/20261231T071023.176390Z/conditions.json)；[20261231T071023.176390Z/environment.json](../../results/sprint7/20261231T071023.176390Z/environment.json)；[20261231T071023.176390Z/commands.json](../../results/sprint7/20261231T071023.176390Z/commands.json)；[20261231T071023.176390Z/measurements.csv](../../results/sprint7/20261231T071023.176390Z/measurements.csv)；[20261231T071023.176390Z/sha256sums.txt](../../results/sprint7/20261231T071023.176390Z/sha256sums.txt)；[20261231T071023.176390Z/run_sprint7.py](../../results/sprint7/20261231T071023.176390Z/run_sprint7.py)；[20261231T070644.560708Z/commands.json](../../results/sprint7/20261231T070644.560708Z/commands.json)；[20261231T070644.560708Z/summary.json](../../results/sprint7/20261231T070644.560708Z/summary.json)；[run-00/scan.stderr.log](../../results/sprint7/20261231T070644.560708Z/run-00/scan.stderr.log)；[20261231T070644.560708Z/sha256sums.txt](../../results/sprint7/20261231T070644.560708Z/sha256sums.txt) |
 
 ## TP-A-06-02-002：CPU・メモリ使用量 {#tp-a-06-02-002}
 
@@ -1193,19 +1194,20 @@
 | 実行手順 | 提案（未実行）: 対象プロセスのCPU・ピークメモリ等を同一条件で測定し、背景負荷を区別する。 |
 | 期待結果 | 実行処理に対応した資源測定値と再現条件を記録できる。 |
 | 公式仕様との差異 | 版固定仕様・受入閾値との比較は未判定。 |
-| 利用可否・制約 | 資源上限のある環境への適合は未判断。 |
-| 備考・技術Tips | [当時環境](../../results/environment.json)。メモリ搭載量を処理の使用量と扱わない。F-06。 |
+| 利用可否・制約 | 限定合格。生成並列度1、照合は既定動作。プロセスツリー全体の同時ピークメモリ、背景負荷の影響分析、資源上限への適合は未評価。 |
+| 備考・技術Tips | [当時環境](../../results/environment.json)。メモリ搭載量を処理の使用量と扱わない。F-06。；[20261231T071023.176390Z/summary.json](../../results/sprint7/20261231T071023.176390Z/summary.json)；[20261231T071023.176390Z/conditions.json](../../results/sprint7/20261231T071023.176390Z/conditions.json)；[20261231T071023.176390Z/environment.json](../../results/sprint7/20261231T071023.176390Z/environment.json)；[20261231T071023.176390Z/commands.json](../../results/sprint7/20261231T071023.176390Z/commands.json)；[20261231T071023.176390Z/measurements.csv](../../results/sprint7/20261231T071023.176390Z/measurements.csv)；[20261231T071023.176390Z/sha256sums.txt](../../results/sprint7/20261231T071023.176390Z/sha256sums.txt)；[20261231T071023.176390Z/run_sprint7.py](../../results/sprint7/20261231T071023.176390Z/run_sprint7.py)；[20261231T070644.560708Z/commands.json](../../results/sprint7/20261231T070644.560708Z/commands.json)；[20261231T070644.560708Z/summary.json](../../results/sprint7/20261231T070644.560708Z/summary.json)；[run-00/scan.stderr.log](../../results/sprint7/20261231T070644.560708Z/run-00/scan.stderr.log)；[20261231T070644.560708Z/sha256sums.txt](../../results/sprint7/20261231T070644.560708Z/sha256sums.txt)；2026-12-31 所有者が2件の限定合格、ISS-06限定解決、Sprint Goal限定達成、正式Done、追加測定なしを承認。公開は別途確認。 |
 | 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
-| 実施Sprint | 未実施 |
-| 候補Sprint | 未割当 |
-| 最終判定 | 未検証 |
-| 判定根拠・選択履歴 | 保存証跡に基づく限定判定。公式仕様への全面適合ではない。 OBS-0036 |
+| 実施Sprint | Sprint 7 |
+| 候補Sprint | Sprint 7 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 平均CPU使用率は生成130.6%、照合129.0%。最大RSS平均は106.1MiB、110.4MiB。最大RSS最大値は107.6MiB、111.3MiB。CPU時間・背景負荷記録・再現条件を保存。 限定合格。生成並列度1、照合は既定動作。プロセスツリー全体の同時ピークメモリ、背景負荷の影響分析、資源上限への適合は未評価。 OBS-0060 |
 | 関連計画 | TP-D |
 
 | 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
 | --- | --- | --- | --- | --- |
 | OBS-0036 / S1-06-02-002 | 環境記録のfree -hは環境全体のスナップショット。Trivy/PythonのCPU・ピークメモリ測定はない。 | 未検証 |  /  /  | [当時環境](../../results/environment.json)。メモリ搭載量を処理の使用量と扱わない。F-06。 |
+| OBS-0060 / 新規実行 | 平均CPU使用率は生成130.6%、照合129.0%。最大RSS平均は106.1MiB、110.4MiB。最大RSS最大値は107.6MiB、111.3MiB。CPU時間・背景負荷記録・再現条件を保存。 限定合格。生成並列度1、照合は既定動作。プロセスツリー全体の同時ピークメモリ、背景負荷の影響分析、資源上限への適合は未評価。 | 合格 | 既存期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / 平均CPU使用率は生成130.6%、照合129.0%。最大RSS平均は106.1MiB、110.4MiB。最大RSS最大値は107.6MiB、111.3MiB。CPU時間・背景負荷記録・再現条件を保存。 | [20261231T071023.176390Z/summary.json](../../results/sprint7/20261231T071023.176390Z/summary.json)；[20261231T071023.176390Z/conditions.json](../../results/sprint7/20261231T071023.176390Z/conditions.json)；[20261231T071023.176390Z/environment.json](../../results/sprint7/20261231T071023.176390Z/environment.json)；[20261231T071023.176390Z/commands.json](../../results/sprint7/20261231T071023.176390Z/commands.json)；[20261231T071023.176390Z/measurements.csv](../../results/sprint7/20261231T071023.176390Z/measurements.csv)；[20261231T071023.176390Z/sha256sums.txt](../../results/sprint7/20261231T071023.176390Z/sha256sums.txt)；[20261231T071023.176390Z/run_sprint7.py](../../results/sprint7/20261231T071023.176390Z/run_sprint7.py)；[20261231T070644.560708Z/commands.json](../../results/sprint7/20261231T070644.560708Z/commands.json)；[20261231T070644.560708Z/summary.json](../../results/sprint7/20261231T070644.560708Z/summary.json)；[run-00/scan.stderr.log](../../results/sprint7/20261231T070644.560708Z/run-00/scan.stderr.log)；[20261231T070644.560708Z/sha256sums.txt](../../results/sprint7/20261231T070644.560708Z/sha256sums.txt) |
 
 ## TP-A-06-03-001：SPDX比較 {#tp-a-06-03-001}
 

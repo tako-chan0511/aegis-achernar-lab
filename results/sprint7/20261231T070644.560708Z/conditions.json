@@ -1,0 +1,33 @@
+{
+  "run_id": "20261231T070644.560708Z",
+  "warmup": 1,
+  "repeat": 5,
+  "parallel": 1,
+  "input_hashes": {
+    "requirements.txt": "e5f917d9ec294be36c56b636d4daf4a7774092cbe57a84edf3372f1083e0aa9b"
+  },
+  "protected_before": {
+    "scripts/run_sprint1.py": "ec18c7c7f3696111fb70d2c45b9e98a8e112d554f30ea19e6d4e56a80865bf0f",
+    "samples/python/requirements.txt": "e5f917d9ec294be36c56b636d4daf4a7774092cbe57a84edf3372f1083e0aa9b",
+    "management/poc/achernar.json": "1c9aee84d3a9ea7c07b17545020a72cc072ac2e0dfe13e45a5820ca24fa6316a",
+    ".cache/trivy/db/trivy.db": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+    ".cache/trivy/db/metadata.json": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb"
+  },
+  "cache": "保存キャッシュの作業用コピー",
+  "db_download": false,
+  "db_update": false,
+  "clock": "perf_counter_ns",
+  "rss_unit": "KiB",
+  "throughput_unit": "SBOM components/sec",
+  "performance_threshold": null,
+  "protected_after": {
+    "scripts/run_sprint1.py": "ec18c7c7f3696111fb70d2c45b9e98a8e112d554f30ea19e6d4e56a80865bf0f",
+    "samples/python/requirements.txt": "e5f917d9ec294be36c56b636d4daf4a7774092cbe57a84edf3372f1083e0aa9b",
+    "management/poc/achernar.json": "1c9aee84d3a9ea7c07b17545020a72cc072ac2e0dfe13e45a5820ca24fa6316a",
+    ".cache/trivy/db/trivy.db": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+    ".cache/trivy/db/metadata.json": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb"
+  },
+  "protected_unchanged": true,
+  "working_db_unchanged": true,
+  "input_unchanged": true
+}

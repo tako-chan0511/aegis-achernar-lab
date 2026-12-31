@@ -1,0 +1,114 @@
+{
+  "run_id": "20261231T071023.176390Z",
+  "completed": true,
+  "formal_judgement": "所有者レビュー待ち",
+  "protected_unchanged": true,
+  "working_db_unchanged": true,
+  "input_unchanged": true,
+  "statistics": {
+    "generate": {
+      "samples": 5,
+      "elapsed_seconds": {
+        "min": 0.165361871,
+        "max": 0.265878138,
+        "mean": 0.1958422874,
+        "median": 0.165878835,
+        "stdev": 0.04495642186018423
+      },
+      "gnu_elapsed_seconds": {
+        "min": 0.11,
+        "max": 0.26,
+        "mean": 0.17,
+        "median": 0.15,
+        "stdev": 0.05787918451395113
+      },
+      "user_cpu_seconds": {
+        "min": 0.08,
+        "max": 0.2,
+        "mean": 0.14,
+        "median": 0.13,
+        "stdev": 0.05338539126015656
+      },
+      "system_cpu_seconds": {
+        "min": 0.06,
+        "max": 0.09,
+        "mean": 0.078,
+        "median": 0.08,
+        "stdev": 0.013038404810405295
+      },
+      "cpu_percent": {
+        "min": 112.0,
+        "max": 140.0,
+        "mean": 130.6,
+        "median": 134.0,
+        "stdev": 11.036303729057115
+      },
+      "max_rss_kib": {
+        "min": 107860,
+        "max": 110216,
+        "mean": 108604.8,
+        "median": 108040,
+        "stdev": 997.4744106993422
+      },
+      "components_per_second": {
+        "min": 15.044486282659314,
+        "max": 24.18937313547934,
+        "mean": 21.19711986091798,
+        "median": 24.11398657339256,
+        "stdev": 4.231264254025255
+      }
+    },
+    "scan": {
+      "samples": 5,
+      "elapsed_seconds": {
+        "min": 0.115387251,
+        "max": 0.279874834,
+        "mean": 0.18236471340000002,
+        "median": 0.171087647,
+        "stdev": 0.059852268895215235
+      },
+      "gnu_elapsed_seconds": {
+        "min": 0.1,
+        "max": 0.24,
+        "mean": 0.154,
+        "median": 0.14,
+        "stdev": 0.05176871642217913
+      },
+      "user_cpu_seconds": {
+        "min": 0.09,
+        "max": 0.19,
+        "mean": 0.122,
+        "median": 0.11,
+        "stdev": 0.0396232255123179
+      },
+      "system_cpu_seconds": {
+        "min": 0.04,
+        "max": 0.09,
+        "mean": 0.068,
+        "median": 0.07,
+        "stdev": 0.022803508501982758
+      },
+      "cpu_percent": {
+        "min": 111.0,
+        "max": 140.0,
+        "mean": 129.0,
+        "median": 133.0,
+        "stdev": 11.067971810589327
+      },
+      "max_rss_kib": {
+        "min": 112084,
+        "max": 113924,
+        "mean": 113072,
+        "median": 112848,
+        "stdev": 755.8994642146533
+      },
+      "components_per_second": {
+        "min": 14.292103162087091,
+        "max": 34.66587482875383,
+        "mean": 23.733682023951324,
+        "median": 23.37982940404809,
+        "stdev": 7.242765971491609
+      }
+    }
+  }
+}

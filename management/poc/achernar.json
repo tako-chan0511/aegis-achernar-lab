@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "title": "Achernar総合PoCテスト管理",
-  "updated_at": "2026-12-31T06:16:24.894407+00:00",
+  "updated_at": "2026-12-31T07:22:26.619506+00:00",
   "review_status": "Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。",
   "drive_definition": "所有者指定のDRIVE公開ページで2026-12-27に確認。D: Drive、R: Rapid Iteration、I: Intelligent Automation、V: Verification、E: Evidence-Based Gap Analysis。",
   "principles": [
@@ -266,9 +266,9 @@
             "id": "capacity",
             "title": "処理規模・必要資源の見積り",
             "availability": "利用判断保留",
-            "result": "コマンドの実行時刻は記録済み。A2は46.121秒（原因未確定）。性能閾値・反復測定・スループット・CPU／メモリの評価は未検証。",
-            "business_value": "業務規模と必要資源の見積りは追加検証後に判断。",
-            "conditions": "記録された経過時間を正式な性能測定・性能合格と扱わない。",
+            "result": "Sprint 7で固定小規模入力・保存DBを用いた正式測定を各5回実施。平均処理時間はSBOM生成195.84ms、照合182.36ms。平均スループットは21.20、23.73部品/秒。平均CPU使用率は130.6%、129.0%。最大RSS平均は106.1MiB、110.4MiB。Sprint 3のA2の46.121秒は原因未確定。",
+            "business_value": "固定条件での性能・資源使用量の基準値を取得。業務規模と必要資源の見積りは追加検証後に判断。",
+            "conditions": "固定小規模入力・保存DB・WSL2環境での限定評価。スループットはSBOM出力部品数基準の参考値。性能閾値、大規模入力、DB取得更新性能、プロセスツリー全体の同時ピークメモリ、背景負荷の影響は未評価。業務性能要件への適合を保証しない。",
             "case_ids": [
               "TP-A-06-02-001",
               "TP-A-06-02-002"
@@ -279,13 +279,13 @@
             "evidence_basis": {
               "TP-A-06-02-001": {
                 "revision": "1",
-                "selected_observation": "OBS-0035",
-                "final_status": "未検証"
+                "selected_observation": "OBS-0059",
+                "final_status": "合格"
               },
               "TP-A-06-02-002": {
                 "revision": "1",
-                "selected_observation": "OBS-0036",
-                "final_status": "未検証"
+                "selected_observation": "OBS-0060",
+                "final_status": "合格"
               }
             }
           },
@@ -3725,23 +3725,28 @@
         "TP-D"
       ],
       "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
+      "executed_sprints": [
+        "Sprint 7"
+      ],
+      "planned_sprints": [
+        "Sprint 7"
+      ],
       "scope": "移行項目",
       "observation_ids": [
-        "OBS-0035"
+        "OBS-0035",
+        "OBS-0059"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0035",
+      "final_status": "合格",
+      "final_reason": "正式測定各5回、SBOM部品数4。平均時間は生成195.84ms、照合182.36ms。標準偏差は44.96ms、59.85ms。平均スループットは21.20、23.73部品/秒。 限定合格。固定小規模入力・保存DB・WSL2環境。スループットはSBOM出力部品数基準の参考値。性能閾値・大規模入力・DB取得更新性能は未評価。",
+      "selected_observation": "OBS-0059",
       "purpose": "測定条件を定めて性能を評価する。性能。",
       "reference_locator": "L-CODE；実機Trivy 0.77.0、性能要求値・反復条件未定",
       "preconditions": "入力規模・DB・キャッシュ状態、開始終了点、反復回数と許容値の定義が必要。",
       "procedure": "提案（未実行）: 準備済み資材で処理時間・スループットを反復測定し、DB取得時間を分けて報告する。",
       "expected": "比較条件・分母・ばらつきと測定値が記録される。",
       "spec_difference": "性能に関する版固定仕様や受入閾値との比較は未判定。",
-      "availability": "性能要件を前提とする利用可否は未判断。",
-      "notes": "[時刻記録](../../results/sprint1/20261226T080728.845966Z/commands.json)；[完了時刻](../../results/sprint1/20261226T080728.845966Z/summary.json)。時刻差を正式なベンチマーク値へ読み替えない。F-06。",
+      "availability": "限定合格。固定小規模入力・保存DB・WSL2環境。スループットはSBOM出力部品数基準の参考値。性能閾値・大規模入力・DB取得更新性能は未評価。",
+      "notes": "[時刻記録](../../results/sprint1/20261226T080728.845966Z/commands.json)；[完了時刻](../../results/sprint1/20261226T080728.845966Z/summary.json)。時刻差を正式なベンチマーク値へ読み替えない。F-06。；[20261231T071023.176390Z/summary.json](../../results/sprint7/20261231T071023.176390Z/summary.json)；[20261231T071023.176390Z/conditions.json](../../results/sprint7/20261231T071023.176390Z/conditions.json)；[20261231T071023.176390Z/environment.json](../../results/sprint7/20261231T071023.176390Z/environment.json)；[20261231T071023.176390Z/commands.json](../../results/sprint7/20261231T071023.176390Z/commands.json)；[20261231T071023.176390Z/measurements.csv](../../results/sprint7/20261231T071023.176390Z/measurements.csv)；[20261231T071023.176390Z/sha256sums.txt](../../results/sprint7/20261231T071023.176390Z/sha256sums.txt)；[20261231T071023.176390Z/run_sprint7.py](../../results/sprint7/20261231T071023.176390Z/run_sprint7.py)；[20261231T070644.560708Z/commands.json](../../results/sprint7/20261231T070644.560708Z/commands.json)；[20261231T070644.560708Z/summary.json](../../results/sprint7/20261231T070644.560708Z/summary.json)；[run-00/scan.stderr.log](../../results/sprint7/20261231T070644.560708Z/run-00/scan.stderr.log)；[20261231T070644.560708Z/sha256sums.txt](../../results/sprint7/20261231T070644.560708Z/sha256sums.txt)；2026-12-31 所有者が2件の限定合格、ISS-06限定解決、Sprint Goal限定達成、正式Done、追加測定なしを承認。公開は別途確認。",
       "evaluation_target": "対象技術",
       "verification_method": "実機・設計評価"
     },
@@ -3763,23 +3768,28 @@
         "TP-D"
       ],
       "expectation_basis": "事後整理。公式概要・CLI・自作仕様の別は参照欄を参照。版固定仕様適合は未判定。",
-      "executed_sprints": [],
-      "planned_sprints": [],
+      "executed_sprints": [
+        "Sprint 7"
+      ],
+      "planned_sprints": [
+        "Sprint 7"
+      ],
       "scope": "移行項目",
       "observation_ids": [
-        "OBS-0036"
+        "OBS-0036",
+        "OBS-0060"
       ],
-      "final_status": "未検証",
-      "final_reason": "保存証跡に基づく限定判定。公式仕様への全面適合ではない。",
-      "selected_observation": "OBS-0036",
+      "final_status": "合格",
+      "final_reason": "平均CPU使用率は生成130.6%、照合129.0%。最大RSS平均は106.1MiB、110.4MiB。最大RSS最大値は107.6MiB、111.3MiB。CPU時間・背景負荷記録・再現条件を保存。 限定合格。生成並列度1、照合は既定動作。プロセスツリー全体の同時ピークメモリ、背景負荷の影響分析、資源上限への適合は未評価。",
+      "selected_observation": "OBS-0060",
       "purpose": "実行時の資源負荷を確認する。リソース。",
       "reference_locator": "E-ENV；Trivy 0.77.0／Python 3.12.3、資源計測手段・閾値未定",
       "preconditions": "入力・DB・並列度と資源計測方法の定義が必要。GPUは今回の対象外。",
       "procedure": "提案（未実行）: 対象プロセスのCPU・ピークメモリ等を同一条件で測定し、背景負荷を区別する。",
       "expected": "実行処理に対応した資源測定値と再現条件を記録できる。",
       "spec_difference": "版固定仕様・受入閾値との比較は未判定。",
-      "availability": "資源上限のある環境への適合は未判断。",
-      "notes": "[当時環境](../../results/environment.json)。メモリ搭載量を処理の使用量と扱わない。F-06。",
+      "availability": "限定合格。生成並列度1、照合は既定動作。プロセスツリー全体の同時ピークメモリ、背景負荷の影響分析、資源上限への適合は未評価。",
+      "notes": "[当時環境](../../results/environment.json)。メモリ搭載量を処理の使用量と扱わない。F-06。；[20261231T071023.176390Z/summary.json](../../results/sprint7/20261231T071023.176390Z/summary.json)；[20261231T071023.176390Z/conditions.json](../../results/sprint7/20261231T071023.176390Z/conditions.json)；[20261231T071023.176390Z/environment.json](../../results/sprint7/20261231T071023.176390Z/environment.json)；[20261231T071023.176390Z/commands.json](../../results/sprint7/20261231T071023.176390Z/commands.json)；[20261231T071023.176390Z/measurements.csv](../../results/sprint7/20261231T071023.176390Z/measurements.csv)；[20261231T071023.176390Z/sha256sums.txt](../../results/sprint7/20261231T071023.176390Z/sha256sums.txt)；[20261231T071023.176390Z/run_sprint7.py](../../results/sprint7/20261231T071023.176390Z/run_sprint7.py)；[20261231T070644.560708Z/commands.json](../../results/sprint7/20261231T070644.560708Z/commands.json)；[20261231T070644.560708Z/summary.json](../../results/sprint7/20261231T070644.560708Z/summary.json)；[run-00/scan.stderr.log](../../results/sprint7/20261231T070644.560708Z/run-00/scan.stderr.log)；[20261231T070644.560708Z/sha256sums.txt](../../results/sprint7/20261231T070644.560708Z/sha256sums.txt)；2026-12-31 所有者が2件の限定合格、ISS-06限定解決、Sprint Goal限定達成、正式Done、追加測定なしを承認。公開は別途確認。",
       "evaluation_target": "対象技術",
       "verification_method": "実機・設計評価"
     },
@@ -7588,6 +7598,140 @@
           "sha256": "db418eb153ee1fbea5b208af1128799fffaf0e7e4b75745f0d399b17d7403491"
         }
       ]
+    },
+    {
+      "id": "OBS-0059",
+      "case_id": "TP-A-06-02-001",
+      "legacy_id": null,
+      "observed_at": "2026-12-31T07:10:39.458944+00:00",
+      "sprint": "Sprint 7",
+      "kind": "実機結果・所有者承認",
+      "status": "合格",
+      "result": "正式測定各5回、SBOM部品数4。平均時間は生成195.84ms、照合182.36ms。標準偏差は44.96ms、59.85ms。平均スループットは21.20、23.73部品/秒。 限定合格。固定小規模入力・保存DB・WSL2環境。スループットはSBOM出力部品数基準の参考値。性能閾値・大規模入力・DB取得更新性能は未評価。",
+      "evidence": "[20261231T071023.176390Z/summary.json](../../results/sprint7/20261231T071023.176390Z/summary.json)；[20261231T071023.176390Z/conditions.json](../../results/sprint7/20261231T071023.176390Z/conditions.json)；[20261231T071023.176390Z/environment.json](../../results/sprint7/20261231T071023.176390Z/environment.json)；[20261231T071023.176390Z/commands.json](../../results/sprint7/20261231T071023.176390Z/commands.json)；[20261231T071023.176390Z/measurements.csv](../../results/sprint7/20261231T071023.176390Z/measurements.csv)；[20261231T071023.176390Z/sha256sums.txt](../../results/sprint7/20261231T071023.176390Z/sha256sums.txt)；[20261231T071023.176390Z/run_sprint7.py](../../results/sprint7/20261231T071023.176390Z/run_sprint7.py)；[20261231T070644.560708Z/commands.json](../../results/sprint7/20261231T070644.560708Z/commands.json)；[20261231T070644.560708Z/summary.json](../../results/sprint7/20261231T070644.560708Z/summary.json)；[run-00/scan.stderr.log](../../results/sprint7/20261231T070644.560708Z/run-00/scan.stderr.log)；[20261231T070644.560708Z/sha256sums.txt](../../results/sprint7/20261231T070644.560708Z/sha256sums.txt)",
+      "run_ids": [
+        "20261231T071023.176390Z",
+        "20261231T070644.560708Z"
+      ],
+      "cause_type": "固定条件の性能・資源評価",
+      "cause": "既存期待値と実測結果の比較",
+      "change": "検証結果・保存証跡の登録のみ",
+      "success_conditions": "正式測定各5回、SBOM部品数4。平均時間は生成195.84ms、照合182.36ms。標準偏差は44.96ms、59.85ms。平均スループットは21.20、23.73部品/秒。",
+      "expectation_revision": "1",
+      "expected_snapshot": "比較条件・分母・ばらつきと測定値が記録される。",
+      "evidence_files": [
+        {
+          "path": "results/sprint7/20261231T071023.176390Z/summary.json",
+          "sha256": "dcebaa615c473494c783f9ab141c0174185734541530e59f52fe4a754308d4f0"
+        },
+        {
+          "path": "results/sprint7/20261231T071023.176390Z/conditions.json",
+          "sha256": "695101a9412b3a7bced67aade21cf276690460d4ec1d9c05018d73c084415812"
+        },
+        {
+          "path": "results/sprint7/20261231T071023.176390Z/environment.json",
+          "sha256": "5f04e5212d2f97a342cc866a9a26f81d92e3e83a8e6993211d47737759cbb19c"
+        },
+        {
+          "path": "results/sprint7/20261231T071023.176390Z/commands.json",
+          "sha256": "54b480541d827f35720db9e8064b0512c64be9a68214397374bb39f60eed5e2d"
+        },
+        {
+          "path": "results/sprint7/20261231T071023.176390Z/measurements.csv",
+          "sha256": "0faa70091d7e6f19e0328f72d01eb3f957f3bc1451171556d3c1f0b8e44348bd"
+        },
+        {
+          "path": "results/sprint7/20261231T071023.176390Z/sha256sums.txt",
+          "sha256": "bac7708274dd8ab91904bf9d25ac508f677a31446c49a566bd89973313c00c98"
+        },
+        {
+          "path": "results/sprint7/20261231T071023.176390Z/run_sprint7.py",
+          "sha256": "4a0da9633911f15a1adf2bcfb95693e523eb4bec90bfb5a90c099f0c1aeb9817"
+        },
+        {
+          "path": "results/sprint7/20261231T070644.560708Z/commands.json",
+          "sha256": "64e6d27a0fdfb88a898174771e78948973750ecf1c813db1810cd7af8228b845"
+        },
+        {
+          "path": "results/sprint7/20261231T070644.560708Z/summary.json",
+          "sha256": "4979591cdbfa02f7087b21ddcf4c0e1eb28dc790ee63a16d48f8785bd4825557"
+        },
+        {
+          "path": "results/sprint7/20261231T070644.560708Z/run-00/scan.stderr.log",
+          "sha256": "4036488b2be934987833059f580fa6f323fd74e22002b3865548bed92a11f207"
+        },
+        {
+          "path": "results/sprint7/20261231T070644.560708Z/sha256sums.txt",
+          "sha256": "192169731906f9f5bd450ad96e2ea42b61c630c581487f021c0c24285e13c0fc"
+        }
+      ]
+    },
+    {
+      "id": "OBS-0060",
+      "case_id": "TP-A-06-02-002",
+      "legacy_id": null,
+      "observed_at": "2026-12-31T07:10:39.458944+00:00",
+      "sprint": "Sprint 7",
+      "kind": "実機結果・所有者承認",
+      "status": "合格",
+      "result": "平均CPU使用率は生成130.6%、照合129.0%。最大RSS平均は106.1MiB、110.4MiB。最大RSS最大値は107.6MiB、111.3MiB。CPU時間・背景負荷記録・再現条件を保存。 限定合格。生成並列度1、照合は既定動作。プロセスツリー全体の同時ピークメモリ、背景負荷の影響分析、資源上限への適合は未評価。",
+      "evidence": "[20261231T071023.176390Z/summary.json](../../results/sprint7/20261231T071023.176390Z/summary.json)；[20261231T071023.176390Z/conditions.json](../../results/sprint7/20261231T071023.176390Z/conditions.json)；[20261231T071023.176390Z/environment.json](../../results/sprint7/20261231T071023.176390Z/environment.json)；[20261231T071023.176390Z/commands.json](../../results/sprint7/20261231T071023.176390Z/commands.json)；[20261231T071023.176390Z/measurements.csv](../../results/sprint7/20261231T071023.176390Z/measurements.csv)；[20261231T071023.176390Z/sha256sums.txt](../../results/sprint7/20261231T071023.176390Z/sha256sums.txt)；[20261231T071023.176390Z/run_sprint7.py](../../results/sprint7/20261231T071023.176390Z/run_sprint7.py)；[20261231T070644.560708Z/commands.json](../../results/sprint7/20261231T070644.560708Z/commands.json)；[20261231T070644.560708Z/summary.json](../../results/sprint7/20261231T070644.560708Z/summary.json)；[run-00/scan.stderr.log](../../results/sprint7/20261231T070644.560708Z/run-00/scan.stderr.log)；[20261231T070644.560708Z/sha256sums.txt](../../results/sprint7/20261231T070644.560708Z/sha256sums.txt)",
+      "run_ids": [
+        "20261231T071023.176390Z",
+        "20261231T070644.560708Z"
+      ],
+      "cause_type": "固定条件の性能・資源評価",
+      "cause": "既存期待値と実測結果の比較",
+      "change": "検証結果・保存証跡の登録のみ",
+      "success_conditions": "平均CPU使用率は生成130.6%、照合129.0%。最大RSS平均は106.1MiB、110.4MiB。最大RSS最大値は107.6MiB、111.3MiB。CPU時間・背景負荷記録・再現条件を保存。",
+      "expectation_revision": "1",
+      "expected_snapshot": "実行処理に対応した資源測定値と再現条件を記録できる。",
+      "evidence_files": [
+        {
+          "path": "results/sprint7/20261231T071023.176390Z/summary.json",
+          "sha256": "dcebaa615c473494c783f9ab141c0174185734541530e59f52fe4a754308d4f0"
+        },
+        {
+          "path": "results/sprint7/20261231T071023.176390Z/conditions.json",
+          "sha256": "695101a9412b3a7bced67aade21cf276690460d4ec1d9c05018d73c084415812"
+        },
+        {
+          "path": "results/sprint7/20261231T071023.176390Z/environment.json",
+          "sha256": "5f04e5212d2f97a342cc866a9a26f81d92e3e83a8e6993211d47737759cbb19c"
+        },
+        {
+          "path": "results/sprint7/20261231T071023.176390Z/commands.json",
+          "sha256": "54b480541d827f35720db9e8064b0512c64be9a68214397374bb39f60eed5e2d"
+        },
+        {
+          "path": "results/sprint7/20261231T071023.176390Z/measurements.csv",
+          "sha256": "0faa70091d7e6f19e0328f72d01eb3f957f3bc1451171556d3c1f0b8e44348bd"
+        },
+        {
+          "path": "results/sprint7/20261231T071023.176390Z/sha256sums.txt",
+          "sha256": "bac7708274dd8ab91904bf9d25ac508f677a31446c49a566bd89973313c00c98"
+        },
+        {
+          "path": "results/sprint7/20261231T071023.176390Z/run_sprint7.py",
+          "sha256": "4a0da9633911f15a1adf2bcfb95693e523eb4bec90bfb5a90c099f0c1aeb9817"
+        },
+        {
+          "path": "results/sprint7/20261231T070644.560708Z/commands.json",
+          "sha256": "64e6d27a0fdfb88a898174771e78948973750ecf1c813db1810cd7af8228b845"
+        },
+        {
+          "path": "results/sprint7/20261231T070644.560708Z/summary.json",
+          "sha256": "4979591cdbfa02f7087b21ddcf4c0e1eb28dc790ee63a16d48f8785bd4825557"
+        },
+        {
+          "path": "results/sprint7/20261231T070644.560708Z/run-00/scan.stderr.log",
+          "sha256": "4036488b2be934987833059f580fa6f323fd74e22002b3865548bed92a11f207"
+        },
+        {
+          "path": "results/sprint7/20261231T070644.560708Z/sha256sums.txt",
+          "sha256": "192169731906f9f5bd450ad96e2ea42b61c630c581487f021c0c24285e13c0fc"
+        }
+      ]
     }
   ],
   "legacy_mapping": [
@@ -8104,11 +8248,31 @@
         "TP-A-06-02-002"
       ],
       "priority": "中",
-      "status": "Product Backlog・未着手",
-      "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。 Sprint 3のA2コマンド46.121秒は原因未確定。正式な性能測定・性能判定ではない。",
+      "status": "限定解決（所有者承認済み）",
+      "reason": "ウォームアップ1回・正式測定各5回成功。証跡チェックサム一致。保護対象5ファイル・作業用DB・入力資材不変。初回はsbomコマンドの--parallel非対応で終了1。fsのみ並列度1とし、sbomは既定動作へ修正。初回失敗証跡を保全。限定合格。固定小規模入力・保存DB・WSL2環境。スループットはSBOM出力部品数基準の参考値。性能閾値・大規模入力・DB取得更新性能は未評価。 限定合格。生成並列度1、照合は既定動作。プロセスツリー全体の同時ピークメモリ、背景負荷の影響分析、資源上限への適合は未評価。",
       "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
       "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。",
-      "required_approval": "追加実行は研究オーナーの明示指示後。追加ツール導入・設定変更は事前相談。"
+      "required_approval": "2026-12-31 所有者が2件の限定合格、ISS-06限定解決、Sprint Goal限定達成、正式Done、追加測定なしを承認。公開は別途確認。",
+      "status_history": [
+        {
+          "recorded_at": "2026-12-31T07:22:26.619506+00:00",
+          "previous_state": {
+            "id": "ISS-06",
+            "title": "性能・資源測定",
+            "case_ids": [
+              "TP-A-06-02-001",
+              "TP-A-06-02-002"
+            ],
+            "priority": "中",
+            "status": "Product Backlog・未着手",
+            "reason": "不足を事後に補完せず、実行前に条件・根拠・観測方法を確定する。 Sprint 3のA2コマンド46.121秒は原因未確定。正式な性能測定・性能判定ではない。",
+            "start_condition": "設計レビュー後の明示的な実行指示。導入・設定変更は事前相談。",
+            "required_evidence": "固定した版・入力・期待条件、実行ID・コマンド・終了コード、差分と利用制約。",
+            "required_approval": "追加実行は研究オーナーの明示指示後。追加ツール導入・設定変更は事前相談。"
+          },
+          "reason": "2026-12-31 所有者が2件の限定合格、ISS-06限定解決、Sprint Goal限定達成、正式Done、追加測定なしを承認。公開は別途確認。"
+        }
+      ]
     },
     {
       "id": "ISS-07",
@@ -8615,6 +8779,12 @@
       "sprint": "Sprint 6",
       "plan_id": "TP-A",
       "relation": "ISS-02：拒否系3件・CLI例外系3件",
+      "status": "Done（所有者承認済み・限定達成）"
+    },
+    {
+      "sprint": "Sprint 7",
+      "plan_id": "TP-A",
+      "relation": "ISS-06：性能・資源測定2件",
       "status": "Done（所有者承認済み・限定達成）"
     }
   ],
@@ -16562,6 +16732,163 @@
           {
             "heading": "所有者承認",
             "body": "2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。"
+          }
+        ]
+      }
+    },
+    {
+      "sprint": "Sprint 7",
+      "plan_id": "TP-A",
+      "theme": "ISS-06：性能・資源測定",
+      "prepared_at": "2026-12-31",
+      "status": "Done（所有者承認済み・限定達成）",
+      "execution_authorized": true,
+      "expectations_adopted": false,
+      "goal": "固定条件下で処理時間・スループット・CPU・メモリ使用量を測定し基礎データを取得する。",
+      "case_ids": [
+        "TP-A-06-02-001",
+        "TP-A-06-02-002"
+      ],
+      "supporting_case_ids": [],
+      "expectation_policy": "既存Revision 1・全観測履歴を保持。",
+      "scope": "性能・資源測定2件。既存CLI・DB変更なし。",
+      "versions": "Trivy 0.77.0・Python 3.12.3・GNU time",
+      "environment": {
+        "checked_at": "2026-12-31",
+        "finding": "ウォームアップ1回・正式測定各5回成功。証跡チェックサム一致。保護対象5ファイル・作業用DB・入力資材不変。",
+        "os": "所有者のWSL2 Ubuntu",
+        "available": "論理CPU8・メモリ7.7GiB・GNU time",
+        "limitation": "限定合格。固定小規模入力・保存DB・WSL2環境。スループットはSBOM出力部品数基準の参考値。性能閾値・大規模入力・DB取得更新性能は未評価。 限定合格。生成並列度1、照合は既定動作。プロセスツリー全体の同時ピークメモリ、背景負荷の影響分析、資源上限への適合は未評価。",
+        "decision": "正式Done・限定達成",
+        "approval": "所有者承認済み"
+      },
+      "inputs": [
+        {
+          "id": "S7-01",
+          "title": "処理時間・スループット",
+          "design": "固定入力・保存DB・各5回の反復測定。",
+          "oracle": "比較条件・分母・ばらつきと測定値が記録される。",
+          "readiness": "実行・所有者レビュー完了"
+        },
+        {
+          "id": "S7-02",
+          "title": "CPU・メモリ使用量",
+          "design": "固定入力・保存DB・各5回の反復測定。",
+          "oracle": "実行処理に対応した資源測定値と再現条件を記録できる。",
+          "readiness": "実行・所有者レビュー完了"
+        }
+      ],
+      "targets": [
+        {
+          "topic": "s7-01",
+          "title": "処理時間・スループット",
+          "case_id": "TP-A-06-02-001",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-TRIVY",
+            "REF-CLI"
+          ],
+          "input_ids": [
+            "S7-01"
+          ],
+          "tools": "Trivy 0.77.0・GNU time・Python標準ライブラリ",
+          "steps": [
+            "ウォームアップ1回。",
+            "生成・照合を各5回測定。",
+            "統計集計・証跡保存・所有者レビュー。"
+          ],
+          "acceptance": [
+            "比較条件・分母・ばらつきと測定値が記録される。"
+          ],
+          "start_condition": "所有者の計画承認・実行指示後。",
+          "assessment": {
+            "status": "合格",
+            "result": "正式測定各5回、SBOM部品数4。平均時間は生成195.84ms、照合182.36ms。標準偏差は44.96ms、59.85ms。平均スループットは21.20、23.73部品/秒。 限定合格。固定小規模入力・保存DB・WSL2環境。スループットはSBOM出力部品数基準の参考値。性能閾値・大規模入力・DB取得更新性能は未評価。"
+          }
+        },
+        {
+          "topic": "s7-02",
+          "title": "CPU・メモリ使用量",
+          "case_id": "TP-A-06-02-002",
+          "priority": "P0",
+          "reference_ids": [
+            "REF-TRIVY",
+            "REF-CLI"
+          ],
+          "input_ids": [
+            "S7-02"
+          ],
+          "tools": "Trivy 0.77.0・GNU time・Python標準ライブラリ",
+          "steps": [
+            "ウォームアップ1回。",
+            "生成・照合を各5回測定。",
+            "統計集計・証跡保存・所有者レビュー。"
+          ],
+          "acceptance": [
+            "実行処理に対応した資源測定値と再現条件を記録できる。"
+          ],
+          "start_condition": "所有者の計画承認・実行指示後。",
+          "assessment": {
+            "status": "合格",
+            "result": "平均CPU使用率は生成130.6%、照合129.0%。最大RSS平均は106.1MiB、110.4MiB。最大RSS最大値は107.6MiB、111.3MiB。CPU時間・背景負荷記録・再現条件を保存。 限定合格。生成並列度1、照合は既定動作。プロセスツリー全体の同時ピークメモリ、背景負荷の影響分析、資源上限への適合は未評価。"
+          }
+        }
+      ],
+      "command_templates": [
+        "python3 -B scripts/run_sprint7.py"
+      ],
+      "start_gates": [
+        "所有者の計画承認と実行指示。",
+        "既存CLI・DB・管理正本の保護。"
+      ],
+      "completion_criteria": [
+        "対象2件の実測と期待値を比較する。",
+        "測定条件・統計値・制約・証跡を保存する。",
+        "正式判定とDoneは所有者レビュー後。"
+      ],
+      "drive_application": {
+        "D": "既存2 ID・ISS-06に範囲を固定。",
+        "I": "固定条件・反復測定・資源計測を計画。",
+        "V": "ウォームアップ1回・正式測定各5回成功。証跡チェックサム一致。保護対象5ファイル・作業用DB・入力資材不変。",
+        "E": "初回はsbomコマンドの--parallel非対応で終了1。fsのみ並列度1とし、sbomは既定動作へ修正。初回失敗証跡を保全。限定合格。固定小規模入力・保存DB・WSL2環境。スループットはSBOM出力部品数基準の参考値。性能閾値・大規模入力・DB取得更新性能は未評価。 限定合格。生成並列度1、照合は既定動作。プロセスツリー全体の同時ピークメモリ、背景負荷の影響分析、資源上限への適合は未評価。",
+        "R": "2026-12-31 所有者が2件の限定合格、ISS-06限定解決、Sprint Goal限定達成、正式Done、追加測定なしを承認。公開は別途確認。"
+      },
+      "evaluation_axes": {
+        "機能性": "既存CLIの処理・検証関数を再利用。",
+        "精度": "検出精度の評価は対象外。",
+        "性能": "正式測定各5回、SBOM部品数4。平均時間は生成195.84ms、照合182.36ms。標準偏差は44.96ms、59.85ms。平均スループットは21.20、23.73部品/秒。",
+        "リソース": "平均CPU使用率は生成130.6%、照合129.0%。最大RSS平均は106.1MiB、110.4MiB。最大RSS最大値は107.6MiB、111.3MiB。CPU時間・背景負荷記録・再現条件を保存。",
+        "セキュリティ": "保護対象・証跡のハッシュ確認。",
+        "閉域網適合性": "保存DB使用。物理遮断は対象外。",
+        "拡張性": "大規模入力・スケーラビリティ未検証。",
+        "運用性": "測定条件・異常終了証跡を保存。",
+        "再現性": "固定入力・反復条件・SHA-256。"
+      },
+      "preparation_checks": "計画承認・環境確認・スクリプト作成・構文確認・実機測定・証跡レビュー完了。",
+      "approved_at": "2026-12-31",
+      "approval_basis": "所有者が検証計画と実機測定を承認。2026-12-31 所有者が2件の限定合格、ISS-06限定解決、Sprint Goal限定達成、正式Done、追加測定なしを承認。公開は別途確認。",
+      "goal_assessment": {
+        "status": "達成",
+        "reason": "限定達成。 ウォームアップ1回・正式測定各5回成功。証跡チェックサム一致。保護対象5ファイル・作業用DB・入力資材不変。限定合格。固定小規模入力・保存DB・WSL2環境。スループットはSBOM出力部品数基準の参考値。性能閾値・大規模入力・DB取得更新性能は未評価。 限定合格。生成並列度1、照合は既定動作。プロセスツリー全体の同時ピークメモリ、背景負荷の影響分析、資源上限への適合は未評価。",
+        "owner_decision": "2026-12-31 所有者が2件の限定合格、ISS-06限定解決、Sprint Goal限定達成、正式Done、追加測定なしを承認。公開は別途確認。"
+      },
+      "execution_report": {
+        "sections": [
+          {
+            "heading": "実機結果と証跡",
+            "body": "ウォームアップ1回・正式測定各5回成功。証跡チェックサム一致。保護対象5ファイル・作業用DB・入力資材不変。\n\n正式測定各5回、SBOM部品数4。平均時間は生成195.84ms、照合182.36ms。標準偏差は44.96ms、59.85ms。平均スループットは21.20、23.73部品/秒。\n\n平均CPU使用率は生成130.6%、照合129.0%。最大RSS平均は106.1MiB、110.4MiB。最大RSS最大値は107.6MiB、111.3MiB。CPU時間・背景負荷記録・再現条件を保存。"
+          },
+          {
+            "heading": "初回失敗と条件修正",
+            "body": "初回はsbomコマンドの--parallel非対応で終了1。fsのみ並列度1とし、sbomは既定動作へ修正。初回失敗証跡を保全。"
+          },
+          {
+            "heading": "評価制約",
+            "body": "限定合格。固定小規模入力・保存DB・WSL2環境。スループットはSBOM出力部品数基準の参考値。性能閾値・大規模入力・DB取得更新性能は未評価。 限定合格。生成並列度1、照合は既定動作。プロセスツリー全体の同時ピークメモリ、背景負荷の影響分析、資源上限への適合は未評価。"
+          },
+          {
+            "heading": "所有者承認",
+            "body": "2026-12-31 所有者が2件の限定合格、ISS-06限定解決、Sprint Goal限定達成、正式Done、追加測定なしを承認。公開は別途確認。"
           }
         ]
       }
