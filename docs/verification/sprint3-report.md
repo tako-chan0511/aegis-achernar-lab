@@ -1,6 +1,6 @@
 # Sprint 3：実機検証結果・DRIVE分析
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `0bba8c19c24bb49c4f1b6da8151dce78e115359f2bfc2bb5bda73d50b1be5e68`。Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `e0318ac1af2bdba92e08deed39d5d20488de83e85ae316c285ff78cee3d5a918`。2026-12-31 研究責任者・原 桂介によるSTEP 36全8項目の正式承認済み。Product Goal限定達成、条件付き利用可。Sprint 7で主要検証終了。追加実機検証・Sprint 8なし。成果物反映・公開確認後に正式完了。。生成処理はPoCを実行しません。
 
 | 項目 | 実行状況 |
 | --- | --- |

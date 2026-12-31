@@ -1,5 +1,5 @@
 {
-  "source_sha256": "0bba8c19c24bb49c4f1b6da8151dce78e115359f2bfc2bb5bda73d50b1be5e68",
+  "source_sha256": "e0318ac1af2bdba92e08deed39d5d20488de83e85ae316c285ff78cee3d5a918",
   "plans": [
     {
       "id": "TP-A",
@@ -18,27 +18,27 @@
       "completion": "v0.1必須条件G1〜G4の対応項目に証跡・差異・利用制約・未達理由をそろえ、所有者が達成判断。VEX/AIBOMは探索項目で別判断。",
       "phase": "v0.1中心",
       "boundary": "DB搬入はA、物理遮断条件・証跡規約はD。LLM品質・エージェント制御はB/Cに委譲。",
-      "review_status": "Sprint 2/3の正式Doneを維持。Sprint 4は所有者承認済み・正式Done、ISS-11限定解決。固定条件・残課題を保持。計画全域とG2正式達成は別判断。",
+      "review_status": "2026-12-31 研究責任者・原 桂介によるSTEP 36全8項目の正式承認済み。Product Goal限定達成、条件付き利用可。Sprint 7で主要検証終了。追加実機検証・Sprint 8なし。成果物反映・公開確認後に正式完了。",
       "evaluation_axes": {
         "機能性": "台帳・形式・DB照合を正解と確認",
-        "精度": "固定入力・独立正解の範囲で部品/辺の欠落・余分0、版/purl・取得対象license/OR式保持を確認。任意入力・規模の一般的精度、FP/FN、OS別完全性は未検証。",
-        "性能": "入力規模・DB固定の反復時間。閾値未定",
-        "リソース": "CPU・ピークメモリ未測定。GPUは対象外",
+        "精度": "固定入力・独立正解の範囲で部品/辺の欠落・余分0、版/purl・取得対象license/OR式保持を確認。任意入力・規模の一般的精度、FP/FN、OS別完全性は未検証。 Sprint 5では固定3版・指定2 CVEの6判定一致、TP=3/TN=3/FP=0/FN=0。一般的な検出精度は未評価。",
+        "性能": "Sprint 7正式測定各5回。平均生成195.84ms、照合182.36ms。平均21.20、23.73部品/秒。性能閾値・大規模入力は未評価。",
+        "リソース": "平均CPU使用率130.6%、129.0%。最大RSS平均106.1MiB、110.4MiB。論理CPU1個を100%とする。GPU・プロセスツリー全体の同時ピークメモリは未評価。",
         "セキュリティ": "採点元・影響根拠・優先度。認可はD主管",
         "閉域網適合性": "同一WSL2専用キャッシュのDB搬入・更新・復元と拒否層を限定確認。別端末・完全閉域は未検証。物理遮断はDを参照。",
         "拡張性": "形式相互運用はA、API方式はCを参照",
         "運用性": "DB切替・監査証跡・保守条件。費用比較はD",
         "再現性": "Sprint 1の旧5フィールド同一DB比較と、Sprint 3の実行時コード・固定SBOM／DB・比較規則・ハッシュによるA→B→Aを区別して記録。 Sprint 4は14生成物・実行記録・固定入力の対応を確認したが、Schema検証の実行時プロファイル一式の保存には制約がある。ISS-07/16へ継続。"
       },
-      "result_summary": "Sprint 2/3の限定結果・履歴を保持。Sprint 4改訂3の対象2 IDは固定必須10回の条件に限定合格。探索4回は別評価で完了し、条件式未保持・OS別完全性未確認を明示。所有者承認済み（Sprint 4限定達成）。",
-      "can_use": "既存確認範囲に加え、Trivy0.77.0・固定必須5ケースの部品/辺/版/purl・取得対象license/OR式を確認する資料として条件付き利用可。OS別依存管理・任意入力の完全な台帳への利用は未判断。",
-      "limitations": "Sprint 4は所有者承認済み（Sprint 4限定達成）。条件付き依存のsys_platform式が未保持でOS別完全性は未確認。任意入力・任意規模の一般的完全性、別端末・完全閉域・署名真正性も未確認。Sprint 3の限定承認は維持。",
+      "result_summary": "Sprint 1〜7完了・公開済み。主要検証35/35件、計画A全体35/37件合格（限定合格を含む）。不合格0件、未検証2件。VEX・AIBOMは将来研究へ引継ぎ。",
+      "can_use": "固定したツール版・入力・保存DB・検証環境の範囲で条件付き利用可。構成管理・脆弱性調査・ライセンス確認・DB運用設計を支援する。",
+      "limitations": "任意入力・任意規模の完全性、OS別依存管理、検出精度の一般化、本番業務互換性、ライセンスの法的判断、別端末・完全閉域・署名真正性、本番性能・DB鮮度管理、SPDX異常系対照、実行時証跡の完全保存、計画横断E2Eは未確認または追加評価が必要。G2正式達成判定は別途維持。",
       "executive": {
         "decision": "確認範囲で条件付き利用可",
-        "headline": "構成台帳・SBOM連携、脆弱性調査とDB更新影響の比較・復元手順の業務設計に活用できる見通しを得ました。",
-        "confirmed": "過去のSBOM/DB運用の限定結果を保持。Sprint 4改訂3の必須10/10合格・探索4/4完了、全14保存Schema/参照エラー0を確認。npm/隔離METADATAのOR式保持を確認。 対象2 IDの改訂3結果は登録済み。第三者レビュー指摘反映済み。Sprint 4正式Done・ISS-11限定解決は所有者承認済み。",
+        "headline": "計画Aの主要検証をSprint 7で終了。Product Goal限定達成。構成管理・脆弱性管理・ライセンス管理の業務適用可能性と利用条件を明確化。",
+        "confirmed": "Sprint 1〜7完了・公開済み。主要検証35/35件、計画A全体35/37件合格（限定合格を含む）。不合格0件、未検証2件。VEX・AIBOMは将来研究へ引継ぎ。 過去のSBOM/DB運用の限定結果を保持。Sprint 4改訂3の必須10/10合格・探索4/4完了、全14保存Schema/参照エラー0を確認。npm/隔離METADATAのOR式保持を確認。 対象2 IDの改訂3結果は登録済み。第三者レビュー指摘反映済み。Sprint 4正式Done・ISS-11限定解決は所有者承認済み。",
         "business_value": "構成棚卸し、脆弱性調査、固定DBの更新影響レビューと復元手順の設計を支援します。工数削減効果は未測定です。",
-        "limitations": "Sprint 4は所有者承認済み（Sprint 4限定達成）。条件付き依存のsys_platform式が未保持でOS別完全性は未確認。任意入力・任意規模の一般的完全性、別端末・完全閉域・署名真正性も未確認。Sprint 3の限定承認は維持。 G2は固定範囲の技術確認済みだが正式達成は所有者未判断。SPDX異常系対照とSchema実行時証跡の完全保存は未確認。",
+        "limitations": "任意入力・任意規模の完全性、OS別依存管理、検出精度の一般化、本番業務互換性、ライセンスの法的判断、別端末・完全閉域・署名真正性、本番性能・DB鮮度管理、SPDX異常系対照、実行時証跡の完全保存、計画横断E2Eは未確認または追加評価が必要。G2正式達成判定は別途維持。",
         "conditions": "Trivy 0.77.0・検証済み入力・固定DB A/B・同一WSL2専用キャッシュに限定。形式適合・内容の網羅性・完全閉域運用は別評価。",
         "features": [
           {
@@ -134,7 +134,7 @@
             "availability": "条件付き利用可",
             "result": "当時の入力・DBで23件を検出し、採点元・CVSS版・修正版情報を保存。",
             "business_value": "影響調査や対応方針を人が検討するための材料。",
-            "conditions": "当時の入力・DBの静的照合。検出精度・到達可能性・対応優先度・修正版互換性は未検証。",
+            "conditions": "当時の入力・DBの静的照合。Sprint 5の指定2 CVEの限定評価は検出精度・修正判断欄を参照。到達可能性・一般的な検出精度・本番業務互換性は未評価。",
             "case_ids": [
               "TP-A-03-01-001",
               "TP-A-03-01-002",
@@ -258,7 +258,7 @@
             "availability": "利用判断保留",
             "result": "Sprint 7で固定小規模入力・保存DBを用いた正式測定を各5回実施。平均処理時間はSBOM生成195.84ms、照合182.36ms。平均スループットは21.20、23.73部品/秒。平均CPU使用率は130.6%、129.0%。最大RSS平均は106.1MiB、110.4MiB。Sprint 3のA2の46.121秒は原因未確定。",
             "business_value": "固定条件での性能・資源使用量の基準値を取得。業務規模と必要資源の見積りは追加検証後に判断。",
-            "conditions": "固定小規模入力・保存DB・WSL2環境での限定評価。スループットはSBOM出力部品数基準の参考値。性能閾値、大規模入力、DB取得更新性能、プロセスツリー全体の同時ピークメモリ、背景負荷の影響は未評価。業務性能要件への適合を保証しない。",
+            "conditions": "固定小規模入力・保存DB・WSL2環境での限定評価。スループットはSBOM出力部品数基準の参考値。性能閾値、大規模入力、DB取得更新性能、プロセスツリー全体の同時ピークメモリ、背景負荷の影響は未評価。業務性能要件への適合を保証しない。 スループットはSBOM出力部品数÷処理時間を各回で算出した参考指標。",
             "case_ids": [
               "TP-A-06-02-001",
               "TP-A-06-02-002"
@@ -690,9 +690,380 @@
               }
             ],
             "review_status": "Sprint 2・3の限定実測結果を反映済み。Sprint 3は第三者レビュー指摘反映済み・所有者承認済み（限定達成）。計画全域の評価は未完了。Sprint 3は限定達成として正式Done。"
+          },
+          {
+            "decision": "確認範囲で条件付き利用可",
+            "headline": "構成台帳・SBOM連携、脆弱性調査とDB更新影響の比較・復元手順の業務設計に活用できる見通しを得ました。",
+            "confirmed": "過去のSBOM/DB運用の限定結果を保持。Sprint 4改訂3の必須10/10合格・探索4/4完了、全14保存Schema/参照エラー0を確認。npm/隔離METADATAのOR式保持を確認。 対象2 IDの改訂3結果は登録済み。第三者レビュー指摘反映済み。Sprint 4正式Done・ISS-11限定解決は所有者承認済み。",
+            "business_value": "構成棚卸し、脆弱性調査、固定DBの更新影響レビューと復元手順の設計を支援します。工数削減効果は未測定です。",
+            "limitations": "Sprint 4は所有者承認済み（Sprint 4限定達成）。条件付き依存のsys_platform式が未保持でOS別完全性は未確認。任意入力・任意規模の一般的完全性、別端末・完全閉域・署名真正性も未確認。Sprint 3の限定承認は維持。 G2は固定範囲の技術確認済みだが正式達成は所有者未判断。SPDX異常系対照とSchema実行時証跡の完全保存は未確認。",
+            "conditions": "Trivy 0.77.0・検証済み入力・固定DB A/B・同一WSL2専用キャッシュに限定。形式適合・内容の網羅性・完全閉域運用は別評価。",
+            "features": [
+              {
+                "id": "sbom",
+                "title": "構成台帳の作成・形式連携",
+                "availability": "条件付き利用可",
+                "result": "固定必須5ケースのCDX1.7/SPDX2.3で部品・版・purl・辺・licenseを確認。必須10/10合格。相互変換・一般的完全性は未確認。",
+                "business_value": "構成の棚卸し・SBOM受け渡しの調査資料に活用する見通し。",
+                "conditions": "Trivy0.77.0・期待値改訂3・固定必須5ケースに限定。探索4回は別評価。sys_platform式が保持されずOS別依存管理と任意入力の一般的完全性は未確認。所有者承認済み（Sprint 4限定達成）。",
+                "case_ids": [
+                  "TP-A-02-01-001",
+                  "TP-A-02-01-002",
+                  "TP-A-02-02-001",
+                  "TP-A-06-03-001"
+                ],
+                "issue_ids": [
+                  "ISS-11"
+                ],
+                "evidence_basis": {
+                  "TP-A-02-01-001": {
+                    "revision": "1",
+                    "selected_observation": "OBS-0003",
+                    "final_status": "合格"
+                  },
+                  "TP-A-02-01-002": {
+                    "revision": "1",
+                    "selected_observation": "OBS-0004",
+                    "final_status": "合格"
+                  },
+                  "TP-A-02-02-001": {
+                    "revision": "1",
+                    "selected_observation": "OBS-0005",
+                    "final_status": "合格"
+                  },
+                  "TP-A-06-03-001": {
+                    "revision": "3",
+                    "selected_observation": "OBS-0050",
+                    "final_status": "合格"
+                  }
+                }
+              },
+              {
+                "id": "schema",
+                "title": "受け渡すSBOMの形式チェック",
+                "availability": "条件付き利用可",
+                "result": "保存された全14生成物でSchemaエラー0・参照不整合0。今回のSchema再実行ではない。 実行時Schemaプロファイルの完全な保存とSPDX異常系対照には未確認部分がある。",
+                "business_value": "SBOMの形式不備を受け渡し前に検査する用途。",
+                "conditions": "Trivy0.77.0・期待値改訂3・固定必須5ケースに限定。探索4回は別評価。sys_platform式が保持されずOS別依存管理と任意入力の一般的完全性は未確認。所有者承認済み（Sprint 4限定達成）。 保存記録のエラー0と、検証器の実行時再現性・厳密formatの全面保証を区別する。",
+                "case_ids": [
+                  "TP-A-02-03-001",
+                  "TP-A-06-03-001"
+                ],
+                "issue_ids": [
+                  "ISS-11"
+                ],
+                "evidence_basis": {
+                  "TP-A-02-03-001": {
+                    "revision": "2",
+                    "selected_observation": "OBS-0045",
+                    "final_status": "合格"
+                  },
+                  "TP-A-06-03-001": {
+                    "revision": "3",
+                    "selected_observation": "OBS-0050",
+                    "final_status": "合格"
+                  }
+                }
+              },
+              {
+                "id": "dependencies",
+                "title": "依存関係・ライセンスの可視化",
+                "availability": "条件付き利用可",
+                "result": "固定必須10/10合格。npm/隔離METADATAのOR式保持と欠落/非対応/入力不足を区別。循環5/5一致。条件付き依存は5/4だが条件式未保持、OS別完全性は未確認。",
+                "business_value": "依存関係とライセンス確認のレビュー資料づくりを支援。",
+                "conditions": "Trivy0.77.0・期待値改訂3・固定必須5ケースに限定。探索4回は別評価。sys_platform式が保持されずOS別依存管理と任意入力の一般的完全性は未確認。所有者承認済み（Sprint 4限定達成）。",
+                "case_ids": [
+                  "TP-A-02-02-002"
+                ],
+                "issue_ids": [
+                  "ISS-11"
+                ],
+                "evidence_basis": {
+                  "TP-A-02-02-002": {
+                    "revision": "3",
+                    "selected_observation": "OBS-0049",
+                    "final_status": "合格"
+                  }
+                }
+              },
+              {
+                "id": "vulnerabilities",
+                "title": "脆弱性対応の調査資料づくり",
+                "availability": "条件付き利用可",
+                "result": "当時の入力・DBで23件を検出し、採点元・CVSS版・修正版情報を保存。",
+                "business_value": "影響調査や対応方針を人が検討するための材料。",
+                "conditions": "当時の入力・DBの静的照合。検出精度・到達可能性・対応優先度・修正版互換性は未検証。",
+                "case_ids": [
+                  "TP-A-03-01-001",
+                  "TP-A-03-01-002",
+                  "TP-A-03-02-001"
+                ],
+                "issue_ids": [
+                  "ISS-05"
+                ],
+                "evidence_basis": {
+                  "TP-A-03-01-001": {
+                    "revision": "1",
+                    "selected_observation": "OBS-0008",
+                    "final_status": "合格"
+                  },
+                  "TP-A-03-01-002": {
+                    "revision": "1",
+                    "selected_observation": "OBS-0009",
+                    "final_status": "合格"
+                  },
+                  "TP-A-03-02-001": {
+                    "revision": "1",
+                    "selected_observation": "OBS-0010",
+                    "final_status": "合格"
+                  }
+                }
+              },
+              {
+                "id": "repeatability",
+                "title": "同じ条件での再評価",
+                "availability": "条件付き利用可",
+                "result": "同一DB・入力で定義した検出情報の組とDBハッシュが一致。",
+                "business_value": "比較条件をそろえた再評価とレビューの追跡を支援。",
+                "conditions": "この欄の根拠はSprint 1の同一条件比較。Sprint 3の新旧DB更新・復元はDB管理欄に示す。全JSONのバイト一致や物理遮断とは区別する。",
+                "case_ids": [
+                  "TP-A-04-01-001",
+                  "TP-A-04-02-001"
+                ],
+                "issue_ids": [
+                  "ISS-03",
+                  "ISS-04",
+                  "ISS-09"
+                ],
+                "evidence_basis": {
+                  "TP-A-04-01-001": {
+                    "revision": "1",
+                    "selected_observation": "OBS-0014",
+                    "final_status": "合格"
+                  },
+                  "TP-A-04-02-001": {
+                    "revision": "1",
+                    "selected_observation": "OBS-0015",
+                    "final_status": "合格"
+                  }
+                }
+              },
+              {
+                "id": "precision",
+                "title": "検出精度・修正判断の自動化",
+                "availability": "条件付き利用可",
+                "result": "固定3版・2 CVEの6判定一致。TP=3/TN=3/FP=0/FN=0。生成3回・照合3回成功。 対象2 CVEの修正境界1.26.18/1.26.19一致。全検出9→8→7。優先度3条件は机上評価。基本HTTP互換性18/18合格。",
+                "business_value": "固定条件で検出・修正境界・基本互換性を比較できる。",
+                "conditions": "固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
+                "case_ids": [
+                  "TP-A-03-02-002",
+                  "TP-A-03-02-003"
+                ],
+                "issue_ids": [
+                  "ISS-05"
+                ],
+                "evidence_basis": {
+                  "TP-A-03-02-002": {
+                    "revision": "2",
+                    "selected_observation": "OBS-0051",
+                    "final_status": "合格"
+                  },
+                  "TP-A-03-02-003": {
+                    "revision": "2",
+                    "selected_observation": "OBS-0052",
+                    "final_status": "合格"
+                  }
+                }
+              },
+              {
+                "id": "offline",
+                "title": "DB搬入・更新・復元（同一WSL2）",
+                "availability": "条件付き利用可",
+                "result": "正常系A→B→Aと異常系5件の全8ケースで期待条件を確認。比較対象属性1件、対象外References変更15 CVE（URL延べ追加41・削除20）。",
+                "business_value": "固定SBOMのDB更新影響分析・資材受入検査・復元手順の設計に活用できる。",
+                "conditions": "同一WSL2専用キャッシュ・Trivy 0.77.0・固定資材での限定合格。別端末・完全閉域・真正性は未検証。所有者承認済み（限定達成）。",
+                "case_ids": [
+                  "TP-A-04-03-001",
+                  "TP-A-04-03-002",
+                  "TP-A-04-03-003"
+                ],
+                "issue_ids": [
+                  "ISS-03",
+                  "ISS-04",
+                  "ISS-09"
+                ],
+                "evidence_basis": {
+                  "TP-A-04-03-001": {
+                    "revision": "1",
+                    "selected_observation": "OBS-0046",
+                    "final_status": "合格"
+                  },
+                  "TP-A-04-03-002": {
+                    "revision": "1",
+                    "selected_observation": "OBS-0047",
+                    "final_status": "合格"
+                  },
+                  "TP-A-04-03-003": {
+                    "revision": "1",
+                    "selected_observation": "OBS-0048",
+                    "final_status": "合格"
+                  }
+                }
+              },
+              {
+                "id": "capacity",
+                "title": "処理規模・必要資源の見積り",
+                "availability": "利用判断保留",
+                "result": "Sprint 7で固定小規模入力・保存DBを用いた正式測定を各5回実施。平均処理時間はSBOM生成195.84ms、照合182.36ms。平均スループットは21.20、23.73部品/秒。平均CPU使用率は130.6%、129.0%。最大RSS平均は106.1MiB、110.4MiB。Sprint 3のA2の46.121秒は原因未確定。",
+                "business_value": "固定条件での性能・資源使用量の基準値を取得。業務規模と必要資源の見積りは追加検証後に判断。",
+                "conditions": "固定小規模入力・保存DB・WSL2環境での限定評価。スループットはSBOM出力部品数基準の参考値。性能閾値、大規模入力、DB取得更新性能、プロセスツリー全体の同時ピークメモリ、背景負荷の影響は未評価。業務性能要件への適合を保証しない。",
+                "case_ids": [
+                  "TP-A-06-02-001",
+                  "TP-A-06-02-002"
+                ],
+                "issue_ids": [
+                  "ISS-06"
+                ],
+                "evidence_basis": {
+                  "TP-A-06-02-001": {
+                    "revision": "1",
+                    "selected_observation": "OBS-0059",
+                    "final_status": "合格"
+                  },
+                  "TP-A-06-02-002": {
+                    "revision": "1",
+                    "selected_observation": "OBS-0060",
+                    "final_status": "合格"
+                  }
+                }
+              },
+              {
+                "id": "exploration",
+                "title": "VEX・モデル由来台帳への拡張",
+                "availability": "利用判断保留",
+                "result": "VEXの適用・根拠とAIBOMは未検証。",
+                "business_value": "追加の管理対象・方式として探索段階。",
+                "conditions": "探索項目として扱い、v0.1必須条件へ無条件に追加しない。",
+                "case_ids": [
+                  "TP-A-10-01-001",
+                  "TP-A-10-01-002"
+                ],
+                "issue_ids": [],
+                "evidence_basis": {
+                  "TP-A-10-01-001": {
+                    "revision": "1",
+                    "selected_observation": null,
+                    "final_status": "未検証"
+                  },
+                  "TP-A-10-01-002": {
+                    "revision": "1",
+                    "selected_observation": null,
+                    "final_status": "未検証"
+                  }
+                }
+              }
+            ],
+            "issue_impacts": [
+              {
+                "issue_id": "ISS-11",
+                "impact": "必須5ケース・10実行合格、探索2ケース・4実行完了。固定必須条件の範囲でISS-11は限定解決（所有者承認済み）。一般的完全性とOS別依存管理は未確認で、完全な任意入力台帳としては利用判断できない。"
+              },
+              {
+                "issue_id": "ISS-03",
+                "impact": "同一WSL2専用キャッシュの8ケースは限定合格。第三者レビュー指摘反映済みで所有者承認済み（限定達成）。別端末・本番運用への一般化は未完了。"
+              },
+              {
+                "issue_id": "ISS-09",
+                "impact": "搬入資材の配布元の真正性は未確認。"
+              },
+              {
+                "issue_id": "ISS-04",
+                "impact": "完全閉域での動作を判断できない。関連計画Dの項目でありAの件数へ加算しない。"
+              },
+              {
+                "issue_id": "ISS-02",
+                "impact": "自作ツールの異常時動作に未確認部分があり、無人運用には追加検証が必要。"
+              },
+              {
+                "issue_id": "ISS-05",
+                "impact": "検出結果だけで対応優先度や修正判断を自動化できない。"
+              },
+              {
+                "issue_id": "ISS-06",
+                "impact": "処理規模と必要資源を判断できない。"
+              },
+              {
+                "issue_id": "ISS-13",
+                "impact": "必須5ケース・10実行合格、探索2ケース・4実行完了の結果を任意入力・規模へ一般化できない。ISS-11の限定範囲を越える残課題。"
+              },
+              {
+                "issue_id": "ISS-14",
+                "impact": "両形式は5部品4辺だがsys_platform式未保持。linux/win32別の有効依存・完全性は未確認。"
+              },
+              {
+                "issue_id": "ISS-15",
+                "impact": "保存正常出力のSchema記録はエラー0だが、SPDX専用の異常系対照による拒否確認は未検証。"
+              },
+              {
+                "issue_id": "ISS-16",
+                "impact": "Poetry単独runのrunner未保存、Schema補助コード版・実行時プロファイルの一式保存が不足。実行ID/ケース/形式/改訂と保存対象・命名規則の統一が必要。"
+              }
+            ],
+            "next_checks": [
+              {
+                "id": "coverage",
+                "title": "台帳の適用範囲を広げる",
+                "reason": "固定必須条件の実機結果は登録済み。一般的完全性・OS別管理はISS-13/14へ分離し、追加実行は未着手。",
+                "issue_ids": [
+                  "ISS-11"
+                ],
+                "status": "ISS-11限定解決・所有者承認済み。ISS-13/14は未着手"
+              },
+              {
+                "id": "precision",
+                "title": "脆弱性対応の判断に使う",
+                "reason": "固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。",
+                "issue_ids": [
+                  "ISS-05"
+                ],
+                "status": "限定達成"
+              },
+              {
+                "id": "offline",
+                "title": "DB運用の限定結果を承認判断する",
+                "reason": "第三者レビュー指摘反映済み。別端末・真正性・物理遮断は未確認で、追加実行・次Sprintは別途指示後。",
+                "issue_ids": [
+                  "ISS-03",
+                  "ISS-09",
+                  "ISS-04"
+                ],
+                "status": "所有者承認済み（限定達成）・追加実行未承認"
+              },
+              {
+                "id": "sprint4-backlog",
+                "title": "一般化・OS別管理・SPDX対照・証跡規約",
+                "reason": "ISS-13〜16をProduct Backlogへ登録済み。今回の追加調査・実装・再検証は行わない。",
+                "issue_ids": [
+                  "ISS-13",
+                  "ISS-14",
+                  "ISS-15",
+                  "ISS-16"
+                ],
+                "status": "Product Backlog・未着手"
+              }
+            ],
+            "screen_review": {
+              "decision": "方向性承認・指定改善後の公開承認",
+              "recorded_at": "2026-12-28T08:15:04.332816+00:00",
+              "scope": "確認済み／残課題の比較、対象技術20項目の独立表示、9機能一覧と詳細展開、Excel・導線・PC/モバイル確認。",
+              "sprint3_execution_authorized": false
+            },
+            "review_state": "所有者承認済み（Sprint 4限定達成）",
+            "recorded_at": "2026-12-31T08:01:05.569817+00:00",
+            "reason": "計画A最終評価反映前の状態を保存"
           }
         ],
-        "review_state": "所有者承認済み（Sprint 4限定達成）"
+        "review_state": "2026-12-31 研究責任者・原 桂介によるSTEP 36全8項目の正式承認済み。Product Goal限定達成、条件付き利用可。Sprint 7で主要検証終了。追加実機検証・Sprint 8なし。成果物反映・公開確認後に正式完了。"
       },
       "learning": {
         "scope_note": "Sprint 1とSprint 2は別入力・別runの検証です。図は役割と確認範囲を整理したもので、一つの連続したE2E実行を示すものではありません。",
@@ -17133,7 +17504,7 @@
       0,
       2,
       0,
-      "Sprint 2/3の正式Doneを維持。Sprint 4は所有者承認済み・正式Done、ISS-11限定解決。固定条件・残課題を保持。計画全域とG2正式達成は別判断。"
+      "2026-12-31 研究責任者・原 桂介によるSTEP 36全8項目の正式承認済み。Product Goal限定達成、条件付き利用可。Sprint 7で主要検証終了。追加実機検証・Sprint 8なし。成果物反映・公開確認後に正式完了。"
     ],
     [
       "TP-B",
@@ -18132,7 +18503,7 @@
       "decision": "未判断（設計レビュー待ち）"
     }
   ],
-  "review_status": "Sprint 2/3の正式Doneを維持。Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。固定条件の限定達成であり、ISS-13〜16はProduct Backlog・未着手。G2正式達成・計画A全域の判断とは別。",
+  "review_status": "2026-12-31 研究責任者・原 桂介によるSTEP 36全8項目の正式承認済み。Product Goal限定達成、条件付き利用可。Sprint 7で主要検証終了。追加実機検証・Sprint 8なし。成果物反映・公開確認後に正式完了。",
   "counts": {
     "total": 50,
     "合格": 35,

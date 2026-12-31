@@ -75,6 +75,7 @@ export default {
       { text: 'プロジェクト情報', link: '/docs/architecture/' }
     ],
     sidebar: [
+      { text: '計画A 最終研究報告書', link: '/docs/verification/plan-a-final-report' },
       { text: 'ホーム', link: '/' },
       { text: '総合テスト計画・評価', link: '/docs/testing/', items: [
         ...planMenu,
