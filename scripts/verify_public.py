@@ -62,7 +62,30 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+
+# Owner-approved decorative image only.
+# Other binary images remain unsupported.
+def scan_achernar_jpeg(path):
+    if path.name != 'achernar.jpg':
+        raise ValueError('Unapproved JPEG image')
+
+    data = path.read_bytes()
+
+    if not data.startswith(bytes.fromhex('ffd8')):
+        raise ValueError('Invalid JPEG header')
+
+    if not data.endswith(bytes.fromhex('ffd9')):
+        raise ValueError('Invalid JPEG ending')
+
+    if hashlib.sha256(data).hexdigest() != 'f3a7ad812839b025fd03c41d8f45a5a31ae47db81a25e07353d8f7ad44542b4b':
+        raise ValueError('Unapproved JPEG content')
+
+    return []
+
+
 def scan_file(path):
+    if path.suffix.lower() in {'.jpg', '.jpeg'}:
+        return scan_achernar_jpeg(path)
     if path.suffix != '.xlsx':
         return scan_text(path.read_text())
     # 圧縮バイト列だけでは判定しない。非表示列を含む全セル・全XMLを検査する。

@@ -53,6 +53,17 @@ const plain=s=>s.replace(/`/g,'')
 </script>
 <template>
 <section class="evaluation" v-if="plan" :data-plan-id="planId">
+  <figure v-if="planId === 'TP-A'"
+    style="margin: 16px 0 24px;">
+    <img
+      :src="withBase('/images/achernar.jpg')"
+      alt="Project AEGIS Achernar — エリダヌス座、川の果てに輝く星"
+      width="1672"
+      height="941"
+      style="display: block; width: 100%; height: auto; border-radius: 10px;"
+    />
+  </figure>
+
   <p class="evaluation-lead"><b>{{ plan.generation }}／計画{{ planId.slice(-1) }}のProduct Goal（業務目的）</b><br>{{ plan.product_goal }}</p>
   <nav v-if="!plan.executive" class="reader-tools" aria-label="結果と技術解説への導線"><a href="#plan-results" @click="caseSection && (caseSection.open=true)">テスト結果・実行証跡</a><a v-if="plan.learning" href="#plan-learning" @click.prevent="openLearning()">技術の全体像・コマンド</a><a v-if="plan.learning" :href="'#term-'+plan.learning.glossary[0].id" @click.prevent="openLearning(plan.learning.glossary[0].id)">用語の解説</a></nav>
 
