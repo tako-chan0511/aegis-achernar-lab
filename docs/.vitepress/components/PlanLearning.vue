@@ -112,11 +112,29 @@ defineExpose({open,openCommand})
 
    </details>
    <details ref="glossary" id="plan-glossary">
-<summary>専門用語の解説</summary><dl><template v-for="t in learning.glossary" :key="t.id"><dt :id="'term-'+t.id">{{ t.label }}</dt><dd>{{ t.explanation }}</dd></template></dl></details>
+<summary>専門用語の解説</summary><dl><template v-for="t in learning.glossary" :key="t.id"><dt :id="'term-'+t.id">{{ t.label }}</dt><dd>
+  <div v-if="t.english_name" class="glossary-name">
+    <b>英語名称：</b>{{ t.english_name }}
+  </div>
+  <div v-if="t.japanese_name" class="glossary-name">
+    <b>日本語名称：</b>{{ t.japanese_name }}
+  </div>
+  <div class="glossary-explanation">
+    {{ t.explanation }}
+  </div>
+</dd></template></dl></details>
  </details>
 </template>
 
 <style scoped>
+.glossary-name {
+  font-size: .9rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.glossary-explanation {
+  margin-top: .5rem;
+}
 .aegis-relation { margin: 1rem 0; padding: 1.1rem; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg-soft); text-align: center; }
 .aegis-box { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 12px 7px; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg); border-radius: 9px; min-width: 0; overflow-wrap: anywhere; }
 .aegis-box span { font-size: .87rem; line-height: 1.5; }

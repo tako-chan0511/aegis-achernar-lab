@@ -1,5 +1,5 @@
 {
-  "source_sha256": "d91540af9da938353415203f2d9dd2416f94c2fde08355a8bb50b29ecf3da8f5",
+  "source_sha256": "6638e2ffd940d557a38c630806d2fb5ed20c9ccb5b23b27c179949b0150124ca",
   "plans": [
     {
       "id": "TP-A",
@@ -1969,7 +1969,9 @@
             "aliases": [
               "SBOM"
             ],
-            "explanation": "ソフトウェアに含まれる部品の一覧表。食品の原材料表示のように、部品名・版・依存関係などを記録します。これだけで安全性が保証されるわけではありません。"
+            "explanation": "ソフトウェアに含まれる部品の一覧表。食品の原材料表示のように、部品名・版・依存関係などを記録します。これだけで安全性が保証されるわけではありません。",
+            "english_name": "Software Bill of Materials",
+            "japanese_name": "ソフトウェア部品表"
           },
           {
             "id": "trivy",
@@ -1978,7 +1980,9 @@
               "Trivy",
               "trivy"
             ],
-            "explanation": "ファイルから部品情報を調べたり、部品を脆弱性情報と照合したりするツール。今回は0.77.0を使用しました。"
+            "explanation": "ファイルから部品情報を調べたり、部品を脆弱性情報と照合したりするツール。今回は0.77.0を使用しました。",
+            "english_name": "Trivy",
+            "japanese_name": "トリビー（脆弱性スキャンツール）"
           },
           {
             "id": "cyclonedx",
@@ -1986,7 +1990,9 @@
             "aliases": [
               "CycloneDX"
             ],
-            "explanation": "SBOMを機械で受け渡すための決まった書式の一つ。今回は1.7のJSON形式を確認しました。"
+            "explanation": "SBOMを機械で受け渡すための決まった書式の一つ。今回は1.7のJSON形式を確認しました。",
+            "english_name": "CycloneDX",
+            "japanese_name": "サイクロンDX（SBOM標準形式）"
           },
           {
             "id": "spdx",
@@ -1994,7 +2000,9 @@
             "aliases": [
               "SPDX"
             ],
-            "explanation": "SBOMやライセンス情報を受け渡すための書式の一つ。今回はSPDX 2.3のJSON出力を確認しました。"
+            "explanation": "SBOMやライセンス情報を受け渡すための書式の一つ。今回はSPDX 2.3のJSON出力を確認しました。",
+            "english_name": "Software Package Data Exchange",
+            "japanese_name": "ソフトウェアパッケージデータ交換"
           },
           {
             "id": "schema",
@@ -2003,7 +2011,9 @@
               "JSON Schema",
               "Schema"
             ],
-            "explanation": "JSONに必要な項目や値の型を定めた設計図。形式の検査であり、部品の記載漏れがないことの証明とは別です。"
+            "explanation": "JSONに必要な項目や値の型を定めた設計図。形式の検査であり、部品の記載漏れがないことの証明とは別です。",
+            "english_name": "JSON Schema (JavaScript Object Notation Schema)",
+            "japanese_name": "JSONスキーマ"
           },
           {
             "id": "transitive",
@@ -2012,7 +2022,9 @@
               "推移的依存関係",
               "推移依存"
             ],
-            "explanation": "アプリが使う部品が、さらに別の部品を使う関係。A→B→Cなら、Aから見たCが間接的な依存です。"
+            "explanation": "アプリが使う部品が、さらに別の部品を使う関係。A→B→Cなら、Aから見たCが間接的な依存です。",
+            "english_name": "Transitive Dependency",
+            "japanese_name": "推移的依存関係"
           },
           {
             "id": "metadata",
@@ -2021,7 +2033,9 @@
               "METADATA",
               "metadata"
             ],
-            "explanation": "Pythonパッケージの名前・版・ライセンスなどを記した情報ファイル。今回は実パッケージを導入せず、自作の隔離データを読み取りました。"
+            "explanation": "Pythonパッケージの名前・版・ライセンスなどを記した情報ファイル。今回は実パッケージを導入せず、自作の隔離データを読み取りました。",
+            "english_name": "Metadata",
+            "japanese_name": "メタデータ（付帯情報）"
           },
           {
             "id": "venv",
@@ -2029,7 +2043,9 @@
             "aliases": [
               "VIRTUAL_ENV"
             ],
-            "explanation": "仮想環境の場所を示す環境変数。今回のライセンス試験では、Trivyの子プロセスだけに自作METADATAの場所を指定しました。"
+            "explanation": "仮想環境の場所を示す環境変数。今回のライセンス試験では、Trivyの子プロセスだけに自作METADATAの場所を指定しました。",
+            "english_name": "Virtual Environment",
+            "japanese_name": "仮想環境"
           },
           {
             "id": "cve",
@@ -2037,7 +2053,9 @@
             "aliases": [
               "CVE"
             ],
-            "explanation": "公表された脆弱性を区別する識別番号。同じ脆弱性を別の資料でも追跡するための目印です。"
+            "explanation": "公表された脆弱性を区別する識別番号。同じ脆弱性を別の資料でも追跡するための目印です。",
+            "english_name": "Common Vulnerabilities and Exposures",
+            "japanese_name": "共通脆弱性識別子"
           },
           {
             "id": "cvss",
@@ -2045,7 +2063,9 @@
             "aliases": [
               "CVSS"
             ],
-            "explanation": "脆弱性の深刻さを一定の観点で数値化する方式。採点元や版が異なる場合があり、業務での対応順を単独で決めるものではありません。"
+            "explanation": "脆弱性の深刻さを一定の観点で数値化する方式。採点元や版が異なる場合があり、業務での対応順を単独で決めるものではありません。",
+            "english_name": "Common Vulnerability Scoring System",
+            "japanese_name": "共通脆弱性評価システム"
           },
           {
             "id": "db",
@@ -2053,7 +2073,9 @@
             "aliases": [
               "脆弱性DB"
             ],
-            "explanation": "既知の脆弱性と対象となる部品・版などを集めた照合用データ。更新によって検出結果が変わることがあります。"
+            "explanation": "既知の脆弱性と対象となる部品・版などを集めた照合用データ。更新によって検出結果が変わることがあります。",
+            "english_name": "Vulnerability Database",
+            "japanese_name": "脆弱性データベース"
           },
           {
             "id": "sha256",
@@ -2061,7 +2083,9 @@
             "aliases": [
               "SHA-256"
             ],
-            "explanation": "ファイルの内容から計算する照合用の値。値を比較して内容の変更を調べますが、配布元の真正性や電子署名の検証を代替しません。"
+            "explanation": "ファイルの内容から計算する照合用の値。値を比較して内容の変更を調べますが、配布元の真正性や電子署名の検証を代替しません。",
+            "english_name": "Secure Hash Algorithm 256-bit",
+            "japanese_name": "256ビットセキュアハッシュアルゴリズム"
           },
           {
             "id": "json",
@@ -2069,7 +2093,9 @@
             "aliases": [
               "JSON"
             ],
-            "explanation": "項目名と値を組み合わせてデータを保存する、人にも機械にも読めるテキスト形式です。"
+            "explanation": "項目名と値を組み合わせてデータを保存する、人にも機械にも読めるテキスト形式です。",
+            "english_name": "JavaScript Object Notation",
+            "japanese_name": "JavaScriptオブジェクト表記法"
           },
           {
             "id": "purl",
@@ -2078,7 +2104,9 @@
               "purl",
               "PURL"
             ],
-            "explanation": "部品の種類・名前・版などを共通の書式で表した識別子。例はpkg:pypi/aegis-mit@1.0.0です。識別子が存在することと、その内容・一意性が正しいことは別に確認します。"
+            "explanation": "部品の種類・名前・版などを共通の書式で表した識別子。例はpkg:pypi/aegis-mit@1.0.0です。識別子が存在することと、その内容・一意性が正しいことは別に確認します。",
+            "english_name": "Package URL",
+            "japanese_name": "パッケージ識別URL"
           },
           {
             "id": "uri",
@@ -2087,7 +2115,9 @@
               "URI",
               "IRI"
             ],
-            "explanation": "URIは参照先などを識別する文字列で、WebのURLもその一種です。IRIは日本語なども扱える拡張です。今回のformat検査では不正な文字列を拒否する対照も用意しました。"
+            "explanation": "URIは参照先などを識別する文字列で、WebのURLもその一種です。IRIは日本語なども扱える拡張です。今回のformat検査では不正な文字列を拒否する対照も用意しました。",
+            "english_name": "Uniform Resource Identifier / Internationalized Resource Identifier",
+            "japanese_name": "統一資源識別子／国際化資源識別子"
           },
           {
             "id": "vex",
@@ -2095,7 +2125,9 @@
             "aliases": [
               "VEX"
             ],
-            "explanation": "Vulnerability Exploitability eXchange。製品とCVEの関係、影響状態、判断根拠を伝える情報です。Sprint 8では模擬OpenVEXの適用・ステータス・異常系を限定確認しました。実製品への影響、宣言元の真正性、本番の自動連携は未検証です。"
+            "explanation": "Vulnerability Exploitability eXchange。製品とCVEの関係、影響状態、判断根拠を伝える情報です。Sprint 8では模擬OpenVEXの適用・ステータス・異常系を限定確認しました。実製品への影響、宣言元の真正性、本番の自動連携は未検証です。",
+            "english_name": "Vulnerability Exploitability eXchange",
+            "japanese_name": "脆弱性悪用可能性情報の交換"
           },
           {
             "id": "aibom",
@@ -2103,7 +2135,9 @@
             "aliases": [
               "AIBOM"
             ],
-            "explanation": "AI Bill of Materials。AIシステムに使うモデル、データ、ソフトウェアなどの構成や出所を整理するための情報です。記載があるだけでAIの安全性や品質を保証するものではありません。本研究での生成・網羅性は未検証です。"
+            "explanation": "AI Bill of Materials。AIシステムに使うモデル、データ、ソフトウェアなどの構成や出所を整理するための情報です。記載があるだけでAIの安全性や品質を保証するものではありません。本研究での生成・網羅性は未検証です。",
+            "english_name": "AI Bill of Materials (Artificial Intelligence Bill of Materials)",
+            "japanese_name": "AI部品表"
           },
           {
             "id": "false-positive",
@@ -2111,7 +2145,9 @@
             "aliases": [
               "偽陽性"
             ],
-            "explanation": "本来は検出対象ではないものを、問題ありと報告することです。たとえば、実際には影響を受けない部品を脆弱と扱う場合です。検出件数だけでは評価できず、正解データとの比較が必要です。今回、任意の入力に対する偽陽性率は測定していません。"
+            "explanation": "本来は検出対象ではないものを、問題ありと報告することです。たとえば、実際には影響を受けない部品を脆弱と扱う場合です。検出件数だけでは評価できず、正解データとの比較が必要です。今回、任意の入力に対する偽陽性率は測定していません。",
+            "english_name": "False Positive",
+            "japanese_name": "偽陽性"
           },
           {
             "id": "false-negative",
@@ -2119,7 +2155,9 @@
             "aliases": [
               "偽陰性"
             ],
-            "explanation": "本来は見つけるべき問題を検出しないことです。たとえば、脆弱な部品があるのに報告に現れない場合です。検出ゼロだけで安全とは言えません。今回、任意の入力に対する偽陰性率は測定していません。"
+            "explanation": "本来は見つけるべき問題を検出しないことです。たとえば、脆弱な部品があるのに報告に現れない場合です。検出ゼロだけで安全とは言えません。今回、任意の入力に対する偽陰性率は測定していません。",
+            "english_name": "False Negative",
+            "japanese_name": "偽陰性"
           },
           {
             "id": "supply-chain",
@@ -2127,7 +2165,9 @@
             "aliases": [
               "サプライチェーン"
             ],
-            "explanation": "自社コードだけでなく外部ライブラリ、開発・配布経路まで含むソフトウェアの供給のつながり。"
+            "explanation": "自社コードだけでなく外部ライブラリ、開発・配布経路まで含むソフトウェアの供給のつながり。",
+            "english_name": "Software Supply Chain",
+            "japanese_name": "ソフトウェア供給網"
           },
           {
             "id": "dependency",
@@ -2136,7 +2176,9 @@
               "依存関係",
               "依存辺"
             ],
-            "explanation": "ある部品が別の部品を必要とする関係。部品一覧と、部品同士を結ぶ線の情報は区別する。"
+            "explanation": "ある部品が別の部品を必要とする関係。部品一覧と、部品同士を結ぶ線の情報は区別する。",
+            "english_name": "Dependency",
+            "japanese_name": "依存関係"
           },
           {
             "id": "direct-dependency",
@@ -2144,7 +2186,9 @@
             "aliases": [
               "直接依存"
             ],
-            "explanation": "アプリ自身が明示的に使用する部品。間接的に利用する部品は推移的依存関係と呼ぶ。"
+            "explanation": "アプリ自身が明示的に使用する部品。間接的に利用する部品は推移的依存関係と呼ぶ。",
+            "english_name": "Direct Dependency",
+            "japanese_name": "直接依存関係"
           },
           {
             "id": "lockfile",
@@ -2154,7 +2198,9 @@
               "poetry.lock",
               "package-lock.json"
             ],
-            "explanation": "依存解決結果の版や関係を固定するファイル。requirements.txtだけの場合と情報量が異なる。"
+            "explanation": "依存解決結果の版や関係を固定するファイル。requirements.txtだけの場合と情報量が異なる。",
+            "english_name": "Lockfile",
+            "japanese_name": "依存関係固定ファイル"
           },
           {
             "id": "requirements",
@@ -2162,7 +2208,9 @@
             "aliases": [
               "requirements.txt"
             ],
-            "explanation": "Pythonの必要パッケージを記述するファイル。記載されない間接依存や実際の導入状態の把握には別の情報も必要。"
+            "explanation": "Pythonの必要パッケージを記述するファイル。記載されない間接依存や実際の導入状態の把握には別の情報も必要。",
+            "english_name": "requirements.txt (Requirements File)",
+            "japanese_name": "必要パッケージ定義ファイル"
           },
           {
             "id": "poetry",
@@ -2170,7 +2218,9 @@
             "aliases": [
               "Poetry"
             ],
-            "explanation": "Pythonパッケージと依存関係を管理するツール。今回は固定したロックファイルを解析し、依存解決や導入を行ったとは限らない。"
+            "explanation": "Pythonパッケージと依存関係を管理するツール。今回は固定したロックファイルを解析し、依存解決や導入を行ったとは限らない。",
+            "english_name": "Poetry",
+            "japanese_name": "Pythonパッケージ管理ツール"
           },
           {
             "id": "npm",
@@ -2178,7 +2228,9 @@
             "aliases": [
               "npm"
             ],
-            "explanation": "JavaScriptのパッケージ管理ツール。Sprint 4では固定した依存情報から部品と依存辺を調べた。"
+            "explanation": "JavaScriptのパッケージ管理ツール。Sprint 4では固定した依存情報から部品と依存辺を調べた。",
+            "english_name": "npm",
+            "japanese_name": "JavaScriptパッケージ管理ツール"
           },
           {
             "id": "dev-dependency",
@@ -2187,7 +2239,9 @@
               "開発依存",
               "devDependencies"
             ],
-            "explanation": "テスト・ビルドなど開発時に使う部品。本番依存とは分けて把握する。"
+            "explanation": "テスト・ビルドなど開発時に使う部品。本番依存とは分けて把握する。",
+            "english_name": "Development Dependency",
+            "japanese_name": "開発時依存関係"
           },
           {
             "id": "conditional-dependency",
@@ -2196,7 +2250,9 @@
               "条件付き依存",
               "sys_platform"
             ],
-            "explanation": "OSなどの条件が成立した場合に使う依存関係。今回の出力は条件式の保持まで保証しない。"
+            "explanation": "OSなどの条件が成立した場合に使う依存関係。今回の出力は条件式の保持まで保証しない。",
+            "english_name": "Conditional Dependency",
+            "japanese_name": "条件付き依存関係"
           },
           {
             "id": "cycle",
@@ -2204,7 +2260,9 @@
             "aliases": [
               "循環依存"
             ],
-            "explanation": "AがBを参照しBが再びAを参照するなど、依存関係が輪になった状態。"
+            "explanation": "AがBを参照しBが再びAを参照するなど、依存関係が輪になった状態。",
+            "english_name": "Circular Dependency",
+            "japanese_name": "循環依存関係"
           },
           {
             "id": "license",
@@ -2212,7 +2270,9 @@
             "aliases": [
               "ライセンス"
             ],
-            "explanation": "ソフトウェアの利用・改変・再配布などに関する許諾条件。検出した名称だけで法的適合を断定しない。"
+            "explanation": "ソフトウェアの利用・改変・再配布などに関する許諾条件。検出した名称だけで法的適合を断定しない。",
+            "english_name": "License",
+            "japanese_name": "利用許諾"
           },
           {
             "id": "license-expression",
@@ -2222,7 +2282,9 @@
               "OR式",
               "AND式"
             ],
-            "explanation": "複数のライセンスを選択できる条件（OR）や同時に満たす条件（AND）を表す。式の保持と法的判断は別。"
+            "explanation": "複数のライセンスを選択できる条件（OR）や同時に満たす条件（AND）を表す。式の保持と法的判断は別。",
+            "english_name": "License Expression",
+            "japanese_name": "ライセンス条件式"
           },
           {
             "id": "bom-ref",
@@ -2230,7 +2292,9 @@
             "aliases": [
               "bom-ref"
             ],
-            "explanation": "CycloneDXの文書内で部品などを識別する参照値。依存辺が指す先と重複の有無を確認する。"
+            "explanation": "CycloneDXの文書内で部品などを識別する参照値。依存辺が指す先と重複の有無を確認する。",
+            "english_name": "BOM Reference (Bill of Materials Reference)",
+            "japanese_name": "部品表内の参照識別子"
           },
           {
             "id": "spec-version",
@@ -2238,7 +2302,9 @@
             "aliases": [
               "specVersion"
             ],
-            "explanation": "SBOMの書式の版を示す値。存在確認と正式Schemaへの適合確認は異なる。"
+            "explanation": "SBOMの書式の版を示す値。存在確認と正式Schemaへの適合確認は異なる。",
+            "english_name": "Specification Version",
+            "japanese_name": "仕様バージョン"
           },
           {
             "id": "schema-format",
@@ -2247,7 +2313,9 @@
               "厳密format",
               "format検査"
             ],
-            "explanation": "日付・URIなどの形式も検証器でチェックすること。検証器の設定によって結果が異なり得る。"
+            "explanation": "日付・URIなどの形式も検証器でチェックすること。検証器の設定によって結果が異なり得る。",
+            "english_name": "Strict Format Validation",
+            "japanese_name": "厳密な形式検証"
           },
           {
             "id": "oracle",
@@ -2256,7 +2324,9 @@
               "独立正解",
               "期待値"
             ],
-            "explanation": "実行前に定める正解・判定条件。ツール自身の出力をそのまま正解にしてはならない。"
+            "explanation": "実行前に定める正解・判定条件。ツール自身の出力をそのまま正解にしてはならない。",
+            "english_name": "Independent Test Oracle",
+            "japanese_name": "独立したテスト判定基準"
           },
           {
             "id": "db-metadata",
@@ -2265,7 +2335,9 @@
               "DBメタデータ",
               "metadata.json"
             ],
-            "explanation": "DBの版・時刻等の補助情報を記録するファイル。DB本体と組で管理する。"
+            "explanation": "DBの版・時刻等の補助情報を記録するファイル。DB本体と組で管理する。",
+            "english_name": "Database Metadata",
+            "japanese_name": "データベース付帯情報"
           },
           {
             "id": "cache",
@@ -2273,7 +2345,9 @@
             "aliases": [
               "キャッシュ"
             ],
-            "explanation": "DBや解析用の再利用データの保存先。固定したコピーを使うことで比較条件をそろえる。"
+            "explanation": "DBや解析用の再利用データの保存先。固定したコピーを使うことで比較条件をそろえる。",
+            "english_name": "Cache",
+            "japanese_name": "一時保存・再利用データ"
           },
           {
             "id": "offline",
@@ -2282,7 +2356,9 @@
               "オフライン照合",
               "offline-scan"
             ],
-            "explanation": "保存資材を使って更新を省略する実行。オプション指定だけでは物理的な通信遮断を保証しない。"
+            "explanation": "保存資材を使って更新を省略する実行。オプション指定だけでは物理的な通信遮断を保証しない。",
+            "english_name": "Offline Scan",
+            "japanese_name": "オフライン照合"
           },
           {
             "id": "restore",
@@ -2291,7 +2367,9 @@
               "ロールバック",
               "復元"
             ],
-            "explanation": "新しいDBなどへ変更した後、保存済みの旧状態に戻すこと。"
+            "explanation": "新しいDBなどへ変更した後、保存済みの旧状態に戻すこと。",
+            "english_name": "Restore / Rollback",
+            "japanese_name": "復元／切り戻し"
           },
           {
             "id": "signature",
@@ -2300,7 +2378,9 @@
               "電子署名",
               "真正性"
             ],
-            "explanation": "配布元や署名者を確認する手段。SHA-256の一致だけでは配布元の真正性を示さない。"
+            "explanation": "配布元や署名者を確認する手段。SHA-256の一致だけでは配布元の真正性を示さない。",
+            "english_name": "Digital Signature",
+            "japanese_name": "電子署名"
           },
           {
             "id": "negative-test",
@@ -2309,7 +2389,9 @@
               "異常系",
               "異常拒否"
             ],
-            "explanation": "欠落・破損・不正形式などを意図的に与え、正しく拒否できるか確認する試験。"
+            "explanation": "欠落・破損・不正形式などを意図的に与え、正しく拒否できるか確認する試験。",
+            "english_name": "Negative Testing",
+            "japanese_name": "異常系テスト"
           },
           {
             "id": "normalization",
@@ -2317,7 +2399,9 @@
             "aliases": [
               "正規化"
             ],
-            "explanation": "比較対象とする値や順序を定義し、表現差を除いて比較すること。原本JSONの完全一致とは異なる。"
+            "explanation": "比較対象とする値や順序を定義し、表現差を除いて比較すること。原本JSONの完全一致とは異なる。",
+            "english_name": "Normalization",
+            "japanese_name": "正規化"
           },
           {
             "id": "reproducibility",
@@ -2326,7 +2410,9 @@
               "再現性",
               "再評価"
             ],
-            "explanation": "同じ条件下で指定した結果が繰り返し得られる性質。他環境での一致を無条件には保証しない。"
+            "explanation": "同じ条件下で指定した結果が繰り返し得られる性質。他環境での一致を無条件には保証しない。",
+            "english_name": "Reproducibility",
+            "japanese_name": "再現性"
           },
           {
             "id": "version-boundary",
@@ -2335,7 +2421,9 @@
               "修正境界",
               "修正版"
             ],
-            "explanation": "ある脆弱性について、影響を受ける版と修正された版の境目。対象CVE・採点元・DBの条件を確認する。"
+            "explanation": "ある脆弱性について、影響を受ける版と修正された版の境目。対象CVE・採点元・DBの条件を確認する。",
+            "english_name": "Fixed Version Boundary",
+            "japanese_name": "修正バージョン境界"
           },
           {
             "id": "tp-tn",
@@ -2346,7 +2434,9 @@
               "TP=",
               "TN="
             ],
-            "explanation": "独立正解で影響ありを正しく検出すれば真陽性（TP）、影響なしを正しく非検出とすれば真陰性（TN）。"
+            "explanation": "独立正解で影響ありを正しく検出すれば真陽性（TP）、影響なしを正しく非検出とすれば真陰性（TN）。",
+            "english_name": "True Positive / True Negative",
+            "japanese_name": "真陽性／真陰性"
           },
           {
             "id": "compatibility",
@@ -2354,7 +2444,9 @@
             "aliases": [
               "互換性"
             ],
-            "explanation": "部品の版を変えた後も既存機能が期待どおり動く性質。固定HTTP試験の成功と実業務の互換性は別。"
+            "explanation": "部品の版を変えた後も既存機能が期待どおり動く性質。固定HTTP試験の成功と実業務の互換性は別。",
+            "english_name": "Compatibility",
+            "japanese_name": "互換性"
           },
           {
             "id": "unit-test",
@@ -2363,7 +2455,9 @@
               "単体テスト",
               "unittest"
             ],
-            "explanation": "小さな関数や処理を分け、期待どおりの動作を確認する試験。"
+            "explanation": "小さな関数や処理を分け、期待どおりの動作を確認する試験。",
+            "english_name": "Unit Test",
+            "japanese_name": "単体テスト"
           },
           {
             "id": "cli",
@@ -2371,7 +2465,9 @@
             "aliases": [
               "CLI"
             ],
-            "explanation": "文字によるコマンドでプログラムを操作する方式。終了コードとログを別々に確認する。"
+            "explanation": "文字によるコマンドでプログラムを操作する方式。終了コードとログを別々に確認する。",
+            "english_name": "Command Line Interface",
+            "japanese_name": "コマンドラインインターフェース"
           },
           {
             "id": "exit-code",
@@ -2380,7 +2476,9 @@
               "終了コード",
               "exit-code"
             ],
-            "explanation": "処理の終了状態を示す数値。0は通常の成功を表すが脆弱性ゼロと同義ではない。期待した異常拒否の非ゼロもテスト上は合格となる。"
+            "explanation": "処理の終了状態を示す数値。0は通常の成功を表すが脆弱性ゼロと同義ではない。期待した異常拒否の非ゼロもテスト上は合格となる。",
+            "english_name": "Exit Code",
+            "japanese_name": "終了コード"
           },
           {
             "id": "integration-test",
@@ -2389,7 +2487,9 @@
               "結合試験",
               "結合テスト"
             ],
-            "explanation": "複数の処理を組み合わせて、境界を越えた働きも含めて確認する試験。"
+            "explanation": "複数の処理を組み合わせて、境界を越えた働きも含めて確認する試験。",
+            "english_name": "Integration Test",
+            "japanese_name": "結合試験"
           },
           {
             "id": "exception",
@@ -2398,7 +2498,9 @@
               "例外処理",
               "ValueError"
             ],
-            "explanation": "不正な入力や処理の失敗を検出し、通常処理と分けて扱う仕組み。"
+            "explanation": "不正な入力や処理の失敗を検出し、通常処理と分けて扱う仕組み。",
+            "english_name": "Exception Handling",
+            "japanese_name": "例外処理"
           },
           {
             "id": "timeout",
@@ -2407,7 +2509,9 @@
               "タイムアウト",
               "TimeoutExpired"
             ],
-            "explanation": "指定時間内に終了しない処理を失敗として扱うこと。"
+            "explanation": "指定時間内に終了しない処理を失敗として扱うこと。",
+            "english_name": "Timeout",
+            "japanese_name": "時間切れ"
           },
           {
             "id": "strace",
@@ -2415,7 +2519,9 @@
             "aliases": [
               "strace"
             ],
-            "explanation": "Linuxでプロセスのシステムコールを観測するツール。指定範囲の通信関連呼出しの観測と、物理遮断は別。"
+            "explanation": "Linuxでプロセスのシステムコールを観測するツール。指定範囲の通信関連呼出しの観測と、物理遮断は別。",
+            "english_name": "strace (System Call Tracing)",
+            "japanese_name": "システムコール追跡ツール"
           },
           {
             "id": "cpu",
@@ -2424,7 +2530,9 @@
               "CPU使用率",
               "CPU使用量"
             ],
-            "explanation": "処理がCPUを使った割合や時間。論理CPU1個を100%とする測定では100%を超えることがある。"
+            "explanation": "処理がCPUを使った割合や時間。論理CPU1個を100%とする測定では100%を超えることがある。",
+            "english_name": "CPU Utilization (Central Processing Unit Utilization)",
+            "japanese_name": "中央処理装置使用率"
           },
           {
             "id": "rss",
@@ -2433,7 +2541,9 @@
               "最大RSS",
               "RSS"
             ],
-            "explanation": "プロセスの実メモリ常駐部分のピークを示す指標。プロセスツリー全体の同時ピークとは異なる。"
+            "explanation": "プロセスの実メモリ常駐部分のピークを示す指標。プロセスツリー全体の同時ピークとは異なる。",
+            "english_name": "Maximum Resident Set Size",
+            "japanese_name": "最大常駐メモリサイズ"
           },
           {
             "id": "elapsed",
@@ -2442,7 +2552,9 @@
               "経過時間",
               "処理時間"
             ],
-            "explanation": "指定した測定開始から終了までに経過した実時間。"
+            "explanation": "指定した測定開始から終了までに経過した実時間。",
+            "english_name": "Elapsed Time",
+            "japanese_name": "経過時間"
           },
           {
             "id": "throughput",
@@ -2450,7 +2562,9 @@
             "aliases": [
               "スループット"
             ],
-            "explanation": "単位時間あたりに処理した量。Sprint 7はSBOM出力部品数を処理秒数で割った参考値。"
+            "explanation": "単位時間あたりに処理した量。Sprint 7はSBOM出力部品数を処理秒数で割った参考値。",
+            "english_name": "Throughput",
+            "japanese_name": "単位時間あたりの処理量"
           },
           {
             "id": "warmup",
@@ -2458,7 +2572,9 @@
             "aliases": [
               "ウォームアップ"
             ],
-            "explanation": "正式測定前に一度実行しておくこと。Sprint 7ではこの回を正式5回の集計から外す。"
+            "explanation": "正式測定前に一度実行しておくこと。Sprint 7ではこの回を正式5回の集計から外す。",
+            "english_name": "Warm-up",
+            "japanese_name": "事前実行"
           },
           {
             "id": "gnu-time",
@@ -2466,7 +2582,9 @@
             "aliases": [
               "GNU time"
             ],
-            "explanation": "コマンドのCPU時間や最大RSSなどを測定するLinuxツール。Pythonの単調増加時計による経過時間とは別記録。"
+            "explanation": "コマンドのCPU時間や最大RSSなどを測定するLinuxツール。Pythonの単調増加時計による経過時間とは別記録。",
+            "english_name": "GNU time",
+            "japanese_name": "GNU版の実行時間測定ツール"
           },
           {
             "id": "monotonic",
@@ -2475,7 +2593,9 @@
               "単調増加時計",
               "perf_counter_ns"
             ],
-            "explanation": "処理時間の計測に向いた時計。日付時刻の調整の影響を受けにくい。"
+            "explanation": "処理時間の計測に向いた時計。日付時刻の調整の影響を受けにくい。",
+            "english_name": "Monotonic Clock",
+            "japanese_name": "単調増加時計"
           },
           {
             "id": "statistics",
@@ -2484,7 +2604,9 @@
               "標準偏差",
               "ばらつき"
             ],
-            "explanation": "繰り返し測定値が平均の周辺にどのくらい散らばっているかを示す指標。"
+            "explanation": "繰り返し測定値が平均の周辺にどのくらい散らばっているかを示す指標。",
+            "english_name": "Standard Deviation",
+            "japanese_name": "標準偏差"
           },
           {
             "id": "wsl",
@@ -2492,7 +2614,9 @@
             "aliases": [
               "WSL2"
             ],
-            "explanation": "Windows上でLinux環境を利用する仕組み。ここでの測定値をすべての環境にそのまま適用できない。"
+            "explanation": "Windows上でLinux環境を利用する仕組み。ここでの測定値をすべての環境にそのまま適用できない。",
+            "english_name": "Windows Subsystem for Linux 2",
+            "japanese_name": "Windows上のLinux実行環境（第2世代）"
           },
           {
             "id": "epss",
@@ -2500,7 +2624,9 @@
             "aliases": [
               "EPSS"
             ],
-            "explanation": "CVEが今後30日間に悪用される確率を推定する指標。0～1のスコアと、他のCVEとの相対順位を示すpercentileを区別する。自社環境での被害確率ではない。"
+            "explanation": "CVEが今後30日間に悪用される確率を推定する指標。0～1のスコアと、他のCVEとの相対順位を示すpercentileを区別する。自社環境での被害確率ではない。",
+            "english_name": "Exploit Prediction Scoring System",
+            "japanese_name": "脆弱性悪用予測スコアリングシステム"
           },
           {
             "id": "percentile",
@@ -2509,7 +2635,9 @@
               "パーセンタイル",
               "percentile"
             ],
-            "explanation": "他の対象と比較した相対的な位置。EPSSのpercentileが0.95でも悪用確率95%という意味ではない。"
+            "explanation": "他の対象と比較した相対的な位置。EPSSのpercentileが0.95でも悪用確率95%という意味ではない。",
+            "english_name": "Percentile",
+            "japanese_name": "パーセンタイル（相対的位置）"
           },
           {
             "id": "kev",
@@ -2517,7 +2645,9 @@
             "aliases": [
               "KEV"
             ],
-            "explanation": "CISAが管理する既知悪用脆弱性カタログ。掲載は悪用が確認された根拠、非掲載は悪用がないという証明ではない。"
+            "explanation": "CISAが管理する既知悪用脆弱性カタログ。掲載は悪用が確認された根拠、非掲載は悪用がないという証明ではない。",
+            "english_name": "Known Exploited Vulnerabilities",
+            "japanese_name": "悪用が確認された脆弱性"
           },
           {
             "id": "cvss-vector",
@@ -2526,7 +2656,9 @@
               "CVSSベクトル",
               "VectorString"
             ],
-            "explanation": "CVSSの評価要素を記載した文字列。スコアの根拠をたどるために版・採点元とともに記録する。"
+            "explanation": "CVSSの評価要素を記載した文字列。スコアの根拠をたどるために版・採点元とともに記録する。",
+            "english_name": "CVSS Vector String",
+            "japanese_name": "CVSS評価要素文字列"
           },
           {
             "id": "openvex",
@@ -2534,7 +2666,9 @@
             "aliases": [
               "OpenVEX"
             ],
-            "explanation": "製品と脆弱性の関係・影響状態を機械で伝えるVEXの形式の一つ。今回は0.2.0の模擬文書を使用。"
+            "explanation": "製品と脆弱性の関係・影響状態を機械で伝えるVEXの形式の一つ。今回は0.2.0の模擬文書を使用。",
+            "english_name": "OpenVEX",
+            "japanese_name": "オープンなVEX文書形式"
           },
           {
             "id": "vex-status",
@@ -2545,7 +2679,9 @@
               "affected",
               "unassessed"
             ],
-            "explanation": "影響あり・影響なし・調査中などを区別する。unassessedはAEGISで未評価を表す。VEX宣言だけで製品の安全を証明しない。"
+            "explanation": "影響あり・影響なし・調査中などを区別する。unassessedはAEGISで未評価を表す。VEX宣言だけで製品の安全を証明しない。",
+            "english_name": "VEX Status",
+            "japanese_name": "脆弱性の影響状態"
           },
           {
             "id": "fixed",
@@ -2553,7 +2689,9 @@
             "aliases": [
               "fixed宣言"
             ],
-            "explanation": "VEXで修正済みと示された状態。今回はその宣言だけを根拠に実際の修正完了と扱わない。"
+            "explanation": "VEXで修正済みと示された状態。今回はその宣言だけを根拠に実際の修正完了と扱わない。",
+            "english_name": "Fixed Status",
+            "japanese_name": "修正済み状態"
           },
           {
             "id": "suppression",
@@ -2562,7 +2700,9 @@
               "抑制",
               "Suppressed"
             ],
-            "explanation": "表示上、脆弱性検出結果が除外・抑制されること。安全性や会社として対応不要の証明ではない。"
+            "explanation": "表示上、脆弱性検出結果が除外・抑制されること。安全性や会社として対応不要の証明ではない。",
+            "english_name": "Suppression",
+            "japanese_name": "検出結果の抑制"
           },
           {
             "id": "priority",
@@ -2571,7 +2711,9 @@
               "対応優先度",
               "統合判定"
             ],
-            "explanation": "深刻度、悪用情報、製品の影響条件などに基づき対応順を検討すること。最終判断は業務責任者が行う。"
+            "explanation": "深刻度、悪用情報、製品の影響条件などに基づき対応順を検討すること。最終判断は業務責任者が行う。",
+            "english_name": "Remediation Priority",
+            "japanese_name": "対策の優先度"
           },
           {
             "id": "fixture",
@@ -2581,7 +2723,9 @@
               "模擬入力",
               "fixture"
             ],
-            "explanation": "あらかじめ内容と期待条件を定めた検証用入力。実際の製品・業務データとは区別する。"
+            "explanation": "あらかじめ内容と期待条件を定めた検証用入力。実際の製品・業務データとは区別する。",
+            "english_name": "Test Fixture",
+            "japanese_name": "固定検証資材"
           },
           {
             "id": "evidence",
@@ -2590,7 +2734,9 @@
               "検証証跡",
               "証跡"
             ],
-            "explanation": "何をどの条件で実行し、何が出たかを確認できる記録。元ファイル・ログ・実行ID・ハッシュなど。"
+            "explanation": "何をどの条件で実行し、何が出たかを確認できる記録。元ファイル・ログ・実行ID・ハッシュなど。",
+            "english_name": "Verification Evidence",
+            "japanese_name": "検証証跡"
           },
           {
             "id": "e2e",
@@ -2598,7 +2744,9 @@
             "aliases": [
               "E2E"
             ],
-            "explanation": "業務の入力から最終処理までを一連の経路として確認する試験。今回の個別試験を本番E2Eと読み替えない。"
+            "explanation": "業務の入力から最終処理までを一連の経路として確認する試験。今回の個別試験を本番E2Eと読み替えない。",
+            "english_name": "End-to-End Testing",
+            "japanese_name": "エンドツーエンド検証"
           }
         ],
         "flows": [
