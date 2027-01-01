@@ -2,7 +2,7 @@
 
 > 過去判定は履歴です。現在の機能評価は[総合評価](./index.md)・各計画ページを参照してください。DB初回取得の現在の判定は合格です。再試験を含め同一目的の1項目として集計します。
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `e0318ac1af2bdba92e08deed39d5d20488de83e85ae316c285ff78cee3d5a918`。2026-12-31 研究責任者・原 桂介によるSTEP 36全8項目の正式承認済み。Product Goal限定達成、条件付き利用可。Sprint 7で主要検証終了。追加実機検証・Sprint 8なし。成果物反映・公開確認後に正式完了。。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `d91540af9da938353415203f2d9dd2416f94c2fde08355a8bb50b29ecf3da8f5`。2027-01-01 研究責任者によるSTEP 9-1全8項目正式承認済み。計画Aは43/44件合格（限定合格を含む）、不合格0件、未検証1件（AIBOM）。Product Goal限定達成、条件付き利用可。Sprint 8全8項目限定合格。公開承認済み・公開確認前。。生成処理はPoCを実行しません。
 
 | 計画 | 機能大分類 | 機能中分類 | 機能小分類 | 既存テストID | 最終判定 |
 | --- | --- | --- | --- | --- | --- |
@@ -46,7 +46,7 @@
 | TP-B | B-04 推論性能・資源 | GPU資源 | GPU負荷評価 | [TP-B-06-03-003](#tp-b-06-03-003) | 未検証 |
 | TP-D | D-02 セキュリティ | 認証・認可 | アクセス・情報保護 | [TP-D-06-03-004](#tp-d-06-03-004) | 未検証 |
 | TP-D | D-05 運用管理 | 継続運用 | 保守・費用 | [TP-D-06-03-005](#tp-d-06-03-005) | 未検証 |
-| TP-A | A-07 拡張機能 | 脆弱性情報拡張 | VEXの用途・根拠 | [TP-A-10-01-001](#tp-a-10-01-001) | 未検証 |
+| TP-A | A-07 拡張機能 | 脆弱性情報拡張 | VEXの用途・根拠 | [TP-A-10-01-001](#tp-a-10-01-001) | 合格 |
 | TP-A | A-07 拡張機能 | AI資産台帳 | AIBOM・モデル由来台帳 | [TP-A-10-01-002](#tp-a-10-01-002) | 未検証 |
 | TP-B | B-03 AI回答品質 | 用途適合・品質 | モデル品質と用途適合 | [TP-B-10-01-003](#tp-b-10-01-003) | 未検証 |
 | TP-B | B-02 推論基盤 | 推論方式 | エンジン方式・CPU資源・性能比較 | [TP-B-10-01-004](#tp-b-10-01-004) | 未検証 |
@@ -56,6 +56,13 @@
 | TP-D | D-03 ガバナンス | ポリシー | 承認・監査 | [TP-D-10-01-008](#tp-d-10-01-008) | 未検証 |
 | TP-D | D-04 信頼性 | 再現性・証跡 | 共通再現性・真正性 | [TP-D-10-01-009](#tp-d-10-01-009) | 未検証 |
 | TP-D | D-06 共通技術評価 | 評価基準 | 共通比較・判断 | [TP-D-10-01-010](#tp-d-10-01-010) | 未検証 |
+| TP-A | A-03 脆弱性管理 | 脆弱性情報拡張 | EPSS取得・CVE照合 | [TP-A-03-03-001](#tp-a-03-03-001) | 合格 |
+| TP-A | A-03 脆弱性管理 | 脆弱性情報拡張 | KEV掲載・非掲載照合 | [TP-A-03-03-002](#tp-a-03-03-002) | 合格 |
+| TP-A | A-03 脆弱性管理 | 脆弱性情報拡張 | KEV掲載CVEの実機検出 | [TP-A-03-03-003](#tp-a-03-03-003) | 合格 |
+| TP-A | A-07 拡張機能 | VEX拡張 | VEXステータス別動作 | [TP-A-10-01-003](#tp-a-10-01-003) | 合格 |
+| TP-A | A-07 拡張機能 | VEX拡張 | VEX異常系・期限管理 | [TP-A-10-01-004](#tp-a-10-01-004) | 合格 |
+| TP-A | A-03 脆弱性管理 | 脆弱性情報拡張 | 統合対応優先度判定 | [TP-A-03-04-001](#tp-a-03-04-001) | 合格 |
+| TP-A | A-03 脆弱性管理 | 脆弱性情報拡張 | 統合判定の再現性 | [TP-A-03-04-002](#tp-a-03-04-002) | 合格 |
 
 | 計画 | 大項目 | 中項目 | 小項目ID・名称 | 最終判定 |
 | --- | --- | --- | --- | --- |
@@ -99,7 +106,7 @@
 | TP-B | 06 証跡・非機能・連携 | 03 将来の評価領域 | [TP-B-06-03-003：GPU負荷の評価](#tp-b-06-03-003) | 未検証 |
 | TP-D | 06 証跡・非機能・連携 | 03 将来の評価領域 | [TP-D-06-03-004：認証認可・情報保護](#tp-d-06-03-004) | 未検証 |
 | TP-D | 06 証跡・非機能・連携 | 03 将来の評価領域 | [TP-D-06-03-005：保守・費用の比較](#tp-d-06-03-005) | 未検証 |
-| TP-A | 10 新規設計の研究課題 | 01 方式・用途評価 | [TP-A-10-01-001：VEX適用と根拠](#tp-a-10-01-001) | 未検証 |
+| TP-A | 10 新規設計の研究課題 | 01 方式・用途評価 | [TP-A-10-01-001：VEX適用と根拠](#tp-a-10-01-001) | 合格 |
 | TP-A | 10 新規設計の研究課題 | 01 方式・用途評価 | [TP-A-10-01-002：AIBOM・モデル由来台帳](#tp-a-10-01-002) | 未検証 |
 | TP-B | 10 新規設計の研究課題 | 01 方式・用途評価 | [TP-B-10-01-003：モデル品質と用途適合](#tp-b-10-01-003) | 未検証 |
 | TP-B | 10 新規設計の研究課題 | 01 方式・用途評価 | [TP-B-10-01-004：推論方式とCPU資源・性能比較](#tp-b-10-01-004) | 未検証 |
@@ -109,6 +116,13 @@
 | TP-D | 10 新規設計の研究課題 | 01 方式・用途評価 | [TP-D-10-01-008：ポリシー・承認・監査の評価](#tp-d-10-01-008) | 未検証 |
 | TP-D | 10 新規設計の研究課題 | 01 方式・用途評価 | [TP-D-10-01-009：共通再現性・証跡と真正性](#tp-d-10-01-009) | 未検証 |
 | TP-D | 10 新規設計の研究課題 | 01 方式・用途評価 | [TP-D-10-01-010：方式比較の共通条件・判断](#tp-d-10-01-010) | 未検証 |
+| TP-A | 03 脆弱性照合・判断 | 03 脆弱性情報拡張 | [TP-A-03-03-001：EPSS取得・CVE照合](#tp-a-03-03-001) | 合格 |
+| TP-A | 03 脆弱性照合・判断 | 03 脆弱性情報拡張 | [TP-A-03-03-002：KEV掲載・非掲載照合](#tp-a-03-03-002) | 合格 |
+| TP-A | 03 脆弱性照合・判断 | 03 脆弱性情報拡張 | [TP-A-03-03-003：KEV掲載CVEの実機検出](#tp-a-03-03-003) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 01 VEX拡張 | [TP-A-10-01-003：VEXステータス別動作](#tp-a-10-01-003) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 01 VEX拡張 | [TP-A-10-01-004：VEX異常系・期限管理](#tp-a-10-01-004) | 合格 |
+| TP-A | 03 脆弱性照合・判断 | 04 脆弱性情報拡張 | [TP-A-03-04-001：統合対応優先度判定](#tp-a-03-04-001) | 合格 |
+| TP-A | 03 脆弱性照合・判断 | 04 脆弱性情報拡張 | [TP-A-03-04-002：統合判定の再現性](#tp-a-03-04-002) | 合格 |
 
 ## TP-A-01-01-001：環境・対象版の記録 {#tp-a-01-01-001}
 
@@ -1374,24 +1388,33 @@
 | 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 01 方式・用途評価 / 001 |
 | 評価対象 | 対象技術 |
 | 検証方法（計画） | 実機・設計評価 |
-| 期待値改訂 | 1 |
+| 期待値改訂 | 2 |
 | 検証目的 | VEX適用前後でID・影響根拠・適用期限を追跡する。 |
-| 公式文書・該当箇所・対象版 | 公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。 |
-| 期待値の根拠 | 研究上の受入基準案。公式版・用途・閾値未確定につき実行前レビュー必須。 |
-| 前提条件・入力 | 公開・自作入力、対象版・環境・指標の選定、所有者の実行指示。追加導入・設定変更は事前相談。 |
-| 実行手順 | 提案・未実行。VEX仕様版と自作影響データを固定して差分確認。 |
-| 期待結果 | VEX適用前後でID・影響根拠・適用期限を追跡する。 |
-| 公式仕様との差異 | 未判定（版固定公式資料・実機結果なし） |
-| 利用可否・制約 | 未判断。構想を実装済み・採用済みと扱わない。 |
-| 備考・技術Tips | 実行指示前。数値閾値未定の項目は実行可能な計画として完了扱いしない。 |
-| 参照 REF-PENDING | 公式URL未選定／自作資料 公式URL・該当箇所・対象版の選定が実行前条件；未選定；確認日 未確認 |
-| 実施Sprint | 未実施 |
-| 候補Sprint | 未割当 |
-| 最終判定 | 未検証 |
-| 判定根拠・選択履歴 | 新規の計画設計のみ。実行・測定なし。  |
+| 公式文書・該当箇所・対象版 | OpenVEX v0.2.0・Trivy 0.77.0固定公式資料 |
+| 期待値の根拠 | STEP 3-9所有者承認・OpenVEX v0.2.0・Trivy 0.77.0対象の固定受入条件 |
+| 前提条件・入力 | 固定SBOM・保存DB・自作VEX・固定評価時点・正式実行承認 |
+| 実行手順 | V01基準結果とV02適用結果を比較し、対象及び抑制情報を確認する。V03～V10で関連動作と制約を確認する。 |
+| 期待結果 | 固定SBOMに対するVEX適用前後で対象CVE・製品・版・抑制結果・影響根拠を追跡できる。対象外の脆弱性は維持する。独自管理の期限・矛盾・不正入力は関連異常系で検証する。 |
+| 公式仕様との差異 | 模擬VEXによる限定評価。本番製品の影響根拠の真正性は未検証。 |
+| 利用可否・制約 | 条件付き利用可 |
+| 備考・技術Tips | 模擬VEXによる限定評価。本番製品の影響根拠の真正性は未検証。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
+| 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
+| 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
+| 参照 REF-S8-SPEC-04 | [公式文書](https://api.first.org/epss/) epss-api.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.253944+00:00 |
+| 参照 REF-S8-SPEC-05 | [公式文書](https://raw.githubusercontent.com/openvex/spec/v0.2.0/OPENVEX-SPEC.md) openvex-v020.md；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.754408+00:00 |
+| 参照 REF-S8-SPEC-06 | [公式文書](https://trivy.dev/docs/v0.77/guide/configuration/filtering/) trivy-filtering.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.109900+00:00 |
+| 参照 REF-S8-SPEC-07 | [公式文書](https://trivy.dev/docs/v0.77/guide/supply-chain/vex/file/) trivy-vex.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:19.994455+00:00 |
+| 参照 REF-S8-KEV | [公式文書](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) KEV掲載・非掲載の照合；2026.12.31；確認日 2027-01-01 |
+| 実施Sprint | Sprint 8 |
+| 候補Sprint | Sprint 8 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。VEX適用前9件、適用後8件。CVE-2023-45803のみ抑制。対象製品・版・抑制理由・情報源を保存。 OBS-0064 |
 | 関連計画 | TP-B、TP-C、TP-D |
 
-実機履歴なし。未実行。
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0064 / 新規実行 | VEX適用前9件、適用後8件。CVE-2023-45803のみ抑制。対象製品・版・抑制理由・情報源を保存。 限定合格。模擬VEXによる限定評価。本番製品の影響根拠の真正性は未検証。 | 合格 | 承認済み期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / VEX適用前9件、適用後8件。CVE-2023-45803のみ抑制。対象製品・版・抑制理由・情報源を保存。 | [summary.json](../../results/sprint8/S8-20270101T052318796768Z/summary.json)；[pass-1/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/normalized.json)；[pass-2/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-2/normalized.json)；[inputs/expected.json](../../results/sprint8/S8-20270101T052318796768Z/inputs/expected.json)；[execution-approval.json](../../results/sprint8/S8-20270101T052318796768Z/execution-approval.json)；[sha256sums.txt](../../results/sprint8/S8-20270101T052318796768Z/sha256sums.txt)；[pass-1/V01.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/V01.json)；[pass-1/V02.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/V02.json)；[pass-1/vex-comparison.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/vex-comparison.json)；[inputs/vex/V02.vex.json](../../results/sprint8/S8-20270101T052318796768Z/inputs/vex/V02.vex.json) |
 
 ## TP-A-10-01-002：AIBOM・モデル由来台帳 {#tp-a-10-01-002}
 
@@ -1635,4 +1658,256 @@
 | 関連計画 | TP-A、TP-B、TP-C |
 
 実機履歴なし。未実行。
+
+## TP-A-03-03-001：EPSS取得・CVE照合 {#tp-a-03-03-001}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-03 脆弱性管理 / 脆弱性情報拡張 / EPSS取得・CVE照合 |
+| 計画・分類（ID発行時の分類） | TP-A / 03 脆弱性照合・判断 / 03 脆弱性情報拡張 / 001 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | 固定25 CVEのEPSS値・percentile・日付を照合する。 |
+| 公式文書・該当箇所・対象版 | Sprint 8固定公式資料 |
+| 期待値の根拠 | 固定受入条件案・実行前レビュー |
+| 前提条件・入力 | 固定入力・保存データ・所有者の実行承認 |
+| 実行手順 | 固定25 CVEのEPSS値・percentile・日付を照合する。 |
+| 期待結果 | 固定25 CVEのEPSS値・percentile・日付を照合する。 |
+| 公式仕様との差異 | EPSS評価日2026-12-31。予測精度そのものは未検証。 |
+| 利用可否・制約 | 条件付き利用可 |
+| 備考・技術Tips | EPSS評価日2026-12-31。予測精度そのものは未検証。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
+| 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
+| 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
+| 参照 REF-S8-SPEC-04 | [公式文書](https://api.first.org/epss/) epss-api.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.253944+00:00 |
+| 参照 REF-S8-SPEC-05 | [公式文書](https://raw.githubusercontent.com/openvex/spec/v0.2.0/OPENVEX-SPEC.md) openvex-v020.md；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.754408+00:00 |
+| 参照 REF-S8-SPEC-06 | [公式文書](https://trivy.dev/docs/v0.77/guide/configuration/filtering/) trivy-filtering.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.109900+00:00 |
+| 参照 REF-S8-SPEC-07 | [公式文書](https://trivy.dev/docs/v0.77/guide/supply-chain/vex/file/) trivy-vex.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:19.994455+00:00 |
+| 参照 REF-S8-KEV | [公式文書](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) KEV掲載・非掲載の照合；2026.12.31；確認日 2027-01-01 |
+| 実施Sprint | Sprint 8 |
+| 候補Sprint | Sprint 8 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。固定25 CVEのEPSS値・percentile・日付が保存データと25/25一致。 OBS-0061 |
+| 関連計画 | TP-D |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0061 / 新規実行 | 固定25 CVEのEPSS値・percentile・日付が保存データと25/25一致。 限定合格。EPSS評価日2026-12-31。予測精度そのものは未検証。 | 合格 | 承認済み期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / 固定25 CVEのEPSS値・percentile・日付が保存データと25/25一致。 | [summary.json](../../results/sprint8/S8-20270101T052318796768Z/summary.json)；[pass-1/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/normalized.json)；[pass-2/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-2/normalized.json)；[inputs/expected.json](../../results/sprint8/S8-20270101T052318796768Z/inputs/expected.json)；[execution-approval.json](../../results/sprint8/S8-20270101T052318796768Z/execution-approval.json)；[sha256sums.txt](../../results/sprint8/S8-20270101T052318796768Z/sha256sums.txt) |
+
+## TP-A-03-03-002：KEV掲載・非掲載照合 {#tp-a-03-03-002}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-03 脆弱性管理 / 脆弱性情報拡張 / KEV掲載・非掲載照合 |
+| 計画・分類（ID発行時の分類） | TP-A / 03 脆弱性照合・判断 / 03 脆弱性情報拡張 / 002 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | 固定25 CVEで掲載1件・非掲載24件を確認する。 |
+| 公式文書・該当箇所・対象版 | Sprint 8固定公式資料 |
+| 期待値の根拠 | 固定受入条件案・実行前レビュー |
+| 前提条件・入力 | 固定入力・保存データ・所有者の実行承認 |
+| 実行手順 | 固定25 CVEで掲載1件・非掲載24件を確認する。 |
+| 期待結果 | 固定25 CVEで掲載1件・非掲載24件を確認する。 |
+| 公式仕様との差異 | KEVカタログ版2026.12.31。非掲載は悪用実績がないことを保証しない。 |
+| 利用可否・制約 | 条件付き利用可 |
+| 備考・技術Tips | KEVカタログ版2026.12.31。非掲載は悪用実績がないことを保証しない。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
+| 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
+| 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
+| 参照 REF-S8-SPEC-04 | [公式文書](https://api.first.org/epss/) epss-api.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.253944+00:00 |
+| 参照 REF-S8-SPEC-05 | [公式文書](https://raw.githubusercontent.com/openvex/spec/v0.2.0/OPENVEX-SPEC.md) openvex-v020.md；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.754408+00:00 |
+| 参照 REF-S8-SPEC-06 | [公式文書](https://trivy.dev/docs/v0.77/guide/configuration/filtering/) trivy-filtering.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.109900+00:00 |
+| 参照 REF-S8-SPEC-07 | [公式文書](https://trivy.dev/docs/v0.77/guide/supply-chain/vex/file/) trivy-vex.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:19.994455+00:00 |
+| 参照 REF-S8-KEV | [公式文書](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) KEV掲載・非掲載の照合；2026.12.31；確認日 2027-01-01 |
+| 実施Sprint | Sprint 8 |
+| 候補Sprint | Sprint 8 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。固定25 CVEのKEV掲載判定が25/25一致。掲載1件・非掲載24件。 OBS-0062 |
+| 関連計画 | TP-D |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0062 / 新規実行 | 固定25 CVEのKEV掲載判定が25/25一致。掲載1件・非掲載24件。 限定合格。KEVカタログ版2026.12.31。非掲載は悪用実績がないことを保証しない。 | 合格 | 承認済み期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / 固定25 CVEのKEV掲載判定が25/25一致。掲載1件・非掲載24件。 | [summary.json](../../results/sprint8/S8-20270101T052318796768Z/summary.json)；[pass-1/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/normalized.json)；[pass-2/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-2/normalized.json)；[inputs/expected.json](../../results/sprint8/S8-20270101T052318796768Z/inputs/expected.json)；[execution-approval.json](../../results/sprint8/S8-20270101T052318796768Z/execution-approval.json)；[sha256sums.txt](../../results/sprint8/S8-20270101T052318796768Z/sha256sums.txt) |
+
+## TP-A-03-03-003：KEV掲載CVEの実機検出 {#tp-a-03-03-003}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-03 脆弱性管理 / 脆弱性情報拡張 / KEV掲載CVEの実機検出 |
+| 計画・分類（ID発行時の分類） | TP-A / 03 脆弱性照合・判断 / 03 脆弱性情報拡張 / 003 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | 自作静的SBOMのlog4j-core 2.14.1からCVE-2021-44228を検出する。 |
+| 公式文書・該当箇所・対象版 | Sprint 8固定公式資料 |
+| 期待値の根拠 | 固定受入条件案・実行前レビュー |
+| 前提条件・入力 | 固定入力・保存データ・所有者の実行承認 |
+| 実行手順 | 自作静的SBOMのlog4j-core 2.14.1からCVE-2021-44228を検出する。 |
+| 期待結果 | 自作静的SBOMのlog4j-core 2.14.1からCVE-2021-44228を検出する。 |
+| 公式仕様との差異 | 固定静的SBOMによる検証。脆弱なライブラリの導入・実行なし。 |
+| 利用可否・制約 | 条件付き利用可 |
+| 備考・技術Tips | 固定静的SBOMによる検証。脆弱なライブラリの導入・実行なし。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
+| 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
+| 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
+| 参照 REF-S8-SPEC-04 | [公式文書](https://api.first.org/epss/) epss-api.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.253944+00:00 |
+| 参照 REF-S8-SPEC-05 | [公式文書](https://raw.githubusercontent.com/openvex/spec/v0.2.0/OPENVEX-SPEC.md) openvex-v020.md；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.754408+00:00 |
+| 参照 REF-S8-SPEC-06 | [公式文書](https://trivy.dev/docs/v0.77/guide/configuration/filtering/) trivy-filtering.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.109900+00:00 |
+| 参照 REF-S8-SPEC-07 | [公式文書](https://trivy.dev/docs/v0.77/guide/supply-chain/vex/file/) trivy-vex.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:19.994455+00:00 |
+| 参照 REF-S8-KEV | [公式文書](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) KEV掲載・非掲載の照合；2026.12.31；確認日 2027-01-01 |
+| 実施Sprint | Sprint 8 |
+| 候補Sprint | Sprint 8 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。静的SBOMのlog4j-core 2.14.1からCVE-2021-44228を検出。CVSS 10.0、EPSS 0.99999、KEV掲載を確認。 OBS-0063 |
+| 関連計画 | TP-D |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0063 / 新規実行 | 静的SBOMのlog4j-core 2.14.1からCVE-2021-44228を検出。CVSS 10.0、EPSS 0.99999、KEV掲載を確認。 限定合格。固定静的SBOMによる検証。脆弱なライブラリの導入・実行なし。 | 合格 | 承認済み期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / 静的SBOMのlog4j-core 2.14.1からCVE-2021-44228を検出。CVSS 10.0、EPSS 0.99999、KEV掲載を確認。 | [summary.json](../../results/sprint8/S8-20270101T052318796768Z/summary.json)；[pass-1/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/normalized.json)；[pass-2/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-2/normalized.json)；[inputs/expected.json](../../results/sprint8/S8-20270101T052318796768Z/inputs/expected.json)；[execution-approval.json](../../results/sprint8/S8-20270101T052318796768Z/execution-approval.json)；[sha256sums.txt](../../results/sprint8/S8-20270101T052318796768Z/sha256sums.txt)；[pass-1/log4j.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/log4j.json)；[pass-2/log4j.json](../../results/sprint8/S8-20270101T052318796768Z/pass-2/log4j.json) |
+
+## TP-A-10-01-003：VEXステータス別動作 {#tp-a-10-01-003}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-07 拡張機能 / VEX拡張 / VEXステータス別動作 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 01 VEX拡張 / 003 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | not_affected・affected・under_investigation・fixedの挙動と利用条件を確認する。 |
+| 公式文書・該当箇所・対象版 | Sprint 8固定公式資料 |
+| 期待値の根拠 | 固定受入条件案・実行前レビュー |
+| 前提条件・入力 | 固定入力・保存データ・所有者の実行承認 |
+| 実行手順 | not_affected・affected・under_investigation・fixedの挙動と利用条件を確認する。 |
+| 期待結果 | not_affected・affected・under_investigation・fixedの挙動と利用条件を確認する。 |
+| 公式仕様との差異 | VEX宣言だけで修正済みと判断しない。fixedのTrivy実行は診断目的。 |
+| 利用可否・制約 | 条件付き利用可 |
+| 備考・技術Tips | VEX宣言だけで修正済みと判断しない。fixedのTrivy実行は診断目的。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
+| 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
+| 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
+| 参照 REF-S8-SPEC-04 | [公式文書](https://api.first.org/epss/) epss-api.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.253944+00:00 |
+| 参照 REF-S8-SPEC-05 | [公式文書](https://raw.githubusercontent.com/openvex/spec/v0.2.0/OPENVEX-SPEC.md) openvex-v020.md；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.754408+00:00 |
+| 参照 REF-S8-SPEC-06 | [公式文書](https://trivy.dev/docs/v0.77/guide/configuration/filtering/) trivy-filtering.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.109900+00:00 |
+| 参照 REF-S8-SPEC-07 | [公式文書](https://trivy.dev/docs/v0.77/guide/supply-chain/vex/file/) trivy-vex.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:19.994455+00:00 |
+| 参照 REF-S8-KEV | [公式文書](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) KEV掲載・非掲載の照合；2026.12.31；確認日 2027-01-01 |
+| 実施Sprint | Sprint 8 |
+| 候補Sprint | Sprint 8 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。not_affectedは対象抑制、affectedとunder_investigationは対象維持。fixedはTrivyで抑制されたが、AEGISでは修正根拠不足として適用拒否。 OBS-0065 |
+| 関連計画 | TP-B、TP-C、TP-D |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0065 / 新規実行 | not_affectedは対象抑制、affectedとunder_investigationは対象維持。fixedはTrivyで抑制されたが、AEGISでは修正根拠不足として適用拒否。 限定合格。VEX宣言だけで修正済みと判断しない。fixedのTrivy実行は診断目的。 | 合格 | 承認済み期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / not_affectedは対象抑制、affectedとunder_investigationは対象維持。fixedはTrivyで抑制されたが、AEGISでは修正根拠不足として適用拒否。 | [summary.json](../../results/sprint8/S8-20270101T052318796768Z/summary.json)；[pass-1/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/normalized.json)；[pass-2/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-2/normalized.json)；[inputs/expected.json](../../results/sprint8/S8-20270101T052318796768Z/inputs/expected.json)；[execution-approval.json](../../results/sprint8/S8-20270101T052318796768Z/execution-approval.json)；[sha256sums.txt](../../results/sprint8/S8-20270101T052318796768Z/sha256sums.txt)；[pass-1/V02.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/V02.json)；[pass-1/V03.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/V03.json)；[pass-1/V04.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/V04.json)；[pass-1/V05.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/V05.json)；[pass-1/vex-comparison.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/vex-comparison.json)；[sprint8_policy.py](../../results/sprint8/S8-20270101T052318796768Z/sprint8_policy.py) |
+
+## TP-A-10-01-004：VEX異常系・期限管理 {#tp-a-10-01-004}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-07 拡張機能 / VEX拡張 / VEX異常系・期限管理 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 01 VEX拡張 / 004 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | CVE・製品・版不一致、期限切れ、不正JSONを安全側に処理する。 |
+| 公式文書・該当箇所・対象版 | Sprint 8固定公式資料 |
+| 期待値の根拠 | 固定受入条件案・実行前レビュー |
+| 前提条件・入力 | 固定入力・保存データ・所有者の実行承認 |
+| 実行手順 | CVE・製品・版不一致、期限切れ、不正JSONを安全側に処理する。 |
+| 期待結果 | CVE・製品・版不一致、期限切れ、不正JSONを安全側に処理する。 |
+| 公式仕様との差異 | 期限管理はAEGIS独自仕様。OpenVEX全仕様への適合性は未検証。 |
+| 利用可否・制約 | 条件付き利用可 |
+| 備考・技術Tips | 期限管理はAEGIS独自仕様。OpenVEX全仕様への適合性は未検証。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
+| 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
+| 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
+| 参照 REF-S8-SPEC-04 | [公式文書](https://api.first.org/epss/) epss-api.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.253944+00:00 |
+| 参照 REF-S8-SPEC-05 | [公式文書](https://raw.githubusercontent.com/openvex/spec/v0.2.0/OPENVEX-SPEC.md) openvex-v020.md；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.754408+00:00 |
+| 参照 REF-S8-SPEC-06 | [公式文書](https://trivy.dev/docs/v0.77/guide/configuration/filtering/) trivy-filtering.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.109900+00:00 |
+| 参照 REF-S8-SPEC-07 | [公式文書](https://trivy.dev/docs/v0.77/guide/supply-chain/vex/file/) trivy-vex.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:19.994455+00:00 |
+| 参照 REF-S8-KEV | [公式文書](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) KEV掲載・非掲載の照合；2026.12.31；確認日 2027-01-01 |
+| 実施Sprint | Sprint 8 |
+| 候補Sprint | Sprint 8 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。CVE・製品・版不一致では対象を維持。期限切れと不正JSONは適用前に拒否。 OBS-0066 |
+| 関連計画 | TP-B、TP-C、TP-D |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0066 / 新規実行 | CVE・製品・版不一致では対象を維持。期限切れと不正JSONは適用前に拒否。 限定合格。期限管理はAEGIS独自仕様。OpenVEX全仕様への適合性は未検証。 | 合格 | 承認済み期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / CVE・製品・版不一致では対象を維持。期限切れと不正JSONは適用前に拒否。 | [summary.json](../../results/sprint8/S8-20270101T052318796768Z/summary.json)；[pass-1/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/normalized.json)；[pass-2/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-2/normalized.json)；[inputs/expected.json](../../results/sprint8/S8-20270101T052318796768Z/inputs/expected.json)；[execution-approval.json](../../results/sprint8/S8-20270101T052318796768Z/execution-approval.json)；[sha256sums.txt](../../results/sprint8/S8-20270101T052318796768Z/sha256sums.txt)；[pass-1/V06.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/V06.json)；[pass-1/V07.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/V07.json)；[pass-1/V08.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/V08.json)；[inputs/vex/V09.vex.json](../../results/sprint8/S8-20270101T052318796768Z/inputs/vex/V09.vex.json)；[inputs/vex/V10.vex.json](../../results/sprint8/S8-20270101T052318796768Z/inputs/vex/V10.vex.json)；[inputs/vex-policy.json](../../results/sprint8/S8-20270101T052318796768Z/inputs/vex-policy.json)；[sprint8_policy.py](../../results/sprint8/S8-20270101T052318796768Z/sprint8_policy.py) |
+
+## TP-A-03-04-001：統合対応優先度判定 {#tp-a-03-04-001}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-03 脆弱性管理 / 脆弱性情報拡張 / 統合対応優先度判定 |
+| 計画・分類（ID発行時の分類） | TP-A / 03 脆弱性照合・判断 / 04 脆弱性情報拡張 / 001 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | CVE・CVSS v3.1・EPSS・KEV・VEXを関連付け、固定14条件と照合する。 |
+| 公式文書・該当箇所・対象版 | Sprint 8固定公式資料 |
+| 期待値の根拠 | 固定受入条件案・実行前レビュー |
+| 前提条件・入力 | 固定入力・保存データ・所有者の実行承認 |
+| 実行手順 | CVE・CVSS v3.1・EPSS・KEV・VEXを関連付け、固定14条件と照合する。 |
+| 期待結果 | CVE・CVSS v3.1・EPSS・KEV・VEXを関連付け、固定14条件と照合する。 |
+| 公式仕様との差異 | 実データの影響評価はunassessed。VEX実測結果から最終対応判断への自動連携は未検証。統合判定14条件は模擬条件による評価。 |
+| 利用可否・制約 | 条件付き利用可 |
+| 備考・技術Tips | 実データの影響評価はunassessed。VEX実測結果から最終対応判断への自動連携は未検証。統合判定14条件は模擬条件による評価。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
+| 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
+| 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
+| 参照 REF-S8-SPEC-04 | [公式文書](https://api.first.org/epss/) epss-api.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.253944+00:00 |
+| 参照 REF-S8-SPEC-05 | [公式文書](https://raw.githubusercontent.com/openvex/spec/v0.2.0/OPENVEX-SPEC.md) openvex-v020.md；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.754408+00:00 |
+| 参照 REF-S8-SPEC-06 | [公式文書](https://trivy.dev/docs/v0.77/guide/configuration/filtering/) trivy-filtering.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.109900+00:00 |
+| 参照 REF-S8-SPEC-07 | [公式文書](https://trivy.dev/docs/v0.77/guide/supply-chain/vex/file/) trivy-vex.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:19.994455+00:00 |
+| 参照 REF-S8-KEV | [公式文書](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) KEV掲載・非掲載の照合；2026.12.31；確認日 2027-01-01 |
+| 実施Sprint | Sprint 8 |
+| 候補Sprint | Sprint 8 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。25 CVE・33レコードの情報を統合。CVSS v3.1取得31件・unknown 2件。固定統合判定14/14条件一致。 OBS-0067 |
+| 関連計画 | TP-D |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0067 / 新規実行 | 25 CVE・33レコードの情報を統合。CVSS v3.1取得31件・unknown 2件。固定統合判定14/14条件一致。 限定合格。実データの影響評価はunassessed。VEX実測結果から最終対応判断への自動連携は未検証。統合判定14条件は模擬条件による評価。 | 合格 | 承認済み期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / 25 CVE・33レコードの情報を統合。CVSS v3.1取得31件・unknown 2件。固定統合判定14/14条件一致。 | [summary.json](../../results/sprint8/S8-20270101T052318796768Z/summary.json)；[pass-1/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/normalized.json)；[pass-2/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-2/normalized.json)；[inputs/expected.json](../../results/sprint8/S8-20270101T052318796768Z/inputs/expected.json)；[execution-approval.json](../../results/sprint8/S8-20270101T052318796768Z/execution-approval.json)；[sha256sums.txt](../../results/sprint8/S8-20270101T052318796768Z/sha256sums.txt)；[sprint8_policy.py](../../results/sprint8/S8-20270101T052318796768Z/sprint8_policy.py) |
+
+## TP-A-03-04-002：統合判定の再現性 {#tp-a-03-04-002}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-03 脆弱性管理 / 脆弱性情報拡張 / 統合判定の再現性 |
+| 計画・分類（ID発行時の分類） | TP-A / 03 脆弱性照合・判断 / 04 脆弱性情報拡張 / 002 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | 固定入力・保存DB・保存データ・判定規則で2回の正規化結果が一致する。 |
+| 公式文書・該当箇所・対象版 | Sprint 8固定公式資料 |
+| 期待値の根拠 | 固定受入条件案・実行前レビュー |
+| 前提条件・入力 | 固定入力・保存データ・所有者の実行承認 |
+| 実行手順 | 固定入力・保存DB・保存データ・判定規則で2回の正規化結果が一致する。 |
+| 期待結果 | 固定入力・保存DB・保存データ・判定規則で2回の正規化結果が一致する。 |
+| 公式仕様との差異 | 同一環境・固定入力・保存DB・保存外部データによる限定再現性。 |
+| 利用可否・制約 | 条件付き利用可 |
+| 備考・技術Tips | 同一環境・固定入力・保存DB・保存外部データによる限定再現性。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
+| 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
+| 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
+| 参照 REF-S8-SPEC-04 | [公式文書](https://api.first.org/epss/) epss-api.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.253944+00:00 |
+| 参照 REF-S8-SPEC-05 | [公式文書](https://raw.githubusercontent.com/openvex/spec/v0.2.0/OPENVEX-SPEC.md) openvex-v020.md；Sprint 8固定参照資料；確認日 2027-01-01T04:48:18.754408+00:00 |
+| 参照 REF-S8-SPEC-06 | [公式文書](https://trivy.dev/docs/v0.77/guide/configuration/filtering/) trivy-filtering.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.109900+00:00 |
+| 参照 REF-S8-SPEC-07 | [公式文書](https://trivy.dev/docs/v0.77/guide/supply-chain/vex/file/) trivy-vex.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:19.994455+00:00 |
+| 参照 REF-S8-KEV | [公式文書](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) KEV掲載・非掲載の照合；2026.12.31；確認日 2027-01-01 |
+| 実施Sprint | Sprint 8 |
+| 候補Sprint | Sprint 8 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。固定条件による2回の正規化結果が完全一致。保護対象変更なし。 OBS-0068 |
+| 関連計画 | TP-D |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0068 / 新規実行 | 固定条件による2回の正規化結果が完全一致。保護対象変更なし。 限定合格。同一環境・固定入力・保存DB・保存外部データによる限定再現性。 | 合格 | 承認済み期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / 固定条件による2回の正規化結果が完全一致。保護対象変更なし。 | [summary.json](../../results/sprint8/S8-20270101T052318796768Z/summary.json)；[pass-1/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/normalized.json)；[pass-2/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-2/normalized.json)；[inputs/expected.json](../../results/sprint8/S8-20270101T052318796768Z/inputs/expected.json)；[execution-approval.json](../../results/sprint8/S8-20270101T052318796768Z/execution-approval.json)；[sha256sums.txt](../../results/sprint8/S8-20270101T052318796768Z/sha256sums.txt)；[freeze.json](../../results/sprint8/S8-20270101T052318796768Z/freeze.json)；[run_sprint8.py](../../results/sprint8/S8-20270101T052318796768Z/run_sprint8.py)；[sprint8_policy.py](../../results/sprint8/S8-20270101T052318796768Z/sprint8_policy.py)；[commands.json](../../results/sprint8/S8-20270101T052318796768Z/commands.json) |
 

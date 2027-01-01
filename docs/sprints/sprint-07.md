@@ -1,6 +1,6 @@
 # Sprint 7：ISS-06：性能・資源測定
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `e0318ac1af2bdba92e08deed39d5d20488de83e85ae316c285ff78cee3d5a918`。2026-12-31 研究責任者・原 桂介によるSTEP 36全8項目の正式承認済み。Product Goal限定達成、条件付き利用可。Sprint 7で主要検証終了。追加実機検証・Sprint 8なし。成果物反映・公開確認後に正式完了。。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `d91540af9da938353415203f2d9dd2416f94c2fde08355a8bb50b29ecf3da8f5`。2027-01-01 研究責任者によるSTEP 9-1全8項目正式承認済み。計画Aは43/44件合格（限定合格を含む）、不合格0件、未検証1件（AIBOM）。Product Goal限定達成、条件付き利用可。Sprint 8全8項目限定合格。公開承認済み・公開確認前。。生成処理はPoCを実行しません。
 
 状態: **Done（所有者承認済み・限定達成）**。開発世代: v0.1 Achernar。
 

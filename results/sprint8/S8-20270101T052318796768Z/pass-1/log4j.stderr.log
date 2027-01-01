@@ -1,0 +1,7 @@
+2027-01-01T14:23:37+09:00	INFO	[vex] Skipping VEX repository update
+2027-01-01T14:23:37+09:00	INFO	[vuln] Vulnerability scanning is enabled
+2027-01-01T14:23:37+09:00	INFO	Detected SBOM format	format="cyclonedx-json"
+2027-01-01T14:23:37+09:00	WARN	Third-party SBOM may lead to inaccurate vulnerability detection
+2027-01-01T14:23:37+09:00	WARN	Recommend using Trivy to generate SBOMs
+2027-01-01T14:23:37+09:00	INFO	Number of language-specific files	num=1
+2027-01-01T14:23:37+09:00	INFO	[jar] Detecting vulnerabilities...

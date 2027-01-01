@@ -187,8 +187,9 @@ def expected_learning_commands(plan):
         record=data if ref.get('root_record') else entries[ref['index']]
         command=record.get('command')
         if command is None:command=shlex.join(record['argv'])
+        elif isinstance(command,list):command=shlex.join(command)
         result.append({**ref,'pointer':('' if ref.get('root_record') else '/'+str(ref['index']) if isinstance(data,list) else '/commands/'+str(ref['index'])),
-                       'command':command,'exit_code':record['exit_code'],'started_at':record['started_at'],
+                       'command':command,'exit_code':record['exit_code'],'started_at':(record.get('started_at') or record['started']),
                        'environment_recorded':'virtual_env_override' in record,'virtual_env_override':record.get('virtual_env_override'),
                        'run_exit_code':data.get('exit_code') if isinstance(data,dict) else None})
     return result
@@ -299,7 +300,7 @@ def check(built=False):
             key=plan['id']+'/'+t['id']
             expected_plans[('技術用語',key)]={'区分':'技術用語','計画ID':key,'名称':t['label'],'評価要約':t['explanation'],'状態':'解説（評価判定ではない）'}
         for c in learning[plan['id']]:
-            key=plan['id']+'/'+c['id'];env=('VIRTUAL_ENV='+(str(c['virtual_env_override']) if c['virtual_env_override'] is not None else 'null（記録上の上書きなし）')) if c['environment_recorded'] else '環境変数の上書きは記録なし'
+            key=plan['id']+'/'+c['id'];env=('VIRTUAL_ENV='+(str(c['virtual_env_override']) if c['virtual_env_override'] is not None else 'null（記録上の上書きなし）')) if c['environment_recorded'] else '共通VIRTUAL_ENV欄は未記録（別形式は原本参照）'
             expected_plans[('保存コマンド',key)]={'区分':'保存コマンド','計画ID':key,'名称':c['title'],'対象技術':c['sprint'],'評価要約':'CLI終了コード '+str(c['exit_code'])+'／run全体 '+(str(c['run_exit_code']) if c['run_exit_code'] is not None else '未記録')+'／'+env+'／記録開始日時 '+c['started_at']+('／'+c['record_note'] if c.get('record_note') else ''),'状態':'保存証跡から取得','準備手順':c['command'],'資料・版・出典':c['record']+'#'+c['pointer']+'\nSHA-256: '+c['sha256'],'検証範囲':{'入力':c['inputs'],'出力':c['outputs'],'ログ':c['logs']},'関連項目ID':c['case_ids']}
     for prep in d.get('sprint_preparations',[]):
         expected_plans[('Sprint準備',prep['sprint'])]={'区分':'Sprint準備','計画ID':prep['sprint'],'名称':prep['theme'],'検証目的':prep['goal'],'対象技術':prep['versions'],'検証範囲':prep['scope']+'\n'+text([i['id']+'：'+i['design']+'\n独立正解：'+i['oracle']+'\n準備状況：'+i['readiness'] for i in prep['inputs']]),'評価基準':prep['expectation_policy'],'完了条件':prep['completion_criteria'],'状態':prep['status'],'評価要約':prep['preparation_checks'],'項目数':len(prep['case_ids']),'9評価軸':prep['evaluation_axes'],'利用できる範囲':prep['environment']['decision'],'残課題・制約':prep['environment'],'関連項目ID':prep['case_ids'],'補助証拠ID':prep['supporting_case_ids'],'対応範囲':prep['drive_application'],'準備手順':prep['command_templates'],'開始条件':prep['start_gates']}

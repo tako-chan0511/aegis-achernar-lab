@@ -1,0 +1,22 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://example.invalid/aegis/sprint8/V07",
+  "author": "AEGIS synthetic verification fixture",
+  "timestamp": "2027-01-01T04:58:33.090518+00:00",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2023-45803"
+      },
+      "products": [
+        {
+          "@id": "pkg:pypi/aegis-unrelated-fixture@1.26.17"
+        }
+      ],
+      "status": "not_affected",
+      "status_notes": "Synthetic AEGIS research fixture. Not a real-world product impact assertion.",
+      "justification": "vulnerable_code_not_in_execute_path"
+    }
+  ]
+}

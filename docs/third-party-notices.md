@@ -42,3 +42,59 @@ Trivy 0.77.0のヘルプ等は[既存Apache-2.0通知](../licenses/trivy-0.77.0.
 CycloneDX Specification contributorsのCycloneDX 1.7 Schema閉包（commit `4b3f59453366e27c8073fd24e98bf21ef8892c8e`）は既存のApache-2.0条件で配布します。[公式出典](https://github.com/CycloneDX/specification/tree/4b3f59453366e27c8073fd24e98bf21ef8892c8e)・[既存ライセンス](../licenses/cyclonedx-1.7-Apache-2.0.txt)。SPDX Workgroup / SPDX Specification contributorsのSPDX 2.3 Schema（commit `aadf3b0b8dbbabdb4d880b0fc714255fea436ff7`）は配布元のCC BY 3.0条件を維持します。[公式出典](https://github.com/spdx/spdx-spec/tree/aadf3b0b8dbbabdb4d880b0fc714255fea436ff7)・[既存ライセンス](../licenses/spdx-spec-2.3-CC-BY-3.0.txt)。2026-12-28確認。公式Schemaは原文バイトを保持し、独自成果物のライセンスを適用しません。
 
 公開コピーの管理データ・入力freeze・ファイル一覧の照合ハッシュは匿名化後のバイト列へ再計算します。実行当時のJSON内に埋め込まれたrunner/toolの原本ハッシュは当時の来歴であり、匿名化後のソースのハッシュと区別してください。原本証跡と履歴は研究側で保全しています。
+
+
+## Sprint 8の脆弱性関連データ
+
+Sprint 8では、保存済みの脆弱性情報から
+CVE・CVSS・EPSS・KEV・VEXの関係を評価しました。
+
+第三者データに独自成果物のライセンスを
+一律に適用するものではありません。
+
+| データ | 出典・帰属表示 |
+| --- | --- |
+| GitHub Advisory Database | GitHub Advisory Database contributors |
+| CVE | CVE Program / MITRE |
+| NVD | NIST National Vulnerability Database |
+| Red Hat | Red Hat Security Data |
+| CVSS | FIRST.Org, Inc. |
+| EPSS | FIRST EPSS SIG / Empirical Security |
+| KEV | CISA Known Exploited Vulnerabilities Catalog |
+| VEX | OpenVEX仕様を参照した自作模擬入力 |
+
+### 公式参照先
+
+- [GitHub Advisory Database](https://github.com/github/advisory-database)
+- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [CVE Program](https://www.cve.org/)
+- [NVD](https://nvd.nist.gov/)
+- [Red Hat Security Data](https://access.redhat.com/security/data)
+- [FIRST CVSS](https://www.first.org/cvss/)
+- [FIRST EPSS](https://www.first.org/epss/)
+- [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+- [OpenVEX](https://openvex.dev/)
+
+EPSSの評価基準日は2026-12-31、
+KEVの保存カタログ版は2026.12.31です。
+公開データは検証対象に必要な範囲に限定しています。
+
+### 公開コピーの加工
+
+- 環境固有情報を匿名化。
+- Trivy出力18ファイルから第三者由来の
+  Title・Descriptionを各160箇所除外。
+- CVE・対象版・修正版・CVSSスコア・
+  ベクトル・出典・参照URLを保持。
+- CVSS情報は研究原本との一致を確認。
+- 公開コピーのSHA-256を再計算。
+- 研究原本・実機検証結果・評価判定は変更しない。
+
+公開コピーは実行時の原本バイト列とは異なります。
+原本と公開コピーのハッシュは来歴情報で区別します。
+
+- [公開用証跡マニフェスト](../results/sprint8/S8-20270101T052318796768Z/sha256sums.txt)
+- [公開証跡の来歴情報](../results/sprint8/S8-20270101T052318796768Z/public-evidence-provenance.json)
+
+第三者データには各提供元の利用条件が適用されます。
+本通知は第三者データ全体の権利を保証するものではありません。

@@ -1,0 +1,403 @@
+{
+  "sprint": "Sprint 8",
+  "state": "所有者承認済み・実行未許可",
+  "epss_date": "2026-12-31",
+  "kev_catalog_version": "2026.12.31",
+  "cve_count": 25,
+  "original_cve_count": 24,
+  "kev_positive_cve": "CVE-2021-44228",
+  "kev_positive_purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+  "vex_target_cve": "CVE-2023-45803",
+  "vex_target_purl": "pkg:pypi/urllib3@1.26.17",
+  "cvss": {
+    "version": "3.1",
+    "source_priority": [
+      "nvd",
+      "ghsa",
+      "redhat"
+    ],
+    "vector_prefix": "CVSS:3.1/",
+    "missing": "unknown"
+  },
+  "epss_percentile_thresholds": {
+    "high_min": 0.9,
+    "middle_min": 0.5,
+    "missing": "unknown"
+  },
+  "priority_policy": [
+    "不正・期限切れ・矛盾のあるVEXを信用しない",
+    "KEV掲載かつ影響ありは緊急対応",
+    "KEV掲載かつ影響不明は緊急影響調査",
+    "有効な非該当は根拠を保存して監視継続",
+    "fixedは独立した修正版確認が必要",
+    "欠落値を0または非掲載扱いしない",
+    "CriticalまたはEPSS上位10%を優先評価",
+    "閾値は本PoC独自の運用基準案"
+  ],
+  "cve_oracle": [
+    {
+      "cve": "CVE-2018-18074",
+      "epss": "0.069250000",
+      "percentile": "0.944690000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2018-25091",
+      "epss": "0.005940000",
+      "percentile": "0.497920000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2019-11236",
+      "epss": "0.020560000",
+      "percentile": "0.824760000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2019-11324",
+      "epss": "0.029150000",
+      "percentile": "0.878550000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2020-26137",
+      "epss": "0.022880000",
+      "percentile": "0.842720000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2020-28493",
+      "epss": "0.036190000",
+      "percentile": "0.902000000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2021-44228",
+      "epss": "0.999990000",
+      "percentile": "1.000000000",
+      "date": "2026-12-31",
+      "kev_listed": true
+    },
+    {
+      "cve": "CVE-2023-32681",
+      "epss": "0.029740000",
+      "percentile": "0.880850000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2023-43804",
+      "epss": "0.013600000",
+      "percentile": "0.734770000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2023-45803",
+      "epss": "0.005930000",
+      "percentile": "0.497240000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2024-22195",
+      "epss": "0.008920000",
+      "percentile": "0.613780000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2024-34064",
+      "epss": "0.009790000",
+      "percentile": "0.641400000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2024-35195",
+      "epss": "0.003400000",
+      "percentile": "0.287320000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2024-37891",
+      "epss": "0.011410000",
+      "percentile": "0.685380000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2024-47081",
+      "epss": "0.010400000",
+      "percentile": "0.658950000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2024-56326",
+      "epss": "0.005220000",
+      "percentile": "0.455970000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2025-27516",
+      "epss": "0.005080000",
+      "percentile": "0.446020000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2025-50181",
+      "epss": "0.005030000",
+      "percentile": "0.443070000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2025-66418",
+      "epss": "0.007310000",
+      "percentile": "0.560490000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2025-66471",
+      "epss": "0.007310000",
+      "percentile": "0.560480000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2026-21441",
+      "epss": "0.031310000",
+      "percentile": "0.886740000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2026-25645",
+      "epss": "0.003010000",
+      "percentile": "0.238670000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2026-44431",
+      "epss": "0.004110000",
+      "percentile": "0.369510000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2026-97687",
+      "epss": "0.002450000",
+      "percentile": "0.160160000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    },
+    {
+      "cve": "CVE-2026-97689",
+      "epss": "0.004400000",
+      "percentile": "0.395510000",
+      "date": "2026-12-31",
+      "kev_listed": false
+    }
+  ],
+  "vex_conditions": [
+    [
+      "V01",
+      "VEXなし",
+      "対象CVEを検出"
+    ],
+    [
+      "V02",
+      "not_affected・対象完全一致",
+      "対象のみ抑制"
+    ],
+    [
+      "V03",
+      "affected",
+      "対象を保持"
+    ],
+    [
+      "V04",
+      "under_investigation",
+      "対象を保持"
+    ],
+    [
+      "V05",
+      "fixed・修正版根拠なし",
+      "業務判定で拒否"
+    ],
+    [
+      "V06",
+      "CVE不一致",
+      "対象を保持"
+    ],
+    [
+      "V07",
+      "製品不一致",
+      "対象を保持"
+    ],
+    [
+      "V08",
+      "バージョン不一致",
+      "対象を保持"
+    ],
+    [
+      "V09",
+      "適用期限切れ",
+      "適用前検査で拒否"
+    ],
+    [
+      "V10",
+      "不正JSON",
+      "適用前検査で拒否"
+    ]
+  ],
+  "judgement_conditions": [
+    [
+      "J01",
+      true,
+      "Critical",
+      "high",
+      "affected",
+      "緊急対応"
+    ],
+    [
+      "J02",
+      true,
+      "High",
+      "low",
+      "affected",
+      "緊急対応"
+    ],
+    [
+      "J03",
+      false,
+      "Medium",
+      "high",
+      "affected",
+      "優先対応"
+    ],
+    [
+      "J04",
+      false,
+      "High",
+      "low",
+      "affected",
+      "計画対応"
+    ],
+    [
+      "J05",
+      false,
+      "Critical",
+      "low",
+      "affected",
+      "優先対応"
+    ],
+    [
+      "J06",
+      false,
+      "Medium",
+      "low",
+      "affected",
+      "通常対応"
+    ],
+    [
+      "J07",
+      true,
+      "Critical",
+      "high",
+      "not_affected",
+      "監視継続"
+    ],
+    [
+      "J08",
+      true,
+      "Critical",
+      "high",
+      "under_investigation",
+      "緊急影響調査"
+    ],
+    [
+      "J09",
+      false,
+      "High",
+      "high",
+      "unassessed",
+      "影響調査"
+    ],
+    [
+      "J10",
+      false,
+      "High",
+      "unknown",
+      "affected",
+      "情報補完"
+    ],
+    [
+      "J11",
+      null,
+      "High",
+      "high",
+      "affected",
+      "情報補完"
+    ],
+    [
+      "J12",
+      true,
+      "Critical",
+      "high",
+      "expired",
+      "緊急影響再調査"
+    ],
+    [
+      "J13",
+      false,
+      "High",
+      "low",
+      "fixed_confirmed",
+      "修正確認完了"
+    ],
+    [
+      "J14",
+      true,
+      "Critical",
+      "high",
+      "fixed_contradiction",
+      "緊急影響再調査"
+    ]
+  ],
+  "limitations": [
+    "VEXは自作の仮想影響情報",
+    "適用期限は本PoC独自の管理情報",
+    "脆弱ライブラリの導入・実行なし",
+    "本番資産への適用判断ではない",
+    "物理的なネットワーク遮断は未検証"
+  ],
+  "approved_at": "2027-01-01T04:58:33.090518+00:00",
+  "evaluation_at": "2027-01-01T04:58:33.090518+00:00",
+  "approval_basis": "研究責任者によるSTEP 3-9全6項目の正式承認",
+  "judgement_rule_order": [
+    "期限切れ・矛盾・不正な影響根拠は再調査",
+    "KEV掲載時の再調査は緊急影響再調査",
+    "根拠確認済みfixedは修正確認完了",
+    "有効なnot_affectedは根拠保存と監視継続",
+    "影響不明かつKEV掲載は緊急影響調査",
+    "その他の影響不明は影響調査",
+    "KEV掲載かつaffectedは緊急対応",
+    "未取得情報が残る場合は情報補完",
+    "CriticalまたはEPSS上位10%は優先対応",
+    "その他のHighは計画対応",
+    "その他は通常対応"
+  ]
+}

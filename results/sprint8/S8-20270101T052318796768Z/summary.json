@@ -1,0 +1,30 @@
+{
+  "all_passed": true,
+  "case_results": {
+    "TP-A-03-03-001": true,
+    "TP-A-03-03-002": true,
+    "TP-A-03-03-003": true,
+    "TP-A-03-04-001": true,
+    "TP-A-03-04-002": true,
+    "TP-A-10-01-001": true,
+    "TP-A-10-01-003": true,
+    "TP-A-10-01-004": true
+  },
+  "completed": true,
+  "finished_at": "2027-01-01T05:24:22.049793+00:00",
+  "formal_judgement": "所有者レビュー待ち",
+  "protected_unchanged": true,
+  "repeated_normalized_equal": true,
+  "run_id": "S8-20270101T052318796768Z",
+  "started_at": "2027-01-01T05:23:18.800194+00:00",
+  "topics": {
+    "S8-01": true,
+    "S8-02": true,
+    "S8-03": true,
+    "S8-04": true,
+    "S8-05": true,
+    "S8-06": true,
+    "S8-07": true,
+    "S8-08": true
+  }
+}

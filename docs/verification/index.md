@@ -1,5 +1,28 @@
 # 実機検証
 
+現在の評価は以下の最終報告書とSprint別検証報告を参照してください。
+
+**2027-01-01 研究責任者によるSTEP 9-1全8項目正式承認済み。計画Aは43/44件合格（限定合格を含む）、不合格0件、未検証1件（AIBOM）。Product Goal限定達成、条件付き利用可。Sprint 8全8項目限定合格。公開承認済み・公開確認前。**
+
+| 資料 | 内容 |
+| --- | --- |
+| [計画A最終報告書](./plan-a-final-report.md) | 最新の総合評価・利用条件・残課題 |
+| [Sprint 8 検証報告](./sprint8-report.md) | CVE・CVSS・EPSS・KEV・VEXの統合評価 |
+| [Sprint 7 検証報告](./sprint7-report.md) | 性能・資源測定 |
+| [Sprint 6 検証報告](./sprint6-report.md) | 自作ツール・CLI・異常系 |
+| [Sprint 5 検証報告](./sprint5-report.md) | 検出精度・対応優先度・修正版比較 |
+| [Sprint 4 検証報告](./sprint4-report.md) | 部品・依存辺・ライセンスの完全性 |
+| [Sprint 3 検証報告](./sprint3-report.md) | 脆弱性DB搬入・更新・復元 |
+| [Sprint 2 検証報告](./sprint2-report.md) | CycloneDX・SPDX・依存関係 |
+| [Sprint 1 検証報告](./sprint1-report.md) | 初期構築・SBOM・Trivy |
+
+## 過去の検証資料・研究経緯
+
+<details>
+<summary>以前の資料一覧と当時の状態</summary>
+
+### 以前の一覧
+
 検証目的・仮説・手順・実行結果・考察・残課題を記録します。
 過去の検証本文と証跡は当時の名称・条件を保ち、現在の方針は[Project AEGISの方針](../architecture/project-identity.md)で管理します。
 
@@ -23,3 +46,6 @@
 過去の検証結果は当時の環境とDBによる記録です。最新環境で同じ件数になるとは限りません。
 
 今後の計画・項目・報告は[PoC検証標準](../guide/poc-verification.md)と[テンプレート](../guide/templates/index.md)を使用します。
+
+
+</details>

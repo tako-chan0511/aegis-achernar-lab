@@ -55,13 +55,44 @@ const plain=s=>s.replace(/`/g,'')
 <section class="evaluation" v-if="plan" :data-plan-id="planId">
   <p class="evaluation-lead"><b>{{ plan.generation }}／計画{{ planId.slice(-1) }}のProduct Goal（業務目的）</b><br>{{ plan.product_goal }}</p>
   <nav v-if="!plan.executive" class="reader-tools" aria-label="結果と技術解説への導線"><a href="#plan-results" @click="caseSection && (caseSection.open=true)">テスト結果・実行証跡</a><a v-if="plan.learning" href="#plan-learning" @click.prevent="openLearning()">技術の全体像・コマンド</a><a v-if="plan.learning" :href="'#term-'+plan.learning.glossary[0].id" @click.prevent="openLearning(plan.learning.glossary[0].id)">用語の解説</a></nav>
+
+  <section v-if="planId==='TP-A'" class="reader-introduction">
+    <h2>この研究で何ができるようになるのか？</h2>
+    <p>ソフトウェアを構成する部品を把握し、
+    問題のある部品やライセンスを調査することで、
+    安全な運用と対応判断を支援することが目的です。</p>
+
+    <h2>研究成果と業務への活用</h2>
+    <p>確認済みの固定条件では、条件付き利用が可能です。
+    部品の把握、脆弱性の調査、対応優先度や修正判断を
+    支援できます。ただし、本番環境での全面的な
+    利用を保証するものではありません。</p>
+
+    <h2>初めてお読みになる方へ</h2>
+    <p>専門知識は必要ありません。
+    まず下の技術解説をご覧ください。
+    詳しい検証結果や実行証跡は後から確認できます。</p>
+
+    <nav class="reader-tools" aria-label="読者別の入口">
+      <a href="#plan-learning"
+         @click.prevent="openLearning()">初心者向け解説</a>
+      <a href="#plan-current-evaluation">
+        技術に詳しい方：評価結果へ進む</a>
+      <a href="#plan-results"
+         @click="caseSection && (caseSection.open=true)">
+        詳細テスト結果・証跡へ</a>
+    </nav>
+  </section>
+
+  <PlanLearning v-if="plan.learning" ref="learningPanel" :learning="plan.learning" :commands="data.learning_commands[planId]" />
+  <h2 v-if="plan.learning" id="plan-current-evaluation">現在の評価結果・利用条件</h2>
   <PlanExecutive v-if="plan.executive" :plan="plan" :rows="rows" :categories="data.category_by_plan[planId]" :all-issues="data.issues" @term="openLearning" @inspect-case="openCase" @open-results="caseSection && (caseSection.open=true)"><FunctionClassification :plan-id="planId" @inspect-case="openCase" /><template #outlook><ManagementOutlook v-if="planId===data.management_view.active_plan_id" sprint-only future-only /></template></PlanExecutive>
   <div v-if="!plan.executive" class="evaluation-lead"><strong>{{ plan.result_summary }}</strong><p><b>利用できる範囲：</b>{{ plan.can_use }}</p><p><b>残課題・制約：</b>{{ plan.limitations }}</p></div>
 
   <FunctionClassification v-if="!plan.executive" :plan-id="planId" @inspect-case="openCase" />
 
   <nav v-if="plan.executive" class="reader-tools" aria-label="結果と技術解説への導線"><a href="#plan-results" @click="caseSection && (caseSection.open=true)">テスト結果・実行証跡</a><a v-if="plan.learning" href="#plan-learning" @click.prevent="openLearning()">技術の全体像・コマンド</a><a v-if="plan.learning" :href="'#term-'+plan.learning.glossary[0].id" @click.prevent="openLearning(plan.learning.glossary[0].id)">用語の解説</a></nav>
-  <PlanLearning v-if="plan.learning" ref="learningPanel" :learning="plan.learning" :commands="data.learning_commands[planId]" />
+
   <p v-if="!plan.executive" class="evaluation-actions"><a :href="withBase('/downloads/achernar-tests.xlsx')" download>最新版Excelをダウンロード</a><a href="#plan-tips">この計画の課題・Tips</a><a :href="withBase('/docs/testing/index.html')">全体評価へ</a></p>
   <p v-if="!plan.executive" class="evaluation-counts">{{ rows.length }}項目：合格 {{ rows.filter(r=>r.final_status==='合格').length }}／不合格 {{ rows.filter(r=>r.final_status==='不合格').length }}／未検証 {{ rows.filter(r=>r.final_status==='未検証').length }}／対象外 {{ rows.filter(r=>r.final_status==='対象外').length }}</p>
   <p class="evaluation-meta">期待値は事後整理・自作仕様・研究提案を含みます。版固定の公式本文が未確認の場合は、仕様への適合を未判定として詳細に記録しています。</p>

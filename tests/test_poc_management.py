@@ -84,8 +84,8 @@ class ManagementTests(unittest.TestCase):
         from scripts.manage_poc import function_assignments, function_summary
         self.assertEqual(set(function_assignments(self.data)),{c['id'] for c in self.data['cases']})
         self.assertEqual([(r['total'],r['合格'],r['未検証']) for r in function_summary(self.data,'TP-A')],
-                         [(2,2,0),(6,6,0),(5,5,0),(5,5,0),(14,14,0),(3,3,0),(2,0,2)])
-        self.assertEqual([sum(g['total'] for g in function_summary(self.data,p['id'])) for p in self.data['plans']],[37,4,3,6])
+                         [(2, 2, 0), (6, 6, 0), (10, 10, 0), (5, 5, 0), (14, 14, 0), (3, 3, 0), (4, 3, 1)])
+        self.assertEqual([sum(g['total'] for g in function_summary(self.data,p['id'])) for p in self.data['plans']],[44,4,3,6])
         case=next(c for c in self.data['cases'] if c['id']=='TP-A-06-03-001')
         case['final_status']='不合格'
         group=next(g for g in function_summary(self.data,'TP-A') if g['id']=='A-02')
@@ -157,15 +157,24 @@ class ManagementTests(unittest.TestCase):
         self.data['sprint_preparations'][0]['execution_authorized']=True
         with self.assertRaisesRegex(ValueError,'not execution approval'):validate(self.data)
 
+    def test_sprint5_expectations_can_be_registered_without_execution_permission(self):
+        prep=next(p for p in self.data['sprint_preparations'] if p['sprint']=='Sprint 5')
+        self.assertTrue(prep['expectations_adopted'])
+        self.assertTrue(prep['execution_authorized'])
+        prep['execution_authorized']=False
+        validate(self.data)
+        prep.pop('approval_basis')
+        with self.assertRaisesRegex(ValueError,'explicit approval basis'):validate(self.data)
+
     def test_executive_availability_requires_passed_technology_evidence(self):
         for kind in ['unverified','unit','unknown','coverage']:
             with self.subTest(kind=kind):
                 data=copy.deepcopy(self.data)
                 e=next(p['executive'] for p in data['plans'] if p['id']=='TP-A')
-                if kind=='unverified':e['features'][0]['case_ids']=['TP-A-03-02-002']
+                if kind=='unverified':e['features'][0]['case_ids']=['TP-A-10-01-002']
                 elif kind=='unit':e['features'][0]['case_ids']=['TP-A-05-02-001']
                 elif kind=='unknown':e['features'][0]['issue_ids']=['ISS-UNKNOWN']
-                else:e['features']=[f for f in e['features'] if f['id']!='exploration']
+                else:e['features']=[f for f in e['features'] if f['id']!='aibom']
                 with self.assertRaises(ValueError):validate(data)
 
     def test_stale_executive_basis_requires_review(self):
@@ -180,7 +189,7 @@ class ManagementTests(unittest.TestCase):
         before=copy.deepcopy(self.data);generated=outputs(self.data,'test-digest');self.assertEqual(before,self.data)
         rows=excel_tables(self.data,'test-digest')[0][1];header=rows[0]
         row=next(r for r in rows[1:] if r[header.index('区分')]=='Sprint準備')
-        self.assertEqual(row[header.index('項目数')],'3');self.assertEqual(len(self.data['cases']),50)
+        self.assertEqual(row[header.index('項目数')],'3');self.assertEqual(len(self.data['cases']),57)
         self.assertIn('docs/sprints/sprint-02.md',generated)
 
     def test_preparation_requires_known_inputs_and_references(self):
@@ -222,7 +231,7 @@ class CrossViewConsistencyTests(unittest.TestCase):
         self.patch.start();self.addCleanup(self.patch.stop)
 
     def test_source_excel_and_wiki_values_agree(self):
-        self.assertEqual(self.checker.check()['cases'],50)
+        self.assertEqual(self.checker.check()['cases'],57)
 
     def test_recorded_command_payload_drift_is_rejected(self):
         import json
@@ -336,7 +345,7 @@ class CrossViewConsistencyTests(unittest.TestCase):
         contents['xl/workbook.xml']=ET.tostring(doc)
         with zipfile.ZipFile(path,'w') as z:
             for name,value in contents.items():z.writestr(name,value)
-        self.assertEqual(self.checker.check()['cases'],50)
+        self.assertEqual(self.checker.check()['cases'],57)
 
 
 class ExecutionLifecycleTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 # Sprint 4：実機検証結果・DRIVE分析
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `e0318ac1af2bdba92e08deed39d5d20488de83e85ae316c285ff78cee3d5a918`。2026-12-31 研究責任者・原 桂介によるSTEP 36全8項目の正式承認済み。Product Goal限定達成、条件付き利用可。Sprint 7で主要検証終了。追加実機検証・Sprint 8なし。成果物反映・公開確認後に正式完了。。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `d91540af9da938353415203f2d9dd2416f94c2fde08355a8bb50b29ecf3da8f5`。2027-01-01 研究責任者によるSTEP 9-1全8項目正式承認済み。計画Aは43/44件合格（限定合格を含む）、不合格0件、未検証1件（AIBOM）。Product Goal限定達成、条件付き利用可。Sprint 8全8項目限定合格。公開承認済み・公開確認前。。生成処理はPoCを実行しません。
 
 | 項目 | 実行状況 |
 | --- | --- |
@@ -50,18 +50,18 @@ Poetryのlicense取得は公式非対応。既知licenseの未取得と、独立
 保存コマンド（cyclonedx、再実行用の指示ではない）：
 
 ```text
-${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T055013186242Z-poetry --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T055013186242Z-poetry/poetry.cdx.json samples/sprint4/poetry/input
+/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T055013186242Z-poetry --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T055013186242Z-poetry/poetry.cdx.json samples/sprint4/poetry/input
 ```
 
-実行日時：2026-12-30T05:50:13.653165+00:00 ～ 2026-12-30T05:50:13.768271+00:00。出力SHA-256（研究原本の当時値。公開コピーは公開用管理データ・証跡一覧のハッシュを参照）：`2410c1f777cdb43f33511f8316fff8484078f84792eae1932b758c52c209a25b`。
+実行日時：2026-12-30T05:50:13.653165+00:00 ～ 2026-12-30T05:50:13.768271+00:00。出力SHA-256：`2410c1f777cdb43f33511f8316fff8484078f84792eae1932b758c52c209a25b`。
 
 保存コマンド（spdx-json、再実行用の指示ではない）：
 
 ```text
-${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T055013186242Z-poetry --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T055013186242Z-poetry/poetry.spdx.json samples/sprint4/poetry/input
+/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T055013186242Z-poetry --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T055013186242Z-poetry/poetry.spdx.json samples/sprint4/poetry/input
 ```
 
-実行日時：2026-12-30T05:50:13.778072+00:00 ～ 2026-12-30T05:50:13.894371+00:00。出力SHA-256（研究原本の当時値。公開コピーは公開用管理データ・証跡一覧のハッシュを参照）：`eef5d9ecb6f8dc25e30551caa48a9037ab13c000ab4ea249592769c09d560bfe`。
+実行日時：2026-12-30T05:50:13.778072+00:00 ～ 2026-12-30T05:50:13.894371+00:00。出力SHA-256：`eef5d9ecb6f8dc25e30551caa48a9037ab13c000ab4ea249592769c09d560bfe`。
 
 
 
@@ -81,18 +81,18 @@ DのOR式をCDX expressionとSPDX declared/concludedで保持。EはCDX空欄／
 保存コマンド（cyclonedx、再実行用の指示ではない）：
 
 ```text
-${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T060448511987Z-npm-prod --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/npm-prod.cdx.json samples/sprint4/npm-prod/input
+/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T060448511987Z-npm-prod --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/npm-prod.cdx.json samples/sprint4/npm-prod/input
 ```
 
-実行日時：2026-12-30T06:04:48.667280+00:00 ～ 2026-12-30T06:04:48.782737+00:00。出力SHA-256（研究原本の当時値。公開コピーは公開用管理データ・証跡一覧のハッシュを参照）：`50966d0d2f550bc11eb8c9a0c4228fdd653bbc76840d6c03f9527477a26dace7`。
+実行日時：2026-12-30T06:04:48.667280+00:00 ～ 2026-12-30T06:04:48.782737+00:00。出力SHA-256：`50966d0d2f550bc11eb8c9a0c4228fdd653bbc76840d6c03f9527477a26dace7`。
 
 保存コマンド（spdx-json、再実行用の指示ではない）：
 
 ```text
-${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T060448511987Z-npm-prod --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/npm-prod.spdx.json samples/sprint4/npm-prod/input
+/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T060448511987Z-npm-prod --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-prod/npm-prod.spdx.json samples/sprint4/npm-prod/input
 ```
 
-実行日時：2026-12-30T06:04:48.787888+00:00 ～ 2026-12-30T06:04:48.903854+00:00。出力SHA-256（研究原本の当時値。公開コピーは公開用管理データ・証跡一覧のハッシュを参照）：`28c8e5772870d46fa0516776a8d69f143b5ed142d3e2322b1fa171b24913a586`。
+実行日時：2026-12-30T06:04:48.787888+00:00 ～ 2026-12-30T06:04:48.903854+00:00。出力SHA-256：`28c8e5772870d46fa0516776a8d69f143b5ed142d3e2322b1fa171b24913a586`。
 
 
 
@@ -112,18 +112,18 @@ DのOR式をCDX expressionとSPDX declared/concludedで保持。EはCDX空欄／
 保存コマンド（cyclonedx、再実行用の指示ではない）：
 
 ```text
-${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T060448511987Z-npm-prod --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --include-dev-deps --format cyclonedx --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/npm-dev.cdx.json samples/sprint4/npm-dev/input
+/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T060448511987Z-npm-prod --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --include-dev-deps --format cyclonedx --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/npm-dev.cdx.json samples/sprint4/npm-dev/input
 ```
 
-実行日時：2026-12-30T06:04:48.906920+00:00 ～ 2026-12-30T06:04:49.022780+00:00。出力SHA-256（研究原本の当時値。公開コピーは公開用管理データ・証跡一覧のハッシュを参照）：`132f5b19bc3cd917cc3ece9c3853808c60bc730feffae769caea7300e25f70a4`。
+実行日時：2026-12-30T06:04:48.906920+00:00 ～ 2026-12-30T06:04:49.022780+00:00。出力SHA-256：`132f5b19bc3cd917cc3ece9c3853808c60bc730feffae769caea7300e25f70a4`。
 
 保存コマンド（spdx-json、再実行用の指示ではない）：
 
 ```text
-${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T060448511987Z-npm-prod --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --include-dev-deps --format spdx-json --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/npm-dev.spdx.json samples/sprint4/npm-dev/input
+/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T060448511987Z-npm-prod --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --include-dev-deps --format spdx-json --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T060448511987Z-npm-prod/npm-dev/npm-dev.spdx.json samples/sprint4/npm-dev/input
 ```
 
-実行日時：2026-12-30T06:04:49.028223+00:00 ～ 2026-12-30T06:04:49.143638+00:00。出力SHA-256（研究原本の当時値。公開コピーは公開用管理データ・証跡一覧のハッシュを参照）：`4fa760f0b796d39161a649db10d01081271f2a0d19626997cc5bd919b01e8bad`。
+実行日時：2026-12-30T06:04:49.028223+00:00 ～ 2026-12-30T06:04:49.143638+00:00。出力SHA-256：`4fa760f0b796d39161a649db10d01081271f2a0d19626997cc5bd919b01e8bad`。
 
 
 
@@ -145,18 +145,18 @@ pin全体を直接依存の正解と見なさない。METADATA付きでもlibrar
 保存コマンド（cyclonedx、再実行用の指示ではない）：
 
 ```text
-${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061127637407Z-requirements-direct --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/requirements-direct.cdx.json samples/sprint4/requirements-direct/input
+/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061127637407Z-requirements-direct --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/requirements-direct.cdx.json samples/sprint4/requirements-direct/input
 ```
 
-実行日時：2026-12-30T06:11:27.748344+00:00 ～ 2026-12-30T06:11:27.864146+00:00。出力SHA-256（研究原本の当時値。公開コピーは公開用管理データ・証跡一覧のハッシュを参照）：`57b7ecdafc7e0c6efa4b10cccf3080033fd985c31ba55e4a763425aefe00157d`。
+実行日時：2026-12-30T06:11:27.748344+00:00 ～ 2026-12-30T06:11:27.864146+00:00。出力SHA-256：`57b7ecdafc7e0c6efa4b10cccf3080033fd985c31ba55e4a763425aefe00157d`。
 
 保存コマンド（spdx-json、再実行用の指示ではない）：
 
 ```text
-${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061127637407Z-requirements-direct --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/requirements-direct.spdx.json samples/sprint4/requirements-direct/input
+/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061127637407Z-requirements-direct --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-direct/requirements-direct.spdx.json samples/sprint4/requirements-direct/input
 ```
 
-実行日時：2026-12-30T06:11:27.868018+00:00 ～ 2026-12-30T06:11:27.983681+00:00。出力SHA-256（研究原本の当時値。公開コピーは公開用管理データ・証跡一覧のハッシュを参照）：`6d85cc84269b1df7c67523e1fecd073a25ecdf5211a9f4ec91ffa4280ce7e9ca`。
+実行日時：2026-12-30T06:11:27.868018+00:00 ～ 2026-12-30T06:11:27.983681+00:00。出力SHA-256：`6d85cc84269b1df7c67523e1fecd073a25ecdf5211a9f4ec91ffa4280ce7e9ca`。
 
 
 
@@ -178,18 +178,18 @@ pin全体を直接依存の正解と見なさない。METADATA付きでもlibrar
 保存コマンド（cyclonedx、再実行用の指示ではない）：
 
 ```text
-${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061127637407Z-requirements-direct --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/requirements-metadata.cdx.json samples/sprint4/requirements-metadata/input
+/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061127637407Z-requirements-direct --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/requirements-metadata.cdx.json samples/sprint4/requirements-metadata/input
 ```
 
-実行日時：2026-12-30T06:11:27.986146+00:00 ～ 2026-12-30T06:11:28.102086+00:00。出力SHA-256（研究原本の当時値。公開コピーは公開用管理データ・証跡一覧のハッシュを参照）：`7820a1e238d8543ab9cc5d4710a8e2561e789ba5da9efb1ad0863f786a92dcc8`。
+実行日時：2026-12-30T06:11:27.986146+00:00 ～ 2026-12-30T06:11:28.102086+00:00。出力SHA-256：`7820a1e238d8543ab9cc5d4710a8e2561e789ba5da9efb1ad0863f786a92dcc8`。
 
 保存コマンド（spdx-json、再実行用の指示ではない）：
 
 ```text
-${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061127637407Z-requirements-direct --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/requirements-metadata.spdx.json samples/sprint4/requirements-metadata/input
+/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061127637407Z-requirements-direct --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061127637407Z-requirements-direct/requirements-metadata/requirements-metadata.spdx.json samples/sprint4/requirements-metadata/input
 ```
 
-実行日時：2026-12-30T06:11:28.106504+00:00 ～ 2026-12-30T06:11:28.222450+00:00。出力SHA-256（研究原本の当時値。公開コピーは公開用管理データ・証跡一覧のハッシュを参照）：`253562cd213de97f3788216dc8e757ddc660804d5448f2533c1b30f8aa22af0b`。
+実行日時：2026-12-30T06:11:28.106504+00:00 ～ 2026-12-30T06:11:28.222450+00:00。出力SHA-256：`253562cd213de97f3788216dc8e757ddc660804d5448f2533c1b30f8aa22af0b`。
 
 
 
@@ -211,18 +211,18 @@ A→C→D→Aの循環を5部品5辺として列挙。両CLI0でタイムアウ�
 保存コマンド（cyclonedx、再実行用の指示ではない）：
 
 ```text
-${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061503666766Z-cycle --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061503666766Z-cycle/cycle/cycle.cdx.json samples/sprint4/cycle/input
+/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061503666766Z-cycle --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061503666766Z-cycle/cycle/cycle.cdx.json samples/sprint4/cycle/input
 ```
 
-実行日時：2026-12-30T06:15:03.760301+00:00 ～ 2026-12-30T06:15:03.875952+00:00。出力SHA-256（研究原本の当時値。公開コピーは公開用管理データ・証跡一覧のハッシュを参照）：`0081fd30283cfd182cb936ea1a18fa1e1b56bf7d38ecc16c6ba8ac48b5ec8239`。
+実行日時：2026-12-30T06:15:03.760301+00:00 ～ 2026-12-30T06:15:03.875952+00:00。出力SHA-256：`0081fd30283cfd182cb936ea1a18fa1e1b56bf7d38ecc16c6ba8ac48b5ec8239`。
 
 保存コマンド（spdx-json、再実行用の指示ではない）：
 
 ```text
-${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061503666766Z-cycle --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061503666766Z-cycle/cycle/cycle.spdx.json samples/sprint4/cycle/input
+/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061503666766Z-cycle --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061503666766Z-cycle/cycle/cycle.spdx.json samples/sprint4/cycle/input
 ```
 
-実行日時：2026-12-30T06:15:03.880534+00:00 ～ 2026-12-30T06:15:03.997110+00:00。出力SHA-256（研究原本の当時値。公開コピーは公開用管理データ・証跡一覧のハッシュを参照）：`4bd2afd2e5a29c6b099faeb16abdfe7b0b622a3a664d8d748cc358c2af62fa13`。
+実行日時：2026-12-30T06:15:03.880534+00:00 ～ 2026-12-30T06:15:03.997110+00:00。出力SHA-256：`4bd2afd2e5a29c6b099faeb16abdfe7b0b622a3a664d8d748cc358c2af62fa13`。
 
 
 
@@ -244,18 +244,18 @@ sys_platform == 'win32'の条件式は両出力に保持されていない。raw
 保存コマンド（cyclonedx、再実行用の指示ではない）：
 
 ```text
-${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061503666766Z-cycle --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061503666766Z-cycle/conditional/conditional.cdx.json samples/sprint4/conditional/input
+/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061503666766Z-cycle --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format cyclonedx --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061503666766Z-cycle/conditional/conditional.cdx.json samples/sprint4/conditional/input
 ```
 
-実行日時：2026-12-30T06:15:04.000284+00:00 ～ 2026-12-30T06:15:04.115449+00:00。出力SHA-256（研究原本の当時値。公開コピーは公開用管理データ・証跡一覧のハッシュを参照）：`d7eb9040fab6bc330e5ab3f04606d6d05a4bd66db25654db39448cb4b34e2f12`。
+実行日時：2026-12-30T06:15:04.000284+00:00 ～ 2026-12-30T06:15:04.115449+00:00。出力SHA-256：`d7eb9040fab6bc330e5ab3f04606d6d05a4bd66db25654db39448cb4b34e2f12`。
 
 保存コマンド（spdx-json、再実行用の指示ではない）：
 
 ```text
-${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061503666766Z-cycle --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061503666766Z-cycle/conditional/conditional.spdx.json samples/sprint4/conditional/input
+/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/.cache/sprint4-execution/S4-20261230T061503666766Z-cycle --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --pkg-types library --scanners license --format spdx-json --output ${PROJECT_ROOT}/results/sprint4/S4-20261230T061503666766Z-cycle/conditional/conditional.spdx.json samples/sprint4/conditional/input
 ```
 
-実行日時：2026-12-30T06:15:04.119145+00:00 ～ 2026-12-30T06:15:04.235161+00:00。出力SHA-256（研究原本の当時値。公開コピーは公開用管理データ・証跡一覧のハッシュを参照）：`802e294faa136292ad2b44280563d7d21ba6c301752d513cce8254e06db8ae19`。
+実行日時：2026-12-30T06:15:04.119145+00:00 ～ 2026-12-30T06:15:04.235161+00:00。出力SHA-256：`802e294faa136292ad2b44280563d7d21ba6c301752d513cce8254e06db8ae19`。
 
 
 

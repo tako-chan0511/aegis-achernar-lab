@@ -1,12 +1,12 @@
 # Sprint 3：実機検証結果・DRIVE分析
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `e0318ac1af2bdba92e08deed39d5d20488de83e85ae316c285ff78cee3d5a918`。2026-12-31 研究責任者・原 桂介によるSTEP 36全8項目の正式承認済み。Product Goal限定達成、条件付き利用可。Sprint 7で主要検証終了。追加実機検証・Sprint 8なし。成果物反映・公開確認後に正式完了。。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `d91540af9da938353415203f2d9dd2416f94c2fde08355a8bb50b29ecf3da8f5`。2027-01-01 研究責任者によるSTEP 9-1全8項目正式承認済み。計画Aは43/44件合格（限定合格を含む）、不合格0件、未検証1件（AIBOM）。Product Goal限定達成、条件付き利用可。Sprint 8全8項目限定合格。公開承認済み・公開確認前。。生成処理はPoCを実行しません。
 
 | 項目 | 実行状況 |
 | --- | --- |
 | Sprint Goal | Trivy 0.77.0とSprint 1の保存SBOMを固定し、専用キャッシュにおけるDB搬入の完全性と照合、異なる世代への更新差分、旧DBと更新前結果への復元、欠落・破損資材の拒否を証跡で説明できる状態を目指す。G4の達成判断は検証と所有者レビュー後に行う。 |
 | 状態 | Done（所有者承認済み・限定達成） |
-| 入力固定 | path：results/sprint3/S3-20261229-01-normal/freeze.json<br>sha256：162ecdd40f777601a99749493982ac9fed78842a8c2e52e50a4684566855dadf<br>frozen_at：2026-12-29T03:08:37.828698+00:00<br>negative_freeze：{"path": "results/sprint3/S3-20261229-02-negative/freeze.json", "sha256": "5830fed39cdf3da919d73a0ebb0df0b7b9d539a13230c0eed1e2a123e138a737"} |
+| 入力固定 | path：results/sprint3/S3-20261229-01-normal/freeze.json<br>sha256：162ecdd40f777601a99749493982ac9fed78842a8c2e52e50a4684566855dadf<br>frozen_at：2026-12-29T03:08:37.828698+00:00<br>negative_freeze：{"path": "results/sprint3/S3-20261229-02-negative/freeze.json", "sha256": "8c932f0779f37e0cb76a130fd46a817ee4d0e7bcea40f1e669df5c580a4ccf9d"} |
 | Goal評価 | status：達成<br>reason：正常系3（A→B→A）・異常系5の全8ケースの期待条件を保存済み証跡で確認。Trivy 0.77.0・固定SBOM・固定DB A/B・同一WSL2専用キャッシュに限る限定達成。計画A全域や本番運用への一般化は未承認。<br>owner_decision：所有者がSprint 3の限定達成と正式Doneを承認。G4は限定達成、ISS-03は限定解決。未検証事項はProduct Backlogへ引継ぎ、次Sprintには着手しない。 |
 
 ## 3観点と3つの個別テスト

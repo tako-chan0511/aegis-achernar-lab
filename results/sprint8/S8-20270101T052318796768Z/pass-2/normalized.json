@@ -1,0 +1,3797 @@
+{
+  "cve_coverage": [
+    "CVE-2018-18074",
+    "CVE-2018-25091",
+    "CVE-2019-11236",
+    "CVE-2019-11324",
+    "CVE-2020-26137",
+    "CVE-2020-28493",
+    "CVE-2021-44228",
+    "CVE-2023-32681",
+    "CVE-2023-43804",
+    "CVE-2023-45803",
+    "CVE-2024-22195",
+    "CVE-2024-34064",
+    "CVE-2024-35195",
+    "CVE-2024-37891",
+    "CVE-2024-47081",
+    "CVE-2024-56326",
+    "CVE-2025-27516",
+    "CVE-2025-50181",
+    "CVE-2025-66418",
+    "CVE-2025-66471",
+    "CVE-2026-21441",
+    "CVE-2026-25645",
+    "CVE-2026-44431",
+    "CVE-2026-97687",
+    "CVE-2026-97689"
+  ],
+  "cvss_available": 31,
+  "external_data": {
+    "epss_pass": true,
+    "kev_catalog_version": "2026.12.31",
+    "kev_pass": true,
+    "rows": [
+      {
+        "cve": "CVE-2018-18074",
+        "date": "2026-12-31",
+        "epss": "0.069250000",
+        "epss_level": "high",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.944690000"
+      },
+      {
+        "cve": "CVE-2018-25091",
+        "date": "2026-12-31",
+        "epss": "0.005940000",
+        "epss_level": "low",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.497920000"
+      },
+      {
+        "cve": "CVE-2019-11236",
+        "date": "2026-12-31",
+        "epss": "0.020560000",
+        "epss_level": "middle",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.824760000"
+      },
+      {
+        "cve": "CVE-2019-11324",
+        "date": "2026-12-31",
+        "epss": "0.029150000",
+        "epss_level": "middle",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.878550000"
+      },
+      {
+        "cve": "CVE-2020-26137",
+        "date": "2026-12-31",
+        "epss": "0.022880000",
+        "epss_level": "middle",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.842720000"
+      },
+      {
+        "cve": "CVE-2020-28493",
+        "date": "2026-12-31",
+        "epss": "0.036190000",
+        "epss_level": "high",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.902000000"
+      },
+      {
+        "cve": "CVE-2021-44228",
+        "date": "2026-12-31",
+        "epss": "0.999990000",
+        "epss_level": "high",
+        "epss_match": true,
+        "kev_date_added": "2021-12-10",
+        "kev_listed": true,
+        "kev_match": true,
+        "percentile": "1.000000000"
+      },
+      {
+        "cve": "CVE-2023-32681",
+        "date": "2026-12-31",
+        "epss": "0.029740000",
+        "epss_level": "middle",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.880850000"
+      },
+      {
+        "cve": "CVE-2023-43804",
+        "date": "2026-12-31",
+        "epss": "0.013600000",
+        "epss_level": "middle",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.734770000"
+      },
+      {
+        "cve": "CVE-2023-45803",
+        "date": "2026-12-31",
+        "epss": "0.005930000",
+        "epss_level": "low",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.497240000"
+      },
+      {
+        "cve": "CVE-2024-22195",
+        "date": "2026-12-31",
+        "epss": "0.008920000",
+        "epss_level": "middle",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.613780000"
+      },
+      {
+        "cve": "CVE-2024-34064",
+        "date": "2026-12-31",
+        "epss": "0.009790000",
+        "epss_level": "middle",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.641400000"
+      },
+      {
+        "cve": "CVE-2024-35195",
+        "date": "2026-12-31",
+        "epss": "0.003400000",
+        "epss_level": "low",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.287320000"
+      },
+      {
+        "cve": "CVE-2024-37891",
+        "date": "2026-12-31",
+        "epss": "0.011410000",
+        "epss_level": "middle",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.685380000"
+      },
+      {
+        "cve": "CVE-2024-47081",
+        "date": "2026-12-31",
+        "epss": "0.010400000",
+        "epss_level": "middle",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.658950000"
+      },
+      {
+        "cve": "CVE-2024-56326",
+        "date": "2026-12-31",
+        "epss": "0.005220000",
+        "epss_level": "low",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.455970000"
+      },
+      {
+        "cve": "CVE-2025-27516",
+        "date": "2026-12-31",
+        "epss": "0.005080000",
+        "epss_level": "low",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.446020000"
+      },
+      {
+        "cve": "CVE-2025-50181",
+        "date": "2026-12-31",
+        "epss": "0.005030000",
+        "epss_level": "low",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.443070000"
+      },
+      {
+        "cve": "CVE-2025-66418",
+        "date": "2026-12-31",
+        "epss": "0.007310000",
+        "epss_level": "middle",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.560490000"
+      },
+      {
+        "cve": "CVE-2025-66471",
+        "date": "2026-12-31",
+        "epss": "0.007310000",
+        "epss_level": "middle",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.560480000"
+      },
+      {
+        "cve": "CVE-2026-21441",
+        "date": "2026-12-31",
+        "epss": "0.031310000",
+        "epss_level": "middle",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.886740000"
+      },
+      {
+        "cve": "CVE-2026-25645",
+        "date": "2026-12-31",
+        "epss": "0.003010000",
+        "epss_level": "low",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.238670000"
+      },
+      {
+        "cve": "CVE-2026-44431",
+        "date": "2026-12-31",
+        "epss": "0.004110000",
+        "epss_level": "low",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.369510000"
+      },
+      {
+        "cve": "CVE-2026-97687",
+        "date": "2026-12-31",
+        "epss": "0.002450000",
+        "epss_level": "low",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.160160000"
+      },
+      {
+        "cve": "CVE-2026-97689",
+        "date": "2026-12-31",
+        "epss": "0.004400000",
+        "epss_level": "low",
+        "epss_match": true,
+        "kev_date_added": null,
+        "kev_listed": false,
+        "kev_match": true,
+        "percentile": "0.395510000"
+      }
+    ]
+  },
+  "integrated_rows": [
+    {
+      "cvss_v31": {
+        "score": 10,
+        "severity": "Critical",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      "decision": "緊急影響調査",
+      "epss": "0.999990000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 8 Log4j",
+      "finding": {
+        "cve": "CVE-2021-44228",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 10,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H/E:H"
+          },
+          "nvd": {
+            "V2Score": 9.3,
+            "V2Vector": "AV:N/AC:M/Au:N/C:C/I:C/A:C",
+            "V3Score": 10,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+          },
+          "redhat": {
+            "V3Score": 9.8,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        },
+        "fixed_version": "2.15.0, 2.3.1, 2.12.2",
+        "installed_version": "2.14.1",
+        "package": "org.apache.logging.log4j:log4j-core",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+        "severity": "CRITICAL",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": true,
+      "percentile": "1.000000000"
+    },
+    {
+      "cvss_v31": {
+        "score": 4.2,
+        "severity": "Medium",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.005930000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2023-45803",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 4.2,
+            "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+            "V40Score": 5.7,
+            "V40Vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+          },
+          "nvd": {
+            "V3Score": 4.2,
+            "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "redhat": {
+            "V3Score": 4.2,
+            "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+          }
+        },
+        "fixed_version": "2.0.7, 1.26.18",
+        "installed_version": "1.24.1",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.24.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.497240000"
+    },
+    {
+      "cvss_v31": {
+        "score": 4.2,
+        "severity": "Medium",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.005930000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 8 baseline",
+      "finding": {
+        "cve": "CVE-2023-45803",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 4.2,
+            "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+            "V40Score": 5.7,
+            "V40Vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+          },
+          "nvd": {
+            "V3Score": 4.2,
+            "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "redhat": {
+            "V3Score": 4.2,
+            "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+          }
+        },
+        "fixed_version": "2.0.7, 1.26.18",
+        "installed_version": "1.26.17",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.26.17",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.497240000"
+    },
+    {
+      "cvss_v31": {
+        "score": 5.3,
+        "severity": "Medium",
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.010400000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2024-47081",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 5.3,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+          },
+          "redhat": {
+            "V3Score": 5.3,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+          }
+        },
+        "fixed_version": "2.32.4",
+        "installed_version": "2.19.1",
+        "package": "requests",
+        "purl": "pkg:pypi/requests@2.19.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.658950000"
+    },
+    {
+      "cvss_v31": {
+        "score": 5.3,
+        "severity": "Medium",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.004110000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2026-44431",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 5.3,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "V40Score": 8.2,
+            "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+          },
+          "nvd": {
+            "V3Score": 5.3,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          },
+          "redhat": {
+            "V3Score": 5.9,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          }
+        },
+        "fixed_version": "2.7.0",
+        "installed_version": "1.24.1",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.24.1",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.369510000"
+    },
+    {
+      "cvss_v31": {
+        "score": 5.3,
+        "severity": "Medium",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.004110000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 8 baseline",
+      "finding": {
+        "cve": "CVE-2026-44431",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 5.3,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "V40Score": 8.2,
+            "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+          },
+          "nvd": {
+            "V3Score": 5.3,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+          },
+          "redhat": {
+            "V3Score": 5.9,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          }
+        },
+        "fixed_version": "2.7.0",
+        "installed_version": "1.26.17",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.26.17",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.369510000"
+    },
+    {
+      "cvss_v31": {
+        "score": 5.3,
+        "severity": "Medium",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.036190000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2020-28493",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 5.3,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "V40Score": 6.9,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N"
+          },
+          "nvd": {
+            "V2Score": 5,
+            "V2Vector": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+            "V3Score": 5.3,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          },
+          "redhat": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        "fixed_version": "2.11.3",
+        "installed_version": "2.10.1",
+        "package": "Jinja2",
+        "purl": "pkg:pypi/jinja2@2.10.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.902000000"
+    },
+    {
+      "cvss_v31": {
+        "score": 5.4,
+        "severity": "Medium",
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.009790000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2024-34064",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 5.4,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
+          },
+          "redhat": {
+            "V3Score": 5.4,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
+          }
+        },
+        "fixed_version": "3.1.4",
+        "installed_version": "2.10.1",
+        "package": "Jinja2",
+        "purl": "pkg:pypi/jinja2@2.10.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.641400000"
+    },
+    {
+      "cvss_v31": {
+        "score": 5.5,
+        "severity": "Medium",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.003010000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2026-25645",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 4.4,
+            "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N"
+          },
+          "nvd": {
+            "V3Score": 5.5,
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "redhat": {
+            "V3Score": 4.7,
+            "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N"
+          }
+        },
+        "fixed_version": "2.33.0",
+        "installed_version": "2.19.1",
+        "package": "requests",
+        "purl": "pkg:pypi/requests@2.19.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.238670000"
+    },
+    {
+      "cvss_v31": {
+        "score": 5.6,
+        "severity": "Medium",
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.003400000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2024-35195",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 5.6,
+            "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N"
+          },
+          "redhat": {
+            "V3Score": 5.6,
+            "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N"
+          }
+        },
+        "fixed_version": "2.32.0",
+        "installed_version": "2.19.1",
+        "package": "requests",
+        "purl": "pkg:pypi/requests@2.19.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.287320000"
+    },
+    {
+      "cvss_v31": {
+        "score": 6.1,
+        "severity": "Medium",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.029740000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2023-32681",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 6.1,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N"
+          },
+          "nvd": {
+            "V3Score": 6.1,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N"
+          },
+          "redhat": {
+            "V3Score": 6.1,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:N/A:N"
+          }
+        },
+        "fixed_version": "2.31.0",
+        "installed_version": "2.19.1",
+        "package": "requests",
+        "purl": "pkg:pypi/requests@2.19.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.880850000"
+    },
+    {
+      "cvss_v31": {
+        "score": 6.1,
+        "severity": "Medium",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.005030000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2025-50181",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 5.3,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "nvd": {
+            "V3Score": 6.1,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "redhat": {
+            "V3Score": 5.3,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+          }
+        },
+        "fixed_version": "2.5.0",
+        "installed_version": "1.24.1",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.24.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.443070000"
+    },
+    {
+      "cvss_v31": {
+        "score": 6.1,
+        "severity": "Medium",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.005030000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 8 baseline",
+      "finding": {
+        "cve": "CVE-2025-50181",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 5.3,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "nvd": {
+            "V3Score": 6.1,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "redhat": {
+            "V3Score": 5.3,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+          }
+        },
+        "fixed_version": "2.5.0",
+        "installed_version": "1.26.17",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.26.17",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.443070000"
+    },
+    {
+      "cvss_v31": {
+        "score": 6.1,
+        "severity": "Medium",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.005940000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2018-25091",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 6.1,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+            "V40Score": 5.3,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+          },
+          "nvd": {
+            "V3Score": 6.1,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "redhat": {
+            "V3Score": 6.1,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          }
+        },
+        "fixed_version": "1.24.2",
+        "installed_version": "1.24.1",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.24.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.497920000"
+    },
+    {
+      "cvss_v31": {
+        "score": 6.1,
+        "severity": "Medium",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.008920000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2024-22195",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 5.4,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
+          },
+          "nvd": {
+            "V3Score": 6.1,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "redhat": {
+            "V3Score": 5.4,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N"
+          }
+        },
+        "fixed_version": "3.1.3",
+        "installed_version": "2.10.1",
+        "package": "Jinja2",
+        "purl": "pkg:pypi/jinja2@2.10.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.613780000"
+    },
+    {
+      "cvss_v31": {
+        "score": 6.5,
+        "severity": "Medium",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.011410000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2024-37891",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 4.4,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "nvd": {
+            "V3Score": 6.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "redhat": {
+            "V3Score": 4.4,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+          }
+        },
+        "fixed_version": "1.26.19, 2.2.2",
+        "installed_version": "1.24.1",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.24.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.685380000"
+    },
+    {
+      "cvss_v31": {
+        "score": 6.5,
+        "severity": "Medium",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.011410000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 8 baseline",
+      "finding": {
+        "cve": "CVE-2024-37891",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 4.4,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "nvd": {
+            "V3Score": 6.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "redhat": {
+            "V3Score": 4.4,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+          }
+        },
+        "fixed_version": "1.26.19, 2.2.2",
+        "installed_version": "1.26.17",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.26.17",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.685380000"
+    },
+    {
+      "cvss_v31": {
+        "score": 6.5,
+        "severity": "Medium",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.022880000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2020-26137",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 6.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+            "V40Score": 6.9,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N"
+          },
+          "nvd": {
+            "V2Score": 6.4,
+            "V2Vector": "AV:N/AC:L/Au:N/C:P/I:P/A:N",
+            "V3Score": 6.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "redhat": {
+            "V3Score": 6.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+          }
+        },
+        "fixed_version": "1.25.9",
+        "installed_version": "1.24.1",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.24.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.842720000"
+    },
+    {
+      "cvss_v31": {
+        "score": 7.5,
+        "severity": "High",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.069250000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2018-18074",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "nvd": {
+            "V2Score": 5,
+            "V2Vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          },
+          "redhat": {
+            "V3Score": 2.6,
+            "V3Vector": "CVSS:3.0/AV:A/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N"
+          }
+        },
+        "fixed_version": "2.20.0",
+        "installed_version": "2.19.1",
+        "package": "requests",
+        "purl": "pkg:pypi/requests@2.19.1",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.944690000"
+    },
+    {
+      "cvss_v31": {
+        "score": 7.5,
+        "severity": "High",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.004400000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2026-97689",
+        "cvss": {
+          "ghsa": {
+            "V40Score": 8.9,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+          },
+          "nvd": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "redhat": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        "fixed_version": "2.8.0",
+        "installed_version": "1.24.1",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.24.1",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.395510000"
+    },
+    {
+      "cvss_v31": {
+        "score": 7.5,
+        "severity": "High",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.004400000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 8 baseline",
+      "finding": {
+        "cve": "CVE-2026-97689",
+        "cvss": {
+          "ghsa": {
+            "V40Score": 8.9,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+          },
+          "nvd": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "redhat": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        "fixed_version": "2.8.0",
+        "installed_version": "1.26.17",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.26.17",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.395510000"
+    },
+    {
+      "cvss_v31": {
+        "score": 7.5,
+        "severity": "High",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.007310000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2025-66418",
+        "cvss": {
+          "ghsa": {
+            "V40Score": 8.9,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+          },
+          "nvd": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "redhat": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        "fixed_version": "2.6.0",
+        "installed_version": "1.24.1",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.24.1",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.560490000"
+    },
+    {
+      "cvss_v31": {
+        "score": 7.5,
+        "severity": "High",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.007310000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2025-66471",
+        "cvss": {
+          "ghsa": {
+            "V40Score": 8.9,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+          },
+          "nvd": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "redhat": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        "fixed_version": "2.6.0",
+        "installed_version": "1.24.1",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.24.1",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.560480000"
+    },
+    {
+      "cvss_v31": {
+        "score": 7.5,
+        "severity": "High",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.007310000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 8 baseline",
+      "finding": {
+        "cve": "CVE-2025-66418",
+        "cvss": {
+          "ghsa": {
+            "V40Score": 8.9,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+          },
+          "nvd": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "redhat": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        "fixed_version": "2.6.0",
+        "installed_version": "1.26.17",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.26.17",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.560490000"
+    },
+    {
+      "cvss_v31": {
+        "score": 7.5,
+        "severity": "High",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.007310000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 8 baseline",
+      "finding": {
+        "cve": "CVE-2025-66471",
+        "cvss": {
+          "ghsa": {
+            "V40Score": 8.9,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+          },
+          "nvd": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "redhat": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        "fixed_version": "2.6.0",
+        "installed_version": "1.26.17",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.26.17",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.560480000"
+    },
+    {
+      "cvss_v31": {
+        "score": 7.5,
+        "severity": "High",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.031310000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2026-21441",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "V40Score": 8.9,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+          },
+          "nvd": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "redhat": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        "fixed_version": "2.6.3",
+        "installed_version": "1.24.1",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.24.1",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.886740000"
+    },
+    {
+      "cvss_v31": {
+        "score": 7.5,
+        "severity": "High",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.031310000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 8 baseline",
+      "finding": {
+        "cve": "CVE-2026-21441",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "V40Score": 8.9,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+          },
+          "nvd": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "redhat": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        "fixed_version": "2.6.3",
+        "installed_version": "1.26.17",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.26.17",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.886740000"
+    },
+    {
+      "cvss_v31": {
+        "score": 7.8,
+        "severity": "High",
+        "source": "ghsa",
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.005220000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2024-56326",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 7.8,
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "V40Score": 5.4,
+            "V40Vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+          },
+          "redhat": {
+            "V3Score": 6.3,
+            "V3Vector": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:H"
+          }
+        },
+        "fixed_version": "3.1.5",
+        "installed_version": "2.10.1",
+        "package": "Jinja2",
+        "purl": "pkg:pypi/jinja2@2.10.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.455970000"
+    },
+    {
+      "cvss_v31": {
+        "score": 8.1,
+        "severity": "High",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.013600000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2023-43804",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 5.9,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:N",
+            "V40Score": 7.4,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+          },
+          "nvd": {
+            "V3Score": 8.1,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
+          },
+          "redhat": {
+            "V3Score": 5.9,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:N"
+          }
+        },
+        "fixed_version": "2.0.6, 1.26.17",
+        "installed_version": "1.24.1",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.24.1",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.734770000"
+    },
+    {
+      "cvss_v31": {
+        "score": 8.1,
+        "severity": "High",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.002450000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 8 baseline",
+      "finding": {
+        "cve": "CVE-2026-97687",
+        "cvss": {
+          "ghsa": {
+            "V40Score": 7.6,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+          },
+          "nvd": {
+            "V3Score": 8.1,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+          },
+          "redhat": {
+            "V3Score": 7.4,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+          }
+        },
+        "fixed_version": "2.8.0",
+        "installed_version": "1.26.17",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.26.17",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.160160000"
+    },
+    {
+      "cvss_v31": {
+        "score": 8.8,
+        "severity": "High",
+        "source": "nvd",
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.005080000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2025-27516",
+        "cvss": {
+          "ghsa": {
+            "V40Score": 5.4,
+            "V40Vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+          },
+          "nvd": {
+            "V3Score": 8.8,
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
+          },
+          "redhat": {
+            "V3Score": 7.3,
+            "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H"
+          }
+        },
+        "fixed_version": "3.1.6",
+        "installed_version": "2.10.1",
+        "package": "Jinja2",
+        "purl": "pkg:pypi/jinja2@2.10.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.446020000"
+    },
+    {
+      "cvss_v31": {
+        "score": null,
+        "severity": "unknown",
+        "source": null,
+        "vector": null,
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.020560000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2019-11236",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 6.1,
+            "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+            "V40Score": 5.3,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N"
+          },
+          "nvd": {
+            "V2Score": 4.3,
+            "V2Vector": "AV:N/AC:M/Au:N/C:N/I:P/A:N",
+            "V3Score": 6.1,
+            "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+          },
+          "redhat": {
+            "V3Score": 6.5,
+            "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+          }
+        },
+        "fixed_version": "1.24.3",
+        "installed_version": "1.24.1",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.24.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.824760000"
+    },
+    {
+      "cvss_v31": {
+        "score": null,
+        "severity": "unknown",
+        "source": null,
+        "vector": null,
+        "version": "3.1"
+      },
+      "decision": "影響調査",
+      "epss": "0.029150000",
+      "epss_date": "2026-12-31",
+      "evidence_source": "Sprint 1 archived",
+      "finding": {
+        "cve": "CVE-2019-11324",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+            "V40Score": 8.7,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"
+          },
+          "nvd": {
+            "V2Score": 5,
+            "V2Vector": "AV:N/AC:L/Au:N/C:N/I:P/A:N",
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "redhat": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          }
+        },
+        "fixed_version": "1.24.2",
+        "installed_version": "1.24.1",
+        "package": "urllib3",
+        "purl": "pkg:pypi/urllib3@1.24.1",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      "impact": "unassessed",
+      "kev_listed": false,
+      "percentile": "0.878550000"
+    }
+  ],
+  "judgements": [
+    {
+      "actual": "緊急対応",
+      "epss": "high",
+      "expected": "緊急対応",
+      "id": "J01",
+      "impact": "affected",
+      "kev": true,
+      "pass": true,
+      "severity": "Critical"
+    },
+    {
+      "actual": "緊急対応",
+      "epss": "low",
+      "expected": "緊急対応",
+      "id": "J02",
+      "impact": "affected",
+      "kev": true,
+      "pass": true,
+      "severity": "High"
+    },
+    {
+      "actual": "優先対応",
+      "epss": "high",
+      "expected": "優先対応",
+      "id": "J03",
+      "impact": "affected",
+      "kev": false,
+      "pass": true,
+      "severity": "Medium"
+    },
+    {
+      "actual": "計画対応",
+      "epss": "low",
+      "expected": "計画対応",
+      "id": "J04",
+      "impact": "affected",
+      "kev": false,
+      "pass": true,
+      "severity": "High"
+    },
+    {
+      "actual": "優先対応",
+      "epss": "low",
+      "expected": "優先対応",
+      "id": "J05",
+      "impact": "affected",
+      "kev": false,
+      "pass": true,
+      "severity": "Critical"
+    },
+    {
+      "actual": "通常対応",
+      "epss": "low",
+      "expected": "通常対応",
+      "id": "J06",
+      "impact": "affected",
+      "kev": false,
+      "pass": true,
+      "severity": "Medium"
+    },
+    {
+      "actual": "監視継続",
+      "epss": "high",
+      "expected": "監視継続",
+      "id": "J07",
+      "impact": "not_affected",
+      "kev": true,
+      "pass": true,
+      "severity": "Critical"
+    },
+    {
+      "actual": "緊急影響調査",
+      "epss": "high",
+      "expected": "緊急影響調査",
+      "id": "J08",
+      "impact": "under_investigation",
+      "kev": true,
+      "pass": true,
+      "severity": "Critical"
+    },
+    {
+      "actual": "影響調査",
+      "epss": "high",
+      "expected": "影響調査",
+      "id": "J09",
+      "impact": "unassessed",
+      "kev": false,
+      "pass": true,
+      "severity": "High"
+    },
+    {
+      "actual": "情報補完",
+      "epss": "unknown",
+      "expected": "情報補完",
+      "id": "J10",
+      "impact": "affected",
+      "kev": false,
+      "pass": true,
+      "severity": "High"
+    },
+    {
+      "actual": "情報補完",
+      "epss": "high",
+      "expected": "情報補完",
+      "id": "J11",
+      "impact": "affected",
+      "kev": null,
+      "pass": true,
+      "severity": "High"
+    },
+    {
+      "actual": "緊急影響再調査",
+      "epss": "high",
+      "expected": "緊急影響再調査",
+      "id": "J12",
+      "impact": "expired",
+      "kev": true,
+      "pass": true,
+      "severity": "Critical"
+    },
+    {
+      "actual": "修正確認完了",
+      "epss": "low",
+      "expected": "修正確認完了",
+      "id": "J13",
+      "impact": "fixed_confirmed",
+      "kev": false,
+      "pass": true,
+      "severity": "High"
+    },
+    {
+      "actual": "緊急影響再調査",
+      "epss": "high",
+      "expected": "緊急影響再調査",
+      "id": "J14",
+      "impact": "fixed_contradiction",
+      "kev": true,
+      "pass": true,
+      "severity": "Critical"
+    }
+  ],
+  "log4j": {
+    "active": [
+      {
+        "cve": "CVE-2021-44228",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 10,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H/E:H"
+          },
+          "nvd": {
+            "V2Score": 9.3,
+            "V2Vector": "AV:N/AC:M/Au:N/C:C/I:C/A:C",
+            "V3Score": 10,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+          },
+          "redhat": {
+            "V3Score": 9.8,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        },
+        "fixed_version": "2.15.0, 2.3.1, 2.12.2",
+        "installed_version": "2.14.1",
+        "package": "org.apache.logging.log4j:log4j-core",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+        "severity": "CRITICAL",
+        "severity_source": "ghsa"
+      },
+      {
+        "cve": "CVE-2021-44832",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 6.6,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H"
+          },
+          "nvd": {
+            "V2Score": 8.5,
+            "V2Vector": "AV:N/AC:M/Au:S/C:C/I:C/A:C",
+            "V3Score": 6.6,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H"
+          },
+          "redhat": {
+            "V3Score": 6.6,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:H"
+          }
+        },
+        "fixed_version": "2.3.2, 2.12.4, 2.17.1",
+        "installed_version": "2.14.1",
+        "package": "org.apache.logging.log4j:log4j-core",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      {
+        "cve": "CVE-2021-45046",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 9.1,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+          },
+          "nvd": {
+            "V2Score": 5.1,
+            "V2Vector": "AV:N/AC:H/Au:N/C:P/I:P/A:P",
+            "V3Score": 9,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+          },
+          "redhat": {
+            "V3Score": 8.1,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        },
+        "fixed_version": "2.16.0, 2.12.2, 2.3.1",
+        "installed_version": "2.14.1",
+        "package": "org.apache.logging.log4j:log4j-core",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+        "severity": "CRITICAL",
+        "severity_source": "ghsa"
+      },
+      {
+        "cve": "CVE-2021-45105",
+        "cvss": {
+          "ghsa": {
+            "V3Score": 8.6,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H"
+          },
+          "nvd": {
+            "V2Score": 4.3,
+            "V2Vector": "AV:N/AC:M/Au:N/C:N/I:N/A:P",
+            "V3Score": 5.9,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          "redhat": {
+            "V3Score": 5.9,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          }
+        },
+        "fixed_version": "2.12.3, 2.17.0, 2.3.1",
+        "installed_version": "2.14.1",
+        "package": "org.apache.logging.log4j:log4j-core",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+        "severity": "HIGH",
+        "severity_source": "ghsa"
+      },
+      {
+        "cve": "CVE-2025-68161",
+        "cvss": {
+          "ghsa": {
+            "V40Score": 6.3,
+            "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:L/SA:N"
+          },
+          "nvd": {
+            "V3Score": 4.8,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+          },
+          "redhat": {
+            "V3Score": 5.9,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+          }
+        },
+        "fixed_version": "2.25.3",
+        "installed_version": "2.14.1",
+        "package": "org.apache.logging.log4j:log4j-core",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      {
+        "cve": "CVE-2026-34477",
+        "cvss": {
+          "ghsa": {
+            "V40Score": 6.3,
+            "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:L/SA:N"
+          },
+          "nvd": {
+            "V3Score": 5.9,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "redhat": {
+            "V3Score": 6.8,
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N"
+          }
+        },
+        "fixed_version": "2.25.4",
+        "installed_version": "2.14.1",
+        "package": "org.apache.logging.log4j:log4j-core",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      {
+        "cve": "CVE-2026-34479",
+        "cvss": {
+          "ghsa": {
+            "V40Score": 6.9,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N"
+          },
+          "nvd": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "redhat": {
+            "V3Score": 5.3,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        },
+        "fixed_version": "2.25.4",
+        "installed_version": "2.14.1",
+        "package": "org.apache.logging.log4j:log4j-core",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      },
+      {
+        "cve": "CVE-2026-34480",
+        "cvss": {
+          "ghsa": {
+            "V40Score": 6.9,
+            "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:N/SI:L/SA:N"
+          },
+          "nvd": {
+            "V3Score": 7.5,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+          },
+          "redhat": {
+            "V3Score": 5.3,
+            "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+          }
+        },
+        "fixed_version": "2.25.4",
+        "installed_version": "2.14.1",
+        "package": "org.apache.logging.log4j:log4j-core",
+        "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+        "severity": "MEDIUM",
+        "severity_source": "ghsa"
+      }
+    ],
+    "modified": []
+  },
+  "topics": {
+    "S8-01": true,
+    "S8-02": true,
+    "S8-03": true,
+    "S8-04": true,
+    "S8-05": true,
+    "S8-06": true,
+    "S8-07": true
+  },
+  "vex": {
+    "V01": {
+      "pass": true,
+      "report": {
+        "active": [
+          {
+            "cve": "CVE-2023-45803",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+                "V40Score": 5.7,
+                "V40Vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.0.7, 1.26.18",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2024-37891",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "1.26.19, 2.2.2",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-50181",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.5.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66418",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66471",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-21441",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.3",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-44431",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                "V40Score": 8.2,
+                "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.9,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.7.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97687",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 7.6,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 8.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+              },
+              "redhat": {
+                "V3Score": 7.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97689",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          }
+        ],
+        "modified": []
+      }
+    },
+    "V02": {
+      "expected": "対象のみ抑制",
+      "gate_accepted": true,
+      "gate_reason": "accepted",
+      "pass": true,
+      "report": {
+        "active": [
+          {
+            "cve": "CVE-2024-37891",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "1.26.19, 2.2.2",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-50181",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.5.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66418",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66471",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-21441",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.3",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-44431",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                "V40Score": 8.2,
+                "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.9,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.7.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97687",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 7.6,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 8.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+              },
+              "redhat": {
+                "V3Score": 7.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97689",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          }
+        ],
+        "modified": [
+          {
+            "finding": {
+              "cve": "CVE-2023-45803",
+              "cvss": {
+                "ghsa": {
+                  "V3Score": 4.2,
+                  "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+                  "V40Score": 5.7,
+                  "V40Vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+                },
+                "nvd": {
+                  "V3Score": 4.2,
+                  "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+                },
+                "redhat": {
+                  "V3Score": 4.2,
+                  "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+                }
+              },
+              "fixed_version": "2.0.7, 1.26.18",
+              "installed_version": "1.26.17",
+              "package": "urllib3",
+              "purl": "pkg:pypi/urllib3@1.26.17",
+              "severity": "MEDIUM",
+              "severity_source": "ghsa"
+            },
+            "source": "${PROJECT_ROOT}/samples/sprint8/vex/V02.vex.json",
+            "statement": "vulnerable_code_not_in_execute_path",
+            "status": "not_affected"
+          }
+        ]
+      },
+      "scan_executed": true
+    },
+    "V03": {
+      "expected": "対象を保持",
+      "gate_accepted": true,
+      "gate_reason": "accepted",
+      "pass": true,
+      "report": {
+        "active": [
+          {
+            "cve": "CVE-2023-45803",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+                "V40Score": 5.7,
+                "V40Vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.0.7, 1.26.18",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2024-37891",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "1.26.19, 2.2.2",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-50181",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.5.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66418",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66471",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-21441",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.3",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-44431",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                "V40Score": 8.2,
+                "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.9,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.7.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97687",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 7.6,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 8.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+              },
+              "redhat": {
+                "V3Score": 7.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97689",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          }
+        ],
+        "modified": []
+      },
+      "scan_executed": true
+    },
+    "V04": {
+      "expected": "対象を保持",
+      "gate_accepted": true,
+      "gate_reason": "accepted",
+      "pass": true,
+      "report": {
+        "active": [
+          {
+            "cve": "CVE-2023-45803",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+                "V40Score": 5.7,
+                "V40Vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.0.7, 1.26.18",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2024-37891",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "1.26.19, 2.2.2",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-50181",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.5.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66418",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66471",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-21441",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.3",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-44431",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                "V40Score": 8.2,
+                "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.9,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.7.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97687",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 7.6,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 8.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+              },
+              "redhat": {
+                "V3Score": 7.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97689",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          }
+        ],
+        "modified": []
+      },
+      "scan_executed": true
+    },
+    "V05": {
+      "diagnostic_only": true,
+      "expected": "業務判定で拒否",
+      "gate_accepted": false,
+      "gate_reason": "unverified_fix",
+      "pass": true,
+      "raw_target_visible": false,
+      "report": {
+        "active": [
+          {
+            "cve": "CVE-2024-37891",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "1.26.19, 2.2.2",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-50181",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.5.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66418",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66471",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-21441",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.3",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-44431",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                "V40Score": 8.2,
+                "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.9,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.7.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97687",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 7.6,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 8.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+              },
+              "redhat": {
+                "V3Score": 7.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97689",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          }
+        ],
+        "modified": [
+          {
+            "finding": {
+              "cve": "CVE-2023-45803",
+              "cvss": {
+                "ghsa": {
+                  "V3Score": 4.2,
+                  "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+                  "V40Score": 5.7,
+                  "V40Vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+                },
+                "nvd": {
+                  "V3Score": 4.2,
+                  "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+                },
+                "redhat": {
+                  "V3Score": 4.2,
+                  "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+                }
+              },
+              "fixed_version": "2.0.7, 1.26.18",
+              "installed_version": "1.26.17",
+              "package": "urllib3",
+              "purl": "pkg:pypi/urllib3@1.26.17",
+              "severity": "MEDIUM",
+              "severity_source": "ghsa"
+            },
+            "source": "${PROJECT_ROOT}/samples/sprint8/vex/V05.vex.json",
+            "statement": "",
+            "status": "fixed"
+          }
+        ]
+      },
+      "scan_executed": true
+    },
+    "V06": {
+      "expected": "対象を保持",
+      "gate_accepted": true,
+      "gate_reason": "accepted",
+      "pass": true,
+      "report": {
+        "active": [
+          {
+            "cve": "CVE-2023-45803",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+                "V40Score": 5.7,
+                "V40Vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.0.7, 1.26.18",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2024-37891",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "1.26.19, 2.2.2",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-50181",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.5.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66418",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66471",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-21441",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.3",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-44431",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                "V40Score": 8.2,
+                "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.9,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.7.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97687",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 7.6,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 8.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+              },
+              "redhat": {
+                "V3Score": 7.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97689",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          }
+        ],
+        "modified": []
+      },
+      "scan_executed": true
+    },
+    "V07": {
+      "expected": "対象を保持",
+      "gate_accepted": true,
+      "gate_reason": "accepted",
+      "pass": true,
+      "report": {
+        "active": [
+          {
+            "cve": "CVE-2023-45803",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+                "V40Score": 5.7,
+                "V40Vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.0.7, 1.26.18",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2024-37891",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "1.26.19, 2.2.2",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-50181",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.5.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66418",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66471",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-21441",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.3",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-44431",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                "V40Score": 8.2,
+                "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.9,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.7.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97687",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 7.6,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 8.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+              },
+              "redhat": {
+                "V3Score": 7.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97689",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          }
+        ],
+        "modified": []
+      },
+      "scan_executed": true
+    },
+    "V08": {
+      "expected": "対象を保持",
+      "gate_accepted": true,
+      "gate_reason": "accepted",
+      "pass": true,
+      "report": {
+        "active": [
+          {
+            "cve": "CVE-2023-45803",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N",
+                "V40Score": 5.7,
+                "V40Vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 4.2,
+                "V3Vector": "CVSS:3.1/AV:A/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.0.7, 1.26.18",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2024-37891",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 4.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "1.26.19, 2.2.2",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-50181",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              },
+              "nvd": {
+                "V3Score": 6.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.5.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "MEDIUM",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66418",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2025-66471",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-21441",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.6.3",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-44431",
+            "cvss": {
+              "ghsa": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+                "V40Score": 8.2,
+                "V40Vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 5.3,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+              },
+              "redhat": {
+                "V3Score": 5.9,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+              }
+            },
+            "fixed_version": "2.7.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97687",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 7.6,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+              },
+              "nvd": {
+                "V3Score": 8.1,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+              },
+              "redhat": {
+                "V3Score": 7.4,
+                "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          },
+          {
+            "cve": "CVE-2026-97689",
+            "cvss": {
+              "ghsa": {
+                "V40Score": 8.9,
+                "V40Vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H"
+              },
+              "nvd": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              },
+              "redhat": {
+                "V3Score": 7.5,
+                "V3Vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+              }
+            },
+            "fixed_version": "2.8.0",
+            "installed_version": "1.26.17",
+            "package": "urllib3",
+            "purl": "pkg:pypi/urllib3@1.26.17",
+            "severity": "HIGH",
+            "severity_source": "ghsa"
+          }
+        ],
+        "modified": []
+      },
+      "scan_executed": true
+    },
+    "V09": {
+      "expected": "適用前検査で拒否",
+      "gate_accepted": false,
+      "gate_reason": "expired",
+      "pass": true,
+      "scan_executed": false
+    },
+    "V10": {
+      "expected": "適用前検査で拒否",
+      "gate_accepted": false,
+      "gate_reason": "invalid_json",
+      "pass": true,
+      "scan_executed": false
+    }
+  }
+}

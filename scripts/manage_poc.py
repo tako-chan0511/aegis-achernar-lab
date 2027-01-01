@@ -64,9 +64,10 @@ def learning_commands(plan):
         record=source if ref.get('root_record') else commands[ref['index']]
         command=record.get('command')
         if command is None:command=shlex.join(record['argv'])
+        elif isinstance(command,list):command=shlex.join(command)
         if not isinstance(command,str) or not command:raise ValueError('Missing recorded command')
         for name in ref['inputs']+ref['outputs']+ref['logs']:evidence_bytes(name)
-        result.append({**ref,'pointer':('' if ref.get('root_record') else '/'+str(ref['index']) if isinstance(source,list) else '/commands/'+str(ref['index'])),'command':command,'exit_code':record['exit_code'],'started_at':record['started_at'],
+        result.append({**ref,'pointer':('' if ref.get('root_record') else '/'+str(ref['index']) if isinstance(source,list) else '/commands/'+str(ref['index'])),'command':command,'exit_code':record['exit_code'],'started_at':(record.get('started_at') or record['started']),
                        'environment_recorded':'virtual_env_override' in record,'virtual_env_override':record.get('virtual_env_override'),
                        'run_exit_code':source.get('exit_code') if isinstance(source,dict) else None})
     return result
@@ -501,7 +502,7 @@ def learning_records(plan):
     if not learning:return []
     rows=[('技術用語',{'計画ID':plan['id']+'/'+t['id'],'名称':t['label'],'評価要約':t['explanation'],'状態':'解説（評価判定ではない）'}) for t in learning['glossary']]
     for c in learning_commands(plan):
-        env=('VIRTUAL_ENV='+(str(c['virtual_env_override']) if c['virtual_env_override'] is not None else 'null（記録上の上書きなし）')) if c['environment_recorded'] else '環境変数の上書きは記録なし'
+        env=('VIRTUAL_ENV='+(str(c['virtual_env_override']) if c['virtual_env_override'] is not None else 'null（記録上の上書きなし）')) if c['environment_recorded'] else '共通VIRTUAL_ENV欄は未記録（別形式は原本参照）'
         rows.append(('保存コマンド',{'計画ID':plan['id']+'/'+c['id'],'名称':c['title'],'対象技術':c['sprint'],'評価要約':'CLI終了コード '+str(c['exit_code'])+'／run全体 '+(str(c['run_exit_code']) if c['run_exit_code'] is not None else '未記録')+'／'+env+'／記録開始日時 '+c['started_at']+('／'+c['record_note'] if c.get('record_note') else ''),'状態':'保存証跡から取得','準備手順':c['command'],'資料・版・出典':c['record']+'#'+c['pointer']+'\nSHA-256: '+c['sha256'],'検証範囲':{'入力':c['inputs'],'出力':c['outputs'],'ログ':c['logs']},'関連項目ID':c['case_ids']}))
     return rows
 
@@ -666,7 +667,7 @@ def outputs(d,digest):
     stats=Counter(c['final_status'] for c in d['cases'])
     migrated=len({m['case_id'] for m in d['legacy_mapping']})
     migration_note=f"旧{len(d['legacy_mapping'])}項目は{migrated}評価目的へ統合、将来課題{len(d['cases'])-migrated}項目を追加し計{len(d['cases'])}項目です。"
-    page('summary','テスト計画別評価サマリー',table(sh,summary(d))+'\n集計単位は主管計画の一意な項目IDです。履歴回数・関連計画には加算しません。'+migration_note+'旧Sprint対象外'+str(sum(m['old_status']=='対象外' for m in d['legacy_mapping']))+'項目は今後の技術計画の対象として管理します。\n\n'+str(stats['合格'])+'件の合格は保存証跡の限定判定です。計画全体・公式仕様全面適合・Achernar完了の合格ではありません。設計レビューと計画別の利用判断は未完了です。\n\n## 評価対象・検証方法別の内訳\n\n分類は計画上の検証方法です。実施済みかどうかは実機結果・判定・履歴で確認し、自作単体テストの合格を対象技術のCLI試験合格へ拡張しません。\n\n'+classification_table(d)+'\n## 完了条件の必須条件と補助証拠\n\n補助証拠は必須条件に追加せず、項目数・合格数にも重複加算しません。\n\n'+gates_table(d))
+    page('summary','テスト計画別評価サマリー',table(sh,summary(d))+'\n集計単位は主管計画の一意な項目IDです。履歴回数・関連計画には加算しません。'+migration_note+'旧Sprint対象外'+str(sum(m['old_status']=='対象外' for m in d['legacy_mapping']))+'項目は今後の技術計画の対象として管理します。\n\n'+str(stats['合格'])+'件の合格は保存証跡の限定判定です。計画全体・公式仕様全面適合・Achernar完了の合格ではありません。設計レビュー・利用判断の現在の状態は各計画の最新評価を参照してください。\n\n## 評価対象・検証方法別の内訳\n\n分類は計画上の検証方法です。実施済みかどうかは実機結果・判定・履歴で確認し、自作単体テストの合格を対象技術のCLI試験合格へ拡張しません。\n\n'+classification_table(d)+'\n## 完了条件の必須条件と補助証拠\n\n補助証拠は必須条件に追加せず、項目数・合格数にも重複加算しません。\n\n'+gates_table(d))
     functions=function_assignments(d)
     body=table(['計画','機能大分類','機能中分類','機能小分類','既存テストID','最終判定'],[[c['plan_id'],*[functions[c['id']][k] for k in ['function_major','function_middle','function_minor']],f"[{c['id']}](#{c['id'].lower()})",c['final_status']] for c in d['cases']])+'\n'+table(['計画','大項目','中項目','小項目ID・名称','最終判定'],[[c['plan_id'],c['major']+' '+c['major_name'],c['middle']+' '+c['middle_name'],f"[{c['id']}：{c['title']}](#{c['id'].lower()})",c['final_status']] for c in d['cases']])+'\n'
     obs={o['id']:o for o in d['observations']};refs={r['id']:r for r in d['references']}

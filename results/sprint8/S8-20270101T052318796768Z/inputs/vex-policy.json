@@ -1,0 +1,47 @@
+{
+  "evaluation_at": "2027-01-01T04:58:33.090518+00:00",
+  "policy_type": "AEGIS custom policy",
+  "scenarios": {
+    "V02": {
+      "expires_at": "2027-01-31T04:58:33.090518+00:00",
+      "synthetic": true,
+      "fixed_version_verified": false
+    },
+    "V03": {
+      "expires_at": "2027-01-31T04:58:33.090518+00:00",
+      "synthetic": true,
+      "fixed_version_verified": false
+    },
+    "V04": {
+      "expires_at": "2027-01-31T04:58:33.090518+00:00",
+      "synthetic": true,
+      "fixed_version_verified": false
+    },
+    "V05": {
+      "expires_at": "2027-01-31T04:58:33.090518+00:00",
+      "synthetic": true,
+      "fixed_version_verified": false
+    },
+    "V06": {
+      "expires_at": "2027-01-31T04:58:33.090518+00:00",
+      "synthetic": true,
+      "fixed_version_verified": false
+    },
+    "V07": {
+      "expires_at": "2027-01-31T04:58:33.090518+00:00",
+      "synthetic": true,
+      "fixed_version_verified": false
+    },
+    "V08": {
+      "expires_at": "2027-01-31T04:58:33.090518+00:00",
+      "synthetic": true,
+      "fixed_version_verified": false
+    },
+    "V09": {
+      "expires_at": "2026-12-31T04:58:33.090518+00:00",
+      "synthetic": true,
+      "fixed_version_verified": false
+    }
+  },
+  "note": "適用期限はOpenVEX標準フィールドではない"
+}

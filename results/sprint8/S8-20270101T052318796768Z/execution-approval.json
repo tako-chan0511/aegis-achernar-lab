@@ -1,0 +1,19 @@
+{
+  "approved_at": "2027-01-01T05:23:00.607226+00:00",
+  "case_ids": [
+    "TP-A-03-03-001",
+    "TP-A-03-03-002",
+    "TP-A-03-03-003",
+    "TP-A-10-01-001",
+    "TP-A-10-01-003",
+    "TP-A-10-01-004",
+    "TP-A-03-04-001",
+    "TP-A-03-04-002"
+  ],
+  "owner": "原 桂介",
+  "policy_sha256": "bf42b2c19ffaa850e2a16641b9fbb8bfb1ed2addf0a6cef9b9d5472b2f8f090c",
+  "runner_freeze_sha256": "d7318e746277ccf9f03c1a1316244ee4e946bff5401c7edff249d36a8f2a6662",
+  "runner_sha256": "a8439b349edde33370d6ed79c5087a1c4526ac2231fa513ace415da943a0d280",
+  "scope": "Sprint 8 全8項目",
+  "statement": "Sprint 8の全8項目の正式検証実行を承認します"
+}
