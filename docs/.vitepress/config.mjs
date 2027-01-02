@@ -67,6 +67,7 @@ export default {
   },
   themeConfig: {
     nav: [
+      { text: "専門用語集", link: "/docs/glossary.html" },
       { text: 'ホーム', link: '/' },
       { text: '総合テスト計画・評価', link: '/docs/testing/' },
       { text: '技術調査資料', link: '/docs/research/' },
@@ -75,6 +76,7 @@ export default {
       { text: 'プロジェクト情報', link: '/docs/architecture/' }
     ],
     sidebar: [
+      { text: "専門用語集", link: "/docs/glossary.html" },
       { text: '計画A 最終研究報告書', link: '/docs/verification/plan-a-final-report' },
       { text: 'ホーム', link: '/' },
       { text: '総合テスト計画・評価', link: '/docs/testing/', items: [

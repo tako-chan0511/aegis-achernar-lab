@@ -3,15 +3,21 @@ import { ref, nextTick } from 'vue'
 import { withBase } from 'vitepress'
 import GlossaryText from './GlossaryText.vue'
 const props=defineProps({learning:Object,commands:Array})
-const root=ref(null),glossary=ref(null)
+const root=ref(null)
+
 const link=path=>withBase('/'+path)
 const open=async(term)=>{
+  if(term){
+    window.location.href=link('docs/glossary.html#term-'+term)
+    return
+  }
   root.value.open=true
-  if(term)glossary.value.open=true
   await nextTick()
-  const target=document.getElementById(term?'term-'+term:'plan-learning')
-  target?.scrollIntoView({block:'start'});target?.setAttribute('tabindex','-1');target?.focus({preventScroll:true})
-  history.replaceState(history.state,'','#'+(term?'term-'+term:'plan-learning'))
+  const target=document.getElementById('plan-learning')
+  target?.scrollIntoView({block:'start'})
+  target?.setAttribute('tabindex','-1')
+  target?.focus({preventScroll:true})
+  history.replaceState(history.state,'','#plan-learning')
 }
 const openCommand=async id=>{
  root.value.open=true
@@ -29,7 +35,7 @@ defineExpose({open,openCommand})
 </script>
 <template>
  <details open ref="root" id="plan-learning" class="plan-learning"><summary>初心者向け：技術の全体像・実行コマンド・用語</summary>
-  
+
    <p>まず、ソフトウェアの部品を把握することから
    始めましょう。部品に問題が見つかったとき、
    その問題の深刻さや影響を調べ、
@@ -53,20 +59,20 @@ defineExpose({open,openCommand})
    <div class="aegis-arrow" aria-hidden="true">↓</div>
    <div class="aegis-box aegis-source"><strong>Trivy ＋ 保存脆弱性DB</strong><span>部品と脆弱性を照合</span></div>
    <div class="aegis-arrow" aria-hidden="true">↓</div>
-   <div class="aegis-box aegis-id"><a href="#term-cve" @click.prevent="open('cve')">CVE</a><span>どの脆弱性か（照合の共通ID）</span></div>
+   <div class="aegis-box aegis-id"><a :href="link('docs/glossary.html#term-cve')">CVE</a><span>どの脆弱性か（照合の共通ID）</span></div>
    <div class="aegis-arrow" aria-hidden="true">↓</div>
    <div class="aegis-metrics">
-    <div class="aegis-box"><a href="#term-cvss" @click.prevent="open('cvss')">CVSS</a><span>深刻度はどの程度？</span></div>
-    <div class="aegis-box"><a href="#term-epss" @click.prevent="open('epss')">EPSS</a><span>今後30日の悪用可能性は？</span></div>
-    <div class="aegis-box"><a href="#term-kev" @click.prevent="open('kev')">KEV</a><span>既知悪用の掲載はある？</span></div>
-    <div class="aegis-box"><a href="#term-vex" @click.prevent="open('vex')">VEX</a><span>対象製品・版の影響と根拠は？</span></div>
+    <div class="aegis-box"><a :href="link('docs/glossary.html#term-cvss')">CVSS</a><span>深刻度はどの程度？</span></div>
+    <div class="aegis-box"><a :href="link('docs/glossary.html#term-epss')">EPSS</a><span>今後30日の悪用可能性は？</span></div>
+    <div class="aegis-box"><a :href="link('docs/glossary.html#term-kev')">KEV</a><span>既知悪用の掲載はある？</span></div>
+    <div class="aegis-box"><a :href="link('docs/glossary.html#term-vex')">VEX</a><span>対象製品・版の影響と根拠は？</span></div>
    </div>
    <div class="aegis-arrow" aria-hidden="true">↓</div>
    <div class="aegis-box aegis-decision"><strong>AEGISの対応判断支援</strong><span>情報を統合し、責任者が判断する</span></div>
    <figcaption>概念図。Sprint 8では固定データの照合、模擬VEX、模擬統合判定を別々に確認。本番システムの自動連携・実製品の影響判定は未検証。</figcaption>
   </figure>
   <aside class="aegis-example"><b>たとえば：</b>重大なCVEでも、CVSSだけで対応順は決まりません。EPSSで悪用可能性、KEVで既知悪用、VEXで対象製品の影響情報を確認します。根拠がない場合は安全・対応不要と扱いません。</aside>
-  
+
 
   <h2 id="sprint9-relations">AIBOMとAIサプライチェーン管理</h2>
 
@@ -101,7 +107,7 @@ defineExpose({open,openCommand})
    <div class="aegis-arrow" aria-hidden="true">↓</div>
 
    <div class="aegis-box aegis-id">
-    <a href="#term-aibom" @click.prevent="open('aibom')">AIBOM</a>
+    <a :href="link('docs/glossary.html#term-aibom')">AIBOM</a>
     <span>モデル・版・来歴・ライセンス・SHA-256</span>
    </div>
    <div class="aegis-arrow" aria-hidden="true">↓</div>
@@ -230,7 +236,7 @@ defineExpose({open,openCommand})
    </section>
    <p class="flow-unexecuted"><b>未実施の経路</b>：{{ learning.unexecuted }}</p>
   </div>
-  
+
    </details>
    <details id="plan-learning-commands">
     <summary>技術者向け：ツール・実行コマンド・証跡</summary>
@@ -259,32 +265,21 @@ defineExpose({open,openCommand})
    <dl><template v-for="(paths,label) in {入力:c.inputs,生成物:c.outputs,実行ログ:c.logs}" :key="label"><dt>{{ label }}</dt><dd><a v-for="p in paths" :key="p" :href="link(p)" class="evidence-link">{{ p }}</a><span v-if="!paths.length">この欄に直接リンクするファイルなし（原記録参照）</span></dd></template></dl>
   </details>
   <details><summary>オプションの意味と指定理由</summary><dl><template v-for="o in learning.options" :key="o.flag"><dt><code>{{ o.flag }}</code></dt><dd><GlossaryText :text="o.description" :terms="learning.glossary" @term="open" /></dd></template></dl></details>
-  
+
    </details>
-   <details ref="glossary" id="plan-glossary">
-<summary>専門用語の解説</summary><dl><template v-for="t in learning.glossary" :key="t.id"><dt :id="'term-'+t.id">{{ t.label }}</dt><dd>
-  <div v-if="t.english_name" class="glossary-name">
-    <b>英語名称：</b>{{ t.english_name }}
-  </div>
-  <div v-if="t.japanese_name" class="glossary-name">
-    <b>日本語名称：</b>{{ t.japanese_name }}
-  </div>
-  <div class="glossary-explanation">
-    {{ t.explanation }}
-  </div>
-</dd></template></dl></details>
+
+   <p id="plan-glossary">
+     <span id="term-sbom"></span>
+     <span id="term-supply-chain"></span>
+     <a :href="link('docs/glossary.html')">
+       専門用語集（{{ learning.glossary.length }}用語）へ
+     </a>
+   </p>
+
  </details>
 </template>
 
 <style scoped>
-.glossary-name {
-  font-size: .9rem;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-.glossary-explanation {
-  margin-top: .5rem;
-}
 
 .aegis-relation { margin: 1rem 0; padding: 1.1rem; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg-soft); text-align: center; }
 .aegis-box { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 12px 7px; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg); border-radius: 9px; min-width: 0; overflow-wrap: anywhere; }

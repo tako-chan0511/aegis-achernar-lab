@@ -65,7 +65,7 @@ const plain=s=>s.replace(/`/g,'')
   </figure>
 
   <p class="evaluation-lead"><b>{{ plan.generation }}／計画{{ planId.slice(-1) }}のProduct Goal（業務目的）</b><br>{{ plan.product_goal }}</p>
-  <nav v-if="!plan.executive" class="reader-tools" aria-label="結果と技術解説への導線"><a href="#plan-results" @click="caseSection && (caseSection.open=true)">テスト結果・実行証跡</a><a v-if="plan.learning" href="#plan-learning" @click.prevent="openLearning()">技術の全体像・コマンド</a><a v-if="plan.learning" :href="'#term-'+plan.learning.glossary[0].id" @click.prevent="openLearning(plan.learning.glossary[0].id)">用語の解説</a></nav>
+  <nav v-if="!plan.executive" class="reader-tools" aria-label="結果と技術解説への導線"><a href="#plan-results" @click="caseSection && (caseSection.open=true)">テスト結果・実行証跡</a><a v-if="plan.learning" href="#plan-learning" @click.prevent="openLearning()">技術の全体像・コマンド</a><a v-if="plan.learning" href="../glossary.html">専門用語集</a></nav>
 
   <section v-if="planId==='TP-A'" class="reader-introduction">
     <h2>この研究で何ができるようになるのか？</h2>
@@ -102,7 +102,7 @@ const plain=s=>s.replace(/`/g,'')
 
   <FunctionClassification v-if="!plan.executive" :plan-id="planId" @inspect-case="openCase" />
 
-  <nav v-if="plan.executive" class="reader-tools" aria-label="結果と技術解説への導線"><a href="#plan-results" @click="caseSection && (caseSection.open=true)">テスト結果・実行証跡</a><a v-if="plan.learning" href="#plan-learning" @click.prevent="openLearning()">技術の全体像・コマンド</a><a v-if="plan.learning" :href="'#term-'+plan.learning.glossary[0].id" @click.prevent="openLearning(plan.learning.glossary[0].id)">用語の解説</a></nav>
+  <nav v-if="plan.executive" class="reader-tools" aria-label="結果と技術解説への導線"><a href="#plan-results" @click="caseSection && (caseSection.open=true)">テスト結果・実行証跡</a><a v-if="plan.learning" href="#plan-learning" @click.prevent="openLearning()">技術の全体像・コマンド</a><a v-if="plan.learning" href="../glossary.html">専門用語集</a></nav>
 
   <p v-if="!plan.executive" class="evaluation-actions"><a :href="withBase('/downloads/achernar-tests.xlsx')" download>最新版Excelをダウンロード</a><a href="#plan-tips">この計画の課題・Tips</a><a :href="withBase('/docs/testing/index.html')">全体評価へ</a></p>
   <p v-if="!plan.executive" class="evaluation-counts">{{ rows.length }}項目：合格 {{ rows.filter(r=>r.final_status==='合格').length }}／不合格 {{ rows.filter(r=>r.final_status==='不合格').length }}／未検証 {{ rows.filter(r=>r.final_status==='未検証').length }}／対象外 {{ rows.filter(r=>r.final_status==='対象外').length }}</p>

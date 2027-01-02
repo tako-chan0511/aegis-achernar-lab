@@ -16,4 +16,4 @@ const parts=computed(()=>{
   return result
 })
 </script>
-<template><template v-for="(part,i) in parts" :key="i"><a v-if="part.id" class="term-link" :href="'#term-'+part.id" :title="part.text+'の用語解説'" @click.prevent="emit('term',part.id)">{{ part.text }}</a><template v-else>{{ part.text }}</template></template></template>
+<template><template v-for="(part,i) in parts" :key="i"><a v-if="part.id" class="term-link" :href="'../glossary.html#term-'+part.id" :title="part.text+'の用語解説'" @click.prevent="emit('term',part.id)">{{ part.text }}</a><template v-else>{{ part.text }}</template></template></template>

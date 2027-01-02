@@ -399,8 +399,19 @@ def check(built=False):
             body=normalize(' '.join(parser.all_parts))
             if p.get('learning'):
                 check_marked(html,'data-command-id','data-command-value',{c['id']:{'command':c['command']} for c in learning[p['id']]})
+                glossary_body=body
+                if p['id']=='TP-A':
+                    glossary_html=(ROOT/'site/docs/glossary.html').read_text()
+                    glossary_parser=VisibleEvaluations()
+                    glossary_parser.feed(glossary_html)
+                    glossary_body=normalize(' '.join(glossary_parser.all_parts))
+                    glossary_anchors=re.findall(r'\bid="(term-[^"<>]+)"',glossary_html)
+                    expected_anchors={'term-'+term['id'] for term in p['learning']['glossary']}
+                    if set(glossary_anchors)!=expected_anchors or len(glossary_anchors)!=len(expected_anchors):
+                        raise ValueError('Built glossary anchor mismatch')
                 for term in p['learning']['glossary']:
-                    if normalize(term['explanation']) not in body:raise ValueError('Built glossary mismatch')
+                    if normalize(term['explanation']) not in glossary_body:
+                        raise ValueError('Built glossary mismatch: '+term['id'])
             if p.get('executive'):
                 check_marked(html,'data-feature','data-feature-value',{f['id']:{k:f[k] for k in ['title','availability','result','business_value','conditions']} for f in p['executive']['features']})
                 check_marked(html,'data-executive','data-executive-value',{p['id']:{k:p['executive'][k] for k in ['decision','headline','confirmed','business_value','limitations','conditions']}})
