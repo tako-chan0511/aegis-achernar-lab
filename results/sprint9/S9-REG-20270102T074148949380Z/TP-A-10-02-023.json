@@ -1,0 +1,14 @@
+{
+  "case_id": "TP-A-10-02-023",
+  "title": "変換時の情報保持",
+  "verdict": "合格",
+  "result": "101比較項目中60完全保持、38部分保持、3未解決。欠落・保持状況を定量化。",
+  "expected": "対応済み情報の保持と欠落を定量化し記録できる",
+  "acceptance": [
+    "対応済み情報の保持と欠落を定量化し記録できる"
+  ],
+  "evidence_manifest_sha256": [
+    "d2f4ef8cea4db6693fef615e89ef5f12c70e3838405c115881b213801da79d30",
+    "ab4e4dfdb97e53f7bca9f428a56cf46f1882efce8123c380c6f1b1bd2c6946de"
+  ]
+}

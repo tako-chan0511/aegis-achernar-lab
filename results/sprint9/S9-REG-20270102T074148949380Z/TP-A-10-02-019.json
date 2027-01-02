@@ -1,0 +1,14 @@
+{
+  "case_id": "TP-A-10-02-019",
+  "title": "モデルライセンス",
+  "verdict": "合格",
+  "result": "両モデルの申告Apache-2.0と配布元を確認。保存済み出典を併用。法的適合性は未評価。",
+  "expected": "両モデルの申告ライセンスと出典を追跡できる",
+  "acceptance": [
+    "両モデルの申告ライセンスと出典を追跡できる"
+  ],
+  "evidence_manifest_sha256": [
+    "e56fb016b1c7e629f7870c5f700998b2e38d19e30fe767c135a79f2db439eeb9",
+    "08756415e3aaf5aa43c9321eb5c72e1c9dee84c46eb22ca639ab8c8175199431"
+  ]
+}

@@ -117,7 +117,7 @@ def main():
                        '--disable-extensions', '--disable-sync', '--hide-scrollbars', '--force-device-scale-factor=1',
                        f'--user-data-dir={windows(profile)}', '--virtual-time-budget=30000',
                        f'--window-size={width},{height}', f'--screenshot={windows(images / (name + ".png"))}',
-                       '--dump-dom', f'http://127.0.0.1:{args.port}/__docs_check__?page={page}&width={width}']
+                       '--dump-dom', f'http://{server.server_address[0]}:{args.port}/__docs_check__?page={page}&width={width}']
             result = subprocess.run(command, capture_output=True, text=True, errors='replace', timeout=90)
             (images / f'{name}.stderr.log').write_text(result.stderr)
             (images / f'{name}.dom.html').write_text(result.stdout)

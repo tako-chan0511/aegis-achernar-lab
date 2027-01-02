@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-026",
+  "title": "オフラインAIBOM生成",
+  "verdict": "合格",
+  "result": "論理遮断環境で固定3入力のAIBOM生成成功。",
+  "expected": "外部通信なしで対象形式の生成が成功する",
+  "acceptance": [
+    "外部通信なしで対象形式の生成が成功する"
+  ],
+  "evidence_manifest_sha256": [
+    "72bed5b8a7749e7c863d48a0ac57f29b860921d3a2f532fd60d3f385371cb1f6"
+  ]
+}

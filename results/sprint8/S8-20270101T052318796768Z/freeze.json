@@ -40,7 +40,7 @@
     "${PROJECT_ROOT}/samples/sprint8/vex/V10.vex.json": "73b45b33ba92c02a0cda261eab93af2e133a06c38aedc94b50cbce012d8777a1",
     "${PROJECT_ROOT}/scripts/run_sprint8.py": "a8439b349edde33370d6ed79c5087a1c4526ac2231fa513ace415da943a0d280",
     "${PROJECT_ROOT}/scripts/sprint8_policy.py": "bf42b2c19ffaa850e2a16641b9fbb8bfb1ed2addf0a6cef9b9d5472b2f8f090c",
-    "/usr/bin/trivy": "ced1c210b96d6c27142c6d08b2abcd5a818cc3248c9d98deb23e8f93ed39ac37"
+    "${TRIVY_EXECUTABLE}": "ced1c210b96d6c27142c6d08b2abcd5a818cc3248c9d98deb23e8f93ed39ac37"
   },
   "trivy_version": "Version: 0.77.0"
 }

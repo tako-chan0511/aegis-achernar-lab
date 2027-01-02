@@ -19,7 +19,7 @@ class PreviewTests(unittest.TestCase):
             server = ThreadingHTTPServer(('127.0.0.1', 0), make_handler(site, '/wiki/'))
             worker = threading.Thread(target=server.serve_forever, daemon=True)
             worker.start()
-            origin = f'http://127.0.0.1:{server.server_port}'
+            origin = f'http://{server.server_address[0]}:{server.server_port}'
             try:
                 with urlopen(origin + '/wiki/assets/old.css') as response:
                     self.assertEqual(response.headers['Content-Type'], 'text/css')
@@ -48,7 +48,7 @@ class PreviewTests(unittest.TestCase):
             server = ThreadingHTTPServer(('127.0.0.1', 0), make_handler(site, '/wiki/'))
             worker = threading.Thread(target=server.serve_forever, daemon=True)
             worker.start()
-            origin = f'http://127.0.0.1:{server.server_port}'
+            origin = f'http://{server.server_address[0]}:{server.server_port}'
             try:
                 for name, mime, body in [('METADATA', 'text/plain', b'Metadata-Version: 2.1\nName: dummy\n'), ('guide', 'text/html', b'<p>guide</p>')]:
                     with self.subTest(name=name), urlopen(origin + '/wiki/' + name) as response:

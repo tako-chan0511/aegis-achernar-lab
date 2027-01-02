@@ -69,7 +69,6 @@
           },
           "Fingerprint": "sha256:cdcdb949a16736c1bc1a0e4c6b6c562e842f81700e31ca56436fd0cfb9a1e13d",
           "Title": "python-jinja2: ReDoS vulnerability in the urlize filter",
-          "Description": "This affects the package jinja2 from 0.0.0 and before 2.11.3. The ReDoS vulnerability is mainly due to the `_punctuation_re regex` operator and its use of multiple wildcards. The last wildcard is the most exploitable as it searches for trailing punctuation. This issue can be mitigated by Markdown to format user content instead of the urlize filter, or by implementing request timeouts and limiting process memory.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-400"
@@ -172,7 +171,6 @@
           },
           "Fingerprint": "sha256:a5e9ad933ae780ca6500f02c401066dd3f277696daea8c23457f469860491680",
           "Title": "jinja2: HTML attribute injection when passing user input as keys to xmlattr filter",
-          "Description": "Jinja is an extensible templating engine. Special placeholders in the template allow writing code similar to Python syntax. It is possible to inject arbitrary HTML attributes into the rendered HTML template, potentially leading to Cross-Site Scripting (XSS). The Jinja `xmlattr` filter can be abused to inject arbitrary HTML attribute keys and values, bypassing the auto escaping mechanism and potentially leading to XSS. It may also be possible to bypass attribute validation checks if they are blacklist-based.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-79"
@@ -258,7 +256,6 @@
           },
           "Fingerprint": "sha256:5c995ded6af286635dee9de12b61815333ab75764009a6d0b7ab65f426dd2ac1",
           "Title": "jinja2: accepts keys containing non-attribute characters",
-          "Description": "Jinja is an extensible templating engine. The `xmlattr` filter in affected versions of Jinja accepts keys containing non-attribute characters. XML/HTML attributes cannot contain spaces, `/`, `\u003e`, or `=`, as each would then be interpreted as starting a separate attribute. If an application accepts keys (as opposed to only values) as user input, and renders these in pages that other users see as well, an attacker could use this to inject other attributes and perform XSS. The fix for CVE-2024-22195 only addressed spaces but not other characters. Accepting keys as user input is now explicitly considered an unintended use case of the `xmlattr` filter, and code that does so without otherwise validating the input should be flagged as insecure, regardless of Jinja version. Accepting _values_ as user input continues to be safe. This vulnerability is fixed in 3.1.4.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-79"
@@ -339,7 +336,6 @@
           },
           "Fingerprint": "sha256:b3830bec3575a83dcfa6118d8ac6ab2fc64683b8cd2085a6b78524794cddeae6",
           "Title": "jinja2: Jinja has a sandbox breakout through indirect reference to format method",
-          "Description": "Jinja is an extensible templating engine. Prior to 3.1.5, An oversight in how the Jinja sandboxed environment detects calls to str.format allows an attacker that controls the content of a template to execute arbitrary Python code. To exploit the vulnerability, an attacker needs to control the content of a template. Whether that is the case depends on the type of application using Jinja. This vulnerability impacts users of applications which execute untrusted templates. Jinja's sandbox does catch calls to str.format and ensures they don't escape the sandbox. However, it's possible to store a reference to a malicious string's format method, then pass that to a filter that calls it. No such filters are built-in to Jinja, but could be present through custom filters in an application. After the fix, such indirect calls are also handled by the sandbox. This vulnerability is fixed in 3.1.5.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-693",
@@ -417,7 +413,6 @@
           },
           "Fingerprint": "sha256:2c069789cc9ebdef79361afc9a09578e17741862c1931c5922394c7c8d67dbbc",
           "Title": "jinja2: Jinja sandbox breakout through attr filter selecting format method",
-          "Description": "Jinja is an extensible templating engine. Prior to 3.1.6, an oversight in how the Jinja sandboxed environment interacts with the |attr filter allows an attacker that controls the content of a template to execute arbitrary Python code. To exploit the vulnerability, an attacker needs to control the content of a template. Whether that is the case depends on the type of application using Jinja. This vulnerability impacts users of applications which execute untrusted templates. Jinja's sandbox does catch calls to str.format and ensures they don't escape the sandbox. However, it's possible to use the |attr filter to get a reference to a string's plain format method, bypassing the sandbox. After the fix, the |attr filter no longer bypasses the environment's attribute lookup. This vulnerability is fixed in 3.1.6.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-1336"
@@ -499,7 +494,6 @@
           },
           "Fingerprint": "sha256:3d5b8acbcc28a69f88384abd387e28c66d5c4a3b752d08d4e4bf71e1789c9daa",
           "Title": "python-requests: Redirect from HTTPS to HTTP does not remove Authorization header",
-          "Description": "The Requests package before 2.20.0 for Python sends an HTTP Authorization header to an http URI upon receiving a same-hostname https-to-http redirect, which makes it easier for remote attackers to discover credentials by sniffing the network.",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-522"
@@ -608,7 +602,6 @@
           },
           "Fingerprint": "sha256:a814882ae5ba9a083589de00e757545fc74a26a2a130f0a923c9ae00cc240279",
           "Title": "python-requests: Unintended leak of Proxy-Authorization header",
-          "Description": "Requests is a HTTP library. Since Requests 2.3.0, Requests has been leaking Proxy-Authorization headers to destination servers when redirected to an HTTPS endpoint. This is a product of how we use `rebuild_proxies` to reattach the `Proxy-Authorization` header to requests. For HTTP connections sent through the tunnel, the proxy will identify the header in the request itself and remove it prior to forwarding to the destination server. However when sent over HTTPS, the `Proxy-Authorization` header must be sent in the CONNECT request as the proxy has no visibility into the tunneled request. This results in Requests forwarding proxy credentials to the destination server unintentionally, allowing a malicious actor to potentially exfiltrate sensitive information. This issue has been patched in version 2.31.0.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-200"
@@ -694,7 +687,6 @@
           },
           "Fingerprint": "sha256:faef582619009a23ef0f1aae9d28e1f756a614e334fa71ff2e9e77bfc2d6fb36",
           "Title": "requests: subsequent requests to the same host ignore cert verification",
-          "Description": "Requests is a HTTP library. Prior to 2.32.0, when making requests through a Requests `Session`, if the first request is made with `verify=False` to disable cert verification, all subsequent requests to the same host will continue to ignore cert verification regardless of changes to the value of `verify`. This behavior will continue for the lifecycle of the connection in the connection pool. This vulnerability is fixed in 2.32.0.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-670"
@@ -771,7 +763,6 @@
           },
           "Fingerprint": "sha256:0d31a24934386266b7cb88bfbd53be2142f157bd2e6e6293ea76d340baa65da8",
           "Title": "requests: Requests vulnerable to .netrc credentials leak via malicious URLs",
-          "Description": "Requests is a HTTP library. Due to a URL parsing issue, Requests releases prior to 2.32.4 may leak .netrc credentials to third parties for specific maliciously-crafted URLs. Users should upgrade to version 2.32.4 to receive a fix. For older versions of Requests, use of the .netrc file can be disabled with `trust_env=False` on one's Requests Session.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-522"
@@ -857,7 +848,6 @@
           },
           "Fingerprint": "sha256:02c840aee85392a641f130ea6f8ce13d43669b1ba26d45d3fa1469ee697eaecc",
           "Title": "requests: Requests: Security bypass due to predictable temporary file creation",
-          "Description": "Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A local attacker with write access to the temp directory could pre-create a malicious file that would be loaded in place of the legitimate one. Standard usage of the Requests library is not affected by this vulnerability. Only applications that call `extract_zipped_paths()` directly are impacted. Starting in version 2.33.0, the library extracts files to a non-deterministic location. If developers are unable to upgrade, they can set `TMPDIR` in their environment to a directory with restricted write access.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-377"
@@ -922,7 +912,6 @@
           },
           "Fingerprint": "sha256:694388dff1ebd2ca2b51dbc5a430ba3b57f4be54de2ed9cc63a1a9799758669c",
           "Title": "python-urllib3: Certification mishandle when error should be thrown",
-          "Description": "The urllib3 library before 1.24.2 for Python mishandles certain cases where the desired set of CA certificates is different from the OS store of CA certificates, which results in SSL connections succeeding in situations where a verification failure is the correct outcome. This is related to use of the ssl_context, ca_certs, or ca_certs_dir argument.",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-295"
@@ -1038,7 +1027,6 @@
           },
           "Fingerprint": "sha256:d3bb96aadd26f2b5d78fd9ed8a27f8336e781d9056ff2a9d0bdbdf80976708ac",
           "Title": "python-urllib3: Cookie request header isn't stripped during cross-origin redirects",
-          "Description": "urllib3 is a user-friendly HTTP client library for Python. urllib3 doesn't treat the `Cookie` HTTP header special or provide any helpers for managing cookies over HTTP, that is the responsibility of the user. However, it is possible for a user to specify a `Cookie` header and unknowingly leak information via HTTP redirects to a different origin if that user doesn't disable redirects explicitly. This issue has been patched in urllib3 version 1.26.17 or 2.0.5.",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-200"
@@ -1131,7 +1119,6 @@
           },
           "Fingerprint": "sha256:c96565ac0d163a3a4008b3d34849a88e3496492e684656f06894e635895e82de",
           "Title": "urllib3: urllib3: Unbounded decompression chain leads to resource exhaustion",
-          "Description": "urllib3 is a user-friendly HTTP client library for Python. Starting in version 1.24 and prior to 2.6.0, the number of links in the decompression chain was unbounded allowing a malicious server to insert a virtually unlimited number of compression steps leading to high CPU usage and massive memory allocation for the decompressed data. This vulnerability is fixed in 2.6.0.",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-770"
@@ -1219,7 +1206,6 @@
           },
           "Fingerprint": "sha256:b0c3a7a676537cb5a6e72736a3fc01f523e83873419eac5bad293af023faf37a",
           "Title": "urllib3: urllib3 Streaming API improperly handles highly compressed data",
-          "Description": "urllib3 is a user-friendly HTTP client library for Python. Starting in version 1.0 and prior to 2.6.0, the Streaming API improperly handles highly compressed data. urllib3's streaming API is designed for the efficient handling of large HTTP responses by reading the content in chunks, rather than loading the entire response body into memory at once. When streaming a compressed response, urllib3 can perform decoding or decompression based on the HTTP Content-Encoding header (e.g., gzip, deflate, br, or zstd). The library must read compressed data from the network and decompress it until the requested chunk size is met. Any resulting decompressed data that exceeds the requested amount is held in an internal buffer for the next read operation. The decompression logic could cause urllib3 to fully decode a small amount of highly compressed data in a single operation. This can result in excessive resource consumption (high CPU usage and massive memory allocation for the decompressed data.",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-409"
@@ -1314,7 +1300,6 @@
           },
           "Fingerprint": "sha256:a802310cdaabb8200144aa8abc58928beb9f133f9372158578f693eec57c03a9",
           "Title": "urllib3: urllib3 vulnerable to decompression-bomb safeguard bypass when following HTTP redirects (streaming API)",
-          "Description": "urllib3 is an HTTP client library for Python. urllib3's streaming API is designed for the efficient handling of large HTTP responses by reading the content in chunks, rather than loading the entire response body into memory at once. urllib3 can perform decoding or decompression based on the HTTP `Content-Encoding` header (e.g., `gzip`, `deflate`, `br`, or `zstd`). When using the streaming API, the library decompresses only the necessary bytes, enabling partial content consumption. Starting in version 1.22 and prior to version 2.6.3, for HTTP redirect responses, the library would read the entire response body to drain the connection and decompress the content unnecessarily. This decompression occurred even before any read methods were called, and configured read limits did not restrict the amount of decompressed data. As a result, there was no safeguard against decompression bombs. A malicious server could exploit this to trigger excessive resource consumption on the client. Applications and libraries are affected when they stream content from untrusted sources by setting `preload_content=False` when they do not disable redirects. Users should upgrade to at least urllib3 v2.6.3, in which the library does not decode content of redirect responses when `preload_content=False`. If upgrading is not immediately possible, disable redirects by setting `redirect=False` for requests to untrusted source.",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-409"
@@ -1516,7 +1501,6 @@
           },
           "Fingerprint": "sha256:27a3555d8bf9862ccd18d76f2890cb209eafc1059ee670994fde141c489e6eb3",
           "Title": "urllib3: urllib3: Information disclosure via cross-origin redirects forwarding sensitive headers",
-          "Description": "urllib3 is an HTTP client library for Python. From 1.23 to before 2.7.0, cross-origin redirects followed from the low-level API via ProxyManager.connection_from_url().urlopen(..., assert_same_host=False) still forward these sensitive headers. This vulnerability is fixed in 2.7.0.",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-200"
@@ -1602,7 +1586,6 @@
           },
           "Fingerprint": "sha256:27cb6917905e1a8be6061ad7c502148420fab48f0a80b2307f49b9f1c35e6c29",
           "Title": "urllib3: urllib3: Denial of Service via unbounded memory allocation in chunk parser",
-          "Description": "urllib3 is an HTTP client library for Python. From 1.10.3 until 2.8.0, the HTTPResponse.read_chunked and HTTPResponse.stream methods can allocate unbounded memory because the streaming chunk parser buffers the chunk-size field until newline or EOF without a length bound. The trigger is that a malicious server returns Transfer-Encoding: chunked followed by a very long run of bytes without a newline. The attack mechanism is that a malicious HTTP server sends a very long unterminated chunk-size line. The impact is that unbounded memory allocation can exhaust the client process. This issue is fixed in version 2.8.0.",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-770"
@@ -1685,7 +1668,6 @@
           },
           "Fingerprint": "sha256:0577883c5c718a7a3df042e97f3a7b746b884ef9d1b2d822897d4b65a5697fd2",
           "Title": "urllib3: urllib3 does not remove the authorization HTTP header when following a cross-origin redirect",
-          "Description": "urllib3 before 1.24.2 does not remove the authorization HTTP header when following a cross-origin redirect (i.e., a redirect that differs in host, port, or scheme). This can allow for credentials in the authorization header to be exposed to unintended hosts or transmitted in cleartext. NOTE: this issue exists because of an incomplete fix for CVE-2018-20060 (which was case-sensitive).",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-601"
@@ -1791,7 +1773,6 @@
           },
           "Fingerprint": "sha256:c76e1b603bb8014278e6de1d83ead10e510a1dc52a8abda1092b7c084e9a699b",
           "Title": "python-urllib3: CRLF injection due to not encoding the '\\r\\n' sequence leading to possible attack on internal service",
-          "Description": "In the urllib3 library through 1.24.1 for Python, CRLF injection is possible if the attacker controls the request parameter.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-93"
@@ -1913,7 +1894,6 @@
           },
           "Fingerprint": "sha256:4a9f182bd64559962b3b099ffa633c33f9354fad11849e5492bd085401e6d225",
           "Title": "python-urllib3: CRLF injection via HTTP request method",
-          "Description": "urllib3 before 1.25.9 allows CRLF injection if the attacker controls the HTTP request method, as demonstrated by inserting CR and LF control characters in the first argument of putrequest(). NOTE: this is similar to CVE-2020-26116.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-74"
@@ -2004,7 +1984,6 @@
           },
           "Fingerprint": "sha256:8891b43cba1a02285a2b637ee8f4e6281f85f5005cff3274a5864b72cbb6b37c",
           "Title": "urllib3: Request body not stripped after redirect from 303 status changes request method to GET",
-          "Description": "urllib3 is a user-friendly HTTP client library for Python. urllib3 previously wouldn't remove the HTTP request body when an HTTP redirect response using status 301, 302, or 303 after the request had its method changed from one that could accept a request body (like `POST`) to `GET` as is required by HTTP RFCs. Although this behavior is not specified in the section for redirects, it can be inferred by piecing together information from different sections and we have observed the behavior in other major HTTP client implementations like curl and web browsers. Because the vulnerability requires a previously trusted service to become compromised in order to have an impact on confidentiality we believe the exploitability of this vulnerability is low. Additionally, many users aren't putting sensitive data in HTTP request bodies, if this is the case then this vulnerability isn't exploitable. Both of the following conditions must be true to be affected by this vulnerability: 1. Using urllib3 and submitting sensitive information in the HTTP request body (such as form data or JSON) and 2. The origin service is compromised and starts redirecting using 301, 302, or 303 to a malicious peer or the redirected-to service becomes compromised. This issue has been addressed in versions 1.26.18 and 2.0.7 and users are advised to update to resolve this issue. Users unable to update should disable redirects for services that aren't expecting to respond with redirects with `redirects=False` and disable automatic redirects with `redirects=False` and handle 301, 302, and 303 redirects manually by stripping the HTTP request body.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-200"
@@ -2104,7 +2083,6 @@
           },
           "Fingerprint": "sha256:b47b1f4e90c590db35d07237da22592f92a1fa9a55eb584c4ecd9604152ad2d3",
           "Title": "urllib3: proxy-authorization request header is not stripped during cross-origin redirects",
-          "Description": " urllib3 is a user-friendly HTTP client library for Python. When using urllib3's proxy support with `ProxyManager`, the `Proxy-Authorization` header is only sent to the configured proxy, as expected. However, when sending HTTP requests *without* using urllib3's proxy support, it's possible to accidentally configure the `Proxy-Authorization` header even though it won't have any effect as the request is not using a forwarding proxy or a tunneling proxy. In those cases, urllib3 doesn't treat the `Proxy-Authorization` HTTP header as one carrying authentication material and thus doesn't strip the header on cross-origin redirects. Because this is a highly unlikely scenario, we believe the severity of this vulnerability is low for almost all users. Out of an abundance of caution urllib3 will automatically strip the `Proxy-Authorization` header during cross-origin redirects to avoid the small chance that users are doing this on accident. Users should use urllib3's proxy support or disable automatic redirects to achieve safe processing of the `Proxy-Authorization` header, but we still decided to strip the header by default in order to further protect users who aren't using the correct approach. We believe the number of usages affected by this advisory is low. It requires all of the following to be true to be exploited: 1. Setting the `Proxy-Authorization` header without using urllib3's built-in proxy support. 2. Not disabling HTTP redirects. 3. Either not using an HTTPS origin server or for the proxy or target origin to redirect to a malicious origin. Users are advised to update to either version 1.26.19 or version 2.2.2. Users unable to upgrade may use the `Proxy-Authorization` header with urllib3's `ProxyManager`, disable HTTP redirects using `redirects=False` when sending requests, or not user the `Proxy-Authorization` header as mitigations.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-669"
@@ -2187,7 +2165,6 @@
           },
           "Fingerprint": "sha256:9505620c7cd5e3b6a3ea8977ea21277e3490670cbf721e932e7453f4e20a7bbc",
           "Title": "urllib3: urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
-          "Description": "urllib3 is a user-friendly HTTP client library for Python. Prior to 2.5.0, it is possible to disable redirects for all requests by instantiating a PoolManager and specifying retries in a way that disable redirects. By default, requests and botocore users are not affected. An application attempting to mitigate SSRF or open redirect vulnerabilities by disabling redirects at the PoolManager level will remain vulnerable. This issue has been patched in version 2.5.0.",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-601"

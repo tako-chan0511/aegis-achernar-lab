@@ -1,0 +1,14 @@
+[
+  {
+    "command": "trivy --config '' --cache-dir ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-003-20270102T032238.506955Z-32d51d2d1490/workspace/.cache/trivy --timeout 5m --version",
+    "cwd": "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-003-20270102T032238.506955Z-32d51d2d1490/workspace",
+    "started_at": "2027-01-02T03:22:43.557944+00:00",
+    "exit_code": 0
+  },
+  {
+    "command": "trivy --config '' --cache-dir ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-003-20270102T032238.506955Z-32d51d2d1490/workspace/.cache/trivy --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --format cyclonedx --output ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-003-20270102T032238.506955Z-32d51d2d1490/workspace/results/sprint1/20270102T032243.556540Z/sbom.cdx.json samples/python",
+    "cwd": "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-003-20270102T032238.506955Z-32d51d2d1490/workspace",
+    "started_at": "2027-01-02T03:22:43.594913+00:00",
+    "exit_code": 0
+  }
+]

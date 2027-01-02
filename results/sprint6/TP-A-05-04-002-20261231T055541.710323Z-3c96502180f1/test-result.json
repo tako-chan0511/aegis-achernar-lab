@@ -8,12 +8,12 @@
     {
       "label": "timeout",
       "argv": [
-        "/usr/bin/python3",
+        "${PYTHON_EXECUTABLE}",
         "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/driver.py",
         "--mode",
         "offline"
       ],
-      "command": "/usr/bin/python3 ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/driver.py --mode offline",
+      "command": "${PYTHON_EXECUTABLE} ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/driver.py --mode offline",
       "cwd": "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace",
       "started_at": "2026-12-31T05:55:46.560032+00:00",
       "exit_code": 1,

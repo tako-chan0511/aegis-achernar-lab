@@ -19,7 +19,7 @@ HASHES = {
     "trivy.db": "36ea95714a583027decfa3a83e43a4e93aee17b8940f11acd0973f6490466431",
     "metadata.json": "54d709b1773c002d5ad803dbf38e3cf04e04c5f88a4fd76056ec474cc56a0f0d",
 }
-TRIVY = "/usr/bin/trivy"
+TRIVY = "${TRIVY_EXECUTABLE}"
 CASES = {
     "1.26.17": [True, True],
     "1.26.18": [False, True],
@@ -189,7 +189,7 @@ def run():
         save(out / "comparison.json", summary)
         save(out / "checksums.json", {str(p.relative_to(out)): sha(p) for p in sorted(out.rglob("*"))
                                       if p.is_file() and p.name != "checksums.json"})
-        archive = Path("/tmp") / f"{rid}.tar.gz"
+        archive = Path("${TMP_ROOT}") / f"{rid}.tar.gz"
         if archive.exists():
             raise RuntimeError(f"Archive already exists: {archive}")
         with tarfile.open(archive, "w:gz") as tf:

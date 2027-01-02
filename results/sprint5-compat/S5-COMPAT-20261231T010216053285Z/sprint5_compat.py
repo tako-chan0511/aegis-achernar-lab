@@ -24,7 +24,7 @@ def worker(version):
             except (BrokenPipeError, ConnectionResetError): pass
     server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    base = f'http://127.0.0.1:{server.server_port}'
+    base = f'http://{server.server_address[0]}:{server.server_port}'
     pool = urllib3.PoolManager(retries=False, timeout=2.0)
     results = []
     def check(id, fn):
@@ -80,7 +80,7 @@ def main():
     passed=sum(t['pass'] for r in records for t in r.get('tests',[])); total=sum(len(r.get('tests',[])) for r in records)
     summary={'passed':passed,'expected':18,'executed':total,'status':'PASS' if passed==total==18 and all(r.get('exit_code')==0 for r in records) else 'NOT_PASS','records':records,'scope':'loopback HTTP smoke tests only; no TLS or application compatibility claim'}
     (out/'summary.json').write_text(json.dumps(summary,indent=2)); (out/'checksums.json').write_text(json.dumps({p.name:sha(p) for p in out.iterdir()},indent=2))
-    archive=pathlib.Path('/tmp')/(stamp+'.tar.gz')
+    archive=pathlib.Path('${TMP_ROOT}')/(stamp+'.tar.gz')
     with tarfile.open(archive,'x:gz') as t: t.add(out,arcname=stamp)
     print(json.dumps({'status':summary['status'],'passed':passed,'executed':total,'expected':18,'archive':str(archive),'archive_sha256':sha(archive)},indent=2)); return 0 if summary['status']=='PASS' else 1
 if __name__=='__main__': sys.exit(main())

@@ -1,0 +1,10 @@
+{
+  "status": "観測可能",
+  "local": [
+    "1094  connect(3, {sa_family=AF_INET, sin_port=htons(9), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = 0"
+  ],
+  "external_attempts": [],
+  "unclassified": [],
+  "local_control_observed": true,
+  "limitation": "未対応の宛先表現は判定保留。AF_UNSPECは切断、AF_UNIX/NETLINKはローカル。物理遮断ではない。"
+}

@@ -10,7 +10,7 @@
     "TP-A-03-04-001",
     "TP-A-03-04-002"
   ],
-  "owner": "原 桂介",
+  "owner": "研究オーナー",
   "policy_sha256": "bf42b2c19ffaa850e2a16641b9fbb8bfb1ed2addf0a6cef9b9d5472b2f8f090c",
   "runner_freeze_sha256": "d7318e746277ccf9f03c1a1316244ee4e946bff5401c7edff249d36a8f2a6662",
   "runner_sha256": "a8439b349edde33370d6ed79c5087a1c4526ac2231fa513ace415da943a0d280",

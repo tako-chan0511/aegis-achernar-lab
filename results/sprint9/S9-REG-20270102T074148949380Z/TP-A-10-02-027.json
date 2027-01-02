@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-027",
+  "title": "オフライン形式検証",
+  "verdict": "合格",
+  "result": "論理遮断環境でCDX・SHACL正常系と異常系9/9確認成功。検証範囲は固定仕様。",
+  "expected": "外部通信なしで正常対照・異常対照を正しく判定する",
+  "acceptance": [
+    "外部通信なしで正常対照・異常対照を正しく判定する"
+  ],
+  "evidence_manifest_sha256": [
+    "f6fa411c07c300adbe111d0d7a991650589b1134d1e2cd4e8e6a6b693dd77f2a"
+  ]
+}

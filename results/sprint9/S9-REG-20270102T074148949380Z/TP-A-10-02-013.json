@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-013",
+  "title": "モデル識別情報",
+  "verdict": "不合格",
+  "result": "正式Repository識別情報とRevisionが不足。生成物単体ではモデルの正式識別が不十分。",
+  "expected": "固定入力の既知識別情報と一致する",
+  "acceptance": [
+    "固定入力の既知識別情報と一致する"
+  ],
+  "evidence_manifest_sha256": [
+    "79aba6b3c4c6262618dff23c3dc073635850afd7f19cd232e781246097370585"
+  ]
+}

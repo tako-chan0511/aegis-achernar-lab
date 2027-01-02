@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-011",
+  "title": "SPDX正常系",
+  "verdict": "限定合格",
+  "result": "公式SHACLによる6生成物の検証成功。独立JSON Schema検証は未実施。",
+  "expected": "正常対照と対象文書が各検証範囲で合格する",
+  "acceptance": [
+    "正常対照と対象文書が各検証範囲で合格する"
+  ],
+  "evidence_manifest_sha256": [
+    "a8543aa1aae2596fb17a61bd892e7c38b09f2ff3dd132db91cc7e5f0b098296f"
+  ]
+}

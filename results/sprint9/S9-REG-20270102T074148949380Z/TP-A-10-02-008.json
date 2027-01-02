@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-008",
+  "title": "CycloneDX正常系",
+  "verdict": "限定合格",
+  "result": "固定公式Schemaによる正常系検証成功。厳密format検査は未実施。",
+  "expected": "正常対照と対象AIBOMがSchema検査に合格する",
+  "acceptance": [
+    "正常対照と対象AIBOMがSchema検査に合格する"
+  ],
+  "evidence_manifest_sha256": [
+    "a7ab8ca0907cf8149a2a22b73fe9a6bb2c49b575fe0bb5df51ee4d6290f98942"
+  ]
+}

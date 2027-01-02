@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-009",
+  "title": "CycloneDX異常系",
+  "verdict": "合格",
+  "result": "必須属性欠落と型不正をSchemaで拒否。",
+  "expected": "事前定義した負例をすべて拒否する",
+  "acceptance": [
+    "事前定義した負例をすべて拒否する"
+  ],
+  "evidence_manifest_sha256": [
+    "a7ab8ca0907cf8149a2a22b73fe9a6bb2c49b575fe0bb5df51ee4d6290f98942"
+  ]
+}

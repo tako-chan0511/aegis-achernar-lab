@@ -1,0 +1,14 @@
+{
+  "case_id": "TP-A-10-02-015",
+  "title": "パラメータ数",
+  "verdict": "不合格",
+  "result": "独立解析では格納テンソル要素数を算出可能。AIBOMへのパラメータ数自動取得は不足。",
+  "expected": "同一計数定義の独立算出値と一致する",
+  "acceptance": [
+    "同一計数定義の独立算出値と一致する"
+  ],
+  "evidence_manifest_sha256": [
+    "79aba6b3c4c6262618dff23c3dc073635850afd7f19cd232e781246097370585",
+    "fd21dc31cb7396ec748e3efa3f318d8c0aa663060dc2e8f790c839796c71e4f8"
+  ]
+}

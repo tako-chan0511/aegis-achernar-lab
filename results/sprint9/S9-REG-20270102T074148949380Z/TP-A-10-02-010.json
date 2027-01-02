@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-010",
+  "title": "SPDX 3.0.1生成",
+  "verdict": "限定合格",
+  "result": "SPDX 3.0.1 JSON-LDを生成。AI専用型ではなくSoftware Package中心の表現。",
+  "expected": "対象版のAIBOM生成と識別情報を確認する",
+  "acceptance": [
+    "対象版のAIBOM生成と識別情報を確認する"
+  ],
+  "evidence_manifest_sha256": [
+    "bec9713726c0d1f3f466645927110652bffaad70956c28d7a92d24383747a204"
+  ]
+}

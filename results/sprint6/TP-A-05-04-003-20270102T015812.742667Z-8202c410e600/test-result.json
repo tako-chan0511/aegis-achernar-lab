@@ -1,0 +1,47 @@
+{
+  "case_id": "TP-A-05-04-003",
+  "scenario": "malformed",
+  "started_at": "2027-01-02T01:58:12.743065+00:00",
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "commands": [
+    {
+      "label": "malformed",
+      "argv": [
+        "${PYTHON_EXECUTABLE}",
+        "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-003-20270102T015812.742667Z-8202c410e600/workspace/driver.py",
+        "--mode",
+        "offline"
+      ],
+      "command": "${PYTHON_EXECUTABLE} ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-003-20270102T015812.742667Z-8202c410e600/workspace/driver.py --mode offline",
+      "cwd": "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-003-20270102T015812.742667Z-8202c410e600/workspace",
+      "started_at": "2027-01-02T01:58:17.326025+00:00",
+      "exit_code": 1,
+      "finished_at": "2027-01-02T01:58:17.514031+00:00"
+    }
+  ],
+  "formal_judgement": "所有者レビュー待ち",
+  "limitations": [
+    "物理遮断の検証ではない。既存管理正本へ判定を登録しない。",
+    "原本保全ハッシュは既存実装・入力・管理正本・既定DBの対象ファイルに限定。",
+    "JSONDecodeErrorは既存read_jsonの例外イベントを観測。パーサーを置き換えていない。commands.jsonのerrorには解析失敗が保存されず、上位stderrとテスト側sidecarが根拠となる。"
+  ],
+  "product_output": "workspace/results/sprint1/20270102T015817.428291Z",
+  "test_outcome": "passed",
+  "finished_at": "2027-01-02T01:58:22.106451+00:00",
+  "protected_before": {
+    "scripts/run_sprint1.py": "ec18c7c7f3696111fb70d2c45b9e98a8e112d554f30ea19e6d4e56a80865bf0f",
+    "samples/python/requirements.txt": "e5f917d9ec294be36c56b636d4daf4a7774092cbe57a84edf3372f1083e0aa9b",
+    "management/poc/achernar.json": "b4c4434d0dca6195305ea308237abdd8c38f6458fce5abf00e2a6188ef775c0f",
+    ".cache/trivy/db/trivy.db": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+    ".cache/trivy/db/metadata.json": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb"
+  },
+  "protected_after": {
+    "scripts/run_sprint1.py": "ec18c7c7f3696111fb70d2c45b9e98a8e112d554f30ea19e6d4e56a80865bf0f",
+    "samples/python/requirements.txt": "e5f917d9ec294be36c56b636d4daf4a7774092cbe57a84edf3372f1083e0aa9b",
+    "management/poc/achernar.json": "b4c4434d0dca6195305ea308237abdd8c38f6458fce5abf00e2a6188ef775c0f",
+    ".cache/trivy/db/trivy.db": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+    ".cache/trivy/db/metadata.json": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb"
+  },
+  "protected_unchanged": true
+}

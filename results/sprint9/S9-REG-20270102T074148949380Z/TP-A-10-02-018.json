@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-018",
+  "title": "同一内容・別ファイル名",
+  "verdict": "合格",
+  "result": "Q4_K_MとQ4_K_LのSHA-256・内容が一致。ファイル名は異なる。ファイル単位の識別評価。",
+  "expected": "SHA-256による同一内容の識別と別名を区別できる",
+  "acceptance": [
+    "SHA-256による同一内容の識別と別名を区別できる"
+  ],
+  "evidence_manifest_sha256": [
+    "04de6f29934b0eb079d7f391e1d56ea877b1f89e9e2f1c0c2b33e4f761b347fe"
+  ]
+}

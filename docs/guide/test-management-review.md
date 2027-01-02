@@ -131,7 +131,7 @@ npm run docs:check
 | 保全 | 50項目のID・期待値改訂・期待結果・判定・選択履歴、41観察・旧ID対応・旧原本アーカイブ、各完了条件の既存必須ID・判断を維持。原本73ファイルの前後SHA-256も一致 |
 
 表示説明・空欄の調整後に再生成・全テスト・ビルド・独立整合検査を適用し、ホームと総合評価を重点再確認した。追加HTTP検査でMIMEの空欄を検出したため、開発配信の固定1ファイルへMIMEを補い、GET/HEADの200・正式MIME・添付名、内容ハッシュ・Chromeの実ダウンロードを再確認して成功した。最終版は52 HTML・3,490ローカル参照／アンカー・69元ファイルの検査が成功。各コマンドの終了コードは`commands.json`、件数・詳細は同じキャッシュの標準出力・標準エラーログを参照する。過去の検査ログは上書きしない。
-ローカル開発サーバーは`http://127.0.0.1:5173/`、総合評価は`http://127.0.0.1:5173/docs/testing/index.html`、Excelは`http://127.0.0.1:5173/downloads/achernar-tests.xlsx`。追加ツールを導入せず、既存Chromeで確認した。開発サーバー起動時にVitePressの検索HMR参照に関する警告が出たが、検索結果とクリック後の遷移は成功した。警告の原因分析や依存更新は今回の範囲に含めない。
+ローカル開発サーバーは`https://tako-chan0511.github.io/aegis-achernar-lab/`、総合評価は`https://tako-chan0511.github.io/aegis-achernar-lab/docs/testing/index.html`、Excelは`https://tako-chan0511.github.io/aegis-achernar-lab/downloads/achernar-tests.xlsx`。追加ツールを導入せず、既存Chromeで確認した。開発サーバー起動時にVitePressの検索HMR参照に関する警告が出たが、検索結果とクリック後の遷移は成功した。警告の原因分析や依存更新は今回の範囲に含めない。
 
 ### 制約と次の活動
 

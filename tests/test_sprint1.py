@@ -63,5 +63,32 @@ class VerificationTests(unittest.TestCase):
             inspect(bom)
 
 
+    def test_duplicate_bom_ref_is_rejected(self):
+        bom = sample_bom()
+        bom['components'][1]['bom-ref'] = (
+            bom['components'][0]['bom-ref']
+        )
+        with self.assertRaisesRegex(
+            ValueError, 'bom-refが重複しています'
+        ):
+            inspect(bom)
+
+    def test_missing_purl_is_rejected(self):
+        bom = sample_bom()
+        del bom['components'][0]['purl']
+        with self.assertRaisesRegex(
+            ValueError, '入力ライブラリのpurlがありません'
+        ):
+            inspect(bom)
+
+    def test_missing_spec_version_is_rejected(self):
+        bom = sample_bom()
+        del bom['specVersion']
+        with self.assertRaisesRegex(
+            ValueError, 'specVersionを確認できません'
+        ):
+            inspect(bom)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,93 @@
+{
+  "case_id": "TP-A-05-04-001",
+  "scenario": "database",
+  "started_at": "2027-01-01T11:32:38.369965+00:00",
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "commands": [
+    {
+      "label": "trivy-version",
+      "argv": [
+        "${TRIVY_EXECUTABLE}",
+        "--config",
+        "",
+        "--cache-dir",
+        "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace/.cache/trivy",
+        "--version"
+      ],
+      "command": "${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace/.cache/trivy --version",
+      "cwd": "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace",
+      "started_at": "2027-01-01T11:32:44.362044+00:00",
+      "exit_code": 0,
+      "finished_at": "2027-01-01T11:32:45.109718+00:00"
+    },
+    {
+      "label": "strace-version",
+      "argv": [
+        "/usr/bin/strace",
+        "--version"
+      ],
+      "command": "/usr/bin/strace --version",
+      "cwd": "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace",
+      "started_at": "2027-01-01T11:32:45.110124+00:00",
+      "exit_code": 0,
+      "finished_at": "2027-01-01T11:32:45.123876+00:00"
+    },
+    {
+      "label": "offline",
+      "argv": [
+        "/usr/bin/strace",
+        "-f",
+        "-e",
+        "trace=network",
+        "-s",
+        "1024",
+        "-o",
+        "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/network.strace",
+        "${PYTHON_EXECUTABLE}",
+        "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace/driver.py",
+        "--mode",
+        "offline"
+      ],
+      "command": "/usr/bin/strace -f -e trace=network -s 1024 -o ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/network.strace ${PYTHON_EXECUTABLE} ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace/driver.py --mode offline",
+      "cwd": "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace",
+      "started_at": "2027-01-01T11:32:45.124335+00:00",
+      "exit_code": 1,
+      "finished_at": "2027-01-01T11:32:46.188295+00:00"
+    }
+  ],
+  "formal_judgement": "所有者レビュー待ち",
+  "limitations": [
+    "物理遮断の検証ではない。既存管理正本へ判定を登録しない。",
+    "原本保全ハッシュは既存実装・入力・管理正本・既定DBの対象ファイルに限定。",
+    "既定DBのハッシュ確認は読取りのみ。他キャッシュ全体の不変・物理遮断・一般的な通信抑止は保証しない。"
+  ],
+  "network_observation": {
+    "status": "観測可能",
+    "local": [
+      "1163  connect(3, {sa_family=AF_INET, sin_port=htons(9), sin_addr=inet_addr(\"127.0.0.1\")}, 16) = 0"
+    ],
+    "external_attempts": [],
+    "unclassified": [],
+    "local_control_observed": true,
+    "limitation": "未対応の宛先表現は判定保留。AF_UNSPECは切断、AF_UNIX/NETLINKはローカル。物理遮断ではない。"
+  },
+  "product_output": "workspace/results/sprint1/20270101T113245.482219Z",
+  "test_outcome": "passed",
+  "finished_at": "2027-01-01T11:32:50.745755+00:00",
+  "protected_before": {
+    "scripts/run_sprint1.py": "ec18c7c7f3696111fb70d2c45b9e98a8e112d554f30ea19e6d4e56a80865bf0f",
+    "samples/python/requirements.txt": "e5f917d9ec294be36c56b636d4daf4a7774092cbe57a84edf3372f1083e0aa9b",
+    "management/poc/achernar.json": "a960c1a30258c94e32cf0981640d660835bbc99d2ba6e40a77a6910a9734bb81",
+    ".cache/trivy/db/trivy.db": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+    ".cache/trivy/db/metadata.json": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb"
+  },
+  "protected_after": {
+    "scripts/run_sprint1.py": "ec18c7c7f3696111fb70d2c45b9e98a8e112d554f30ea19e6d4e56a80865bf0f",
+    "samples/python/requirements.txt": "e5f917d9ec294be36c56b636d4daf4a7774092cbe57a84edf3372f1083e0aa9b",
+    "management/poc/achernar.json": "a960c1a30258c94e32cf0981640d660835bbc99d2ba6e40a77a6910a9734bb81",
+    ".cache/trivy/db/trivy.db": "2adb2692003b57aeda2d13f2363a0380090a05c6edb3c3ed06826a01c9e033a5",
+    ".cache/trivy/db/metadata.json": "b151020345dca1b5f219ed9197df35ee1e63985c9a2cb45a42c145a1fd471cbb"
+  },
+  "protected_unchanged": true
+}

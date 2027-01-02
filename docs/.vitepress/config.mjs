@@ -15,7 +15,7 @@ const excelDownload = {
     server.middlewares.use((req, res, next) => {
       if (!['GET', 'HEAD'].includes(req.method)) return next()
       let pathname
-      try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname) }
+      try { pathname = decodeURIComponent(new URL(req.url, 'https://tako-chan0511.github.io/aegis-achernar-lab/').pathname) }
       catch { return next() }
       if (pathname !== `${server.config.base}downloads/achernar-tests.xlsx`) return next()
       try {

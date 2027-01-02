@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-022",
+  "title": "CycloneDXからSPDXへの変換",
+  "verdict": "限定合格",
+  "result": "CycloneDXからSPDXへの通常・厳格変換成功。AI専用型とModel Cardの保持に制約。",
+  "expected": "変換の成否・出力版・検証結果を証跡化し適合出力を確認する",
+  "acceptance": [
+    "変換の成否・出力版・検証結果を証跡化し適合出力を確認する"
+  ],
+  "evidence_manifest_sha256": [
+    "10d1d9ac7426dc93348ad3987dd864baaa7a26b24bdba03100467bf9a91cd9a8"
+  ]
+}

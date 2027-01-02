@@ -1,0 +1,20 @@
+[
+  {
+    "command": "trivy --config '' --cache-dir ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace/.cache/trivy --timeout 5m --version",
+    "cwd": "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace",
+    "started_at": "2027-01-01T11:32:45.483531+00:00",
+    "exit_code": 0
+  },
+  {
+    "command": "trivy --config '' --cache-dir ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace/.cache/trivy --timeout 5m fs --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --format cyclonedx --output ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace/results/sprint1/20270101T113245.482219Z/sbom.cdx.json samples/python",
+    "cwd": "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace",
+    "started_at": "2027-01-01T11:32:45.685695+00:00",
+    "exit_code": 0
+  },
+  {
+    "command": "trivy --config '' --cache-dir ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace/.cache/trivy --timeout 5m sbom --disable-telemetry --skip-version-check --offline-scan --skip-db-update --skip-java-db-update --scanners vuln --ignorefile '' --exit-code 0 --format json --output ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace/results/sprint1/20270101T113245.482219Z/scan.json ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace/results/sprint1/20270101T113245.482219Z/sbom.cdx.json",
+    "cwd": "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20270101T113238.368925Z-ba49c19af70c/workspace",
+    "started_at": "2027-01-01T11:32:45.915314+00:00",
+    "exit_code": 1
+  }
+]

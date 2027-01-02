@@ -1,0 +1,8 @@
+{
+  "exception": "JSONDecodeError",
+  "function": "read_json",
+  "file": "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-003-20270102T015812.742667Z-8202c410e600/workspace/scripts/run_sprint1.py",
+  "message": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+  "line": 1,
+  "column": 2
+}

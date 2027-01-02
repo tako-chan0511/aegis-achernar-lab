@@ -8,12 +8,12 @@
     {
       "label": "malformed",
       "argv": [
-        "/usr/bin/python3",
+        "${PYTHON_EXECUTABLE}",
         "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/driver.py",
         "--mode",
         "offline"
       ],
-      "command": "/usr/bin/python3 ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/driver.py --mode offline",
+      "command": "${PYTHON_EXECUTABLE} ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/driver.py --mode offline",
       "cwd": "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace",
       "started_at": "2026-12-31T05:56:02.262897+00:00",
       "exit_code": 1,

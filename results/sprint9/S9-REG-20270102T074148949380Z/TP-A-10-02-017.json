@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-017",
+  "title": "欠落情報管理",
+  "verdict": "不合格",
+  "result": "不明情報の明示的な状態管理が不足。全項目の捏造防止を保証できない。",
+  "expected": "unknownと対象外を区別し根拠なく既知値を生成しない",
+  "acceptance": [
+    "unknownと対象外を区別し根拠なく既知値を生成しない"
+  ],
+  "evidence_manifest_sha256": [
+    "79aba6b3c4c6262618dff23c3dc073635850afd7f19cd232e781246097370585"
+  ]
+}

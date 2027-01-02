@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-002",
+  "title": "CLI機能確認",
+  "verdict": "合格",
+  "result": "4種類のCLIのversion/help確認に成功。対応オプションを実機確認。",
+  "expected": "対応形式と実際の指定方法を確認し、非対応機能を区別できる",
+  "acceptance": [
+    "対応形式と実際の指定方法を確認し、非対応機能を区別できる"
+  ],
+  "evidence_manifest_sha256": [
+    "154a4d036343bb97389962f8e7e2e6e8f511f3c644294bc724f3e6a013f8442a"
+  ]
+}

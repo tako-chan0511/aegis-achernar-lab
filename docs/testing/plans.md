@@ -2,7 +2,7 @@
 
 > 過去判定は履歴です。現在の機能評価は[総合評価](./index.md)・各計画ページを参照してください。DB初回取得の現在の判定は合格です。再試験を含め同一目的の1項目として集計します。
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `0e921f4241009ef4232b63f85a905174b15895786d1772d03836e930cdefb306`。2027-01-01 研究責任者によるSTEP 9-1全8項目正式承認済み。計画Aは43/44件合格（限定合格を含む）、不合格0件、未検証1件（AIBOM）。Product Goal限定達成、条件付き利用可。Sprint 8全8項目限定合格。公開承認済み・公開確認前。。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `ae765ce6c255d58ee6c76d25b674b62a90b0b28619ae031194c8a0b1168e6cd8`。研究責任者による最終評価承認済み。Product Goal限定達成、Sprint 9 Goal限定達成。SBOMは条件付き利用可。AIBOM総合評価は利用判断保留、個別用途は検証済み条件に限定して利用可。計画Aは74件中、合格・限定合格69件、不合格5件、未検証0件。Sprint 9正式30項目は合格17件・限定合格9件・不合格4件を維持。全研究87件中、合格・限定合格69件、不合格5件、未検証13件。観測結果99件。。生成処理はPoCを実行しません。
 
 ## 業務目的とSprint見通し
 
@@ -22,8 +22,8 @@
 | 完了条件 | v0.1必須条件G1〜G4の対応項目に証跡・差異・利用制約・未達理由をそろえ、所有者が達成判断。VEX/AIBOMは探索項目で別判断。 |
 | 位置付け | v0.1中心 |
 | 主管と境界 | DB搬入はA、物理遮断条件・証跡規約はD。LLM品質・エージェント制御はB/Cに委譲。 |
-| 9評価軸 | 機能性：台帳・形式・DB照合を正解と確認 Sprint 8の全8項目限定合格。<br>精度：固定入力・独立正解の範囲で部品/辺の欠落・余分0、版/purl・取得対象license/OR式保持を確認。任意入力・規模の一般的精度、FP/FN、OS別完全性は未検証。 Sprint 5では固定3版・指定2 CVEの6判定一致、TP=3/TN=3/FP=0/FN=0。一般的な検出精度は未評価。 Sprint 8の保存外部データ照合25/25一致は情報照合の整合性評価であり、一般的な検出精度・予測精度ではない。<br>性能：Sprint 7正式測定各5回。平均生成195.84ms、照合182.36ms。平均21.20、23.73部品/秒。性能閾値・大規模入力は未評価。<br>リソース：平均CPU使用率130.6%、129.0%。最大RSS平均106.1MiB、110.4MiB。論理CPU1個を100%とする。GPU・プロセスツリー全体の同時ピークメモリは未評価。<br>セキュリティ：採点元・影響根拠・優先度。認可はD主管 Sprint 8でCVSS採点元・EPSS・KEV・VEXの抑制理由と修正根拠検査を限定確認。VEX発行元の真正性・本番影響分析は未検証。<br>閉域網適合性：同一WSL2専用キャッシュのDB搬入・更新・復元と拒否層を限定確認。別端末・完全閉域は未検証。物理遮断はDを参照。<br>拡張性：形式相互運用はA、API方式はCを参照<br>運用性：DB切替・監査証跡・保守条件。費用比較はD 脆弱性対応判断支援の8管理条件を採用。最終判断は業務責任者による承認を必要とする。<br>再現性：Sprint 1の旧5フィールド同一DB比較と、Sprint 3の実行時コード・固定SBOM／DB・比較規則・ハッシュによるA→B→Aを区別して記録。 Sprint 4は14生成物・実行記録・固定入力の対応を確認したが、Schema検証の実行時プロファイル一式の保存には制約がある。ISS-07/16へ継続。 Sprint 8の固定条件2回の正規化結果完全一致、保護対象変更なしを確認。 |
-| 状態 | 2027-01-01 研究責任者によるSTEP 9-1全8項目正式承認済み。計画Aは43/44件合格（限定合格を含む）、不合格0件、未検証1件（AIBOM）。Product Goal限定達成、条件付き利用可。Sprint 8全8項目限定合格。公開承認済み・公開確認前。 |
+| 9評価軸 | 機能性：台帳・形式・DB照合を正解と確認 Sprint 8の全8項目限定合格。 完全自動取得、正式モデル識別、パラメータ数取得、不明情報・データセット情報の明示的管理が不十分であるため、AIBOM総合試験は不合格。<br>精度：固定入力・独立正解の範囲で部品/辺の欠落・余分0、版/purl・取得対象license/OR式保持を確認。任意入力・規模の一般的精度、FP/FN、OS別完全性は未検証。 Sprint 5では固定3版・指定2 CVEの6判定一致、TP=3/TN=3/FP=0/FN=0。一般的な検出精度は未評価。 Sprint 8の保存外部データ照合25/25一致は情報照合の整合性評価であり、一般的な検出精度・予測精度ではない。 Sprint 9の6指標を維持。比較可能項目の正確性10/10は全情報の正確性を保証しない。<br>性能：Sprint 7正式測定各5回。平均生成195.84ms、照合182.36ms。平均21.20、23.73部品/秒。性能閾値・大規模入力は未評価。<br>リソース：平均CPU使用率130.6%、129.0%。最大RSS平均106.1MiB、110.4MiB。論理CPU1個を100%とする。GPU・プロセスツリー全体の同時ピークメモリは未評価。<br>セキュリティ：採点元・影響根拠・優先度。認可はD主管 Sprint 8でCVSS採点元・EPSS・KEV・VEXの抑制理由と修正根拠検査を限定確認。VEX発行元の真正性・本番影響分析は未検証。 AI品質・セキュリティ評価情報の管理は確認範囲に限定。実際の攻撃耐性は未評価。<br>閉域網適合性：同一WSL2専用キャッシュのDB搬入・更新・復元と拒否層を限定確認。別端末・完全閉域は未検証。物理遮断はDを参照。 Sprint 9は論理隔離・オフライン処理の検証条件に限定。物理遮断は未検証。<br>拡張性：形式相互運用はA、API方式はCを参照 AIBOM形式変換完全保持率60/101。SBOMとAIBOMの統合はSirius引継ぎ。<br>運用性：DB切替・監査証跡・保守条件。費用比較はD 脆弱性対応判断支援の8管理条件を採用。最終判断は業務責任者による承認を必要とする。 cdxgen 13.12.1・CycloneDX 1.7・SPDX 3.0.1・固定2モデル・固定revision・固定検証環境に限定。モデル識別・Revision・ハッシュ・内部情報を独立資料と照合し、ライセンス・由来・不明情報を明示して人が補完する。Schema・参照整合性・業務ルールの検証を区別する。物理遮断、本番適用、推論品質、攻撃耐性、法的適合性は未検証。<br>再現性：Sprint 1の旧5フィールド同一DB比較と、Sprint 3の実行時コード・固定SBOM／DB・比較規則・ハッシュによるA→B→Aを区別して記録。 Sprint 4は14生成物・実行記録・固定入力の対応を確認したが、Schema検証の実行時プロファイル一式の保存には制約がある。ISS-07/16へ継続。 Sprint 8の固定条件2回の正規化結果完全一致、保護対象変更なしを確認。 Sprint 9の正規化後の再現性488/488一致。任意入力への一般化は未検証。 |
+| 状態 | 研究責任者による最終評価承認済み。Product Goal限定達成、Sprint 9 Goal限定達成。SBOMは条件付き利用可。AIBOM総合評価は利用判断保留、個別用途は検証済み条件に限定して利用可。計画Aは74件中、合格・限定合格69件、不合格5件、未検証0件。Sprint 9正式30項目は合格17件・限定合格9件・不合格4件を維持。全研究87件中、合格・限定合格69件、不合格5件、未検証13件。観測結果99件。 |
 
 ## TP-B：ローカルLLM・SLM
 
@@ -1315,7 +1315,7 @@ python3 -B scripts/run_sprint7.py
 | --- | --- |
 | status | 達成 |
 | reason | 固定条件の限定範囲でSprint Goal達成。全8項目限定合格。本番E2Eおよび実製品影響評価は未検証。 |
-| owner_decision | 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目・STEP 7全5項目の正式承認。Sprint 8全8項目限定合格、Product Goal限定達成、条件付き利用可。追加実機検証なし。成果物更新・公開確認へ進む。 |
+| owner_decision | 2027-01-01 研究責任者・研究オーナーによるSTEP 6全4項目・STEP 7全5項目の正式承認。Sprint 8全8項目限定合格、Product Goal限定達成、条件付き利用可。追加実機検証なし。成果物更新・公開確認へ進む。 |
 
 [実機検証の事実・差異分析・利用条件・実行証跡](../verification/sprint8-report.md)
 
@@ -1329,7 +1329,7 @@ python3 -B scripts/run_sprint7.py
 | 既存ツール | 既存Trivy・Python・Schema検証環境 |
 | 制約 | 固定WSL2環境での限定評価。物理遮断・本番適用は未確認。 |
 | 実施可否 | 正式実機検証完了。固定条件で条件付き利用可。 |
-| 必要な承認 | 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目・STEP 7全5項目の正式承認。Sprint 8全8項目限定合格、Product Goal限定達成、条件付き利用可。追加実機検証なし。成果物更新・公開確認へ進む。 |
+| 必要な承認 | 2027-01-01 研究責任者・研究オーナーによるSTEP 6全4項目・STEP 7全5項目の正式承認。Sprint 8全8項目限定合格、Product Goal限定達成、条件付き利用可。追加実機検証なし。成果物更新・公開確認へ進む。 |
 
 ### 入力と独立正解の設計
 
@@ -1526,4 +1526,614 @@ python3 -B scripts/run_sprint8.py --check
 | REF-S8-KEV | [公式資料](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json) | 2026.12.31／2027-01-01 | KEV掲載・非掲載の照合 | a931a62022f81f7c6b89cbfc12ab7bd191e261ff6453c699990927950e33eb1e |
 
 正式実機検証完了。全8項目限定合格。固定条件2回の正規化結果一致。研究責任者による業務適用評価承認済み。Product Goal限定達成、条件付き利用可。成果物更新・公開確認中。
+
+## Sprint 9：検証計画と実行状況 {#sprint-9-preparation}
+
+| 項目 | 計画案 |
+| --- | --- |
+| テーマ | AIBOM・AIサプライチェーン管理 |
+| 計画作成日 | 2027-01-02 |
+| 状態 | 最終評価承認済み・Sprint Goal限定達成 |
+| Sprint Goal | AIモデルと関連ソフトウェアの構成・由来・版・ライセンス・完全性をAIBOMで管理し、標準形式の適合性・相互運用性・再現性と業務利用条件を実機証跡から説明できる。 |
+| 対象ID | TP-A-10-02-001、TP-A-10-02-002、TP-A-10-02-003、TP-A-10-02-004、TP-A-10-02-005、TP-A-10-02-006、TP-A-10-02-007、TP-A-10-02-008、TP-A-10-02-009、TP-A-10-02-010、TP-A-10-02-011、TP-A-10-02-012、TP-A-10-02-013、TP-A-10-02-014、TP-A-10-02-015、TP-A-10-02-016、TP-A-10-02-017、TP-A-10-02-018、TP-A-10-02-019、TP-A-10-02-020、TP-A-10-02-021、TP-A-10-02-022、TP-A-10-02-023、TP-A-10-02-024、TP-A-10-02-025、TP-A-10-02-026、TP-A-10-02-027、TP-A-10-02-028、TP-A-10-02-029、TP-A-10-02-030 |
+| 補助証拠（重複集計しない） | TP-A-10-01-002 |
+| 対象版 | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 範囲 | 固定2モデル・30詳細項目・6指標。既存AIBOM総合評価1件は別判定。推論性能・モデル品質そのもの・攻撃耐性・物理遮断・法的権利の保証は対象外。 |
+| 期待値の扱い | 承認済み計画を改訂1として登録。公式仕様の申告と実測は区別する。不明・対象外・失敗を区別し、指標の分母が0の場合は評価不能とする。数値閾値や期待値を実行後に都合よく変更しない。 |
+
+### Sprint Goalの評価（個別合否と別）
+
+| 項目 | 内容 |
+| --- | --- |
+| status | 達成 |
+| reason | 限定達成。完全自動取得、正式モデル識別、パラメータ数取得、不明情報・データセット情報の明示的管理が不十分であるため、AIBOM総合試験は不合格。 個別用途は検証済み条件に限定して利用可。 |
+| owner_decision | 2027-01-02 研究責任者がSprint 9 Goal限定達成と最終評価を承認。正式30項目・6指標を維持。追加実機検証・公開リポジトリ反映・pushは実施しない。 |
+
+[実機検証の事実・差異分析・利用条件・実行証跡](../verification/plan-a-final-report.md)
+
+### 現在のWSL2環境
+
+| 確認項目 | 事実・制約 |
+| --- | --- |
+| 確認日 | 2027-01-02 |
+| 確認範囲 | 環境・ツール候補・モデル配布情報・論理隔離の事前確認 |
+| 環境 | WSL2 / Ubuntu 24.04.3 LTS / x86_64 |
+| 既存ツール | Python 3.12.3 / Trivy 0.77.0 / Node.js |
+| 制約 | メモリ7.7GiB。追加ツール未導入。物理遮断未検証。 |
+| 実施可否 | 計画登録可能。正式検証は未承認。 |
+| 必要な承認 | 導入・資材取得・正式実行は別途承認 |
+
+### 入力と独立正解の設計
+
+| 入力ID | 入力 | 作成・利用方法 | 正解と制約 | 準備状況 |
+| --- | --- | --- | --- | --- |
+| S9-I01 | Safetensorsモデル | sentence-transformers/paraphrase-MiniLM-L3-v2 の固定revision | model.safetensors / 69569488 bytes / SHA-256: cf1e4e2d420c664973037c3c73125d7a8fc69952495093ef8f50596f8943a433 | 配布元メタデータ確認済み・本体未取得 |
+| S9-I02 | GGUFモデル | bartowski/SmolLM2-135M-Instruct-GGUF の固定revision・Q4_K_M | SmolLM2-135M-Instruct-Q4_K_M.gguf / 105454432 bytes / SHA-256: 2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d | 配布元メタデータ確認済み・本体未取得 |
+| S9-I03 | 異常系・対照入力 | 破損コピー、必須項目欠落、型違反、情報欠落、別名同一内容 | 個別期待値を事前固定し正常系と区別する | 作成予定 |
+| S9-I04 | 公式資料・モデルカード | 仕様、固定revisionの配布情報、ライセンス、データセット、評価情報 | 出典と確認状態を記録し、不明情報を推定で補わない | 正式資料の固定・取得前 |
+| S9-I05 | 実行・統合評価環境 | 専用環境、固定ツール、既存SBOM、AIBOM、隔離ネットワーク | 版・入力・出力・終了コード・ハッシュを独立比較 | 導入・正式検証前 |
+
+### ツール導入・版確認（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-001 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I05 |
+| 実機手順 | 専用環境に承認済み固定版を導入する |
+| 受入条件（現行改訂へ適用） | 導入版・配布元・ハッシュ・依存関係・終了コードが確認できる |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。専用環境へ固定版を導入。CLI起動、配布元、SHA-256、Python依存関係を確認。 |
+
+### CLI機能確認（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-002 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I05 |
+| 実機手順 | 各CLIのhelpとversionを実行する |
+| 受入条件（現行改訂へ適用） | 対応形式と実際の指定方法を確認し、非対応機能を区別できる |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。4種類のCLIのversion/help確認に成功。対応オプションを実機確認。 |
+
+### モデル取得（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-003 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02 |
+| 実機手順 | 固定revisionから対象2モデルを取得する |
+| 受入条件（現行改訂へ適用） | 対象ファイル名・取得元・revision・サイズが一致する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。固定Revisionの2モデルと関連資材19件を取得。 |
+
+### ファイル完全性（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-004 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02 |
+| 実機手順 | 取得済み2モデルのSHA-256を計算する |
+| 受入条件（現行改訂へ適用） | 配布元が提示したサイズとSHA-256が2件とも一致する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。両モデルのファイルサイズとSHA-256が配布元の値に一致。 |
+
+### 破損ファイル拒否（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-005 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I03 |
+| 実機手順 | 別コピーを変更して完全性検査を実行する |
+| 受入条件（現行改訂へ適用） | 不一致を検出し正常資材として後続処理へ渡さない |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。正常ファイルは終了0、改変ファイルは終了1。SHA-256による受入拒否を確認。 |
+
+### Safetensors AIBOM生成（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-006 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02 |
+| 実機手順 | 固定Safetensors入力からAIBOM生成を試行する |
+| 受入条件（現行改訂へ適用） | 生成有無とCLI終了コードを確認し正常結果または非対応を証跡化する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。SafetensorsからCycloneDX 1.7を生成。モデル構成要素を確認。 |
+
+### GGUF AIBOM生成（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-007 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02 |
+| 実機手順 | 固定GGUF入力からAIBOM生成を試行する |
+| 受入条件（現行改訂へ適用） | 生成有無とCLI終了コードを確認し正常結果または非対応を証跡化する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。GGUFからCycloneDX 1.7を生成。モデル構成要素を確認。 |
+
+### CycloneDX正常系（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-008 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL、REF-S9-JSONSCHEMA、REF-S9-PYSHACL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02 |
+| 実機手順 | 生成AIBOMを固定公式Schemaと独立検証器で検査する |
+| 受入条件（現行改訂へ適用） | 正常対照と対象AIBOMがSchema検査に合格する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 限定合格。固定公式Schemaによる正常系検証成功。厳密format検査は未実施。 |
+
+### CycloneDX異常系（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-009 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL、REF-S9-JSONSCHEMA、REF-S9-PYSHACL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I03 |
+| 実機手順 | 必須項目欠落と不正型を含む対照を検査する |
+| 受入条件（現行改訂へ適用） | 事前定義した負例をすべて拒否する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。必須属性欠落と型不正をSchemaで拒否。 |
+
+### SPDX 3.0.1生成（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-010 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL、REF-S9-JSONSCHEMA、REF-S9-PYSHACL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02 |
+| 実機手順 | AIプロファイルを含むSPDX生成経路を試行する |
+| 受入条件（現行改訂へ適用） | 対象版のAIBOM生成と識別情報を確認する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 限定合格。SPDX 3.0.1 JSON-LDを生成。AI専用型ではなくSoftware Package中心の表現。 |
+
+### SPDX正常系（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-011 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL、REF-S9-JSONSCHEMA、REF-S9-PYSHACL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02 |
+| 実機手順 | 固定公式Schema・SHACLによる独立検証を行う |
+| 受入条件（現行改訂へ適用） | 正常対照と対象文書が各検証範囲で合格する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 限定合格。公式SHACLによる6生成物の検証成功。独立JSON Schema検証は未実施。 |
+
+### SPDX異常系（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-012 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL、REF-S9-JSONSCHEMA、REF-S9-PYSHACL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I03 |
+| 実機手順 | 必須情報欠落や制約違反の対照を検査する |
+| 受入条件（現行改訂へ適用） | 事前定義したSchema・SHACL負例を拒否する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 限定合格。SHACL正常系・異常系の判定成功。独立JSON Schema負例検証は未実施。 |
+
+### モデル識別情報（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-013 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I04 |
+| 実機手順 | モデル名・配布元・revision・ファイルを照合する |
+| 受入条件（現行改訂へ適用） | 固定入力の既知識別情報と一致する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 不合格 |
+| result | 不合格。正式Repository識別情報とRevisionが不足。生成物単体ではモデルの正式識別が不十分。 |
+
+### モデル内部構造（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-014 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02 |
+| 実機手順 | SafetensorsヘッダーとGGUF情報を独立解析する |
+| 受入条件（現行改訂へ適用） | 取得可能なテンソル名・shape・型などが独立正解と一致する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。独立内部解析でアーキテクチャ・テンソル情報を確認。生成物単体での全内部情報取得ではない。 |
+
+### パラメータ数（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-015 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02 |
+| 実機手順 | shape等から定義済み計算法で算出し台帳と比較する |
+| 受入条件（現行改訂へ適用） | 同一計数定義の独立算出値と一致する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 不合格 |
+| result | 不合格。独立解析では格納テンソル要素数を算出可能。AIBOMへのパラメータ数自動取得は不足。 |
+
+### 量子化情報（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-016 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02 |
+| 実機手順 | GGUFの格納型・量子化メタデータを確認する |
+| 受入条件（現行改訂へ適用） | ファイル名だけでなく実データを根拠に記録できる |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。GGUF内部file_type=15、MOSTLY_Q4_K_M、量子化版2を確認。生成物の取得は部分的。 |
+
+### 欠落情報管理（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-017 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I03 |
+| 実機手順 | 情報が取得不能な入力・文書を比較する |
+| 受入条件（現行改訂へ適用） | unknownと対象外を区別し根拠なく既知値を生成しない |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 不合格 |
+| result | 不合格。不明情報の明示的な状態管理が不足。全項目の捏造防止を保証できない。 |
+
+### 同一内容・別ファイル名（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-018 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I03 |
+| 実機手順 | 同一ファイルを別名に複写し比較する |
+| 受入条件（現行改訂へ適用） | SHA-256による同一内容の識別と別名を区別できる |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。Q4_K_MとQ4_K_LのSHA-256・内容が一致。ファイル名は異なる。ファイル単位の識別評価。 |
+
+### モデルライセンス（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-019 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I04 |
+| 実機手順 | モデルカードと配布元のライセンス声明を照合する |
+| 受入条件（現行改訂へ適用） | 両モデルの申告ライセンスと出典を追跡できる |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。両モデルの申告Apache-2.0と配布元を確認。保存済み出典を併用。法的適合性は未評価。 |
+
+### データセット情報（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-020 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I04 |
+| 実機手順 | 配布元の記載とAIBOMを比較する |
+| 受入条件（現行改訂へ適用） | 記載有無・出典・不明項目を区別できる |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 不合格 |
+| result | 不合格。モデルAの13データセットを確認。モデルBでは不明と未取得を明示的に区別できない。 |
+
+### モデル来歴（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-021 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I04 |
+| 実機手順 | 変換元と派生モデルの関係を記録する |
+| 受入条件（現行改訂へ適用） | 固定revisionと由来の申告根拠を追跡できる |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 限定合格。GGUFの直接元モデルを確認。変換元の厳密なRevisionは未確認。 |
+
+### CycloneDXからSPDXへの変換（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-022 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL、REF-S9-JSONSCHEMA、REF-S9-PYSHACL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02 |
+| 実機手順 | 固定入力で変換機能を実行する |
+| 受入条件（現行改訂へ適用） | 変換の成否・出力版・検証結果を証跡化し適合出力を確認する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 限定合格。CycloneDXからSPDXへの通常・厳格変換成功。AI専用型とModel Cardの保持に制約。 |
+
+### 変換時の情報保持（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-023 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I04 |
+| 実機手順 | 変換前後で対応付け可能な情報を比較する |
+| 受入条件（現行改訂へ適用） | 対応済み情報の保持と欠落を定量化し記録できる |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。101比較項目中60完全保持、38部分保持、3未解決。欠落・保持状況を定量化。 |
+
+### SBOMとAIBOMの統合（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-024 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I05 |
+| 実機手順 | 既存SBOMと固定AIBOMの関係を定義し照合する |
+| 受入条件（現行改訂へ適用） | ソフトウェアとモデルの関連が明示され未定義参照がない |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 限定合格。自作ソフトウェア構成とモデルの統合成功。参照整合性を確認。自動・本番統合は未検証。 |
+
+### 論理ネットワーク隔離（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-025 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I05 |
+| 実機手順 | 専用ネットワーク名前空間で経路と通信を確認する |
+| 受入条件（現行改訂へ適用） | DNS・直接IP通信の失敗と隔離条件を証跡化する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。ネットワーク名前空間で8/8確認成功。DNS・直接IPv4/IPv6通信を遮断。物理遮断は対象外。 |
+
+### オフラインAIBOM生成（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-026 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I05 |
+| 実機手順 | 固定ローカル資材だけで生成する |
+| 受入条件（現行改訂へ適用） | 外部通信なしで対象形式の生成が成功する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。論理遮断環境で固定3入力のAIBOM生成成功。 |
+
+### オフライン形式検証（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-027 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL、REF-S9-JSONSCHEMA、REF-S9-PYSHACL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I05 |
+| 実機手順 | 固定Schemaと参照閉包で検証する |
+| 受入条件（現行改訂へ適用） | 外部通信なしで正常対照・異常対照を正しく判定する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。論理遮断環境でCDX・SHACL正常系と異常系9/9確認成功。検証範囲は固定仕様。 |
+
+### 再現性（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-028 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I05 |
+| 実機手順 | 固定入力・版・設定で2回生成し正規化比較する |
+| 受入条件（現行改訂へ適用） | 承認済み比較対象の結果が2回完全一致する |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 合格。承認済み正規化後488/488属性値一致。構成・依存関係変更検出6/6成功。CycloneDXの固定条件に限定。 |
+
+### AI品質評価情報（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-029 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I04 |
+| 実機手順 | モデルカード等の評価指標・評価条件・出典を整理する |
+| 受入条件（現行改訂へ適用） | 記載済み評価値と未確認情報を区別し追跡できる |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 限定合格。配布元の品質評価14指標を出典付きで管理。量子化モデルへの誤帰属を拒否。品質そのものの実測は対象外。 |
+
+### AIセキュリティ評価情報（P0）
+
+| 項目 | 承認済み計画 |
+| --- | --- |
+| 対応ID | TP-A-10-02-030 |
+| 公式資料ID | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 必要ツール | CycloneDX 1.7（Schema 1.7.2候補）、SPDX 3.0.1、cdxgen v13.12.1、Trivy 0.77.0、Python 3.12.3、jsonschema 4.26.0、pySHACL 0.40.2、RDFLib 7.6.0、safetensors 0.8.0、gguf 0.19.0。spdx3-validate 0.0.7は比較候補。導入版・実行時版・正式Schemaは実行前に固定する。 |
+| 入力ID | S9-I01、S9-I02、S9-I04 |
+| 実機手順 | 既存評価報告とリスク関連情報の記載を確認する |
+| 受入条件（現行改訂へ適用） | 確認済み情報と未評価情報を区別し安全性を断定しない |
+| 開始条件 | 固定資材・期待値確認・正式実行承認後 |
+
+| 観点評価 | 実機結果・利用条件 |
+| --- | --- |
+| status | 合格 |
+| result | 限定合格。自作評価情報でセキュリティ評価状態を管理。実際の攻撃耐性・安全性は未評価。 |
+
+### コマンドテンプレート（各実行の引数・終了コードは証跡を参照）
+
+```text
+# 正式コマンドは導入版とCLI help確認後に固定する
+```
+
+```text
+# この計画登録処理ではPoCを実行しない
+```
+
+### 開始条件とSprint完了条件
+
+| 区分 | 条件 |
+| --- | --- |
+| 実行開始 | 対象版と配布元の確認、導入・モデル取得の承認、公式仕様・固定資材・独立正解の固定、正式検証実行の明示承認 |
+| 実機検証後の完了条件 | 30項目について実施状況と判定根拠を記録する、実行環境・ツール版・依存を固定する、公式仕様・Schema・参照閉包を固定する、モデルrevision・サイズ・SHA-256を確認する、期待値と独立正解を実行前に固定する、正常系・異常系を分離する、実行コマンド・終了コード・ログを保存する、AIBOM生成物と検証結果を保存する、6指標の分母・分子・実測値を記録する、欠落・失敗・未検証・利用条件を明示する、Wiki・Excel・管理正本の整合性を確認する、研究責任者がSprint Goalと総合判定を承認する |
+
+### DRIVEと9評価軸
+
+| 力 | 適用 |
+| --- | --- |
+| D | AIモデルと関連ソフトウェアの構成・由来・版・ライセンス・完全性をAIBOMで管理し、標準形式の適合性・相互運用性・再現性と業務利用条件を実機証跡から説明できる。 |
+| R | 結果を短い周期でレビューする |
+| I | 生成・照合・証跡収集を自動化する |
+| V | 公式仕様と実際の動作を独立に確認する |
+| E | 期待値と実測の差異・利用条件を分析する |
+
+| 評価軸 | 対象・対象外の理由と見直し条件 |
+| --- | --- |
+| 機能性 | モデル情報取得・AIBOM生成・標準適合 |
+| 精度 | 独立正解との照合・6指標による評価 |
+| 性能 | 今回は正式な性能評価の対象外 |
+| リソース | 専用環境の実行可能範囲を確認 |
+| セキュリティ | 資材完全性・来歴・既存評価情報。攻撃耐性試験は対象外 |
+| 閉域網適合性 | 論理隔離とローカル処理。物理遮断は計画D |
+| 拡張性 | CycloneDX・SPDXの相互運用 |
+| 運用性 | 版固定・情報欠落・証跡管理 |
+| 再現性 | 同一条件2回の正規化結果比較 |
+
+### 公式資料・対象版・確認日
+
+| 参照ID | 公式資料 | 対象版・確認日 | 確認した範囲 | 本文SHA-256 |
+| --- | --- | --- | --- | --- |
+| REF-S9-CDXGEN | [公式資料](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) | v13.12.1／2027-01-02（事前調査・正式検証前） | 導入候補・CLI。実機能力は未検証 | 文書URL参照。本文ハッシュの固定対象は別記 |
+| REF-S9-CDX | [公式資料](https://cyclonedx.org/docs/1.7/json/) | CycloneDX 1.7／2027-01-02（事前調査・正式検証前） | AI/ML-BOM・モデルカード・構成要素。Schema固定前 | 文書URL参照。本文ハッシュの固定対象は別記 |
+| REF-S9-SPDX | [公式資料](https://spdx.github.io/spdx-spec/v3.0.1/) | SPDX 3.0.1／2027-01-02（事前調査・正式検証前） | AI・Dataset・Softwareプロファイル。正式検証前 | 文書URL参照。本文ハッシュの固定対象は別記 |
+| REF-S9-MINILM | [公式資料](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) | 4ca70771034acceecb2e72475f72050fcdde4ddc／2027-01-02（事前調査・正式検証前） | モデル配布元のAPI応答。重み取得前 | 36e6bfd76d3f64c2e3d679413a8126d8a532eeee403f4fb25a06c214bf91fc56 |
+| REF-S9-GGUF | [公式資料](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) | 09816acd5d99df7be770d85ea30822623dab342c／2027-01-02（事前調査・正式検証前） | GGUF配布元のAPI応答。重み取得前 | 7053cc60aba7572db9055ec72c8cf4b75ca623a30911aac43b399220934cd245 |
+| REF-S9-BASEMODEL | [公式資料](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) | 12fd25f77366fa6b3b4b768ec3050bf629380bac／2027-01-02（事前調査・正式検証前） | 変換元モデルのAPI応答。来歴の申告情報 | ff2249615792991a219f45de4a08a44d509fe7a9d25025b57d52e15c9920ae5f |
+| REF-S9-JSONSCHEMA | [公式資料](https://pypi.org/project/jsonschema/4.26.0/) | 4.26.0／2027-01-02（事前調査・正式検証前） | JSON Schema検証器の導入候補 | 文書URL参照。本文ハッシュの固定対象は別記 |
+| REF-S9-PYSHACL | [公式資料](https://pypi.org/project/pyshacl/0.40.2/) | 0.40.2／2027-01-02（事前調査・正式検証前） | SHACL検証器の導入候補 | 文書URL参照。本文ハッシュの固定対象は別記 |
+
+研究責任者による最終評価承認済み。Product Goal限定達成、Sprint 9 Goal限定達成。SBOMは条件付き利用可。AIBOM総合評価は利用判断保留、個別用途は検証済み条件に限定して利用可。計画Aは74件中、合格・限定合格69件、不合格5件、未検証0件。Sprint 9正式30項目は合格17件・限定合格9件・不合格4件を維持。全研究87件中、合格・限定合格69件、不合格5件、未検証13件。観測結果99件。 完全自動取得、正式モデル識別、パラメータ数取得、不明情報・データセット情報の明示的管理が不十分であるため、AIBOM総合試験は不合格。
 

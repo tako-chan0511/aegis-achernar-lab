@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-016",
+  "title": "量子化情報",
+  "verdict": "合格",
+  "result": "GGUF内部file_type=15、MOSTLY_Q4_K_M、量子化版2を確認。生成物の取得は部分的。",
+  "expected": "ファイル名だけでなく実データを根拠に記録できる",
+  "acceptance": [
+    "ファイル名だけでなく実データを根拠に記録できる"
+  ],
+  "evidence_manifest_sha256": [
+    "fd21dc31cb7396ec748e3efa3f318d8c0aa663060dc2e8f790c839796c71e4f8"
+  ]
+}

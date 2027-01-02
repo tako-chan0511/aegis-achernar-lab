@@ -1,0 +1,185 @@
+{
+  "run_id": "A-FINAL-20270102T075817549187Z",
+  "observed_at": "2027-01-02T07:58:17.549187+00:00",
+  "kind": "既存実機証跡の総合評価・研究責任者最終承認（追加実機検証なし）",
+  "approval_basis": "Achernar STEP 7・8 最終成果物更新の所有者指示",
+  "case_id": "TP-A-10-01-002",
+  "expectation_revision": "1",
+  "expected_snapshot": "モデル・データの由来、権利、版とSBOMの関連を記録する。",
+  "status": "不合格",
+  "result": "完全自動取得、正式モデル識別、パラメータ数取得、不明情報・データセット情報の明示的管理が不十分であるため、AIBOM総合試験は不合格。",
+  "final_assessment": "研究責任者による最終評価承認済み。Product Goal限定達成、Sprint 9 Goal限定達成。SBOMは条件付き利用可。AIBOM総合評価は利用判断保留、個別用途は検証済み条件に限定して利用可。計画Aは74件中、合格・限定合格69件、不合格5件、未検証0件。Sprint 9正式30項目は合格17件・限定合格9件・不合格4件を維持。全研究87件中、合格・限定合格69件、不合格5件、未検証13件。観測結果99件。",
+  "conditions": "cdxgen 13.12.1・CycloneDX 1.7・SPDX 3.0.1・固定2モデル・固定revision・固定検証環境に限定。モデル識別・Revision・ハッシュ・内部情報を独立資料と照合し、ライセンス・由来・不明情報を明示して人が補完する。Schema・参照整合性・業務ルールの検証を区別する。物理遮断、本番適用、推論品質、攻撃耐性、法的適合性は未検証。",
+  "metrics": [
+    {
+      "name": "完全情報取得率",
+      "numerator": 10,
+      "denominator": 48,
+      "percent": 20.83
+    },
+    {
+      "name": "完全自動取得率",
+      "numerator": 10,
+      "denominator": 48,
+      "percent": 20.83
+    },
+    {
+      "name": "不明率",
+      "numerator": 14,
+      "denominator": 48,
+      "percent": 29.17
+    },
+    {
+      "name": "比較可能項目の正確性",
+      "numerator": 10,
+      "denominator": 10,
+      "percent": 100.0
+    },
+    {
+      "name": "形式変換完全保持率",
+      "numerator": 60,
+      "denominator": 101,
+      "percent": 59.41
+    },
+    {
+      "name": "正規化後の再現性",
+      "numerator": 488,
+      "denominator": 488,
+      "percent": 100.0
+    }
+  ],
+  "source_evidence": [
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/summary.json",
+      "sha256": "dcb7193a817cb14917c8bcbe7c6553e7e82f4d0a7a6495cc39087a0b4364f2a4"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-001.json",
+      "sha256": "b7b921b25d619bb371c69de0911f25ea920743beb474fa3e48d3b4aa2cbcc4b7"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-002.json",
+      "sha256": "4bec6ff6f562bed58381b8a83b6dbe5227dcc629c5220ebca6e72c70d5e9dfd1"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-003.json",
+      "sha256": "3dd909e8c214dc09155e96b1b2826b4fde7d70e79852ce108c6f2a55a9177169"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-004.json",
+      "sha256": "6561cec4d5af29767b63d3a3406c15e2ab4ef4452a95c0067dd740f413388d72"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-005.json",
+      "sha256": "9d78a8d3132c45aa576a4ef8748b06bc113110352bd0dc7eb184bc5fc9cf0ca0"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-006.json",
+      "sha256": "b28008aa21af534d17d0a218fe417f3d5c520df2499ef6cd678d7ad1d82f0f50"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-007.json",
+      "sha256": "038e5ab816eccf82450087724231602111d50e21bc21ab11e2630e76a85ec47c"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-008.json",
+      "sha256": "c6a46a9c79c9f28a363ee00203f619a8aa5cc83bbb0d945063d2f7e19f9aab01"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-009.json",
+      "sha256": "d582a0d2f55f35818f65c69e3c8146716fa7baef078a6178261d1d6b75ad4c2a"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-010.json",
+      "sha256": "e54bb32f3338abee0b8de6e816a568fc8dfafb56d4da1ffc5dd47989c8131bdc"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-011.json",
+      "sha256": "7b326be91d43bd2afa31482631da60c89d5561f0f9b411dbd1344b4c5f804f67"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-012.json",
+      "sha256": "761bca2f014c1b6c14755752090b16e2e81c3972ecfe838a665e8ef41fe503fe"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-013.json",
+      "sha256": "e73464df479675c8fb9a0ca4f91cf8900818dd4914bbeda3e8b234c67e19f2d4"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-014.json",
+      "sha256": "299d4e6530cbd81cdaac7e31aae0adfe540fe0b98a6e986ae603409e9f17646a"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-015.json",
+      "sha256": "41d583fea2783ef0147c216de42ba5d1dadbe97ab41afe9c6e00f7b7be16481e"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-016.json",
+      "sha256": "0fd3214c2d4cd01f77df750a69f44f1ebcb5c28279b9b88bba2a40a59b0e662e"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-017.json",
+      "sha256": "8e48f0e7d3a66ba8022014d70de79ee3c6f1e37eb8e80c897124fc5d31800140"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-018.json",
+      "sha256": "e3d0d6a142db94385f0fec6be132a75e9172fb8b8467acebfb3923223f08fd1a"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-019.json",
+      "sha256": "f71a95671bbdc01bb580cef095f04e5251473edac31fb9e42701456079bd027a"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-020.json",
+      "sha256": "54238f5df283c67aaa79fd61206e0ce85e7459b3f1224bbc58e58d1ea8d39a39"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-021.json",
+      "sha256": "221b18922df9389386b352ce9e497e5290ff9f26d285ff6558cc05f20526b11c"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-022.json",
+      "sha256": "18ed69d7600908f3d39bd5490712b2365b4d33aeca74566f06fadf9d3f2a9561"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-023.json",
+      "sha256": "8914a38ea41a9361f3ad631bcabe57a8d092ad5f3f48fe0c98cff9c1b5cc6c72"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-024.json",
+      "sha256": "42e33b02b51c8017acf1d82c314a32a487fa6e32add4b9506a205e1728a93b43"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-025.json",
+      "sha256": "e87ab9f329370648e164191ff13ab6ff5f24a71adaefbd8a153b572fd9662190"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-026.json",
+      "sha256": "ed508c91757a2505e7538e223cd509d7376fc0751f6fb36eb6a71e6462a76c7e"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-027.json",
+      "sha256": "4981a68294f6dabe8c7222fd3a22761a89dd6aac1f65a7f92adf277136dba865"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-028.json",
+      "sha256": "25895e1016098139f3fa6bcdc48162e9a92151a338ae3ac412cf4d0481b7ba9b"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-029.json",
+      "sha256": "1a9e3e953f27412f21dccf8de20f4d5982d7f8330b6fd6f87517aa79552a2890"
+    },
+    {
+      "path": "results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-030.json",
+      "sha256": "48381432e13e7d491686fb22861960875e784fbc9a8deed717167348b2f9a757"
+    }
+  ],
+  "sirius_handoff": [
+    "TrivyによるSBOMとcdxgenによるAIBOMの統合",
+    "モデル識別・Revision・ハッシュ・内部情報の補完",
+    "ライセンス・由来・不明情報の明示的管理",
+    "Schema・参照整合性・業務ルールの多層検証",
+    "物理遮断環境での運用検証",
+    "AI品質・セキュリティ評価情報の管理"
+  ]
+}

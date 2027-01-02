@@ -1,11 +1,11 @@
 [
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-74xb259i",
+      "${TMP_ROOT}/aegis-sprint8-cache-74xb259i",
       "--timeout",
       "5m",
       "sbom",
@@ -37,11 +37,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-74xb259i",
+      "${TMP_ROOT}/aegis-sprint8-cache-74xb259i",
       "--timeout",
       "5m",
       "sbom",
@@ -75,11 +75,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-74xb259i",
+      "${TMP_ROOT}/aegis-sprint8-cache-74xb259i",
       "--timeout",
       "5m",
       "sbom",
@@ -113,11 +113,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-74xb259i",
+      "${TMP_ROOT}/aegis-sprint8-cache-74xb259i",
       "--timeout",
       "5m",
       "sbom",
@@ -151,11 +151,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-74xb259i",
+      "${TMP_ROOT}/aegis-sprint8-cache-74xb259i",
       "--timeout",
       "5m",
       "sbom",
@@ -189,11 +189,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-74xb259i",
+      "${TMP_ROOT}/aegis-sprint8-cache-74xb259i",
       "--timeout",
       "5m",
       "sbom",
@@ -227,11 +227,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-74xb259i",
+      "${TMP_ROOT}/aegis-sprint8-cache-74xb259i",
       "--timeout",
       "5m",
       "sbom",
@@ -265,11 +265,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-74xb259i",
+      "${TMP_ROOT}/aegis-sprint8-cache-74xb259i",
       "--timeout",
       "5m",
       "sbom",
@@ -303,11 +303,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-74xb259i",
+      "${TMP_ROOT}/aegis-sprint8-cache-74xb259i",
       "--timeout",
       "5m",
       "sbom",
@@ -339,11 +339,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-alrzpfi5",
+      "${TMP_ROOT}/aegis-sprint8-cache-alrzpfi5",
       "--timeout",
       "5m",
       "sbom",
@@ -375,11 +375,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-alrzpfi5",
+      "${TMP_ROOT}/aegis-sprint8-cache-alrzpfi5",
       "--timeout",
       "5m",
       "sbom",
@@ -413,11 +413,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-alrzpfi5",
+      "${TMP_ROOT}/aegis-sprint8-cache-alrzpfi5",
       "--timeout",
       "5m",
       "sbom",
@@ -451,11 +451,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-alrzpfi5",
+      "${TMP_ROOT}/aegis-sprint8-cache-alrzpfi5",
       "--timeout",
       "5m",
       "sbom",
@@ -489,11 +489,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-alrzpfi5",
+      "${TMP_ROOT}/aegis-sprint8-cache-alrzpfi5",
       "--timeout",
       "5m",
       "sbom",
@@ -527,11 +527,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-alrzpfi5",
+      "${TMP_ROOT}/aegis-sprint8-cache-alrzpfi5",
       "--timeout",
       "5m",
       "sbom",
@@ -565,11 +565,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-alrzpfi5",
+      "${TMP_ROOT}/aegis-sprint8-cache-alrzpfi5",
       "--timeout",
       "5m",
       "sbom",
@@ -603,11 +603,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-alrzpfi5",
+      "${TMP_ROOT}/aegis-sprint8-cache-alrzpfi5",
       "--timeout",
       "5m",
       "sbom",
@@ -641,11 +641,11 @@
   },
   {
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
-      "/tmp/aegis-sprint8-cache-alrzpfi5",
+      "${TMP_ROOT}/aegis-sprint8-cache-alrzpfi5",
       "--timeout",
       "5m",
       "sbom",

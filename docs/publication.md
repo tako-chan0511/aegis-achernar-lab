@@ -23,13 +23,13 @@
 Gemini・NotebookLMによる第三者レビュー向けに、昨日までに整備した成果物を公開対象としています。今回の公開作業に新規PoCの実行やテスト計画の変更は含みません。設計レビュー待ち・未検証の状態はそのまま保持します。
 
 - [総合テスト計画・評価](./testing/index.md)と個別計画[A](./testing/plan-a.md)・[B](./testing/plan-b.md)・[C](./testing/plan-c.md)・[D](./testing/plan-d.md)
-- [全50項目の詳細と履歴](./testing/items.md)・[旧ID対応](./testing/migration.md)
+- [全87項目の詳細と履歴](./testing/items.md)・[旧ID対応](./testing/migration.md)
 - [最新版の3シートExcel](/downloads/achernar-tests.xlsx)
 - [技術課題・制約・Tips](./testing/issues.md)
 - [DRIVE思想と共通管理方式](./guide/test-management.md)・[Wiki階層と整合検査](./guide/wiki-usability-review.md)
 
 公開版の`management/poc/achernar.json`をサニタイズしたうえで、その同じデータからWiki表示データ・本文・Excelを生成します。Excelの入力SHA-256は公開版JSONを指します。管理機構が照合する旧資料・追加証跡のハッシュも公開コピーのバイト列へ対応付け、研究用の正本や過去記録は変更しません。
-Excelは非表示列を含む全XMLを検査し、数式・外部参照・余分なメタデータを拒否します。3シートの実セル、50項目の期待結果・実機結果・判定、4計画の集計、課題・Tipsを公開版JSONとWiki・ビルドHTMLへ突合します。
+Excelは非表示列を含む全XMLを検査し、数式・外部参照・余分なメタデータを拒否します。3シートの実セル、87項目の期待結果・実機結果・判定、4計画の集計、課題・Tipsを公開版JSONとWiki・ビルドHTMLへ突合します。
 
 ## ローカル確認
 
@@ -40,7 +40,7 @@ npm test
 npm run docs:preview
 ```
 
-プレビューURLはhttp://127.0.0.1:4173/aegis-achernar-lab/です。
+公開Wikiはhttps://tako-chan0511.github.io/aegis-achernar-lab/です。ローカルプレビューは起動時に表示するURLを使用します。
 所有者の承認に基づき、公開用環境だけをGitHubとGitHub Pagesへ公開します。自作コードはMIT、独自技術資料・検証データはCC BY 4.0、権利者表示はtako-chan0511です。第三者資材の既存ライセンスは維持します。
 
 - [公開Wiki](https://tako-chan0511.github.io/aegis-achernar-lab/)

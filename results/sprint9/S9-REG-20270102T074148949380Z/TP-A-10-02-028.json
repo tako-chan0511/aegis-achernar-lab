@@ -1,0 +1,14 @@
+{
+  "case_id": "TP-A-10-02-028",
+  "title": "再現性",
+  "verdict": "合格",
+  "result": "承認済み正規化後488/488属性値一致。構成・依存関係変更検出6/6成功。CycloneDXの固定条件に限定。",
+  "expected": "承認済み比較対象の結果が2回完全一致する",
+  "acceptance": [
+    "承認済み比較対象の結果が2回完全一致する"
+  ],
+  "evidence_manifest_sha256": [
+    "36926e62dfc6492073949b2b72b1efb3e3ccee3204e0ae1006ff1ebf7e7bd4ee",
+    "a1c70865d3a81e9a2bd60d37df8cf112087425d86fd59f4979522164efb94884"
+  ]
+}

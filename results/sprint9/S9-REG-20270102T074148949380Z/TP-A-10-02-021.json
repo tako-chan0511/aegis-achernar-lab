@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-021",
+  "title": "モデル来歴",
+  "verdict": "限定合格",
+  "result": "GGUFの直接元モデルを確認。変換元の厳密なRevisionは未確認。",
+  "expected": "固定revisionと由来の申告根拠を追跡できる",
+  "acceptance": [
+    "固定revisionと由来の申告根拠を追跡できる"
+  ],
+  "evidence_manifest_sha256": [
+    "e56fb016b1c7e629f7870c5f700998b2e38d19e30fe767c135a79f2db439eeb9"
+  ]
+}

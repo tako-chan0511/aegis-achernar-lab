@@ -1,5 +1,16 @@
 # Project AEGIS
 
+研究責任者による最終評価承認済み。Product Goal限定達成、Sprint 9 Goal限定達成。SBOMは条件付き利用可。AIBOM総合評価は利用判断保留、個別用途は検証済み条件に限定して利用可。計画Aは74件中、合格・限定合格69件、不合格5件、未検証0件。Sprint 9正式30項目は合格17件・限定合格9件・不合格4件を維持。全研究87件中、合格・限定合格69件、不合格5件、未検証13件。観測結果99件。
+
+[最終研究報告書](docs/verification/plan-a-final-report.md) ／ [計画Aの最新評価](docs/testing/plan-a.md)
+
+<details>
+<summary>以前の進捗記録</summary>
+
+Sprint 5は[検証計画](docs/testing/plans.md#sprint-5-preparation)の登録のみを行いました。対象は既存2 ID・ISS-05で、現在判定・過去履歴を保持し実機未実行です。互換性は未確認・別承認、追加調査・依存導入・DB更新・公開は行いません。[Sprint 5の入口](docs/sprints/sprint-05.md)。
+
+</details>
+
 **Evidence-Driven AI Engineering — 自律・信頼・可視化**
 
 Project AEGISは、公式文書の調査と実機検証を継続する、独立した汎用技術研究プロジェクト。
@@ -142,13 +153,13 @@ Python環境や検証用ライブラリは変更・インストールしない�
 # 初回・再構築時。依存関係をlockファイルから復元する。
 npm ci
 
-# http://127.0.0.1:5173/aegis-achernar-lab/ で閲覧。停止はCtrl+C。
+# https://tako-chan0511.github.io/aegis-achernar-lab/ で閲覧。停止はCtrl+C。
 npm run docs:dev
 
 # 静的ビルドとリンク・アンカー・証跡ファイルの整合確認。
 npm run docs:build
 
-# ビルド結果を http://127.0.0.1:4173/aegis-achernar-lab/ で閲覧。
+# ビルド結果を https://tako-chan0511.github.io/aegis-achernar-lab/ で閲覧。
 npm run docs:preview
 ```
 
@@ -194,7 +205,7 @@ npm run docs:preview
 5. GitHub ActionsのPagesワークフローがテスト・ビルド・資産検査を通過してから`site/`だけを配信する。失敗時は成功扱いせず修正する。
 6. Actionsの成功後、実際の公開URLでPC・モバイル表示、リンク、CSS/JavaScript、サイドバーと検索を確認し、公開コミット・URL・検査結果を記録してSprintを完了する。
 
-公開用環境のbaseは`/aegis-achernar-lab/`。公開用ローカルプレビューは`http://127.0.0.1:4173/aegis-achernar-lab/`、開発サーバーは`http://127.0.0.1:5173/aegis-achernar-lab/`を使う。
+公開用環境のbaseは`/aegis-achernar-lab/`。公開用ローカルプレビューは`https://tako-chan0511.github.io/aegis-achernar-lab/`、開発サーバーは`https://tako-chan0511.github.io/aegis-achernar-lab/`を使う。
 
 自作コードはMIT、独自技術資料・検証データはCC BY 4.0、権利者表示はtako-chan0511。第三者資材は既存条件を維持し、適用範囲と条文は公開用環境のRIGHTS.mdとLICENSE.mdに記載する。
 

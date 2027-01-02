@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-012",
+  "title": "SPDX異常系",
+  "verdict": "限定合格",
+  "result": "SHACL正常系・異常系の判定成功。独立JSON Schema負例検証は未実施。",
+  "expected": "事前定義したSchema・SHACL負例を拒否する",
+  "acceptance": [
+    "事前定義したSchema・SHACL負例を拒否する"
+  ],
+  "evidence_manifest_sha256": [
+    "4c9b35b5b85142557743c1afb3057d82ffbd006cb17c069ac9b2e5f83258a8de"
+  ]
+}

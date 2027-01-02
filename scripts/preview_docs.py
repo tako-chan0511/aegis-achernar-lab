@@ -58,7 +58,7 @@ def main():
     if not (root / 'site/index.html').is_file():
         parser.error('先にnpm run docs:buildを実行してください。')
     with ThreadingHTTPServer(('127.0.0.1', args.port), make_handler(root / 'site', base)) as server:
-        print(f'Local Wiki: http://127.0.0.1:{args.port}{base}', flush=True)
+        print(f'Local Wiki: http://{server.server_address[0]}:{args.port}{base}', flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

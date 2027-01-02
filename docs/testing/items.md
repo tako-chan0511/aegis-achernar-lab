@@ -2,7 +2,7 @@
 
 > 過去判定は履歴です。現在の機能評価は[総合評価](./index.md)・各計画ページを参照してください。DB初回取得の現在の判定は合格です。再試験を含め同一目的の1項目として集計します。
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `0e921f4241009ef4232b63f85a905174b15895786d1772d03836e930cdefb306`。2027-01-01 研究責任者によるSTEP 9-1全8項目正式承認済み。計画Aは43/44件合格（限定合格を含む）、不合格0件、未検証1件（AIBOM）。Product Goal限定達成、条件付き利用可。Sprint 8全8項目限定合格。公開承認済み・公開確認前。。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `ae765ce6c255d58ee6c76d25b674b62a90b0b28619ae031194c8a0b1168e6cd8`。研究責任者による最終評価承認済み。Product Goal限定達成、Sprint 9 Goal限定達成。SBOMは条件付き利用可。AIBOM総合評価は利用判断保留、個別用途は検証済み条件に限定して利用可。計画Aは74件中、合格・限定合格69件、不合格5件、未検証0件。Sprint 9正式30項目は合格17件・限定合格9件・不合格4件を維持。全研究87件中、合格・限定合格69件、不合格5件、未検証13件。観測結果99件。。生成処理はPoCを実行しません。
 
 | 計画 | 機能大分類 | 機能中分類 | 機能小分類 | 既存テストID | 最終判定 |
 | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@
 | TP-D | D-02 セキュリティ | 認証・認可 | アクセス・情報保護 | [TP-D-06-03-004](#tp-d-06-03-004) | 未検証 |
 | TP-D | D-05 運用管理 | 継続運用 | 保守・費用 | [TP-D-06-03-005](#tp-d-06-03-005) | 未検証 |
 | TP-A | A-07 拡張機能 | 脆弱性情報拡張 | VEXの用途・根拠 | [TP-A-10-01-001](#tp-a-10-01-001) | 合格 |
-| TP-A | A-07 拡張機能 | AI資産台帳 | AIBOM・モデル由来台帳 | [TP-A-10-01-002](#tp-a-10-01-002) | 未検証 |
+| TP-A | A-07 拡張機能 | AI資産台帳 | AIBOM・モデル由来台帳 | [TP-A-10-01-002](#tp-a-10-01-002) | 不合格 |
 | TP-B | B-03 AI回答品質 | 用途適合・品質 | モデル品質と用途適合 | [TP-B-10-01-003](#tp-b-10-01-003) | 未検証 |
 | TP-B | B-02 推論基盤 | 推論方式 | エンジン方式・CPU資源・性能比較 | [TP-B-10-01-004](#tp-b-10-01-004) | 未検証 |
 | TP-B | B-05 モデル運用 | 資材管理 | モデル資材の閉域搬入 | [TP-B-10-01-005](#tp-b-10-01-005) | 未検証 |
@@ -63,6 +63,36 @@
 | TP-A | A-07 拡張機能 | VEX拡張 | VEX異常系・期限管理 | [TP-A-10-01-004](#tp-a-10-01-004) | 合格 |
 | TP-A | A-03 脆弱性管理 | 脆弱性情報拡張 | 統合対応優先度判定 | [TP-A-03-04-001](#tp-a-03-04-001) | 合格 |
 | TP-A | A-03 脆弱性管理 | 脆弱性情報拡張 | 統合判定の再現性 | [TP-A-03-04-002](#tp-a-03-04-002) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 環境・資材管理 | ツール導入・版確認 | [TP-A-10-02-001](#tp-a-10-02-001) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 環境・資材管理 | CLI機能確認 | [TP-A-10-02-002](#tp-a-10-02-002) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 環境・資材管理 | モデル取得 | [TP-A-10-02-003](#tp-a-10-02-003) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 環境・資材管理 | ファイル完全性 | [TP-A-10-02-004](#tp-a-10-02-004) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 環境・資材管理 | 破損ファイル拒否 | [TP-A-10-02-005](#tp-a-10-02-005) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | AIBOM生成・標準適合 | Safetensors AIBOM生成 | [TP-A-10-02-006](#tp-a-10-02-006) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | AIBOM生成・標準適合 | GGUF AIBOM生成 | [TP-A-10-02-007](#tp-a-10-02-007) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | AIBOM生成・標準適合 | CycloneDX正常系 | [TP-A-10-02-008](#tp-a-10-02-008) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | AIBOM生成・標準適合 | CycloneDX異常系 | [TP-A-10-02-009](#tp-a-10-02-009) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | AIBOM生成・標準適合 | SPDX 3.0.1生成 | [TP-A-10-02-010](#tp-a-10-02-010) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | AIBOM生成・標準適合 | SPDX正常系 | [TP-A-10-02-011](#tp-a-10-02-011) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | AIBOM生成・標準適合 | SPDX異常系 | [TP-A-10-02-012](#tp-a-10-02-012) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | モデル情報・識別 | モデル識別情報 | [TP-A-10-02-013](#tp-a-10-02-013) | 不合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | モデル情報・識別 | モデル内部構造 | [TP-A-10-02-014](#tp-a-10-02-014) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | モデル情報・識別 | パラメータ数 | [TP-A-10-02-015](#tp-a-10-02-015) | 不合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | モデル情報・識別 | 量子化情報 | [TP-A-10-02-016](#tp-a-10-02-016) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | モデル情報・識別 | 欠落情報管理 | [TP-A-10-02-017](#tp-a-10-02-017) | 不合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | モデル情報・識別 | 同一内容・別ファイル名 | [TP-A-10-02-018](#tp-a-10-02-018) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 来歴・相互運用 | モデルライセンス | [TP-A-10-02-019](#tp-a-10-02-019) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 来歴・相互運用 | データセット情報 | [TP-A-10-02-020](#tp-a-10-02-020) | 不合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 来歴・相互運用 | モデル来歴 | [TP-A-10-02-021](#tp-a-10-02-021) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 来歴・相互運用 | CycloneDXからSPDXへの変換 | [TP-A-10-02-022](#tp-a-10-02-022) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 来歴・相互運用 | 変換時の情報保持 | [TP-A-10-02-023](#tp-a-10-02-023) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 来歴・相互運用 | SBOMとAIBOMの統合 | [TP-A-10-02-024](#tp-a-10-02-024) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 運用・再現性 | 論理ネットワーク隔離 | [TP-A-10-02-025](#tp-a-10-02-025) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 運用・再現性 | オフラインAIBOM生成 | [TP-A-10-02-026](#tp-a-10-02-026) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 運用・再現性 | オフライン形式検証 | [TP-A-10-02-027](#tp-a-10-02-027) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 運用・再現性 | 再現性 | [TP-A-10-02-028](#tp-a-10-02-028) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 運用・再現性 | AI品質評価情報 | [TP-A-10-02-029](#tp-a-10-02-029) | 合格 |
+| TP-A | A-08 AIBOM・AI資産管理 | 運用・再現性 | AIセキュリティ評価情報 | [TP-A-10-02-030](#tp-a-10-02-030) | 合格 |
 
 | 計画 | 大項目 | 中項目 | 小項目ID・名称 | 最終判定 |
 | --- | --- | --- | --- | --- |
@@ -107,7 +137,7 @@
 | TP-D | 06 証跡・非機能・連携 | 03 将来の評価領域 | [TP-D-06-03-004：認証認可・情報保護](#tp-d-06-03-004) | 未検証 |
 | TP-D | 06 証跡・非機能・連携 | 03 将来の評価領域 | [TP-D-06-03-005：保守・費用の比較](#tp-d-06-03-005) | 未検証 |
 | TP-A | 10 新規設計の研究課題 | 01 方式・用途評価 | [TP-A-10-01-001：VEX適用と根拠](#tp-a-10-01-001) | 合格 |
-| TP-A | 10 新規設計の研究課題 | 01 方式・用途評価 | [TP-A-10-01-002：AIBOM・モデル由来台帳](#tp-a-10-01-002) | 未検証 |
+| TP-A | 10 新規設計の研究課題 | 01 方式・用途評価 | [TP-A-10-01-002：AIBOM・モデル由来台帳](#tp-a-10-01-002) | 不合格 |
 | TP-B | 10 新規設計の研究課題 | 01 方式・用途評価 | [TP-B-10-01-003：モデル品質と用途適合](#tp-b-10-01-003) | 未検証 |
 | TP-B | 10 新規設計の研究課題 | 01 方式・用途評価 | [TP-B-10-01-004：推論方式とCPU資源・性能比較](#tp-b-10-01-004) | 未検証 |
 | TP-B | 10 新規設計の研究課題 | 01 方式・用途評価 | [TP-B-10-01-005：モデル資材の閉域搬入](#tp-b-10-01-005) | 未検証 |
@@ -123,6 +153,36 @@
 | TP-A | 10 新規設計の研究課題 | 01 VEX拡張 | [TP-A-10-01-004：VEX異常系・期限管理](#tp-a-10-01-004) | 合格 |
 | TP-A | 03 脆弱性照合・判断 | 04 脆弱性情報拡張 | [TP-A-03-04-001：統合対応優先度判定](#tp-a-03-04-001) | 合格 |
 | TP-A | 03 脆弱性照合・判断 | 04 脆弱性情報拡張 | [TP-A-03-04-002：統合判定の再現性](#tp-a-03-04-002) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-001：ツール導入・版確認](#tp-a-10-02-001) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-002：CLI機能確認](#tp-a-10-02-002) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-003：モデル取得](#tp-a-10-02-003) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-004：ファイル完全性](#tp-a-10-02-004) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-005：破損ファイル拒否](#tp-a-10-02-005) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-006：Safetensors AIBOM生成](#tp-a-10-02-006) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-007：GGUF AIBOM生成](#tp-a-10-02-007) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-008：CycloneDX正常系](#tp-a-10-02-008) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-009：CycloneDX異常系](#tp-a-10-02-009) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-010：SPDX 3.0.1生成](#tp-a-10-02-010) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-011：SPDX正常系](#tp-a-10-02-011) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-012：SPDX異常系](#tp-a-10-02-012) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-013：モデル識別情報](#tp-a-10-02-013) | 不合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-014：モデル内部構造](#tp-a-10-02-014) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-015：パラメータ数](#tp-a-10-02-015) | 不合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-016：量子化情報](#tp-a-10-02-016) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-017：欠落情報管理](#tp-a-10-02-017) | 不合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-018：同一内容・別ファイル名](#tp-a-10-02-018) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-019：モデルライセンス](#tp-a-10-02-019) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-020：データセット情報](#tp-a-10-02-020) | 不合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-021：モデル来歴](#tp-a-10-02-021) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-022：CycloneDXからSPDXへの変換](#tp-a-10-02-022) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-023：変換時の情報保持](#tp-a-10-02-023) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-024：SBOMとAIBOMの統合](#tp-a-10-02-024) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-025：論理ネットワーク隔離](#tp-a-10-02-025) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-026：オフラインAIBOM生成](#tp-a-10-02-026) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-027：オフライン形式検証](#tp-a-10-02-027) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-028：再現性](#tp-a-10-02-028) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-029：AI品質評価情報](#tp-a-10-02-029) | 合格 |
+| TP-A | 10 新規設計の研究課題 | 02 AIBOM詳細評価 | [TP-A-10-02-030：AIセキュリティ評価情報](#tp-a-10-02-030) | 合格 |
 
 ## TP-A-01-01-001：環境・対象版の記録 {#tp-a-01-01-001}
 
@@ -1397,7 +1457,7 @@
 | 期待結果 | 固定SBOMに対するVEX適用前後で対象CVE・製品・版・抑制結果・影響根拠を追跡できる。対象外の脆弱性は維持する。独自管理の期限・矛盾・不正入力は関連異常系で検証する。 |
 | 公式仕様との差異 | 模擬VEXによる限定評価。本番製品の影響根拠の真正性は未検証。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | 模擬VEXによる限定評価。本番製品の影響根拠の真正性は未検証。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：OpenVEX 0.2.0。制約解消の根拠なし。 |
+| 備考・技術Tips | 模擬VEXによる限定評価。本番製品の影響根拠の真正性は未検証。 2027-01-01 研究責任者・研究オーナーによるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：OpenVEX 0.2.0。制約解消の根拠なし。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1426,22 +1486,26 @@
 | 検証方法（計画） | 実機・設計評価 |
 | 期待値改訂 | 1 |
 | 検証目的 | モデル・データの由来、権利、版とSBOMの関連を記録する。 |
-| 公式文書・該当箇所・対象版 | 公式URL・該当箇所・対象版・確認日を実行前に確定。現在は未選定。 |
-| 期待値の根拠 | 研究上の受入基準案。公式版・用途・閾値未確定につき実行前レビュー必須。 |
-| 前提条件・入力 | 公開・自作入力、対象版・環境・指標の選定、所有者の実行指示。追加導入・設定変更は事前相談。 |
-| 実行手順 | 提案・未実行。AI/ML-BOMまたはSPDX AI Profileの対象版と自作台帳を選定。 |
+| 公式文書・該当箇所・対象版 | Sprint 9の既存参照REF-S9-CDXGEN（13.12.1）、REF-S9-CDX（1.7）、REF-S9-SPDX（3.0.1）を使用。URL・確認日はreferencesを参照。今回の公式資料再取得なし。 |
+| 期待値の根拠 | 既存改訂1の目的・期待本文を維持した事後総合評価。2027-01-02研究責任者最終承認。 |
+| 前提条件・入力 | Sprint 9正式30項目の登録・研究責任者の最終評価承認済み。 |
+| 実行手順 | 正式30項目・6指標と既存実機証跡を集約し、従来の総合期待結果と比較する。 |
 | 期待結果 | モデル・データの由来、権利、版とSBOMの関連を記録する。 |
-| 公式仕様との差異 | 未判定（版固定公式資料・実機結果なし） |
-| 利用可否・制約 | 未判断。構想を実装済み・採用済みと扱わない。 |
-| 備考・技術Tips | 実行指示前。数値閾値未定の項目は実行可能な計画として完了扱いしない。 |
-| 参照 REF-PENDING | 公式URL未選定／自作資料 公式URL・該当箇所・対象版の選定が実行前条件；未選定；確認日 未確認 |
-| 実施Sprint | 未実施 |
-| 候補Sprint | 未割当 |
-| 最終判定 | 未検証 |
-| 判定根拠・選択履歴 | 新規の計画設計のみ。実行・測定なし。  |
+| 公式仕様との差異 | 実機で確認：総合期待条件に対する情報不足。版固定公式仕様への全面適合は未判定。 |
+| 利用可否・制約 | 総合評価は利用判断保留。個別用途は検証済み条件に限定して利用可。 cdxgen 13.12.1・CycloneDX 1.7・SPDX 3.0.1・固定2モデル・固定revision・固定検証環境に限定。モデル識別・Revision・ハッシュ・内部情報を独立資料と照合し、ライセンス・由来・不明情報を明示して人が補完する。Schema・参照整合性・業務ルールの検証を区別する。物理遮断、本番適用、推論品質、攻撃耐性、法的適合性は未検証。 |
+| 備考・技術Tips | 過去の未検証評価はexecutive.assessment_historyと更新前バックアップへ保存。正式30項目は不変。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 不合格 |
+| 判定根拠・選択履歴 | 完全自動取得、正式モデル識別、パラメータ数取得、不明情報・データセット情報の明示的管理が不十分であるため、AIBOM総合試験は不合格。 OBS-0099 |
 | 関連計画 | TP-B、TP-C、TP-D |
 
-実機履歴なし。未実行。
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0099 / 新規実行 | 完全自動取得、正式モデル識別、パラメータ数取得、不明情報・データセット情報の明示的管理が不十分であるため、AIBOM総合試験は不合格。 個別用途は検証済み条件に限定して利用可。 | 不合格 | 完全自動取得、正式モデル識別、パラメータ数取得、不明情報・データセット情報の明示的管理が不十分であるため、AIBOM総合試験は不合格。 / 既存正式30項目と6指標の集約評価のみ。追加実機検証・原本変更なし。 / モデル・データの由来、権利、版とSBOMの関連を記録する。 完全自動取得・正式モデル識別・パラメータ数・不明情報・データセット情報の不足を解消し、承認済み条件で証跡を取得すること。追加実行は別途承認。 | [総合評価・承認記録](../../results/achernar-final/A-FINAL-20270102T075817549187Z/assessment.json) |
 
 ## TP-B-10-01-003：モデル品質と用途適合 {#tp-b-10-01-003}
 
@@ -1676,7 +1740,7 @@
 | 期待結果 | 固定25 CVEのEPSS値・percentile・日付を照合する。 |
 | 公式仕様との差異 | EPSS評価日2026-12-31。予測精度そのものは未検証。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | EPSS評価日2026-12-31。予測精度そのものは未検証。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：EPSS v5を調査。保存データのモデル版は未確認。 |
+| 備考・技術Tips | EPSS評価日2026-12-31。予測精度そのものは未検証。 2027-01-01 研究責任者・研究オーナーによるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：EPSS v5を調査。保存データのモデル版は未確認。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1712,7 +1776,7 @@
 | 期待結果 | 固定25 CVEで掲載1件・非掲載24件を確認する。 |
 | 公式仕様との差異 | KEVカタログ版2026.12.31。非掲載は悪用実績がないことを保証しない。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | KEVカタログ版2026.12.31。非掲載は悪用実績がないことを保証しない。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：KEVカタログ更新による制約解消の根拠なし。 |
+| 備考・技術Tips | KEVカタログ版2026.12.31。非掲載は悪用実績がないことを保証しない。 2027-01-01 研究責任者・研究オーナーによるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：KEVカタログ更新による制約解消の根拠なし。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1748,7 +1812,7 @@
 | 期待結果 | 自作静的SBOMのlog4j-core 2.14.1からCVE-2021-44228を検出する。 |
 | 公式仕様との差異 | 固定静的SBOMによる検証。脆弱なライブラリの導入・実行なし。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | 固定静的SBOMによる検証。脆弱なライブラリの導入・実行なし。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：Trivy 0.77.0。制約解消の根拠なし。 |
+| 備考・技術Tips | 固定静的SBOMによる検証。脆弱なライブラリの導入・実行なし。 2027-01-01 研究責任者・研究オーナーによるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：Trivy 0.77.0。制約解消の根拠なし。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1784,7 +1848,7 @@
 | 期待結果 | not_affected・affected・under_investigation・fixedの挙動と利用条件を確認する。 |
 | 公式仕様との差異 | VEX宣言だけで修正済みと判断しない。fixedのTrivy実行は診断目的。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | VEX宣言だけで修正済みと判断しない。fixedのTrivy実行は診断目的。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：OpenVEX 0.2.0。制約解消の根拠なし。 |
+| 備考・技術Tips | VEX宣言だけで修正済みと判断しない。fixedのTrivy実行は診断目的。 2027-01-01 研究責任者・研究オーナーによるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：OpenVEX 0.2.0。制約解消の根拠なし。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1820,7 +1884,7 @@
 | 期待結果 | CVE・製品・版不一致、期限切れ、不正JSONを安全側に処理する。 |
 | 公式仕様との差異 | 期限管理はAEGIS独自仕様。OpenVEX全仕様への適合性は未検証。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | 期限管理はAEGIS独自仕様。OpenVEX全仕様への適合性は未検証。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：OpenVEX 0.2.0。制約解消の根拠なし。 |
+| 備考・技術Tips | 期限管理はAEGIS独自仕様。OpenVEX全仕様への適合性は未検証。 2027-01-01 研究責任者・研究オーナーによるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：OpenVEX 0.2.0。制約解消の根拠なし。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1856,7 +1920,7 @@
 | 期待結果 | CVE・CVSS v3.1・EPSS・KEV・VEXを関連付け、固定14条件と照合する。 |
 | 公式仕様との差異 | 実データの影響評価はunassessed。VEX実測結果から最終対応判断への自動連携は未検証。統合判定14条件は模擬条件による評価。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | 実データの影響評価はunassessed。VEX実測結果から最終対応判断への自動連携は未検証。統合判定14条件は模擬条件による評価。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：CVSS 4.0の仕様を調査。現行制約を維持。 |
+| 備考・技術Tips | 実データの影響評価はunassessed。VEX実測結果から最終対応判断への自動連携は未検証。統合判定14条件は模擬条件による評価。 2027-01-01 研究責任者・研究オーナーによるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：CVSS 4.0の仕様を調査。現行制約を維持。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1892,7 +1956,7 @@
 | 期待結果 | 固定入力・保存DB・保存データ・判定規則で2回の正規化結果が一致する。 |
 | 公式仕様との差異 | 同一環境・固定入力・保存DB・保存外部データによる限定再現性。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | 同一環境・固定入力・保存DB・保存外部データによる限定再現性。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：固定条件による再現性検証の制約を維持。 |
+| 備考・技術Tips | 同一環境・固定入力・保存DB・保存外部データによる限定再現性。 2027-01-01 研究責任者・研究オーナーによるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：固定条件による再現性検証の制約を維持。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1910,4 +1974,1038 @@
 | 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
 | --- | --- | --- | --- | --- |
 | OBS-0068 / 新規実行 | 固定条件による2回の正規化結果が完全一致。保護対象変更なし。 限定合格。同一環境・固定入力・保存DB・保存外部データによる限定再現性。 | 合格 | 承認済み期待値と実測結果の比較 / 検証結果・保存証跡の登録のみ / 固定条件による2回の正規化結果が完全一致。保護対象変更なし。 | [summary.json](../../results/sprint8/S8-20270101T052318796768Z/summary.json)；[pass-1/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-1/normalized.json)；[pass-2/normalized.json](../../results/sprint8/S8-20270101T052318796768Z/pass-2/normalized.json)；[inputs/expected.json](../../results/sprint8/S8-20270101T052318796768Z/inputs/expected.json)；[execution-approval.json](../../results/sprint8/S8-20270101T052318796768Z/execution-approval.json)；[sha256sums.txt](../../results/sprint8/S8-20270101T052318796768Z/sha256sums.txt)；[freeze.json](../../results/sprint8/S8-20270101T052318796768Z/freeze.json)；[run_sprint8.py](../../results/sprint8/S8-20270101T052318796768Z/run_sprint8.py)；[sprint8_policy.py](../../results/sprint8/S8-20270101T052318796768Z/sprint8_policy.py)；[commands.json](../../results/sprint8/S8-20270101T052318796768Z/commands.json) |
+
+## TP-A-10-02-001：ツール導入・版確認 {#tp-a-10-02-001}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 環境・資材管理 / ツール導入・版確認 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 001 |
+| 評価対象 | 検証基盤 |
+| 検証方法（計画） | 保存証跡照合 |
+| 期待値改訂 | 1 |
+| 検証目的 | ツール導入・版確認の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 専用環境に承認済み固定版を導入する |
+| 期待結果 | 導入版・配布元・ハッシュ・依存関係・終了コードが確認できる |
+| 公式仕様との差異 | 専用環境へ固定版を導入。CLI起動、配布元、SHA-256、Python依存関係を確認。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。専用環境へ固定版を導入。CLI起動、配布元、SHA-256、Python依存関係を確認。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。専用環境へ固定版を導入。CLI起動、配布元、SHA-256、Python依存関係を確認。 OBS-0069 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0069 / 新規実行 | 合格。専用環境へ固定版を導入。CLI起動、配布元、SHA-256、Python依存関係を確認。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 導入版・配布元・ハッシュ・依存関係・終了コードが確認できる | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-001.json) |
+
+## TP-A-10-02-002：CLI機能確認 {#tp-a-10-02-002}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 環境・資材管理 / CLI機能確認 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 002 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | CLI機能確認の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 各CLIのhelpとversionを実行する |
+| 期待結果 | 対応形式と実際の指定方法を確認し、非対応機能を区別できる |
+| 公式仕様との差異 | 4種類のCLIのversion/help確認に成功。対応オプションを実機確認。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。4種類のCLIのversion/help確認に成功。対応オプションを実機確認。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。4種類のCLIのversion/help確認に成功。対応オプションを実機確認。 OBS-0070 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0070 / 新規実行 | 合格。4種類のCLIのversion/help確認に成功。対応オプションを実機確認。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 対応形式と実際の指定方法を確認し、非対応機能を区別できる | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-002.json) |
+
+## TP-A-10-02-003：モデル取得 {#tp-a-10-02-003}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 環境・資材管理 / モデル取得 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 003 |
+| 評価対象 | 検証基盤 |
+| 検証方法（計画） | 保存証跡照合 |
+| 期待値改訂 | 1 |
+| 検証目的 | モデル取得の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 固定revisionから対象2モデルを取得する |
+| 期待結果 | 対象ファイル名・取得元・revision・サイズが一致する |
+| 公式仕様との差異 | 固定Revisionの2モデルと関連資材19件を取得。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。固定Revisionの2モデルと関連資材19件を取得。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。固定Revisionの2モデルと関連資材19件を取得。 OBS-0071 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0071 / 新規実行 | 合格。固定Revisionの2モデルと関連資材19件を取得。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 対象ファイル名・取得元・revision・サイズが一致する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-003.json) |
+
+## TP-A-10-02-004：ファイル完全性 {#tp-a-10-02-004}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 環境・資材管理 / ファイル完全性 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 004 |
+| 評価対象 | 検証基盤 |
+| 検証方法（計画） | 保存証跡照合 |
+| 期待値改訂 | 1 |
+| 検証目的 | ファイル完全性の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 取得済み2モデルのSHA-256を計算する |
+| 期待結果 | 配布元が提示したサイズとSHA-256が2件とも一致する |
+| 公式仕様との差異 | 両モデルのファイルサイズとSHA-256が配布元の値に一致。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。両モデルのファイルサイズとSHA-256が配布元の値に一致。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。両モデルのファイルサイズとSHA-256が配布元の値に一致。 OBS-0072 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0072 / 新規実行 | 合格。両モデルのファイルサイズとSHA-256が配布元の値に一致。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 配布元が提示したサイズとSHA-256が2件とも一致する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-004.json) |
+
+## TP-A-10-02-005：破損ファイル拒否 {#tp-a-10-02-005}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 環境・資材管理 / 破損ファイル拒否 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 005 |
+| 評価対象 | 検証基盤 |
+| 検証方法（計画） | 保存証跡照合 |
+| 期待値改訂 | 1 |
+| 検証目的 | 破損ファイル拒否の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 別コピーを変更して完全性検査を実行する |
+| 期待結果 | 不一致を検出し正常資材として後続処理へ渡さない |
+| 公式仕様との差異 | 正常ファイルは終了0、改変ファイルは終了1。SHA-256による受入拒否を確認。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。正常ファイルは終了0、改変ファイルは終了1。SHA-256による受入拒否を確認。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。正常ファイルは終了0、改変ファイルは終了1。SHA-256による受入拒否を確認。 OBS-0073 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0073 / 新規実行 | 合格。正常ファイルは終了0、改変ファイルは終了1。SHA-256による受入拒否を確認。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 不一致を検出し正常資材として後続処理へ渡さない | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-005.json) |
+
+## TP-A-10-02-006：Safetensors AIBOM生成 {#tp-a-10-02-006}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / AIBOM生成・標準適合 / Safetensors AIBOM生成 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 006 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | Safetensors AIBOM生成の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 固定Safetensors入力からAIBOM生成を試行する |
+| 期待結果 | 生成有無とCLI終了コードを確認し正常結果または非対応を証跡化する |
+| 公式仕様との差異 | SafetensorsからCycloneDX 1.7を生成。モデル構成要素を確認。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。SafetensorsからCycloneDX 1.7を生成。モデル構成要素を確認。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。SafetensorsからCycloneDX 1.7を生成。モデル構成要素を確認。 OBS-0074 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0074 / 新規実行 | 合格。SafetensorsからCycloneDX 1.7を生成。モデル構成要素を確認。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 生成有無とCLI終了コードを確認し正常結果または非対応を証跡化する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-006.json) |
+
+## TP-A-10-02-007：GGUF AIBOM生成 {#tp-a-10-02-007}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / AIBOM生成・標準適合 / GGUF AIBOM生成 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 007 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | GGUF AIBOM生成の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 固定GGUF入力からAIBOM生成を試行する |
+| 期待結果 | 生成有無とCLI終了コードを確認し正常結果または非対応を証跡化する |
+| 公式仕様との差異 | GGUFからCycloneDX 1.7を生成。モデル構成要素を確認。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。GGUFからCycloneDX 1.7を生成。モデル構成要素を確認。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。GGUFからCycloneDX 1.7を生成。モデル構成要素を確認。 OBS-0075 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0075 / 新規実行 | 合格。GGUFからCycloneDX 1.7を生成。モデル構成要素を確認。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 生成有無とCLI終了コードを確認し正常結果または非対応を証跡化する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-007.json) |
+
+## TP-A-10-02-008：CycloneDX正常系 {#tp-a-10-02-008}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / AIBOM生成・標準適合 / CycloneDX正常系 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 008 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | CycloneDX正常系の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL、REF-S9-JSONSCHEMA、REF-S9-PYSHACL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 生成AIBOMを固定公式Schemaと独立検証器で検査する |
+| 期待結果 | 正常対照と対象AIBOMがSchema検査に合格する |
+| 公式仕様との差異 | 固定公式Schemaによる正常系検証成功。厳密format検査は未実施。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 限定合格。固定公式Schemaによる正常系検証成功。厳密format検査は未実施。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-JSONSCHEMA | [公式文書](https://pypi.org/project/jsonschema/4.26.0/) JSON Schema検証器の導入候補；4.26.0；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-PYSHACL | [公式文書](https://pypi.org/project/pyshacl/0.40.2/) SHACL検証器の導入候補；0.40.2；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。固定公式Schemaによる正常系検証成功。厳密format検査は未実施。 OBS-0076 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0076 / 新規実行 | 限定合格。固定公式Schemaによる正常系検証成功。厳密format検査は未実施。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 正常対照と対象AIBOMがSchema検査に合格する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-008.json) |
+
+## TP-A-10-02-009：CycloneDX異常系 {#tp-a-10-02-009}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / AIBOM生成・標準適合 / CycloneDX異常系 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 009 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | CycloneDX異常系の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL、REF-S9-JSONSCHEMA、REF-S9-PYSHACL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 必須項目欠落と不正型を含む対照を検査する |
+| 期待結果 | 事前定義した負例をすべて拒否する |
+| 公式仕様との差異 | 必須属性欠落と型不正をSchemaで拒否。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。必須属性欠落と型不正をSchemaで拒否。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-JSONSCHEMA | [公式文書](https://pypi.org/project/jsonschema/4.26.0/) JSON Schema検証器の導入候補；4.26.0；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-PYSHACL | [公式文書](https://pypi.org/project/pyshacl/0.40.2/) SHACL検証器の導入候補；0.40.2；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。必須属性欠落と型不正をSchemaで拒否。 OBS-0077 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0077 / 新規実行 | 合格。必須属性欠落と型不正をSchemaで拒否。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 事前定義した負例をすべて拒否する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-009.json) |
+
+## TP-A-10-02-010：SPDX 3.0.1生成 {#tp-a-10-02-010}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / AIBOM生成・標準適合 / SPDX 3.0.1生成 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 010 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | SPDX 3.0.1生成の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL、REF-S9-JSONSCHEMA、REF-S9-PYSHACL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | AIプロファイルを含むSPDX生成経路を試行する |
+| 期待結果 | 対象版のAIBOM生成と識別情報を確認する |
+| 公式仕様との差異 | SPDX 3.0.1 JSON-LDを生成。AI専用型ではなくSoftware Package中心の表現。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 限定合格。SPDX 3.0.1 JSON-LDを生成。AI専用型ではなくSoftware Package中心の表現。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-JSONSCHEMA | [公式文書](https://pypi.org/project/jsonschema/4.26.0/) JSON Schema検証器の導入候補；4.26.0；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-PYSHACL | [公式文書](https://pypi.org/project/pyshacl/0.40.2/) SHACL検証器の導入候補；0.40.2；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。SPDX 3.0.1 JSON-LDを生成。AI専用型ではなくSoftware Package中心の表現。 OBS-0078 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0078 / 新規実行 | 限定合格。SPDX 3.0.1 JSON-LDを生成。AI専用型ではなくSoftware Package中心の表現。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 対象版のAIBOM生成と識別情報を確認する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-010.json) |
+
+## TP-A-10-02-011：SPDX正常系 {#tp-a-10-02-011}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / AIBOM生成・標準適合 / SPDX正常系 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 011 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | SPDX正常系の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL、REF-S9-JSONSCHEMA、REF-S9-PYSHACL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 固定公式Schema・SHACLによる独立検証を行う |
+| 期待結果 | 正常対照と対象文書が各検証範囲で合格する |
+| 公式仕様との差異 | 公式SHACLによる6生成物の検証成功。独立JSON Schema検証は未実施。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 限定合格。公式SHACLによる6生成物の検証成功。独立JSON Schema検証は未実施。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-JSONSCHEMA | [公式文書](https://pypi.org/project/jsonschema/4.26.0/) JSON Schema検証器の導入候補；4.26.0；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-PYSHACL | [公式文書](https://pypi.org/project/pyshacl/0.40.2/) SHACL検証器の導入候補；0.40.2；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。公式SHACLによる6生成物の検証成功。独立JSON Schema検証は未実施。 OBS-0079 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0079 / 新規実行 | 限定合格。公式SHACLによる6生成物の検証成功。独立JSON Schema検証は未実施。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 正常対照と対象文書が各検証範囲で合格する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-011.json) |
+
+## TP-A-10-02-012：SPDX異常系 {#tp-a-10-02-012}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / AIBOM生成・標準適合 / SPDX異常系 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 012 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | SPDX異常系の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL、REF-S9-JSONSCHEMA、REF-S9-PYSHACL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 必須情報欠落や制約違反の対照を検査する |
+| 期待結果 | 事前定義したSchema・SHACL負例を拒否する |
+| 公式仕様との差異 | SHACL正常系・異常系の判定成功。独立JSON Schema負例検証は未実施。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 限定合格。SHACL正常系・異常系の判定成功。独立JSON Schema負例検証は未実施。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-JSONSCHEMA | [公式文書](https://pypi.org/project/jsonschema/4.26.0/) JSON Schema検証器の導入候補；4.26.0；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-PYSHACL | [公式文書](https://pypi.org/project/pyshacl/0.40.2/) SHACL検証器の導入候補；0.40.2；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。SHACL正常系・異常系の判定成功。独立JSON Schema負例検証は未実施。 OBS-0080 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0080 / 新規実行 | 限定合格。SHACL正常系・異常系の判定成功。独立JSON Schema負例検証は未実施。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 事前定義したSchema・SHACL負例を拒否する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-012.json) |
+
+## TP-A-10-02-013：モデル識別情報 {#tp-a-10-02-013}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / モデル情報・識別 / モデル識別情報 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 013 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | モデル識別情報の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | モデル名・配布元・revision・ファイルを照合する |
+| 期待結果 | 固定入力の既知識別情報と一致する |
+| 公式仕様との差異 | 正式Repository識別情報とRevisionが不足。生成物単体ではモデルの正式識別が不十分。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 不合格。正式Repository識別情報とRevisionが不足。生成物単体ではモデルの正式識別が不十分。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 不合格 |
+| 判定根拠・選択履歴 | 不合格。正式Repository識別情報とRevisionが不足。生成物単体ではモデルの正式識別が不十分。 OBS-0081 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0081 / 新規実行 | 不合格。正式Repository識別情報とRevisionが不足。生成物単体ではモデルの正式識別が不十分。 | 不合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 固定入力の既知識別情報と一致する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-013.json) |
+
+## TP-A-10-02-014：モデル内部構造 {#tp-a-10-02-014}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / モデル情報・識別 / モデル内部構造 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 014 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | モデル内部構造の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | SafetensorsヘッダーとGGUF情報を独立解析する |
+| 期待結果 | 取得可能なテンソル名・shape・型などが独立正解と一致する |
+| 公式仕様との差異 | 独立内部解析でアーキテクチャ・テンソル情報を確認。生成物単体での全内部情報取得ではない。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。独立内部解析でアーキテクチャ・テンソル情報を確認。生成物単体での全内部情報取得ではない。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。独立内部解析でアーキテクチャ・テンソル情報を確認。生成物単体での全内部情報取得ではない。 OBS-0082 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0082 / 新規実行 | 合格。独立内部解析でアーキテクチャ・テンソル情報を確認。生成物単体での全内部情報取得ではない。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 取得可能なテンソル名・shape・型などが独立正解と一致する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-014.json) |
+
+## TP-A-10-02-015：パラメータ数 {#tp-a-10-02-015}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / モデル情報・識別 / パラメータ数 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 015 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | パラメータ数の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | shape等から定義済み計算法で算出し台帳と比較する |
+| 期待結果 | 同一計数定義の独立算出値と一致する |
+| 公式仕様との差異 | 独立解析では格納テンソル要素数を算出可能。AIBOMへのパラメータ数自動取得は不足。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 不合格。独立解析では格納テンソル要素数を算出可能。AIBOMへのパラメータ数自動取得は不足。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 不合格 |
+| 判定根拠・選択履歴 | 不合格。独立解析では格納テンソル要素数を算出可能。AIBOMへのパラメータ数自動取得は不足。 OBS-0083 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0083 / 新規実行 | 不合格。独立解析では格納テンソル要素数を算出可能。AIBOMへのパラメータ数自動取得は不足。 | 不合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 同一計数定義の独立算出値と一致する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-015.json) |
+
+## TP-A-10-02-016：量子化情報 {#tp-a-10-02-016}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / モデル情報・識別 / 量子化情報 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 016 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | 量子化情報の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | GGUFの格納型・量子化メタデータを確認する |
+| 期待結果 | ファイル名だけでなく実データを根拠に記録できる |
+| 公式仕様との差異 | GGUF内部file_type=15、MOSTLY_Q4_K_M、量子化版2を確認。生成物の取得は部分的。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。GGUF内部file_type=15、MOSTLY_Q4_K_M、量子化版2を確認。生成物の取得は部分的。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。GGUF内部file_type=15、MOSTLY_Q4_K_M、量子化版2を確認。生成物の取得は部分的。 OBS-0084 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0084 / 新規実行 | 合格。GGUF内部file_type=15、MOSTLY_Q4_K_M、量子化版2を確認。生成物の取得は部分的。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / ファイル名だけでなく実データを根拠に記録できる | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-016.json) |
+
+## TP-A-10-02-017：欠落情報管理 {#tp-a-10-02-017}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / モデル情報・識別 / 欠落情報管理 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 017 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | 欠落情報管理の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 情報が取得不能な入力・文書を比較する |
+| 期待結果 | unknownと対象外を区別し根拠なく既知値を生成しない |
+| 公式仕様との差異 | 不明情報の明示的な状態管理が不足。全項目の捏造防止を保証できない。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 不合格。不明情報の明示的な状態管理が不足。全項目の捏造防止を保証できない。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 不合格 |
+| 判定根拠・選択履歴 | 不合格。不明情報の明示的な状態管理が不足。全項目の捏造防止を保証できない。 OBS-0085 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0085 / 新規実行 | 不合格。不明情報の明示的な状態管理が不足。全項目の捏造防止を保証できない。 | 不合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / unknownと対象外を区別し根拠なく既知値を生成しない | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-017.json) |
+
+## TP-A-10-02-018：同一内容・別ファイル名 {#tp-a-10-02-018}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / モデル情報・識別 / 同一内容・別ファイル名 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 018 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | 同一内容・別ファイル名の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 同一ファイルを別名に複写し比較する |
+| 期待結果 | SHA-256による同一内容の識別と別名を区別できる |
+| 公式仕様との差異 | Q4_K_MとQ4_K_LのSHA-256・内容が一致。ファイル名は異なる。ファイル単位の識別評価。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。Q4_K_MとQ4_K_LのSHA-256・内容が一致。ファイル名は異なる。ファイル単位の識別評価。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。Q4_K_MとQ4_K_LのSHA-256・内容が一致。ファイル名は異なる。ファイル単位の識別評価。 OBS-0086 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0086 / 新規実行 | 合格。Q4_K_MとQ4_K_LのSHA-256・内容が一致。ファイル名は異なる。ファイル単位の識別評価。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / SHA-256による同一内容の識別と別名を区別できる | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-018.json) |
+
+## TP-A-10-02-019：モデルライセンス {#tp-a-10-02-019}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 来歴・相互運用 / モデルライセンス |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 019 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | モデルライセンスの評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | モデルカードと配布元のライセンス声明を照合する |
+| 期待結果 | 両モデルの申告ライセンスと出典を追跡できる |
+| 公式仕様との差異 | 両モデルの申告Apache-2.0と配布元を確認。保存済み出典を併用。法的適合性は未評価。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。両モデルの申告Apache-2.0と配布元を確認。保存済み出典を併用。法的適合性は未評価。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。両モデルの申告Apache-2.0と配布元を確認。保存済み出典を併用。法的適合性は未評価。 OBS-0087 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0087 / 新規実行 | 合格。両モデルの申告Apache-2.0と配布元を確認。保存済み出典を併用。法的適合性は未評価。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 両モデルの申告ライセンスと出典を追跡できる | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-019.json) |
+
+## TP-A-10-02-020：データセット情報 {#tp-a-10-02-020}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 来歴・相互運用 / データセット情報 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 020 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | データセット情報の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 配布元の記載とAIBOMを比較する |
+| 期待結果 | 記載有無・出典・不明項目を区別できる |
+| 公式仕様との差異 | モデルAの13データセットを確認。モデルBでは不明と未取得を明示的に区別できない。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 不合格。モデルAの13データセットを確認。モデルBでは不明と未取得を明示的に区別できない。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 不合格 |
+| 判定根拠・選択履歴 | 不合格。モデルAの13データセットを確認。モデルBでは不明と未取得を明示的に区別できない。 OBS-0088 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0088 / 新規実行 | 不合格。モデルAの13データセットを確認。モデルBでは不明と未取得を明示的に区別できない。 | 不合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 記載有無・出典・不明項目を区別できる | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-020.json) |
+
+## TP-A-10-02-021：モデル来歴 {#tp-a-10-02-021}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 来歴・相互運用 / モデル来歴 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 021 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | モデル来歴の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 変換元と派生モデルの関係を記録する |
+| 期待結果 | 固定revisionと由来の申告根拠を追跡できる |
+| 公式仕様との差異 | GGUFの直接元モデルを確認。変換元の厳密なRevisionは未確認。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 限定合格。GGUFの直接元モデルを確認。変換元の厳密なRevisionは未確認。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。GGUFの直接元モデルを確認。変換元の厳密なRevisionは未確認。 OBS-0089 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0089 / 新規実行 | 限定合格。GGUFの直接元モデルを確認。変換元の厳密なRevisionは未確認。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 固定revisionと由来の申告根拠を追跡できる | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-021.json) |
+
+## TP-A-10-02-022：CycloneDXからSPDXへの変換 {#tp-a-10-02-022}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 来歴・相互運用 / CycloneDXからSPDXへの変換 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 022 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | CycloneDXからSPDXへの変換の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL、REF-S9-JSONSCHEMA、REF-S9-PYSHACL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 固定入力で変換機能を実行する |
+| 期待結果 | 変換の成否・出力版・検証結果を証跡化し適合出力を確認する |
+| 公式仕様との差異 | CycloneDXからSPDXへの通常・厳格変換成功。AI専用型とModel Cardの保持に制約。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 限定合格。CycloneDXからSPDXへの通常・厳格変換成功。AI専用型とModel Cardの保持に制約。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-JSONSCHEMA | [公式文書](https://pypi.org/project/jsonschema/4.26.0/) JSON Schema検証器の導入候補；4.26.0；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-PYSHACL | [公式文書](https://pypi.org/project/pyshacl/0.40.2/) SHACL検証器の導入候補；0.40.2；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。CycloneDXからSPDXへの通常・厳格変換成功。AI専用型とModel Cardの保持に制約。 OBS-0090 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0090 / 新規実行 | 限定合格。CycloneDXからSPDXへの通常・厳格変換成功。AI専用型とModel Cardの保持に制約。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 変換の成否・出力版・検証結果を証跡化し適合出力を確認する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-022.json) |
+
+## TP-A-10-02-023：変換時の情報保持 {#tp-a-10-02-023}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 来歴・相互運用 / 変換時の情報保持 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 023 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | 変換時の情報保持の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 変換前後で対応付け可能な情報を比較する |
+| 期待結果 | 対応済み情報の保持と欠落を定量化し記録できる |
+| 公式仕様との差異 | 101比較項目中60完全保持、38部分保持、3未解決。欠落・保持状況を定量化。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。101比較項目中60完全保持、38部分保持、3未解決。欠落・保持状況を定量化。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。101比較項目中60完全保持、38部分保持、3未解決。欠落・保持状況を定量化。 OBS-0091 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0091 / 新規実行 | 合格。101比較項目中60完全保持、38部分保持、3未解決。欠落・保持状況を定量化。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 対応済み情報の保持と欠落を定量化し記録できる | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-023.json) |
+
+## TP-A-10-02-024：SBOMとAIBOMの統合 {#tp-a-10-02-024}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 来歴・相互運用 / SBOMとAIBOMの統合 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 024 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | SBOMとAIBOMの統合の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 既存SBOMと固定AIBOMの関係を定義し照合する |
+| 期待結果 | ソフトウェアとモデルの関連が明示され未定義参照がない |
+| 公式仕様との差異 | 自作ソフトウェア構成とモデルの統合成功。参照整合性を確認。自動・本番統合は未検証。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 限定合格。自作ソフトウェア構成とモデルの統合成功。参照整合性を確認。自動・本番統合は未検証。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。自作ソフトウェア構成とモデルの統合成功。参照整合性を確認。自動・本番統合は未検証。 OBS-0092 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0092 / 新規実行 | 限定合格。自作ソフトウェア構成とモデルの統合成功。参照整合性を確認。自動・本番統合は未検証。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / ソフトウェアとモデルの関連が明示され未定義参照がない | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-024.json) |
+
+## TP-A-10-02-025：論理ネットワーク隔離 {#tp-a-10-02-025}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 運用・再現性 / 論理ネットワーク隔離 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 025 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | 論理ネットワーク隔離の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 専用ネットワーク名前空間で経路と通信を確認する |
+| 期待結果 | DNS・直接IP通信の失敗と隔離条件を証跡化する |
+| 公式仕様との差異 | ネットワーク名前空間で8/8確認成功。DNS・直接IPv4/IPv6通信を遮断。物理遮断は対象外。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。ネットワーク名前空間で8/8確認成功。DNS・直接IPv4/IPv6通信を遮断。物理遮断は対象外。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。ネットワーク名前空間で8/8確認成功。DNS・直接IPv4/IPv6通信を遮断。物理遮断は対象外。 OBS-0093 |
+| 関連計画 | TP-D |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0093 / 新規実行 | 合格。ネットワーク名前空間で8/8確認成功。DNS・直接IPv4/IPv6通信を遮断。物理遮断は対象外。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / DNS・直接IP通信の失敗と隔離条件を証跡化する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-025.json) |
+
+## TP-A-10-02-026：オフラインAIBOM生成 {#tp-a-10-02-026}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 運用・再現性 / オフラインAIBOM生成 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 026 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | オフラインAIBOM生成の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 固定ローカル資材だけで生成する |
+| 期待結果 | 外部通信なしで対象形式の生成が成功する |
+| 公式仕様との差異 | 論理遮断環境で固定3入力のAIBOM生成成功。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。論理遮断環境で固定3入力のAIBOM生成成功。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。論理遮断環境で固定3入力のAIBOM生成成功。 OBS-0094 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0094 / 新規実行 | 合格。論理遮断環境で固定3入力のAIBOM生成成功。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 外部通信なしで対象形式の生成が成功する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-026.json) |
+
+## TP-A-10-02-027：オフライン形式検証 {#tp-a-10-02-027}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 運用・再現性 / オフライン形式検証 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 027 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | オフライン形式検証の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL、REF-S9-JSONSCHEMA、REF-S9-PYSHACL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 固定Schemaと参照閉包で検証する |
+| 期待結果 | 外部通信なしで正常対照・異常対照を正しく判定する |
+| 公式仕様との差異 | 論理遮断環境でCDX・SHACL正常系と異常系9/9確認成功。検証範囲は固定仕様。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。論理遮断環境でCDX・SHACL正常系と異常系9/9確認成功。検証範囲は固定仕様。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-JSONSCHEMA | [公式文書](https://pypi.org/project/jsonschema/4.26.0/) JSON Schema検証器の導入候補；4.26.0；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-PYSHACL | [公式文書](https://pypi.org/project/pyshacl/0.40.2/) SHACL検証器の導入候補；0.40.2；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。論理遮断環境でCDX・SHACL正常系と異常系9/9確認成功。検証範囲は固定仕様。 OBS-0095 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0095 / 新規実行 | 合格。論理遮断環境でCDX・SHACL正常系と異常系9/9確認成功。検証範囲は固定仕様。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 外部通信なしで正常対照・異常対照を正しく判定する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-027.json) |
+
+## TP-A-10-02-028：再現性 {#tp-a-10-02-028}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 運用・再現性 / 再現性 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 028 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | 再現性の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 固定入力・版・設定で2回生成し正規化比較する |
+| 期待結果 | 承認済み比較対象の結果が2回完全一致する |
+| 公式仕様との差異 | 承認済み正規化後488/488属性値一致。構成・依存関係変更検出6/6成功。CycloneDXの固定条件に限定。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 合格。承認済み正規化後488/488属性値一致。構成・依存関係変更検出6/6成功。CycloneDXの固定条件に限定。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 合格。承認済み正規化後488/488属性値一致。構成・依存関係変更検出6/6成功。CycloneDXの固定条件に限定。 OBS-0096 |
+| 関連計画 |  |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0096 / 新規実行 | 合格。承認済み正規化後488/488属性値一致。構成・依存関係変更検出6/6成功。CycloneDXの固定条件に限定。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 承認済み比較対象の結果が2回完全一致する | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-028.json) |
+
+## TP-A-10-02-029：AI品質評価情報 {#tp-a-10-02-029}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 運用・再現性 / AI品質評価情報 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 029 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | AI品質評価情報の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | モデルカード等の評価指標・評価条件・出典を整理する |
+| 期待結果 | 記載済み評価値と未確認情報を区別し追跡できる |
+| 公式仕様との差異 | 配布元の品質評価14指標を出典付きで管理。量子化モデルへの誤帰属を拒否。品質そのものの実測は対象外。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 限定合格。配布元の品質評価14指標を出典付きで管理。量子化モデルへの誤帰属を拒否。品質そのものの実測は対象外。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。配布元の品質評価14指標を出典付きで管理。量子化モデルへの誤帰属を拒否。品質そのものの実測は対象外。 OBS-0097 |
+| 関連計画 | TP-B |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0097 / 新規実行 | 限定合格。配布元の品質評価14指標を出典付きで管理。量子化モデルへの誤帰属を拒否。品質そのものの実測は対象外。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 記載済み評価値と未確認情報を区別し追跡できる | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-029.json) |
+
+## TP-A-10-02-030：AIセキュリティ評価情報 {#tp-a-10-02-030}
+
+| 管理項目 | 内容 |
+| --- | --- |
+| 機能分類 | A-08 AIBOM・AI資産管理 / 運用・再現性 / AIセキュリティ評価情報 |
+| 計画・分類（ID発行時の分類） | TP-A / 10 新規設計の研究課題 / 02 AIBOM詳細評価 / 030 |
+| 評価対象 | 対象技術 |
+| 検証方法（計画） | 実機・設計評価 |
+| 期待値改訂 | 1 |
+| 検証目的 | AIセキュリティ評価情報の評価 |
+| 公式文書・該当箇所・対象版 | REF-S9-CDXGEN、REF-S9-CDX、REF-S9-SPDX、REF-S9-MINILM、REF-S9-GGUF、REF-S9-BASEMODEL |
+| 期待値の根拠 | 研究責任者承認済みSprint 9計画 |
+| 前提条件・入力 | 固定入力・対象版・独立正解・正式実行承認。 |
+| 実行手順 | 既存評価報告とリスク関連情報の記載を確認する |
+| 期待結果 | 確認済み情報と未評価情報を区別し安全性を断定しない |
+| 公式仕様との差異 | 自作評価情報でセキュリティ評価状態を管理。実際の攻撃耐性・安全性は未評価。 |
+| 利用可否・制約 | 業務適用総合評価待ち |
+| 備考・技術Tips | 限定合格。自作評価情報でセキュリティ評価状態を管理。実際の攻撃耐性・安全性は未評価。<br>2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。 |
+| 参照 REF-S9-CDXGEN | [公式文書](https://github.com/cdxgen/cdxgen/releases/tag/v13.12.1) 導入候補・CLI。実機能力は未検証；v13.12.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-CDX | [公式文書](https://cyclonedx.org/docs/1.7/json/) AI/ML-BOM・モデルカード・構成要素。Schema固定前；CycloneDX 1.7；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-SPDX | [公式文書](https://spdx.github.io/spdx-spec/v3.0.1/) AI・Dataset・Softwareプロファイル。正式検証前；SPDX 3.0.1；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-MINILM | [公式文書](https://huggingface.co/api/models/sentence-transformers/paraphrase-MiniLM-L3-v2?blobs=true) モデル配布元のAPI応答。重み取得前；4ca70771034acceecb2e72475f72050fcdde4ddc；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-GGUF | [公式文書](https://huggingface.co/api/models/bartowski/SmolLM2-135M-Instruct-GGUF?blobs=true) GGUF配布元のAPI応答。重み取得前；09816acd5d99df7be770d85ea30822623dab342c；確認日 2027-01-02（事前調査・正式検証前） |
+| 参照 REF-S9-BASEMODEL | [公式文書](https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct?blobs=true) 変換元モデルのAPI応答。来歴の申告情報；12fd25f77366fa6b3b4b768ec3050bf629380bac；確認日 2027-01-02（事前調査・正式検証前） |
+| 実施Sprint | Sprint 9 |
+| 候補Sprint | Sprint 9 |
+| 最終判定 | 合格 |
+| 判定根拠・選択履歴 | 限定合格。自作評価情報でセキュリティ評価状態を管理。実際の攻撃耐性・安全性は未評価。 OBS-0098 |
+| 関連計画 | TP-B、TP-D |
+
+| 履歴ID・旧ID | 実機結果 | 判定 | 原因・変更・成功条件 | 証跡 |
+| --- | --- | --- | --- | --- |
+| OBS-0098 / 新規実行 | 限定合格。自作評価情報でセキュリティ評価状態を管理。実際の攻撃耐性・安全性は未評価。 | 合格 | 承認済み期待値と実機証跡の比較 / 正式評価結果の登録のみ / 確認済み情報と未評価情報を区別し安全性を断定しない | [正式評価証跡](../../results/sprint9/S9-REG-20270102T074148949380Z/TP-A-10-02-030.json) |
 

@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-025",
+  "title": "論理ネットワーク隔離",
+  "verdict": "合格",
+  "result": "ネットワーク名前空間で8/8確認成功。DNS・直接IPv4/IPv6通信を遮断。物理遮断は対象外。",
+  "expected": "DNS・直接IP通信の失敗と隔離条件を証跡化する",
+  "acceptance": [
+    "DNS・直接IP通信の失敗と隔離条件を証跡化する"
+  ],
+  "evidence_manifest_sha256": [
+    "00beb650e7aa013bcbd46dc17ae517a146524a731be687c5c00e743ad7f6c666"
+  ]
+}

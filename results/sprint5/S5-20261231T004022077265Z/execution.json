@@ -3,7 +3,7 @@
     "case": "1.26.17",
     "step": "generate",
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
@@ -36,7 +36,7 @@
     "case": "1.26.17",
     "step": "scan",
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
@@ -73,7 +73,7 @@
     "case": "1.26.18",
     "step": "generate",
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
@@ -106,7 +106,7 @@
     "case": "1.26.18",
     "step": "scan",
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
@@ -143,7 +143,7 @@
     "case": "1.26.19",
     "step": "generate",
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",
@@ -176,7 +176,7 @@
     "case": "1.26.19",
     "step": "scan",
     "argv": [
-      "/usr/bin/trivy",
+      "${TRIVY_EXECUTABLE}",
       "--config",
       "",
       "--cache-dir",

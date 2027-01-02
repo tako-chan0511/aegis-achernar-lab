@@ -1,0 +1,14 @@
+{
+  "case_id": "TP-A-10-02-003",
+  "title": "モデル取得",
+  "verdict": "合格",
+  "result": "固定Revisionの2モデルと関連資材19件を取得。",
+  "expected": "対象ファイル名・取得元・revision・サイズが一致する",
+  "acceptance": [
+    "対象ファイル名・取得元・revision・サイズが一致する"
+  ],
+  "evidence_manifest_sha256": [
+    "d5b9b16012dc018e933a9df628e0889f537867ff7abd41a2872a8075e155f612",
+    "08756415e3aaf5aa43c9321eb5c72e1c9dee84c46eb22ca639ab8c8175199431"
+  ]
+}

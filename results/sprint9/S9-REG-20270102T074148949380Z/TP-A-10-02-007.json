@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-007",
+  "title": "GGUF AIBOM生成",
+  "verdict": "合格",
+  "result": "GGUFからCycloneDX 1.7を生成。モデル構成要素を確認。",
+  "expected": "生成有無とCLI終了コードを確認し正常結果または非対応を証跡化する",
+  "acceptance": [
+    "生成有無とCLI終了コードを確認し正常結果または非対応を証跡化する"
+  ],
+  "evidence_manifest_sha256": [
+    "3f5629f28aef865bc1b94cf1b7a3e4c749b82e075e3bd2a7054b628a594d58b6"
+  ]
+}

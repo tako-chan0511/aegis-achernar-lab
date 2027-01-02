@@ -1,0 +1,13 @@
+{
+  "case_id": "TP-A-10-02-024",
+  "title": "SBOMとAIBOMの統合",
+  "verdict": "限定合格",
+  "result": "自作ソフトウェア構成とモデルの統合成功。参照整合性を確認。自動・本番統合は未検証。",
+  "expected": "ソフトウェアとモデルの関連が明示され未定義参照がない",
+  "acceptance": [
+    "ソフトウェアとモデルの関連が明示され未定義参照がない"
+  ],
+  "evidence_manifest_sha256": [
+    "59f2bed8e19ccfba5c662af9ef94c5cd139cba68abf6ab3ae3838ca6cfa2b4b3"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "exception": "TimeoutExpired",
+  "configured_timeout": 360,
+  "test_timeout": 1.0,
+  "stdout": "mock partial stdout\n",
+  "stderr": "mock partial stderr\n",
+  "cli_exit_code": null,
+  "note": "テスト側で観測した例外情報。既存CLIログへ保存された情報ではない。"
+}

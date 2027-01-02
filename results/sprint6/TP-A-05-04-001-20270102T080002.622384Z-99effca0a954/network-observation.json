@@ -1,0 +1,8 @@
+{
+  "status": "観測不能・判定保留",
+  "local": [],
+  "external_attempts": [],
+  "unclassified": [],
+  "local_control_observed": false,
+  "limitation": "未対応の宛先表現は判定保留。AF_UNSPECは切断、AF_UNIX/NETLINKはローカル。物理遮断ではない。"
+}

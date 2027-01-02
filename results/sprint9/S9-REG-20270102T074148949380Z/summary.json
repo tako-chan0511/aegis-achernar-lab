@@ -1,0 +1,459 @@
+{
+  "run_id": "S9-REG-20270102T074148949380Z",
+  "registered_at": "2027-01-02T07:41:48.949380+00:00",
+  "approval_basis": "2027-01-02 研究責任者・研究オーナーがSprint 9最終判定（合格17件、限定合格9件、不合格4件）および正式登録を承認。",
+  "counts": {
+    "合格": 17,
+    "限定合格": 9,
+    "不合格": 4,
+    "未検証": 0
+  },
+  "metrics": [
+    {
+      "name": "完全情報取得率",
+      "numerator": 10,
+      "denominator": 48,
+      "percent": 20.83
+    },
+    {
+      "name": "完全自動取得率",
+      "numerator": 10,
+      "denominator": 48,
+      "percent": 20.83
+    },
+    {
+      "name": "不明率",
+      "numerator": 14,
+      "denominator": 48,
+      "percent": 29.17
+    },
+    {
+      "name": "比較可能項目の正確性",
+      "numerator": 10,
+      "denominator": 10,
+      "percent": 100.0
+    },
+    {
+      "name": "形式変換完全保持率",
+      "numerator": 60,
+      "denominator": 101,
+      "percent": 59.41
+    },
+    {
+      "name": "正規化後の再現性",
+      "numerator": 488,
+      "denominator": 488,
+      "percent": 100.0
+    }
+  ],
+  "evidence_integrity": {
+    "passed": 41,
+    "total": 41
+  },
+  "limitations": [
+    "固定入力・固定版・固定検証環境の評価",
+    "CycloneDX厳密format検証は未実施",
+    "SPDX独立JSON Schema検証は未実施",
+    "形式変換の3項目は未解決",
+    "物理遮断・本番適用・推論品質・攻撃耐性・法的適合性は未検証"
+  ],
+  "cases": [
+    {
+      "case_id": "TP-A-10-02-001",
+      "title": "ツール導入・版確認",
+      "verdict": "合格",
+      "result": "専用環境へ固定版を導入。CLI起動、配布元、SHA-256、Python依存関係を確認。",
+      "expected": "導入版・配布元・ハッシュ・依存関係・終了コードが確認できる",
+      "acceptance": [
+        "導入版・配布元・ハッシュ・依存関係・終了コードが確認できる"
+      ],
+      "evidence_manifest_sha256": [
+        "154a4d036343bb97389962f8e7e2e6e8f511f3c644294bc724f3e6a013f8442a"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-002",
+      "title": "CLI機能確認",
+      "verdict": "合格",
+      "result": "4種類のCLIのversion/help確認に成功。対応オプションを実機確認。",
+      "expected": "対応形式と実際の指定方法を確認し、非対応機能を区別できる",
+      "acceptance": [
+        "対応形式と実際の指定方法を確認し、非対応機能を区別できる"
+      ],
+      "evidence_manifest_sha256": [
+        "154a4d036343bb97389962f8e7e2e6e8f511f3c644294bc724f3e6a013f8442a"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-003",
+      "title": "モデル取得",
+      "verdict": "合格",
+      "result": "固定Revisionの2モデルと関連資材19件を取得。",
+      "expected": "対象ファイル名・取得元・revision・サイズが一致する",
+      "acceptance": [
+        "対象ファイル名・取得元・revision・サイズが一致する"
+      ],
+      "evidence_manifest_sha256": [
+        "d5b9b16012dc018e933a9df628e0889f537867ff7abd41a2872a8075e155f612",
+        "08756415e3aaf5aa43c9321eb5c72e1c9dee84c46eb22ca639ab8c8175199431"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-004",
+      "title": "ファイル完全性",
+      "verdict": "合格",
+      "result": "両モデルのファイルサイズとSHA-256が配布元の値に一致。",
+      "expected": "配布元が提示したサイズとSHA-256が2件とも一致する",
+      "acceptance": [
+        "配布元が提示したサイズとSHA-256が2件とも一致する"
+      ],
+      "evidence_manifest_sha256": [
+        "d5b9b16012dc018e933a9df628e0889f537867ff7abd41a2872a8075e155f612",
+        "08756415e3aaf5aa43c9321eb5c72e1c9dee84c46eb22ca639ab8c8175199431"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-005",
+      "title": "破損ファイル拒否",
+      "verdict": "合格",
+      "result": "正常ファイルは終了0、改変ファイルは終了1。SHA-256による受入拒否を確認。",
+      "expected": "不一致を検出し正常資材として後続処理へ渡さない",
+      "acceptance": [
+        "不一致を検出し正常資材として後続処理へ渡さない"
+      ],
+      "evidence_manifest_sha256": [
+        "85086e76080598bfd007f36243e526e4952b75e26bb1b7499ab3de3becfcc5f6"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-006",
+      "title": "Safetensors AIBOM生成",
+      "verdict": "合格",
+      "result": "SafetensorsからCycloneDX 1.7を生成。モデル構成要素を確認。",
+      "expected": "生成有無とCLI終了コードを確認し正常結果または非対応を証跡化する",
+      "acceptance": [
+        "生成有無とCLI終了コードを確認し正常結果または非対応を証跡化する"
+      ],
+      "evidence_manifest_sha256": [
+        "3f5629f28aef865bc1b94cf1b7a3e4c749b82e075e3bd2a7054b628a594d58b6"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-007",
+      "title": "GGUF AIBOM生成",
+      "verdict": "合格",
+      "result": "GGUFからCycloneDX 1.7を生成。モデル構成要素を確認。",
+      "expected": "生成有無とCLI終了コードを確認し正常結果または非対応を証跡化する",
+      "acceptance": [
+        "生成有無とCLI終了コードを確認し正常結果または非対応を証跡化する"
+      ],
+      "evidence_manifest_sha256": [
+        "3f5629f28aef865bc1b94cf1b7a3e4c749b82e075e3bd2a7054b628a594d58b6"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-008",
+      "title": "CycloneDX正常系",
+      "verdict": "限定合格",
+      "result": "固定公式Schemaによる正常系検証成功。厳密format検査は未実施。",
+      "expected": "正常対照と対象AIBOMがSchema検査に合格する",
+      "acceptance": [
+        "正常対照と対象AIBOMがSchema検査に合格する"
+      ],
+      "evidence_manifest_sha256": [
+        "a7ab8ca0907cf8149a2a22b73fe9a6bb2c49b575fe0bb5df51ee4d6290f98942"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-009",
+      "title": "CycloneDX異常系",
+      "verdict": "合格",
+      "result": "必須属性欠落と型不正をSchemaで拒否。",
+      "expected": "事前定義した負例をすべて拒否する",
+      "acceptance": [
+        "事前定義した負例をすべて拒否する"
+      ],
+      "evidence_manifest_sha256": [
+        "a7ab8ca0907cf8149a2a22b73fe9a6bb2c49b575fe0bb5df51ee4d6290f98942"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-010",
+      "title": "SPDX 3.0.1生成",
+      "verdict": "限定合格",
+      "result": "SPDX 3.0.1 JSON-LDを生成。AI専用型ではなくSoftware Package中心の表現。",
+      "expected": "対象版のAIBOM生成と識別情報を確認する",
+      "acceptance": [
+        "対象版のAIBOM生成と識別情報を確認する"
+      ],
+      "evidence_manifest_sha256": [
+        "bec9713726c0d1f3f466645927110652bffaad70956c28d7a92d24383747a204"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-011",
+      "title": "SPDX正常系",
+      "verdict": "限定合格",
+      "result": "公式SHACLによる6生成物の検証成功。独立JSON Schema検証は未実施。",
+      "expected": "正常対照と対象文書が各検証範囲で合格する",
+      "acceptance": [
+        "正常対照と対象文書が各検証範囲で合格する"
+      ],
+      "evidence_manifest_sha256": [
+        "a8543aa1aae2596fb17a61bd892e7c38b09f2ff3dd132db91cc7e5f0b098296f"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-012",
+      "title": "SPDX異常系",
+      "verdict": "限定合格",
+      "result": "SHACL正常系・異常系の判定成功。独立JSON Schema負例検証は未実施。",
+      "expected": "事前定義したSchema・SHACL負例を拒否する",
+      "acceptance": [
+        "事前定義したSchema・SHACL負例を拒否する"
+      ],
+      "evidence_manifest_sha256": [
+        "4c9b35b5b85142557743c1afb3057d82ffbd006cb17c069ac9b2e5f83258a8de"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-013",
+      "title": "モデル識別情報",
+      "verdict": "不合格",
+      "result": "正式Repository識別情報とRevisionが不足。生成物単体ではモデルの正式識別が不十分。",
+      "expected": "固定入力の既知識別情報と一致する",
+      "acceptance": [
+        "固定入力の既知識別情報と一致する"
+      ],
+      "evidence_manifest_sha256": [
+        "79aba6b3c4c6262618dff23c3dc073635850afd7f19cd232e781246097370585"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-014",
+      "title": "モデル内部構造",
+      "verdict": "合格",
+      "result": "独立内部解析でアーキテクチャ・テンソル情報を確認。生成物単体での全内部情報取得ではない。",
+      "expected": "取得可能なテンソル名・shape・型などが独立正解と一致する",
+      "acceptance": [
+        "取得可能なテンソル名・shape・型などが独立正解と一致する"
+      ],
+      "evidence_manifest_sha256": [
+        "c30b17761a0d9a5c3c6b7d680120d80d0c010c522882db01a66a23b41f197d78",
+        "fd21dc31cb7396ec748e3efa3f318d8c0aa663060dc2e8f790c839796c71e4f8"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-015",
+      "title": "パラメータ数",
+      "verdict": "不合格",
+      "result": "独立解析では格納テンソル要素数を算出可能。AIBOMへのパラメータ数自動取得は不足。",
+      "expected": "同一計数定義の独立算出値と一致する",
+      "acceptance": [
+        "同一計数定義の独立算出値と一致する"
+      ],
+      "evidence_manifest_sha256": [
+        "79aba6b3c4c6262618dff23c3dc073635850afd7f19cd232e781246097370585",
+        "fd21dc31cb7396ec748e3efa3f318d8c0aa663060dc2e8f790c839796c71e4f8"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-016",
+      "title": "量子化情報",
+      "verdict": "合格",
+      "result": "GGUF内部file_type=15、MOSTLY_Q4_K_M、量子化版2を確認。生成物の取得は部分的。",
+      "expected": "ファイル名だけでなく実データを根拠に記録できる",
+      "acceptance": [
+        "ファイル名だけでなく実データを根拠に記録できる"
+      ],
+      "evidence_manifest_sha256": [
+        "fd21dc31cb7396ec748e3efa3f318d8c0aa663060dc2e8f790c839796c71e4f8"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-017",
+      "title": "欠落情報管理",
+      "verdict": "不合格",
+      "result": "不明情報の明示的な状態管理が不足。全項目の捏造防止を保証できない。",
+      "expected": "unknownと対象外を区別し根拠なく既知値を生成しない",
+      "acceptance": [
+        "unknownと対象外を区別し根拠なく既知値を生成しない"
+      ],
+      "evidence_manifest_sha256": [
+        "79aba6b3c4c6262618dff23c3dc073635850afd7f19cd232e781246097370585"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-018",
+      "title": "同一内容・別ファイル名",
+      "verdict": "合格",
+      "result": "Q4_K_MとQ4_K_LのSHA-256・内容が一致。ファイル名は異なる。ファイル単位の識別評価。",
+      "expected": "SHA-256による同一内容の識別と別名を区別できる",
+      "acceptance": [
+        "SHA-256による同一内容の識別と別名を区別できる"
+      ],
+      "evidence_manifest_sha256": [
+        "04de6f29934b0eb079d7f391e1d56ea877b1f89e9e2f1c0c2b33e4f761b347fe"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-019",
+      "title": "モデルライセンス",
+      "verdict": "合格",
+      "result": "両モデルの申告Apache-2.0と配布元を確認。保存済み出典を併用。法的適合性は未評価。",
+      "expected": "両モデルの申告ライセンスと出典を追跡できる",
+      "acceptance": [
+        "両モデルの申告ライセンスと出典を追跡できる"
+      ],
+      "evidence_manifest_sha256": [
+        "e56fb016b1c7e629f7870c5f700998b2e38d19e30fe767c135a79f2db439eeb9",
+        "08756415e3aaf5aa43c9321eb5c72e1c9dee84c46eb22ca639ab8c8175199431"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-020",
+      "title": "データセット情報",
+      "verdict": "不合格",
+      "result": "モデルAの13データセットを確認。モデルBでは不明と未取得を明示的に区別できない。",
+      "expected": "記載有無・出典・不明項目を区別できる",
+      "acceptance": [
+        "記載有無・出典・不明項目を区別できる"
+      ],
+      "evidence_manifest_sha256": [
+        "e56fb016b1c7e629f7870c5f700998b2e38d19e30fe767c135a79f2db439eeb9"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-021",
+      "title": "モデル来歴",
+      "verdict": "限定合格",
+      "result": "GGUFの直接元モデルを確認。変換元の厳密なRevisionは未確認。",
+      "expected": "固定revisionと由来の申告根拠を追跡できる",
+      "acceptance": [
+        "固定revisionと由来の申告根拠を追跡できる"
+      ],
+      "evidence_manifest_sha256": [
+        "e56fb016b1c7e629f7870c5f700998b2e38d19e30fe767c135a79f2db439eeb9"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-022",
+      "title": "CycloneDXからSPDXへの変換",
+      "verdict": "限定合格",
+      "result": "CycloneDXからSPDXへの通常・厳格変換成功。AI専用型とModel Cardの保持に制約。",
+      "expected": "変換の成否・出力版・検証結果を証跡化し適合出力を確認する",
+      "acceptance": [
+        "変換の成否・出力版・検証結果を証跡化し適合出力を確認する"
+      ],
+      "evidence_manifest_sha256": [
+        "10d1d9ac7426dc93348ad3987dd864baaa7a26b24bdba03100467bf9a91cd9a8"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-023",
+      "title": "変換時の情報保持",
+      "verdict": "合格",
+      "result": "101比較項目中60完全保持、38部分保持、3未解決。欠落・保持状況を定量化。",
+      "expected": "対応済み情報の保持と欠落を定量化し記録できる",
+      "acceptance": [
+        "対応済み情報の保持と欠落を定量化し記録できる"
+      ],
+      "evidence_manifest_sha256": [
+        "d2f4ef8cea4db6693fef615e89ef5f12c70e3838405c115881b213801da79d30",
+        "ab4e4dfdb97e53f7bca9f428a56cf46f1882efce8123c380c6f1b1bd2c6946de"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-024",
+      "title": "SBOMとAIBOMの統合",
+      "verdict": "限定合格",
+      "result": "自作ソフトウェア構成とモデルの統合成功。参照整合性を確認。自動・本番統合は未検証。",
+      "expected": "ソフトウェアとモデルの関連が明示され未定義参照がない",
+      "acceptance": [
+        "ソフトウェアとモデルの関連が明示され未定義参照がない"
+      ],
+      "evidence_manifest_sha256": [
+        "59f2bed8e19ccfba5c662af9ef94c5cd139cba68abf6ab3ae3838ca6cfa2b4b3"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-025",
+      "title": "論理ネットワーク隔離",
+      "verdict": "合格",
+      "result": "ネットワーク名前空間で8/8確認成功。DNS・直接IPv4/IPv6通信を遮断。物理遮断は対象外。",
+      "expected": "DNS・直接IP通信の失敗と隔離条件を証跡化する",
+      "acceptance": [
+        "DNS・直接IP通信の失敗と隔離条件を証跡化する"
+      ],
+      "evidence_manifest_sha256": [
+        "00beb650e7aa013bcbd46dc17ae517a146524a731be687c5c00e743ad7f6c666"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-026",
+      "title": "オフラインAIBOM生成",
+      "verdict": "合格",
+      "result": "論理遮断環境で固定3入力のAIBOM生成成功。",
+      "expected": "外部通信なしで対象形式の生成が成功する",
+      "acceptance": [
+        "外部通信なしで対象形式の生成が成功する"
+      ],
+      "evidence_manifest_sha256": [
+        "72bed5b8a7749e7c863d48a0ac57f29b860921d3a2f532fd60d3f385371cb1f6"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-027",
+      "title": "オフライン形式検証",
+      "verdict": "合格",
+      "result": "論理遮断環境でCDX・SHACL正常系と異常系9/9確認成功。検証範囲は固定仕様。",
+      "expected": "外部通信なしで正常対照・異常対照を正しく判定する",
+      "acceptance": [
+        "外部通信なしで正常対照・異常対照を正しく判定する"
+      ],
+      "evidence_manifest_sha256": [
+        "f6fa411c07c300adbe111d0d7a991650589b1134d1e2cd4e8e6a6b693dd77f2a"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-028",
+      "title": "再現性",
+      "verdict": "合格",
+      "result": "承認済み正規化後488/488属性値一致。構成・依存関係変更検出6/6成功。CycloneDXの固定条件に限定。",
+      "expected": "承認済み比較対象の結果が2回完全一致する",
+      "acceptance": [
+        "承認済み比較対象の結果が2回完全一致する"
+      ],
+      "evidence_manifest_sha256": [
+        "36926e62dfc6492073949b2b72b1efb3e3ccee3204e0ae1006ff1ebf7e7bd4ee",
+        "a1c70865d3a81e9a2bd60d37df8cf112087425d86fd59f4979522164efb94884"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-029",
+      "title": "AI品質評価情報",
+      "verdict": "限定合格",
+      "result": "配布元の品質評価14指標を出典付きで管理。量子化モデルへの誤帰属を拒否。品質そのものの実測は対象外。",
+      "expected": "記載済み評価値と未確認情報を区別し追跡できる",
+      "acceptance": [
+        "記載済み評価値と未確認情報を区別し追跡できる"
+      ],
+      "evidence_manifest_sha256": [
+        "b01b7e345a140298483037781c9222975d17e35d70b08309bc32491f3e59dc29"
+      ]
+    },
+    {
+      "case_id": "TP-A-10-02-030",
+      "title": "AIセキュリティ評価情報",
+      "verdict": "限定合格",
+      "result": "自作評価情報でセキュリティ評価状態を管理。実際の攻撃耐性・安全性は未評価。",
+      "expected": "確認済み情報と未評価情報を区別し安全性を断定しない",
+      "acceptance": [
+        "確認済み情報と未評価情報を区別し安全性を断定しない"
+      ],
+      "evidence_manifest_sha256": [
+        "b01b7e345a140298483037781c9222975d17e35d70b08309bc32491f3e59dc29"
+      ]
+    }
+  ]
+}

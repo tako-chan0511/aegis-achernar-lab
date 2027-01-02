@@ -48,6 +48,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
           },
           "Fingerprint": "sha256:a147e6e943843481b72c9120072d043ff40de9e5178b59823b31519e19377a93",
+          "Title": "log4j-core: Remote code execution in Log4j 2.x when logs contain an attacker-controlled string value",
           "Severity": "CRITICAL",
           "CweIDs": [
             "CWE-20",
@@ -193,6 +194,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
           },
           "Fingerprint": "sha256:1796e91f7edd8542c80d3e3e8f2c6d817f6498054b2bd59d4077c8c518b0b2f3",
+          "Title": "log4j-core: DoS in log4j 2.x with thread context message pattern and context lookup pattern (incomplete fix for CVE-2021-44228)",
           "Severity": "CRITICAL",
           "CweIDs": [
             "CWE-917"
@@ -287,6 +289,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
           },
           "Fingerprint": "sha256:1276160c0dc5a9521f870ca2e6bffd2bebce7d4e4fc1bfd8eebc885ad7724742",
+          "Title": "log4j-core: DoS in log4j 2.x with Thread Context Map (MDC) input data contains a recursive lookup and context lookup pattern",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-20",
@@ -372,6 +375,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
           },
           "Fingerprint": "sha256:3374178e795c1f319ee802437de79e58534541595eff593ef696482d02ccbe8b",
+          "Title": "log4j-core: remote code execution via JDBC Appender",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-20",
@@ -451,6 +455,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
           },
           "Fingerprint": "sha256:bcb432fd881b6fdffdb22d7ecca0421845ebb06020217f8f815064b6819a9a4a",
+          "Title": "Apache Log4j: Apache Log4j Core: Information disclosure via missing TLS hostname verification",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-297",
@@ -520,6 +525,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
           },
           "Fingerprint": "sha256:09fc3896756079e7c74ab0243d0019b54abc7cc8a48eae8104b67800bc5b3bd2",
+          "Title": "org.apache.logging.log4j/log4j-core: Apache Log4j Core: Man-in-the-middle attack due to incomplete hostname verification",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-297",
@@ -582,6 +588,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
           },
           "Fingerprint": "sha256:a981fc3e3334e5dc91cc8d477bb2d7bfafeb4ffde50b052607c9e0d6a3002040",
+          "Title": "org.apache.logging.log4j/log4j-1.2-api: Apache Log4j 1-to-Log4j 2 bridge: Log processing denial of service due to improper XML escaping",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-116"
@@ -645,6 +652,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Amaven"
           },
           "Fingerprint": "sha256:0c347b49597f446fa10addc8842189bd8cf448a1731d57738c40c4bd23100c3e",
+          "Title": "org.apache.logging.log4j/log4j-core: Apache Log4j Core: Invalid XML output causes denial of service in logging",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-116"

@@ -8,14 +8,14 @@
     {
       "label": "trivy-version",
       "argv": [
-        "/usr/bin/trivy",
+        "${TRIVY_EXECUTABLE}",
         "--config",
         "",
         "--cache-dir",
         "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/.cache/trivy",
         "--version"
       ],
-      "command": "/usr/bin/trivy --config '' --cache-dir ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/.cache/trivy --version",
+      "command": "${TRIVY_EXECUTABLE} --config '' --cache-dir ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/.cache/trivy --version",
       "cwd": "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace",
       "started_at": "2026-12-31T05:55:30.769706+00:00",
       "exit_code": 0,
@@ -44,12 +44,12 @@
         "1024",
         "-o",
         "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network.strace",
-        "/usr/bin/python3",
+        "${PYTHON_EXECUTABLE}",
         "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/driver.py",
         "--mode",
         "offline"
       ],
-      "command": "/usr/bin/strace -f -e trace=network -s 1024 -o ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network.strace /usr/bin/python3 ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/driver.py --mode offline",
+      "command": "/usr/bin/strace -f -e trace=network -s 1024 -o ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network.strace ${PYTHON_EXECUTABLE} ${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/driver.py --mode offline",
       "cwd": "${PROJECT_ROOT}/results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace",
       "started_at": "2026-12-31T05:55:32.056555+00:00",
       "exit_code": 1,

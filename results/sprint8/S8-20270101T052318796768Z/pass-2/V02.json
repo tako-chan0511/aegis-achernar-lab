@@ -48,6 +48,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
           "Fingerprint": "sha256:7446f186de7fa33adf86ec86c71ef4d036dd53357f5a14e2bd0839b7c399f4b6",
+          "Title": "urllib3: urllib3: Unbounded decompression chain leads to resource exhaustion",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-770"
@@ -134,6 +135,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
           "Fingerprint": "sha256:63e40f433668cb1355f05ea583d0be564f6e1a9456564d217bc62b71cd0c3d9f",
+          "Title": "urllib3: urllib3 Streaming API improperly handles highly compressed data",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-409"
@@ -227,6 +229,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
           "Fingerprint": "sha256:77c900e672e0429f57b89bba59a85d1b5e11b4799d039042aae6498d205cb24f",
+          "Title": "urllib3: urllib3 vulnerable to decompression-bomb safeguard bypass when following HTTP redirects (streaming API)",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-409"
@@ -427,6 +430,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
           "Fingerprint": "sha256:4972f5a7f68875a33a2de30178c55c971edc5235e2d1650413bccc4b1e21f263",
+          "Title": "urllib3: urllib3: Information disclosure via cross-origin redirects forwarding sensitive headers",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-200"
@@ -510,6 +514,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
           "Fingerprint": "sha256:2fb06fe0f2a979e17e67b5e25c7c5976bfdaccf073587eacf247ff1d018852a3",
+          "Title": "urllib3: urllib3: Traffic interception via HTTPS proxy TLS configuration override",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-295",
@@ -591,6 +596,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
           "Fingerprint": "sha256:c6d05a1e5b6658c7fe643ea9ff238e77b877d53e68cdc01548e11da97894173d",
+          "Title": "urllib3: urllib3: Denial of Service via unbounded memory allocation in chunk parser",
           "Severity": "HIGH",
           "CweIDs": [
             "CWE-770"
@@ -673,6 +679,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
           "Fingerprint": "sha256:007560111442497786e54b5947d3e62fecf1deb1db0372ba501e9eed6b7b85db",
+          "Title": "urllib3: proxy-authorization request header is not stripped during cross-origin redirects",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-669"
@@ -755,6 +762,7 @@
             "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
           },
           "Fingerprint": "sha256:c97fb053352553cfe9cbb5e5296fb6f7c48fbab71fbeb7fd7e5af14dbb3caea4",
+          "Title": "urllib3: urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
           "Severity": "MEDIUM",
           "CweIDs": [
             "CWE-601"
@@ -828,6 +836,7 @@
               "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
             },
             "Fingerprint": "sha256:92078b26adf3c20bbdd583ac6d3dcef63817b4573b5b1eec12016fbc2dade681",
+            "Title": "urllib3: Request body not stripped after redirect from 303 status changes request method to GET",
             "Severity": "MEDIUM",
             "CweIDs": [
               "CWE-200"

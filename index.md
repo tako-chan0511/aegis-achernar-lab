@@ -7,6 +7,9 @@ title: Project AEGIS — 検証計画と評価
 
 Evidence-Driven AI Engineering — 自律・信頼・可視化。公式資料と実機証跡で、何ができるか・どの条件で使えるかを確認する独立した技術研究です。
 
+
+Product Goal限定達成。SBOMは条件付き利用可。AIBOM総合評価は利用判断保留、個別用途は検証済み条件に限定して利用可。 [最終研究報告書](./docs/verification/plan-a-final-report.md)を参照してください。
+
 ## この研究は何のために行うのか？
 
 ソフトウェアには、外部から取り込んだ

@@ -26,7 +26,7 @@ npm run docs:build
 npm run docs:preview
 ```
 
-開発時の既定URLは`http://127.0.0.1:5173/`、プレビューは`http://127.0.0.1:4173/`です。
+開発時の既定URLは`https://tako-chan0511.github.io/aegis-achernar-lab/`、プレビューは`https://tako-chan0511.github.io/aegis-achernar-lab/`です。
 ポート使用中は終了し、別ポートへ自動変更しません。必要なら`npm run docs:dev -- --port 5174`で変更してください。
 サーバーはループバックアドレスに限定します。公開・デプロイの設定は含めません。
 
