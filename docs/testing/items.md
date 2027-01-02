@@ -2,7 +2,7 @@
 
 > 過去判定は履歴です。現在の機能評価は[総合評価](./index.md)・各計画ページを参照してください。DB初回取得の現在の判定は合格です。再試験を含め同一目的の1項目として集計します。
 
-> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `6638e2ffd940d557a38c630806d2fb5ed20c9ccb5b23b27c179949b0150124ca`。2027-01-01 研究責任者によるSTEP 9-1全8項目正式承認済み。計画Aは43/44件合格（限定合格を含む）、不合格0件、未検証1件（AIBOM）。Product Goal限定達成、条件付き利用可。Sprint 8全8項目限定合格。公開承認済み・公開確認前。。生成処理はPoCを実行しません。
+> `management/poc/achernar.json`から自動生成。直接編集禁止。データSHA-256: `0e921f4241009ef4232b63f85a905174b15895786d1772d03836e930cdefb306`。2027-01-01 研究責任者によるSTEP 9-1全8項目正式承認済み。計画Aは43/44件合格（限定合格を含む）、不合格0件、未検証1件（AIBOM）。Product Goal限定達成、条件付き利用可。Sprint 8全8項目限定合格。公開承認済み・公開確認前。。生成処理はPoCを実行しません。
 
 | 計画 | 機能大分類 | 機能中分類 | 機能小分類 | 既存テストID | 最終判定 |
 | --- | --- | --- | --- | --- | --- |
@@ -141,7 +141,7 @@
 | 期待結果 | 使用したOS・ランタイム・ツール版を特定できる。 |
 | 公式仕様との差異 | 保存CLIヘルプとの相違を示す記録なし。ただし版固定Web本文は未確認のため、公式仕様への完全適合は未判定。 |
 | 利用可否・制約 | 当該環境に限り条件付き利用可。別OS・別版との互換性は未判断。 |
-| 備考・技術Tips | [環境JSON](../../results/environment.json)；[オンラインversion出力](../../results/sprint1/20261226T080728.845966Z/version.stdout.log)。端末の識別子を機能要件にはしない。 |
+| 備考・技術Tips | [環境JSON](../../results/environment.json)；[オンラインversion出力](../../results/sprint1/20261226T080728.845966Z/version.stdout.log)。端末の識別子を機能要件にはしない。<br><br>2027/01/02 最新版調査：Trivy 0.77.0。制約解消の根拠なし。 |
 | 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
 | 実施Sprint | Sprint 1 |
@@ -297,7 +297,7 @@
 | 期待結果 | Sprint 4改訂3。必須5ケース×CDX/SPDXの10実行を必須合否とし、探索2ケース×2形式の4実行は別評価。 必須5ケース：部品・依存辺・版・purlの完全性：必須10実行で対象部品・library間の辺の欠落0／余分0、name・版・purl一致。Poetry=5部品4辺、npm-prod=5部品4辺（F除外）、npm-dev=6部品4辺（F追加）、requirements-direct=2部品0辺、requirements-metadata=5部品0辺。 直接依存はPoetry/npmでA・B、npm-devではA・B・F。requirementsの全pinやroot辺から直接／推移を推定しない。 requirements-directのC/D/Eと4辺、全5pinの4辺はモデルに対する説明すべき未取得情報として記録し、input不足・公式非対応と実装欠落を分離する。 必須5ケース：licenseの複合OR式・欠落・公式非対応の区別：取得対象のA=MIT、B=Apache-2.0、C=BSD-3-Clause、D=MIT OR Apache-2.0が独立正解と一致。npm-devのF=MITも一致。 DのORをAND・単独licenseへ変更しない。単純なID配列への分解や空欄はOR保持の成功とせず、意味保持を証明できなければ未達として差異を記録。 Eの欠落はCDXの空状態／SPDXのNOASSERTION等を取得成功に数えない。Poetryの公式非対応・requirementsの入力不足も取得成功に数えず、理由を分離。空欄・NONE・NOASSERTIONの生値は保持。 探索：循環依存の停止・部品重複・辺保持：探索2実行を必須10実行の合否・合格率から分離。期待構造は重複なし5部品5辺。無限展開・タイムアウト・未達も探索結果として保存。 Schemaエラー0・参照不整合0を探索の比較基準とし、期待挙動を公式保証・検証済み仕様と記載しない。 探索：条件付き依存と対象環境別の意味：探索2実行を必須10実行の合否から分離し、raw lockと環境別の正解を混同しない。実行ホストを対象環境と自動同一視しない。 条件を落とした無条件グラフを、linux/win32の両方に対する完全性合格とはしない。Schemaエラー0・参照不整合0も探索内で記録する。 |
 | 公式仕様との差異 | 保存済み14出力で固定入力・独立正解・版宣言・Schema/参照整合を照合。Poetry licenseの公式非対応、requirementsの入力不足、Eの欠落を分離。条件付き依存はraw lock構造一致だがsys_platform式未保持。OS別意味保持は未確認、内部原因は未調査。 Schemaエラー0は保存検証記録に基づく。実行時validator版・format正負対照・参照閉包/補助コード版の網羅的保存には制約があり、正式適合の全面保証とはしない。期待値・既存判定を変更せず所有者の承認判断へ提示する。 |
 | 利用可否・制約 | 条件付き利用可（固定必須5ケース・改訂3）。部品/辺・版/purl・既知license/OR式の確認範囲に限定。条件式が保持されずOS別依存管理には利用未判断。一般的完全性も未確認。 |
-| 備考・技術Tips | 改訂1/2の期待値・限定合格・過去履歴を保持。Sprint 4改訂3の必須10回は限定合格、探索4回は別評価。第三者レビュー指摘反映済み・所有者承認済み。[Sprint 4検証報告](../verification/sprint4-report.md)；[承認・期待値改訂の記録](../verification/sprint4-plan-registration.md#expectation-adoption)。 現行の改訂3実機結果は登録済み。[レビュー指摘の反映記録](../verification/sprint4-review-update.md)。 Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。限定条件は維持。 |
+| 備考・技術Tips | 改訂1/2の期待値・限定合格・過去履歴を保持。Sprint 4改訂3の必須10回は限定合格、探索4回は別評価。第三者レビュー指摘反映済み・所有者承認済み。[Sprint 4検証報告](../verification/sprint4-report.md)；[承認・期待値改訂の記録](../verification/sprint4-plan-registration.md#expectation-adoption)。 現行の改訂3実機結果は登録済み。[レビュー指摘の反映記録](../verification/sprint4-review-update.md)。 Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。限定条件は維持。<br><br>2027/01/02 最新版調査：SPDX 3.0.1専用出力はTrivy 0.77.0で未対応（実機確認）。 |
 | 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
 | 参照 REF-CDX | [公式文書](http://cyclonedx.org/schema/bom-1.7.schema.json) $schema宣言。本文・参照一式・正式検証は未確認；CycloneDX 1.7；確認日 2026-12-26（出力観察のみ）；[保存参照](../verification/sprint1-test-plan.md#reference-sources) |
@@ -339,7 +339,7 @@
 | 期待結果 | CycloneDXの正式Schema適合：正常対照が成功し、必須項目欠落・型違反・不正timestamp等の負例が予定どおり失敗する。 CycloneDX 1.7の生成物が版固定Schemaに適合することを独立検証する。失敗時は差異・位置・利用制約を記録して未達とする。 必須formatを実際に検査できることを確認する。未登録format・未解決参照・JSON読取だけでは合格としない。 |
 | 公式仕様との差異 | 保存CDX3件の正式1.7 Schemaエラー0。初回の検証器不足は解消。検証器が実装するformat検査範囲に限定。 |
 | 利用可否・制約 | 条件付き利用可。固定CycloneDX 1.7 Schema閉包とDraft7Validator/FormatChecker、承認済み専用venvの範囲で正式適合を確認。Schema適合は部品・依存・licenseの一般的な完全性を保証しない。 |
-| 備考・技術Tips | [Schema宣言](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[検査範囲](../../results/sprint1/20261226T080728.845966Z/summary.json)。追加候補F-01。 [Sprint 2実機報告](../verification/sprint2-report.md)。 |
+| 備考・技術Tips | [Schema宣言](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[検査範囲](../../results/sprint1/20261226T080728.845966Z/summary.json)。追加候補F-01。 [Sprint 2実機報告](../verification/sprint2-report.md)。<br><br>2027/01/02 最新版調査：CDX 1.7.2・jsonschema 4.26.0を比較。制約解消の根拠なし。 |
 | 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
 | 参照 REF-CDX | [公式文書](http://cyclonedx.org/schema/bom-1.7.schema.json) $schema宣言。本文・参照一式・正式検証は未確認；CycloneDX 1.7；確認日 2026-12-26（出力観察のみ）；[保存参照](../verification/sprint1-test-plan.md#reference-sources) |
@@ -408,7 +408,7 @@
 | 期待結果 | 構成台帳の脆弱性項目が空でも、別DB照合の結果を別に評価する。 |
 | 公式仕様との差異 | 当時のWeb資料の概要に反する事象は記録されていない。0.77.0の版固定仕様・CycloneDX 1.7正式Schemaへの適合は未判定。 |
 | 利用可否・制約 | 台帳と評価結果を分けて保存する方式は条件付き利用可。SBOM形式自体が脆弱性を格納できないという意味ではない。 |
-| 備考・技術Tips | [SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[scan](../../results/sprint1/20261226T080728.845966Z/scan.json)；[生成ログ](../../results/sprint1/20261226T080728.845966Z/generate.stderr.log)。安全性の独立評価ではない。 |
+| 備考・技術Tips | [SBOM](../../results/sprint1/20261226T080728.845966Z/sbom.cdx.json)；[scan](../../results/sprint1/20261226T080728.845966Z/scan.json)；[生成ログ](../../results/sprint1/20261226T080728.845966Z/generate.stderr.log)。安全性の独立評価ではない。<br><br>2027/01/02 最新版調査：SPDX 3.0.1専用出力はTrivy 0.77.0で未対応（実機確認）。 |
 | 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
 | 実施Sprint | Sprint 1 |
@@ -469,7 +469,7 @@
 | 期待結果 | Trivy 0.77.0・保存DB B・urllib3 1.26.17/1.26.18/1.26.19の3入力で生成3回＋照合3回が全て終了0。生成物と照合結果に対象PyPIパッケージ/版が正しく存在し、同一SBOMの後段照合を証跡化する。公式開発元告知を独立正解とする固定2 CVE×3版の6判定に対してTP=3/TN=3/FP=0/FN=0。指定CVEと確認済みGHSA別名だけを正規化し、他検出を母集団に加えない。空結果・パッケージ未確認・コマンド失敗・DB不一致は評価不能でTNではない。差異は実測のまま保存する。この限定精度の適用範囲・情報源重複可能性を明示し、正式判定は所有者レビュー後。 |
 | 公式仕様との差異 | 公式仕様との精度差は未判定。件数一致は精度保証ではない。 |
 | 利用可否・制約 | 限定条件付き利用可。固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。 |
-| 備考・技術Tips | [comparison.json](../../results/sprint5/S5-20261231T004022077265Z/comparison.json)；[execution.json](../../results/sprint5/S5-20261231T004022077265Z/execution.json)。2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。 |
+| 備考・技術Tips | [comparison.json](../../results/sprint5/S5-20261231T004022077265Z/comparison.json)；[execution.json](../../results/sprint5/S5-20261231T004022077265Z/execution.json)。2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。<br><br>2027/01/02 最新版調査：Trivy 0.77.0。制約解消の根拠なし。 |
 | 参照 REF-S5-PLAN | 公式URL未選定／自作資料 所有者・ChatGPT合意のSprint 5検証仕様。今回の計画登録指示。Codexによる実機実行・追加調査・導入・DB更新・公開を許可しない。；2026-12-31／Trivy 0.77.0／urllib3 1.26.17・1.26.18・1.26.19；確認日 2026-12-31（提供仕様の読取り）；[保存参照](../../AEGIS_SPRINT5_PLAN.md) |
 | 参照 REF-S5-U3-45803 | [公式文書](https://github.com/urllib3/urllib3/security/advisories/GHSA-g4mx-q9vg-27p4) CVE-2023-45803／GHSA-g4mx-q9vg-27p4。1.26.17は該当、1.26.18/19は非該当。 所有者・ChatGPT提供仕様の記録を転記。Codexによる追加アクセスなし、元ページ全文未保存。Trivy DBと情報源が重複する可能性がある。；urllib3 1.26系・修正境界1.26.18；確認日 2026-12-31（所有者・ChatGPT提供記録。Codex未確認） |
 | 参照 REF-S5-GHSA-45803 | [公式文書](https://github.com/advisories/GHSA-g4mx-q9vg-27p4) 上記GHSAの集約ページ。開発元告知と別の独立正解として重複計上しない。 所有者・ChatGPT提供仕様の記録を転記。Codexによる追加アクセスなし、元ページ全文未保存。Trivy DBと情報源が重複する可能性がある。；urllib3 1.26系・修正境界1.26.18；確認日 2026-12-31（所有者・ChatGPT提供記録。Codex未確認） |
@@ -505,7 +505,7 @@
 | 期待結果 | 対象2 CVEのInstalledVersion、FixedVersion、Severity、SeveritySource、DataSource、CVSS、VendorSeverityを生値（欠落は欠落）で保存する。1.26.17→1.26.18→1.26.19での対象CVEの消失と同一1.26系列の公式修正境界1.26.18/1.26.19を比較し、表記差・別系列・欠落を残す。優先度はCVSSだけで決めず、該当かつ利用影響あり＝優先調査、該当だが利用状況不明＝判断保留・影響調査、非該当＝当該CVEの対処不要の説明用3条件を比較し、採点元・版・実際の利用影響を分ける。本番リスク判定/自動修正実装ではない。互換性は未確認で、安全な隔離環境・対象アプリ/依存・基本動作試験を後続レビューで具体化し別途承認後に実施する。互換性等が未確認のまま無条件合格にせず、正式判定・Sprint Goal達成・ISS-05解決は所有者レビュー後。 |
 | 公式仕様との差異 | DBのFixedVersionは観測値。安全な推奨版や環境別の修正保証との差異は未判定。 |
 | 利用可否・制約 | 限定条件付き利用可。固定入力・保存DB B・Trivy 0.77.0・指定2 CVEに限定。公式告知全文未保存、DBと正解の情報源重複可能性あり。任意入力、本番安全性、業務互換性、HTTPS/TLS、物理遮断は未検証。 |
-| 備考・技術Tips | [comparison.json](../../results/sprint5/S5-20261231T004022077265Z/comparison.json)；[execution.json](../../results/sprint5/S5-20261231T004022077265Z/execution.json)；[summary.json](../../results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/summary.json)。2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。 |
+| 備考・技術Tips | [comparison.json](../../results/sprint5/S5-20261231T004022077265Z/comparison.json)；[execution.json](../../results/sprint5/S5-20261231T004022077265Z/execution.json)；[summary.json](../../results/sprint5-compat/S5-COMPAT-20261231T010216053285Z/summary.json)。2026-12-31 所有者が実機・追加互換性試験の結果レビューと限定合格・ISS-05限定解決・正式Doneを承認。公開は別途確認。<br><br>2027/01/02 最新版調査：CVSS 4.0の仕様を調査。現行制約を維持。 |
 | 参照 REF-S5-PLAN | 公式URL未選定／自作資料 所有者・ChatGPT合意のSprint 5検証仕様。今回の計画登録指示。Codexによる実機実行・追加調査・導入・DB更新・公開を許可しない。；2026-12-31／Trivy 0.77.0／urllib3 1.26.17・1.26.18・1.26.19；確認日 2026-12-31（提供仕様の読取り）；[保存参照](../../AEGIS_SPRINT5_PLAN.md) |
 | 参照 REF-S5-U3-45803 | [公式文書](https://github.com/urllib3/urllib3/security/advisories/GHSA-g4mx-q9vg-27p4) CVE-2023-45803／GHSA-g4mx-q9vg-27p4。1.26.17は該当、1.26.18/19は非該当。 所有者・ChatGPT提供仕様の記録を転記。Codexによる追加アクセスなし、元ページ全文未保存。Trivy DBと情報源が重複する可能性がある。；urllib3 1.26系・修正境界1.26.18；確認日 2026-12-31（所有者・ChatGPT提供記録。Codex未確認） |
 | 参照 REF-S5-GHSA-45803 | [公式文書](https://github.com/advisories/GHSA-g4mx-q9vg-27p4) 上記GHSAの集約ページ。開発元告知と別の独立正解として重複計上しない。 所有者・ChatGPT提供仕様の記録を転記。Codexによる追加アクセスなし、元ページ全文未保存。Trivy DBと情報源が重複する可能性がある。；urllib3 1.26系・修正境界1.26.18；確認日 2026-12-31（所有者・ChatGPT提供記録。Codex未確認） |
@@ -573,7 +573,7 @@
 | 期待結果 | DBハッシュとPkgName・InstalledVersion・VulnerabilityID・Severity・FixedVersionの組が一致する。 |
 | 公式仕様との差異 | 保存CLIヘルプとの相違を示す記録なし。ただし版固定Web本文は未確認のため、公式仕様への完全適合は未判定。 |
 | 利用可否・制約 | 既存DBでの限定再現は条件付き利用可。全JSONのバイト一致、CVSS全項目一致、通信ゼロは未確認。 |
-| 備考・技術Tips | [C commands](../../results/sprint1/20261226T080916.554433Z/commands.json)；[C summary](../../results/sprint1/20261226T080916.554433Z/summary.json)；[B scan](../../results/sprint1/20261226T080728.845966Z/scan.json)；[C scan](../../results/sprint1/20261226T080916.554433Z/scan.json)；[比較](../../results/replay-comparison.json)。UUID・生成日時を比較から除いた事後基準である。 |
+| 備考・技術Tips | [C commands](../../results/sprint1/20261226T080916.554433Z/commands.json)；[C summary](../../results/sprint1/20261226T080916.554433Z/summary.json)；[B scan](../../results/sprint1/20261226T080728.845966Z/scan.json)；[C scan](../../results/sprint1/20261226T080916.554433Z/scan.json)；[比較](../../results/replay-comparison.json)。UUID・生成日時を比較から除いた事後基準である。<br><br>2027/01/02 最新版調査：Trivy 0.77.0。制約解消の根拠なし。 |
 | 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
 | 参照 REF-AIR | [公式文書](https://trivy.dev/docs/latest/advanced/air-gap/) DB・資材と通信要件（R10）；当時latest、DB Schema2；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
@@ -604,7 +604,7 @@
 | 期待結果 | 搬入・復元のコマンド、ハッシュ、検出差分、終了コードを記録できる。 |
 | 公式仕様との差異 | 今回の固定資材と実行条件で期待結果を確認。既存REF-TRIVY／REF-AIRの版固定本文未確認の範囲について公式仕様への全面適合は未判定。 |
 | 利用可否・制約 | 同一WSL2の専用キャッシュ、Trivy 0.77.0、固定SBOMとDB A/Bでの限定合格・条件付き利用可。所有者承認済み（限定達成）。別端末・完全閉域・署名真正性・任意入力への一般化は未検証。 |
-| 備考・技術Tips | [搬入手順案](../verification/sprint1-trivy.md#db取得・更新と閉域網)；[当時DB情報](../../results/sprint1/20261226T080728.845966Z/db-metadata.json)。ハッシュだけで真正性は保証しない。F-03。 [Sprint 3の全8ケースと限定条件](../verification/sprint3-report.md)。所有者承認済み（限定達成）。 |
+| 備考・技術Tips | [搬入手順案](../verification/sprint1-trivy.md#db取得・更新と閉域網)；[当時DB情報](../../results/sprint1/20261226T080728.845966Z/db-metadata.json)。ハッシュだけで真正性は保証しない。F-03。 [Sprint 3の全8ケースと限定条件](../verification/sprint3-report.md)。所有者承認済み（限定達成）。<br><br>2027/01/02 最新版調査：Trivy 0.77.0。制約解消の根拠なし。 |
 | 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
 | 参照 REF-AIR | [公式文書](https://trivy.dev/docs/latest/advanced/air-gap/) DB・資材と通信要件（R10）；当時latest、DB Schema2；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
@@ -638,7 +638,7 @@
 | 期待結果 | 更新による増減と再評価理由を追跡でき、旧DBの結果を保持する。 |
 | 公式仕様との差異 | 今回の固定資材と実行条件で期待結果を確認。既存REF-TRIVY／REF-AIRの版固定本文未確認の範囲について公式仕様への全面適合は未判定。 |
 | 利用可否・制約 | 同一WSL2の専用キャッシュ、Trivy 0.77.0、固定SBOMとDB A/Bでの限定合格・条件付き利用可。所有者承認済み（限定達成）。別端末・完全閉域・署名真正性・任意入力への一般化は未検証。 |
-| 備考・技術Tips | [同一DB比較](../../results/replay-comparison.json)。F-03。 [Sprint 3の全8ケースと限定条件](../verification/sprint3-report.md)。所有者承認済み（限定達成）。 |
+| 備考・技術Tips | [同一DB比較](../../results/replay-comparison.json)。F-03。 [Sprint 3の全8ケースと限定条件](../verification/sprint3-report.md)。所有者承認済み（限定達成）。<br><br>2027/01/02 最新版調査：Trivy 0.77.0。制約解消の根拠なし。 |
 | 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
 | 参照 REF-AIR | [公式文書](https://trivy.dev/docs/latest/advanced/air-gap/) DB・資材と通信要件（R10）；当時latest、DB Schema2；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
@@ -672,7 +672,7 @@
 | 期待結果 | 旧版復帰の成否と、入力・DBハッシュ・検出比較を保存できる。 |
 | 公式仕様との差異 | 今回の固定資材と実行条件で期待結果を確認。既存REF-TRIVY／REF-AIRの版固定本文未確認の範囲について公式仕様への全面適合は未判定。 |
 | 利用可否・制約 | 同一WSL2の専用キャッシュ、Trivy 0.77.0、固定SBOMとDB A/Bでの限定合格・条件付き利用可。所有者承認済み（限定達成）。別端末・完全閉域・署名真正性・任意入力への一般化は未検証。 |
-| 備考・技術Tips | [既存の運用上の課題](../verification/sprint1-trivy.md#db取得・更新と閉域網)。F-03。 [Sprint 3の全8ケースと限定条件](../verification/sprint3-report.md)。所有者承認済み（限定達成）。 |
+| 備考・技術Tips | [既存の運用上の課題](../verification/sprint1-trivy.md#db取得・更新と閉域網)。F-03。 [Sprint 3の全8ケースと限定条件](../verification/sprint3-report.md)。所有者承認済み（限定達成）。<br><br>2027/01/02 最新版調査：Trivy 0.77.0。制約解消の根拠なし。 |
 | 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
 | 参照 REF-AIR | [公式文書](https://trivy.dev/docs/latest/advanced/air-gap/) DB・資材と通信要件（R10）；当時latest、DB Schema2；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
@@ -765,7 +765,7 @@
 | 期待結果 | レコード2、一意ID1、HIGH2と集計する。 |
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | 集計処理に限定して条件付き利用可。すべての深刻度・重複パターンを網羅しない。 |
-| 備考・技術Tips | [テスト関数](../../tests/test_sprint1.py)の`test_findings_and_severity_are_counted`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。 |
+| 備考・技術Tips | [テスト関数](../../tests/test_sprint1.py)の`test_findings_and_severity_are_counted`；[当時のunittestログ](../../results/unit-tests.txt)。自作関数の単体試験でありTrivy CLIへの異常入力試験ではない。<br><br>2027/01/02 最新版調査：自作集計処理の検証範囲に関する制約を維持。 |
 | 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | Sprint 1 |
 | 候補Sprint | 未割当 |
@@ -968,7 +968,7 @@
 | 期待結果 | ValueErrorとなり重複箇所を識別できる。 |
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | 限定合格。具体的な重複参照値・箇所は未識別。 |
-| 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。<br>所有者提供のTerminal実行結果：10/10 PASS、0.003秒。observed_atは登録日時。実行ログ未保存・実行ID事後付与。[owner-reported-result.json](../../results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json)；[test_sprint1.py](../../results/sprint6/S6-UNIT-20261231-01/test_sprint1.py)<br>2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。 |
+| 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[既存7ケース](../../tests/test_sprint1.py)；[実行ログ](../../results/unit-tests.txt)。F-02。<br>所有者提供のTerminal実行結果：10/10 PASS、0.003秒。observed_atは登録日時。実行ログ未保存・実行ID事後付与。[owner-reported-result.json](../../results/sprint6/S6-UNIT-20261231-01/owner-reported-result.json)；[test_sprint1.py](../../results/sprint6/S6-UNIT-20261231-01/test_sprint1.py)<br>2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。<br><br>2027/01/02 最新版調査：jsonschema 4.26.0を比較。制約解消の根拠なし。 |
 | 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | Sprint 6 |
 | 候補Sprint | Sprint 6 |
@@ -1058,7 +1058,7 @@
 | 期待結果 | DB未配置が明確な失敗となり、自動取得せず、途中の証跡が保存される。 |
 | 公式仕様との差異 | コード確認に限る。対象CLI版での実際の失敗挙動・通信との差異は未判定。 |
 | 利用可否・制約 | 限定合格。固定環境・観測範囲に限定。物理遮断は未検証。時刻逆転約14.6msあり。 |
-| 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[DBありC](../../results/sprint1/20261226T080916.554433Z/commands.json)。F-02。<br>[test-result.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/sha256sums.txt)；[network-observation.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network-observation.json)；[network.strace](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network.strace)；[commands.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/commands.json)；[generate.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/generate.stderr.log)；[generate.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/generate.stdout.log)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/requirements.input.txt)；[sbom.cdx.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/sbom.cdx.json)；[scan.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/scan.stderr.log)；[scan.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/scan.stdout.log)；[version.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/version.stdout.log)<br>2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。 |
+| 備考・技術Tips | [実装](../../scripts/run_sprint1.py)；[DBありC](../../results/sprint1/20261226T080916.554433Z/commands.json)。F-02。<br>[test-result.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/sha256sums.txt)；[network-observation.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network-observation.json)；[network.strace](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/network.strace)；[commands.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/commands.json)；[generate.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/generate.stderr.log)；[generate.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/generate.stdout.log)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/requirements.input.txt)；[sbom.cdx.json](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/sbom.cdx.json)；[scan.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/scan.stderr.log)；[scan.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/scan.stdout.log)；[version.stderr.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-001-20261231T055514.414329Z-a20ff72af728/workspace/results/sprint1/20261231T055531.236166Z/version.stdout.log)<br>2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。<br><br>2027/01/02 最新版調査：Trivy 0.77.0。制約解消の根拠なし。 |
 | 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | Sprint 6 |
 | 候補Sprint | Sprint 6 |
@@ -1088,7 +1088,7 @@
 | 期待結果 | 異常中断と残った証跡、記録できない出力・終了コードを明確にする。 |
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | 限定合格。模擬CLI・1秒試験。製品設定360秒。部分ログはテスト側のみ保存。 |
-| 備考・技術Tips | [run関数](../../scripts/run_sprint1.py)；[既存ケース](../../tests/test_sprint1.py)。今回は実装修正しない。F-02。<br>[test-result.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/sha256sums.txt)；[exception-observed.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/exception-observed.json)；[commands.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/commands.json)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/requirements.input.txt)；[version.stderr.log](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/version.stdout.log)<br>2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。 |
+| 備考・技術Tips | [run関数](../../scripts/run_sprint1.py)；[既存ケース](../../tests/test_sprint1.py)。今回は実装修正しない。F-02。<br>[test-result.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/sha256sums.txt)；[exception-observed.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/exception-observed.json)；[commands.json](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/commands.json)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/requirements.input.txt)；[version.stderr.log](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-002-20261231T055541.710323Z-3c96502180f1/workspace/results/sprint1/20261231T055546.660489Z/version.stdout.log)<br>2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。<br><br>2027/01/02 最新版調査：模擬検証に関する制約を維持。 |
 | 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | Sprint 6 |
 | 候補Sprint | Sprint 6 |
@@ -1118,7 +1118,7 @@
 | 期待結果 | 構文不正を成功扱いせず、エラーと証跡の不足が明示される。 |
 | 公式仕様との差異 | 公式仕様への適合は対象外（自作の判定仕様）。実装と実行済みテストの範囲だけを評価する。 |
 | 利用可否・制約 | 限定合格。解析例外はcommands.jsonに保存されず、上位stderrとsidecarで確認。 |
-| 備考・技術Tips | [read_json・main](../../scripts/run_sprint1.py)；[辞書ベースの単体試験](../../tests/test_sprint1.py)。F-02。<br>[test-result.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/sha256sums.txt)；[exception-observed.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/exception-observed.json)；[commands.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/commands.json)；[generate.stderr.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/generate.stderr.log)；[generate.stdout.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/generate.stdout.log)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/requirements.input.txt)；[sbom.cdx.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/sbom.cdx.json)；[version.stderr.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/version.stdout.log)<br>2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。 |
+| 備考・技術Tips | [read_json・main](../../scripts/run_sprint1.py)；[辞書ベースの単体試験](../../tests/test_sprint1.py)。F-02。<br>[test-result.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/test-result.json)；[sha256sums.txt](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/sha256sums.txt)；[exception-observed.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/exception-observed.json)；[commands.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/commands.json)；[generate.stderr.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/generate.stderr.log)；[generate.stdout.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/generate.stdout.log)；[requirements.input.txt](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/requirements.input.txt)；[sbom.cdx.json](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/sbom.cdx.json)；[version.stderr.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/version.stderr.log)；[version.stdout.log](../../results/sprint6/TP-A-05-04-003-20261231T055557.430941Z-0ec694c63595/workspace/results/sprint1/20261231T055602.385025Z/version.stdout.log)<br>2026-12-31 所有者が合格2件・限定合格4件、ISS-02限定解決、Sprint Goal限定達成、正式Doneを承認。公開は別途確認。<br><br>2027/01/02 最新版調査：自作処理の証跡保存に関する制約を維持。 |
 | 参照 REF-LOCAL | 公式URL未選定／自作資料 自作PoCの実行・inspect・成功runのチェックサム保存処理。7単体テストとの対応。公式仕様ではない；既存研究原本。実行時ソースハッシュ未確保；確認日 2026-12-27（文書整理）；[保存参照](../../scripts/run_sprint1.py) |
 | 実施Sprint | Sprint 6 |
 | 候補Sprint | Sprint 6 |
@@ -1178,7 +1178,7 @@
 | 期待結果 | 比較条件・分母・ばらつきと測定値が記録される。 |
 | 公式仕様との差異 | 性能に関する版固定仕様や受入閾値との比較は未判定。 |
 | 利用可否・制約 | 限定合格。固定小規模入力・保存DB・WSL2環境。スループットはSBOM出力部品数基準の参考値。性能閾値・大規模入力・DB取得更新性能は未評価。 |
-| 備考・技術Tips | [時刻記録](../../results/sprint1/20261226T080728.845966Z/commands.json)；[完了時刻](../../results/sprint1/20261226T080728.845966Z/summary.json)。時刻差を正式なベンチマーク値へ読み替えない。F-06。；[20261231T071023.176390Z/summary.json](../../results/sprint7/20261231T071023.176390Z/summary.json)；[20261231T071023.176390Z/conditions.json](../../results/sprint7/20261231T071023.176390Z/conditions.json)；[20261231T071023.176390Z/environment.json](../../results/sprint7/20261231T071023.176390Z/environment.json)；[20261231T071023.176390Z/commands.json](../../results/sprint7/20261231T071023.176390Z/commands.json)；[20261231T071023.176390Z/measurements.csv](../../results/sprint7/20261231T071023.176390Z/measurements.csv)；[20261231T071023.176390Z/sha256sums.txt](../../results/sprint7/20261231T071023.176390Z/sha256sums.txt)；[20261231T071023.176390Z/run_sprint7.py](../../results/sprint7/20261231T071023.176390Z/run_sprint7.py)；[20261231T070644.560708Z/commands.json](../../results/sprint7/20261231T070644.560708Z/commands.json)；[20261231T070644.560708Z/summary.json](../../results/sprint7/20261231T070644.560708Z/summary.json)；[run-00/scan.stderr.log](../../results/sprint7/20261231T070644.560708Z/run-00/scan.stderr.log)；[20261231T070644.560708Z/sha256sums.txt](../../results/sprint7/20261231T070644.560708Z/sha256sums.txt)；2026-12-31 所有者が2件の限定合格、ISS-06限定解決、Sprint Goal限定達成、正式Done、追加測定なしを承認。公開は別途確認。 |
+| 備考・技術Tips | [時刻記録](../../results/sprint1/20261226T080728.845966Z/commands.json)；[完了時刻](../../results/sprint1/20261226T080728.845966Z/summary.json)。時刻差を正式なベンチマーク値へ読み替えない。F-06。；[20261231T071023.176390Z/summary.json](../../results/sprint7/20261231T071023.176390Z/summary.json)；[20261231T071023.176390Z/conditions.json](../../results/sprint7/20261231T071023.176390Z/conditions.json)；[20261231T071023.176390Z/environment.json](../../results/sprint7/20261231T071023.176390Z/environment.json)；[20261231T071023.176390Z/commands.json](../../results/sprint7/20261231T071023.176390Z/commands.json)；[20261231T071023.176390Z/measurements.csv](../../results/sprint7/20261231T071023.176390Z/measurements.csv)；[20261231T071023.176390Z/sha256sums.txt](../../results/sprint7/20261231T071023.176390Z/sha256sums.txt)；[20261231T071023.176390Z/run_sprint7.py](../../results/sprint7/20261231T071023.176390Z/run_sprint7.py)；[20261231T070644.560708Z/commands.json](../../results/sprint7/20261231T070644.560708Z/commands.json)；[20261231T070644.560708Z/summary.json](../../results/sprint7/20261231T070644.560708Z/summary.json)；[run-00/scan.stderr.log](../../results/sprint7/20261231T070644.560708Z/run-00/scan.stderr.log)；[20261231T070644.560708Z/sha256sums.txt](../../results/sprint7/20261231T070644.560708Z/sha256sums.txt)；2026-12-31 所有者が2件の限定合格、ISS-06限定解決、Sprint Goal限定達成、正式Done、追加測定なしを承認。公開は別途確認。<br><br>2027/01/02 最新版調査：Trivy 0.77.0。制約解消の根拠なし。 |
 | 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
 | 実施Sprint | Sprint 7 |
@@ -1209,7 +1209,7 @@
 | 期待結果 | 実行処理に対応した資源測定値と再現条件を記録できる。 |
 | 公式仕様との差異 | 版固定仕様・受入閾値との比較は未判定。 |
 | 利用可否・制約 | 限定合格。生成並列度1、照合は既定動作。プロセスツリー全体の同時ピークメモリ、背景負荷の影響分析、資源上限への適合は未評価。 |
-| 備考・技術Tips | [当時環境](../../results/environment.json)。メモリ搭載量を処理の使用量と扱わない。F-06。；[20261231T071023.176390Z/summary.json](../../results/sprint7/20261231T071023.176390Z/summary.json)；[20261231T071023.176390Z/conditions.json](../../results/sprint7/20261231T071023.176390Z/conditions.json)；[20261231T071023.176390Z/environment.json](../../results/sprint7/20261231T071023.176390Z/environment.json)；[20261231T071023.176390Z/commands.json](../../results/sprint7/20261231T071023.176390Z/commands.json)；[20261231T071023.176390Z/measurements.csv](../../results/sprint7/20261231T071023.176390Z/measurements.csv)；[20261231T071023.176390Z/sha256sums.txt](../../results/sprint7/20261231T071023.176390Z/sha256sums.txt)；[20261231T071023.176390Z/run_sprint7.py](../../results/sprint7/20261231T071023.176390Z/run_sprint7.py)；[20261231T070644.560708Z/commands.json](../../results/sprint7/20261231T070644.560708Z/commands.json)；[20261231T070644.560708Z/summary.json](../../results/sprint7/20261231T070644.560708Z/summary.json)；[run-00/scan.stderr.log](../../results/sprint7/20261231T070644.560708Z/run-00/scan.stderr.log)；[20261231T070644.560708Z/sha256sums.txt](../../results/sprint7/20261231T070644.560708Z/sha256sums.txt)；2026-12-31 所有者が2件の限定合格、ISS-06限定解決、Sprint Goal限定達成、正式Done、追加測定なしを承認。公開は別途確認。 |
+| 備考・技術Tips | [当時環境](../../results/environment.json)。メモリ搭載量を処理の使用量と扱わない。F-06。；[20261231T071023.176390Z/summary.json](../../results/sprint7/20261231T071023.176390Z/summary.json)；[20261231T071023.176390Z/conditions.json](../../results/sprint7/20261231T071023.176390Z/conditions.json)；[20261231T071023.176390Z/environment.json](../../results/sprint7/20261231T071023.176390Z/environment.json)；[20261231T071023.176390Z/commands.json](../../results/sprint7/20261231T071023.176390Z/commands.json)；[20261231T071023.176390Z/measurements.csv](../../results/sprint7/20261231T071023.176390Z/measurements.csv)；[20261231T071023.176390Z/sha256sums.txt](../../results/sprint7/20261231T071023.176390Z/sha256sums.txt)；[20261231T071023.176390Z/run_sprint7.py](../../results/sprint7/20261231T071023.176390Z/run_sprint7.py)；[20261231T070644.560708Z/commands.json](../../results/sprint7/20261231T070644.560708Z/commands.json)；[20261231T070644.560708Z/summary.json](../../results/sprint7/20261231T070644.560708Z/summary.json)；[run-00/scan.stderr.log](../../results/sprint7/20261231T070644.560708Z/run-00/scan.stderr.log)；[20261231T070644.560708Z/sha256sums.txt](../../results/sprint7/20261231T070644.560708Z/sha256sums.txt)；2026-12-31 所有者が2件の限定合格、ISS-06限定解決、Sprint Goal限定達成、正式Done、追加測定なしを承認。公開は別途確認。<br><br>2027/01/02 最新版調査：Trivy 0.77.0。制約解消の根拠なし。 |
 | 参照 REF-TRIVY | [公式文書](https://trivy.dev/docs/latest/supply-chain/sbom/) 生成・SBOMスキャン（既存調査R3）；当時latest。実機0.77.0の固定本文未確認；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-CLI | 公式URL未選定／自作資料 fs/sbomの保存CLIヘルプ；Trivy 0.77.0；確認日 2026-12-26；[保存参照](../../results/trivy-sbom-help.txt) |
 | 実施Sprint | Sprint 7 |
@@ -1240,7 +1240,7 @@
 | 期待結果 | Sprint 4改訂3。必須5ケース×CDX/SPDXの10実行を必須合否とし、探索2ケース×2形式の4実行は別評価。 必須5＋探索2ケース：正式Schema・参照整合・CDX/SPDXの独立比較：必須10生成物で正式Schemaエラー0、未解決参照・重複ID等の参照不整合0。CDX=1.7／SPDX=SPDX-2.3、SPDX dataLicense=CC0-1.0。必要なformatとローカル参照を実際に検査し、JSON解析だけを適合としない。 必須部品・辺の欠落／余分0、版・purl一致、取得対象licenseのOR意味保持を、各形式から独立正解へ照合。両出力同士の一致だけを合格根拠にしない。 探索4生成物にも同じSchema・参照整合基準（エラー0）を観測するが、探索での未達・失敗は必須合否へ加算せず別記する。 |
 | 公式仕様との差異 | 保存済み14出力で固定入力・独立正解・版宣言・Schema/参照整合を照合。Poetry licenseの公式非対応、requirementsの入力不足、Eの欠落を分離。条件付き依存はraw lock構造一致だがsys_platform式未保持。OS別意味保持は未確認、内部原因は未調査。 Schemaエラー0は保存検証記録に基づく。実行時validator版・format正負対照・参照閉包/補助コード版の網羅的保存には制約があり、正式適合の全面保証とはしない。期待値・既存判定を変更せず所有者の承認判断へ提示する。 |
 | 利用可否・制約 | 条件付き利用可（固定必須5ケース・改訂3）。部品/辺・版/purl・既知license/OR式の確認範囲に限定。条件式が保持されずOS別依存管理には利用未判断。一般的完全性も未確認。 |
-| 備考・技術Tips | 改訂1/2の期待値・限定合格・過去履歴を保持。Sprint 4改訂3の必須10回は限定合格、探索4回は別評価。第三者レビュー指摘反映済み・所有者承認済み。[Sprint 4検証報告](../verification/sprint4-report.md)；[承認・期待値改訂の記録](../verification/sprint4-plan-registration.md#expectation-adoption)。 現行の改訂3実機結果は登録済み。[レビュー指摘の反映記録](../verification/sprint4-review-update.md)。 Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。限定条件は維持。 |
+| 備考・技術Tips | 改訂1/2の期待値・限定合格・過去履歴を保持。Sprint 4改訂3の必須10回は限定合格、探索4回は別評価。第三者レビュー指摘反映済み・所有者承認済み。[Sprint 4検証報告](../verification/sprint4-report.md)；[承認・期待値改訂の記録](../verification/sprint4-plan-registration.md#expectation-adoption)。 現行の改訂3実機結果は登録済み。[レビュー指摘の反映記録](../verification/sprint4-review-update.md)。 Sprint 4正式Done・ISS-11限定解決・公開は所有者承認済み。限定条件は維持。<br><br>2027/01/02 最新版調査：SPDX 3.0.1専用出力はTrivy 0.77.0で未対応（実機確認）。 |
 | 参照 REF-SPDX | [公式文書](https://spdx.dev/use/specifications/) 仕様一覧（R2）。実機版未選定；出力対象版未選定；確認日 2026-12-26；[保存参照](../research/01-sbom-basics.md#公式資料) |
 | 参照 REF-T077-SBOM | [公式文書](https://raw.githubusercontent.com/aquasecurity/trivy/4443afacf0ed5869ea54462418ba06d9aaecdc0d/docs/guide/supply-chain/sbom.md) CycloneDX/SPDXの生成形式・CLI指定。文書内の出力例を現版の実機結果と混同しない；Trivy 0.77.0 / commit 4443afacf0ed5869ea54462418ba06d9aaecdc0d；確認日 2026-12-28（公式GitHub版固定本文を確認） |
 | 参照 REF-SPDX23-FIXED | [公式文書](https://raw.githubusercontent.com/spdx/spdx-spec/aadf3b0b8dbbabdb4d880b0fc714255fea436ff7/schemas/spdx-schema.json) SPDX 2.3の正式JSON Schema。Schema適合と意味上の完全性を区別；SPDX 2.3 / commit aadf3b0b8dbbabdb4d880b0fc714255fea436ff7；確認日 2026-12-28（公式Schema本文を確認。SBOM検証は未実施） |
@@ -1397,7 +1397,7 @@
 | 期待結果 | 固定SBOMに対するVEX適用前後で対象CVE・製品・版・抑制結果・影響根拠を追跡できる。対象外の脆弱性は維持する。独自管理の期限・矛盾・不正入力は関連異常系で検証する。 |
 | 公式仕様との差異 | 模擬VEXによる限定評価。本番製品の影響根拠の真正性は未検証。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | 模擬VEXによる限定評価。本番製品の影響根拠の真正性は未検証。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 備考・技術Tips | 模擬VEXによる限定評価。本番製品の影響根拠の真正性は未検証。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：OpenVEX 0.2.0。制約解消の根拠なし。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1676,7 +1676,7 @@
 | 期待結果 | 固定25 CVEのEPSS値・percentile・日付を照合する。 |
 | 公式仕様との差異 | EPSS評価日2026-12-31。予測精度そのものは未検証。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | EPSS評価日2026-12-31。予測精度そのものは未検証。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 備考・技術Tips | EPSS評価日2026-12-31。予測精度そのものは未検証。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：EPSS v5を調査。保存データのモデル版は未確認。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1712,7 +1712,7 @@
 | 期待結果 | 固定25 CVEで掲載1件・非掲載24件を確認する。 |
 | 公式仕様との差異 | KEVカタログ版2026.12.31。非掲載は悪用実績がないことを保証しない。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | KEVカタログ版2026.12.31。非掲載は悪用実績がないことを保証しない。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 備考・技術Tips | KEVカタログ版2026.12.31。非掲載は悪用実績がないことを保証しない。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：KEVカタログ更新による制約解消の根拠なし。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1748,7 +1748,7 @@
 | 期待結果 | 自作静的SBOMのlog4j-core 2.14.1からCVE-2021-44228を検出する。 |
 | 公式仕様との差異 | 固定静的SBOMによる検証。脆弱なライブラリの導入・実行なし。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | 固定静的SBOMによる検証。脆弱なライブラリの導入・実行なし。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 備考・技術Tips | 固定静的SBOMによる検証。脆弱なライブラリの導入・実行なし。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：Trivy 0.77.0。制約解消の根拠なし。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1784,7 +1784,7 @@
 | 期待結果 | not_affected・affected・under_investigation・fixedの挙動と利用条件を確認する。 |
 | 公式仕様との差異 | VEX宣言だけで修正済みと判断しない。fixedのTrivy実行は診断目的。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | VEX宣言だけで修正済みと判断しない。fixedのTrivy実行は診断目的。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 備考・技術Tips | VEX宣言だけで修正済みと判断しない。fixedのTrivy実行は診断目的。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：OpenVEX 0.2.0。制約解消の根拠なし。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1820,7 +1820,7 @@
 | 期待結果 | CVE・製品・版不一致、期限切れ、不正JSONを安全側に処理する。 |
 | 公式仕様との差異 | 期限管理はAEGIS独自仕様。OpenVEX全仕様への適合性は未検証。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | 期限管理はAEGIS独自仕様。OpenVEX全仕様への適合性は未検証。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 備考・技術Tips | 期限管理はAEGIS独自仕様。OpenVEX全仕様への適合性は未検証。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：OpenVEX 0.2.0。制約解消の根拠なし。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1856,7 +1856,7 @@
 | 期待結果 | CVE・CVSS v3.1・EPSS・KEV・VEXを関連付け、固定14条件と照合する。 |
 | 公式仕様との差異 | 実データの影響評価はunassessed。VEX実測結果から最終対応判断への自動連携は未検証。統合判定14条件は模擬条件による評価。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | 実データの影響評価はunassessed。VEX実測結果から最終対応判断への自動連携は未検証。統合判定14条件は模擬条件による評価。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 備考・技術Tips | 実データの影響評価はunassessed。VEX実測結果から最終対応判断への自動連携は未検証。統合判定14条件は模擬条件による評価。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：CVSS 4.0の仕様を調査。現行制約を維持。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
@@ -1892,7 +1892,7 @@
 | 期待結果 | 固定入力・保存DB・保存データ・判定規則で2回の正規化結果が一致する。 |
 | 公式仕様との差異 | 同一環境・固定入力・保存DB・保存外部データによる限定再現性。 |
 | 利用可否・制約 | 条件付き利用可 |
-| 備考・技術Tips | 同一環境・固定入力・保存DB・保存外部データによる限定再現性。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。 |
+| 備考・技術Tips | 同一環境・固定入力・保存DB・保存外部データによる限定再現性。 2027-01-01 研究責任者・原 桂介によるSTEP 6全4項目およびSTEP 7全5項目の正式承認。全8項目限定合格・Product Goal限定達成・条件付き利用可。<br><br>2027/01/02 最新版調査：固定条件による再現性検証の制約を維持。 |
 | 参照 REF-S8-SPEC-01 | [公式文書](https://logging.apache.org/security.html) apache-log4j-security.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:21.847402+00:00 |
 | 参照 REF-S8-SPEC-02 | [公式文書](https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2021/44xxx/CVE-2021-44228.json) cve-2021-44228.json；Sprint 8固定参照資料；確認日 2027-01-01T04:48:22.332834+00:00 |
 | 参照 REF-S8-SPEC-03 | [公式文書](https://www.first.org/cvss/v3.1/specification-document) cvss-v31.html；Sprint 8固定参照資料；確認日 2027-01-01T04:48:17.791831+00:00 |
